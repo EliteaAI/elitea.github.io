@@ -1,12 +1,12 @@
 ---
 title: "Entity Versioning"
-description: "Entity versioning (for agents and pipelines) in ELITEA allows you to create, manage, and track different iterations of your agents. This feature enables you to "
+description: "Create, manage and track different versions of your agents and pipelines in ELITEA, including the default version, publishing, sharing, comparing and deleting versions."
 ---
 
 ## Overview
 
 <Note>
-**Applies to Skills Too:** While this guide focuses on agent and pipeline versioning, **skill versioning works exactly the same way**. All patterns, naming conventions, version management operations, and best practices described here apply equally to skills.
+**Applies to Skills Too:** This guide focuses on agent and pipeline versioning, and skills follow the same patterns for saving, default versions, sharing and deleting. Skills differ in the comparison steps (see [Compare Versions](#compare-versions)) and do not have the **Evaluate** or **Compare to public version** actions.
 </Note>
 
 **Key Concepts**
@@ -18,22 +18,13 @@ description: "Entity versioning (for agents and pipelines) in ELITEA allows you 
 * **Version Sharing**: The ability to share a specific version with others either via a direct URL link or by exporting the version as a file.
 
 
-## Creating and Managing Agent Versions
+## Creating and Managing Versions
 
-<Info title="Version Naming Rules">
-When creating or publishing versions, the following naming constraints apply:
-
-* **Allowed Characters**: Only alphanumeric characters (a-z, A-Z, 0-9), hyphens (`-`), and underscores (`_`)
-* **Maximum Length**: 20 characters
-* **Reserved Name**: `base` is automatically assigned to the initial working version and cannot be used as a custom version name
-* **Uniqueness**: Version names must be unique within an Agent or Pipeline
-* **No Spaces**: Spaces are not allowed in version names
-</Info>
 
 ### Initial Save ("Base" Version)
 
 1. **Create Your Agent**: Configure instructions, tools, settings, and other parameters.
-2. **Click Save**: This creates the initial "base" version of your agent.
+2. **Select Save**: This creates the initial "base" version of your agent.
 3. **Continue Editing**: You can modify and save changes to the initial "base" version 
 
      ![Base](../../img/how-tos/entity-management/entity-versioning/base-version.png)
@@ -43,27 +34,30 @@ When creating or publishing versions, the following naming constraints apply:
 
 When you want to preserve a specific configuration:
 
-1. **Click "Save As Version"** button in the top toolbar
-2. **Enter Version Name**: Provide a descriptive name for your version
-       * Keep names under 20 characters
-       * Only alphanumeric characters, hyphens (`-`), and underscores (`_`) are allowed
-       * Use clear, descriptive names (e.g., "prod-v1", "beta-test")
-3. **Click Save**: The new version is created and becomes the current active version. The system automatically navigates to the newly created version, updates the version dropdown to show the new version, and updates the URL to reflect the new version ID. You can immediately continue editing the new version or switch to another version.
+1. **Select "Save As Version"** in the top toolbar
+2. **Enter Version Name**: In the **Name** field of the **Create version** dialog, enter a clear, descriptive name (for example, "prod-v1" or "beta-test"). **Save** stays disabled while the field is empty.
+3. **Select Save**: The new version is created and opens as the current version. You can continue editing it or switch to another version.
 
      ![Creating a new version](../../img/how-tos/entity-management/entity-versioning/create-new-version.png)
 
 <Warning title="Warning">
-Version names must be unique within the agent. The system will prevent duplicate names.
+Version names must be unique within the agent. If the name already exists, the message "A version with that name already exists. Please pick a unique name." appears.
 </Warning>
+
+<Note>
+**Agent Name and Description**
+
+The agent name and description belong to the agent, not to a version, so all versions share them. The **Create version** dialog sets only the version name, and a new version keeps the name and description of the agent.
+</Note>
 
 ### Version Selection and Navigation
 
-The version dropdown is located in the top toolbar. Click any version to switch and view its configuration. When you switch, the system loads the selected version's complete configuration, updates the URL to include the new version ID, updates all form fields to show the selected version's data, and updates the breadcrumb navigation. Any unsaved changes in the previous version are preserved (you'll see them if you switch back).
+The **VERSION** dropdown is located in the top toolbar. Select a version to switch to it and view its configuration.
   *  Each version displays:
      - **Version name** (e.g., "v1.0", "base")
      - **Creation metadata** in format: "Month DD, YYYY, HH:MM · by Author Name" (e.g., "Mar 15, 2024, 14:30 · by John Smith")
      - **Visual indicators**: Pin icon for default version, publish icon for published versions
-  *  Includes a search field with placeholder to quickly find specific versions
+  *  Includes a **Search by version or author** field that matches the version name, author name or author email
 
 Versions are sorted by creation date (newest first), with "base" always appearing at the bottom:
 
@@ -71,7 +65,7 @@ Versions are sorted by creation date (newest first), with "base" always appearin
 
 ### Editing and Saving Changes
 
-* All versions (including "base" and named versions) are editable. Click **Save** to persist changes to the version that is currently selected.
+* All versions (including "base" and named versions) are editable. Select **Save** to persist changes to the version that is currently selected.
 * To branch off without modifying the current version, use **Save As Version** to create a new version instead of overwriting the selected one.
 
 <Info title="Save Behavior">
@@ -79,9 +73,8 @@ Saving applies to the currently selected version. If you switch to a named versi
 </Info>
 
 
-## Default Version Management
+### Default Version
 
-### What is a Default Version?
 
 The default version is a special designation that determines which version of your agent is automatically used in various contexts. When you set a version as default, it becomes the version that is automatically selected when:
 
@@ -97,93 +90,71 @@ The default version is a special designation that determines which version of yo
 * **Version Management**: Clearly identify which version is in active production use
 </Tip>
 
-### How to Set a Default Version
+**Set a Default Version**
 
-There are two ways to set a version as default:
+Select the **pin icon** (📌) next to a version in the version dropdown, or select the version and then **Set as a default** under **VERSION** in the three-dot menu (⋮). Confirm in the **Set as default?** dialog by selecting **Set as a default**. The default version is then marked with a pin icon in the dropdown.
 
-**Option 1: Using the Version Dropdown**
-
-1. Click the **version dropdown** in the top toolbar
-2. Find the version you want to set as default
-3. Click the **pin icon** (📌) next to the version name
-4. Review the confirmation dialog explaining the impact
-5. Click **"Set as a default"** to confirm
-
-     ![ Default Version](../../img/how-tos/entity-management/entity-versioning/select-default-version-1.png)
-
-**Option 2: Using the Three-Dot Menu**
-
-1. Navigate to the version you want to designate as default
-2. Click the **three-dot menu** (⋮) in the toolbar
-3. Select **"Set as default"**
-4. Review the confirmation dialog explaining the impact
-5. Click **"Set as a default"** to confirm
-
-     ![ Default Version](../../img/how-tos/entity-management/entity-versioning/select-default-version-2.png)
-
-
-The default version will now be marked with a pin icon (📌) in the version dropdown.
+     ![Default Version](../../img/how-tos/entity-management/entity-versioning/select-default-version-1.png)
 
 <Info title="Default Version Behavior">
-* **Automatic Selection**: The default version is automatically used in all new integrations
-* **Visual Indicator**: Marked with a pin icon in the version dropdown (stays in its chronological position, not pinned to top)
-* **Deletion Protection**: Cannot be deleted until a different version is set as default
-* **Status Restriction**: Only Draft versions can be set as default (published versions cannot be set as default)
-* **Implicit Default**: If no default version is explicitly set, "base" serves as the implicit default
+* **Pin Icon**: The default version keeps its chronological position in the dropdown and is not moved to the top
+* **Deletion Protection**: The default version cannot be deleted until a different version is set as default
+* **Status Restriction**: Only Draft versions can be set as default. Published versions and the current default cannot be set as default, and the action is not available in the Public project
+* **Implicit Default**: If no default version is set, "base" serves as the implicit default
 </Info>
 
 
-## Publishing Versions
+### Publishing Versions
 
-Publishing makes an agent version available in [Agent HUB](../../menus/agents-studio), where it can be discovered and used by all ELITEA users.
+Publishing makes an agent version available on the **Discover** tab of the [Agents page](../../menus/agents#discover-tab), where it can be discovered and used by all ELITEA users.
 
 <Info title="Agent-Only Feature">
-Publishing is available only for agents. Pipelines do not have publish functionality.
+Pipelines cannot be published.
 </Info>
 
 **Key Features:**
 
 * **Guided Three-Step Wizard**: Publish through preparation, AI-powered validation, and submission steps
 * **AI-Powered Validation**: Automated validation identifies issues and improvement areas before publishing
-* **Category Selection**: Agents are organized by category for easy discovery in Agent HUB
-* **Publishing Terms**: Review what's included/excluded and best-practice requirements
+* **Category Selection**: Agents are organized by category for easy discovery on the **Discover** tab
+* **Publishing Terms**: Review what is included or excluded and the best-practice requirements
 * **Permission Required**: You must have `models.applications.publish.post` permission
 
 **Quick Publishing Flow:**
 
 1. Open the agent and select the version to publish
-2. Click the **three-dot menu (⋮)** and select **Publish**
+2. Select the **three-dot menu (⋮)** and, under **VERSION**, select **Publish**
 3. Complete the three-step wizard:
    - **Preparation**: Enter version name, select category, agree to terms
    - **Validation**: AI review checks configuration and provides feedback
-   - **Submission**: Review and submit for moderation
+   - **Publishing**: Review and publish the version
 
      ![Publish Version](../../img/how-tos/entity-management/entity-versioning/publish-version.png)
 
 **Unpublishing:**
 
-Published agents can be unpublished at any time through the three-dot menu. This immediately removes the agent from Agent HUB.
+Published agents can be unpublished at any time through the three-dot menu. This immediately removes the agent from the **Discover** tab.
 
 <Note>
 For detailed publishing workflow, validation requirements, moderation process, and troubleshooting, see [Agent Publishing](./agent-publishing).
 </Note>
 
-## Sharing Versions
+### Sharing Versions
 
 ELITEA provides two complementary ways to share a specific version of an agent or pipeline with other users: copying a direct link to the version and exporting the version as a file.
 
-### Copy Link
+**Copy Link**
 
-The **Copy link** option generates a direct URL to the currently selected version and copies it to your clipboard. Anyone with project access can open the link and land directly on that version.
+The **Share** option under **VERSION** generates a direct URL to the currently selected version and copies it to your clipboard. Anyone with project access can open the link and land directly on that version.
 
 **How to Copy a Version Link:**
 
 1. **Select the version** you want to share using the version dropdown in the top toolbar.
 2. **Open the three-dot menu** (⋮) in the toolbar.
-3. **Click "🔗 Share"** — the menu icon changes to a checkmark briefly and a toast notification confirms: *"The link has been copied to the clipboard."*
+3. **Select "🔗 Share"** — the menu icon changes to a checkmark briefly and a toast notification confirms: *"The link has been copied to the clipboard."*
 4. **Paste and share** the copied URL with your colleagues.
 
-     ![Share](../../img/how-tos/entity-management/entity-versioning/share-version.png)
+     <img src="../../img/how-tos/entity-management/entity-versioning/share-version.png" alt="Share" width="150" />
 
 
 <Info title="Copy Link Behavior">
@@ -191,7 +162,7 @@ The **Copy link** option generates a direct URL to the currently selected versio
 * Recipients must have **access to the project** to open the link. The link does not grant access by itself.
 * If the version is deleted after the link is shared, the link will no longer resolve.
 * The link preserves the current **view mode** (`owner` or `public`) so recipients land in the correct context.
-* The **Copy link** option is available for both agents and pipelines.
+* The **Share** option is available for both agents and pipelines.
 </Info>
 
 ### Export Version
@@ -202,11 +173,11 @@ The **Export** option downloads the currently selected version as a Markdown (`.
 
 1. **Select the version** you want to export using the version dropdown.
 2. **Open the three-dot menu** (⋮) in the toolbar.
-3. **Click "Export"** — the browser immediately downloads a `.md` file named after the agent or pipeline.
+3. **Select "Export"** — the browser immediately downloads a `.md` file named after the agent or pipeline.
 4. **Share the file** via email, a Git repository, a shared drive, or any other channel.
 5. The recipient can **[import](./import-export)** the file into their own project.
 
-     ![Export](../../img/how-tos/entity-management/entity-versioning/export-version.png)
+     <img src="../../img/how-tos/entity-management/entity-versioning/export-version.png" alt="Export" width="150" />
 
 
 <Info title="Export Behavior">
@@ -219,7 +190,7 @@ The **Export** option downloads the currently selected version as a Markdown (`.
 </Info>
 
 
-## Using Versions in Conversations and Nested Agents
+## Version Usage
 
 **Version Selection in Conversations**
 
@@ -230,7 +201,7 @@ When you add an agent to a conversation:
 * You can switch to a different version at any time during the conversation using the version dropdown in the chat interface
 * Each conversation maintains its own version selection independently
 
-     ![Chat](../../img/how-tos/entity-management/entity-versioning/select-version-chat.png)
+     <img src="../../img/how-tos/entity-management/entity-versioning/select-version-chat.png" alt="Chat" width="400" />
 
 **Version Selection in Nested Agents/Pipelines**
 
@@ -242,7 +213,7 @@ When adding an agent as a toolkit in another agent or pipeline:
 * The selected version is saved with the parent agent/pipeline configuration
 * Changing the default version in the source agent does **not** automatically update nested references - you must manually update the version selection in each parent agent/pipeline
 
-     ![Agent](../../img/how-tos/entity-management/entity-versioning/select-version-agent.png)
+     <img src="../../img/how-tos/entity-management/entity-versioning/select-version-agent.png" alt="Agent" width="400" />
 
 <Tip title="Version Management in Nested Structures">
 When using agents as toolkits:
@@ -255,16 +226,16 @@ When using agents as toolkits:
 
 ## Compare Versions
 
-The **Compare Versions** feature allows you to view side-by-side differences between two versions of an agent or skill and selectively adopt changes from one version to the other.
+The **Compare Versions** feature allows you to view side-by-side differences between two versions of an agent, pipeline or skill and selectively adopt changes from one version to the other.
 
 ### Access Compare Versions
 
 To compare two versions:
 
-1. Open any saved agent or skill with at least two versions.
+1. Open any saved agent, pipeline or skill with at least two versions.
 2. Select the **three-dot menu (⋮)** in the entity tab bar.
-3. Select **Compare Versions**.
-     ![Compare Versions](../../img/how-tos/entity-management/entity-versioning/compare-version.png)
+3. Under **VERSION**, select **Compare versions**.
+     <img src="../../img/how-tos/entity-management/entity-versioning/compare-version.png" alt="Compare Versions" width="150" />
 4. The Compare Versions dialog opens with the current version pre-selected under the **Base version**.
 5. From the **Compare with** dropdown, select the version you want to compare against.
 6. Select **Compare** to load both versions and enter the comparison wizard.
@@ -282,8 +253,9 @@ The wizard presents a step-by-step comparison across different configuration are
 3. **Tools & Skills**: See which toolkits, MCPs, agents, pipelines, and skills were added, removed, or kept the same between versions.
      ![Compare Tools](../../img/how-tos/entity-management/entity-versioning/compare-tools.png)
 
-**For Skills:**
-1. **Instructions**: View a diff of the instructions field showing added, removed, and unchanged text.
+**For Skills:** The steps are **Instructions**, **Files** and **Run settings**.
+
+**For Pipelines:** The steps are **Pipeline YAML**, **User Interaction**, **Tools** and **Run settings & Schedules**.
 
 ### Making Changes
 
@@ -301,7 +273,7 @@ For each comparison step, you can:
 </Info>
 
 <Warning title="Unsaved Changes">
-If you have unsaved changes when closing the Compare Versions wizard or changing versions, you will be prompted to confirm discarding those changes. Once discarded, changes cannot be recovered.
+If you have unsaved changes when closing the Compare Versions wizard or changing versions, the **Discard unsaved changes?** dialog asks you to confirm with **Discard and continue**. Once discarded, changes cannot be recovered.
 </Warning>
 
 <Tip title="When to Use Compare Versions">
@@ -311,42 +283,69 @@ If you have unsaved changes when closing the Compare Versions wizard or changing
 * **Version history review**: Understand how an agent or skill evolved between two versions.
 </Tip>
 
+### Compare to Public Version
+
+If your agent is a fork of an agent from the **Discover** tab, you can compare your version with a published version of the original agent. **Compare to public version** is available for agents only. It does not appear for pipelines, and it is hidden when you view an agent in the Public project.
+
+To compare your agent with the public agent:
+
+1. Open the forked agent.
+2. Select the **three-dot menu (⋮)** and, under **VERSION**, select **Compare to public version**.
+3. In the **Compare with public version** dialog, select your version in **Your version**. The open version is selected by default.
+4. Select the published version of the original agent in **Public version**. The newest published version is selected by default.
+5. Select **Compare** to open the comparison wizard.
+
+<img src="../../img/how-tos/entity-management/entity-versioning/compare-to-public-version.png" alt="Compare to Public Version" width="150"/>
+
+The wizard has the following steps:
+
+| Step | What it shows |
+| --- | --- |
+| **Instructions** | A diff of the instructions of the two versions |
+| **User Interaction** | The welcome message and chat starters of both versions |
+| **Tools** | The tools of both versions. Attached skills are not compared |
+| **Sub-agents** | Shown only when either version has sub-agents. Sub-agents are compared by name, and each one is marked **No differences**, **Changed**, **Only in your version** or **Only in the public version** |
+
+<Note>
+**Read-Only Comparison**
+
+The comparison does not change either version. The wizard has no **Save** buttons, and you can only copy text from one version to use it elsewhere. To bring changes from the public agent into your agent, copy them manually and save them in your version.
+</Note>
+
+If the original agent has no published version, the dialog shows "The public agent has no published version." If the public versions cannot be loaded, for example because the original agent was deleted, it shows "Failed to load the public versions. Please try again."
+
 ## Deleting Versions
 
 **How to Delete a Version**
 
 The deletion process depends on whether the version is being used by other agents or pipelines:
 
-**Option 1: Version NOT in Use**
+**Version NOT in Use**
 
 1. Select the version you want to delete
-2. Click "Delete Version" button
-3. Confirm deletion in the dialog
-4. The version is deleted and you're redirected to the default version (if set) or "base" version
+2. Select the **three-dot menu** (⋮) and, under **VERSION**, select **Delete**
+3. Confirm deletion in the delete confirmation dialog, which asks whether to delete the version and notes that it cannot be restored
+4. The version is deleted and you are redirected to the default version (if set) or "base" version
 
-     ![Delete](../../img/how-tos/entity-management/entity-versioning/delete-version-not-use.png)
+     <img src="../../img/how-tos/entity-management/entity-versioning/delete-version-not-use.png" alt="Delete" width="150"/>
 
-**Option 2: Version IS in Use**
+**Version IS in Use**
 
 1. Select the version you want to delete
-2. Click "Delete Version" button
-3. Version Replacement modal appears showing:
-       * List of all agents/pipelines currently using this version
-       * Count of affected entities
-4. Select a replacement version from the dropdown (defaults to default version or "base")
-5. Confirm deletion
-6. The system will:
-       * Delete the selected version
-       * Automatically update all references to use the replacement version
-       * Show success message with count of updated references
-7. You're redirected to the default version (if set) or "base" version
+2. Select the **three-dot menu** (⋮) and, under **VERSION**, select **Delete**
+3. The **Version in use** dialog lists the agents and pipelines that use the version, with the number of affected entities
+4. In **Replace with version**, select a replacement version (it defaults to the default version or "base")
+5. Select **Replace & Delete**
+6. The system deletes the version, updates all references to use the replacement version and shows a message with the number of updated references
+7. You are redirected to the default version (if set) or "base" version
 
-     ![Delete](../../img/how-tos/entity-management/entity-versioning/delete-version-in-use.png)
+     <img src="../../img/how-tos/entity-management/entity-versioning/delete-version-in-use.png" alt="Delete" width="450"/>
 
 
 <Info title="Deletion Restrictions">
 - The "base" version cannot be deleted
 - The default version cannot be deleted - set a different version as default first
+- A published version cannot be deleted
 - When a version is in use, all references are automatically updated to your chosen replacement version
 </Info>
 
@@ -400,17 +399,17 @@ The deletion process depends on whether the version is being used by other agent
 ## Troubleshooting
 
 <Accordion title="Cannot Delete Version">
-* Ensure you're not trying to delete the "base" version (base cannot be deleted)
+* Ensure you are not trying to delete the "base" version (base cannot be deleted)
 * Cannot delete the default version - set a different version as default first
 * Check that you have proper delete permissions
 * If version is in use by other agents/pipelines, you must select a replacement version
 </Accordion>
 
 <Accordion title="Version Name Validation Errors">
-* Version names must be 20 characters or less
-* Only alphanumeric characters, hyphens (`-`), and underscores (`_`) are allowed
-* Version name must be unique within the agent/pipeline
+* The name cannot be empty ("Empty version name is not allowed!")
+* The name must be unique within the agent/pipeline ("A version with that name already exists. Please pick a unique name.")
 * Cannot use "base" as a version name (reserved)
+* In the publish wizard, use only letters, numbers, dots, hyphens and underscores, up to 50 characters
 </Accordion>
 
 <Accordion title="Version Not Found">
@@ -420,7 +419,7 @@ The deletion process depends on whether the version is being used by other agent
 </Accordion>
 
 <Accordion title="Publishing Issues">
-* Ensure you have `applications.publish` permission
+* Ensure you have `models.applications.publish.post` permission
 * Only Draft status versions can be published
 * Version must belong to an Agent (Pipelines cannot be published)
 * Ensure all required fields are completed
@@ -446,6 +445,5 @@ The deletion process depends on whether the version is being used by other agent
 <Info title="Additional Resources">
 - [Agents](../../menus/agents) - Complete guide to creating and configuring agents
  - [Pipelines](../../menus/pipelines) - Learn how to build and manage pipelines
- - [Import/Export Agents and Pipelines](./import-export) - Detailed guide to exporting and importing agents and pipelines
- - [ELITEA Glossary](../../home/glossary) - Definitions of key terms and concepts
+ - [Skills](../../menus/skills) - Overview of skill management and configuration
 </Info>

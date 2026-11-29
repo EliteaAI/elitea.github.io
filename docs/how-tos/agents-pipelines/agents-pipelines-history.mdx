@@ -1,11 +1,11 @@
 ---
 title: "Agents and Pipelines History"
-description: "The Run History panel in Agents and Pipelines allows you to view and review all past execution runs of your agent or pipeline. This feature provides a complete "
+description: "View all past execution runs of an agent or pipeline in the Run History panel, including the conversation, execution details and metadata of each run."
 ---
 
 ## Overview
 
-The **Run History** panel lets you view and review all past execution runs of your agent or pipeline, including the complete conversation, execution details, and metadata for every run.
+The **Run History** panel lets you view and review all past execution runs of your agent or pipeline, including the complete conversation, execution details and metadata for every run.
 
 <CardGroup cols={2}>
 <Card title="Debugging" icon="bug">
@@ -24,168 +24,111 @@ Verify behavior changes between versions.
 Study how the agent/pipeline responded in various scenarios.
 </Card>
 <Card title="Analytics" icon="magnifying-glass-chart">
-Drill into a single run's cost, token usage, tool calls, and health.
+Drill into a single run's cost, token usage, tool calls and health.
 </Card>
 </CardGroup>
 
-## Prerequisites
-
-Before accessing Run History, ensure you have:
-
-- **Project access**: You must be a member of the project containing the agent or pipeline
-- **Agent or Pipeline**: At least one agent or pipeline must exist in the project
-- **Run history**: The agent or pipeline must have been executed at least once
 
 <Note>
 In team projects, regular users can view only their own runs in the **Run History** panel. Only administrators can see runs created by other users.
 </Note>
 
-## Accessing Run History
+## Access Run History
 
-1. Navigate to the **Agents** or **Pipelines** menu in the left sidebar.
-2. Click on the agent or pipeline you want to review.
-3. In the agent/pipeline page, look at the **right panel** (embedded chat area).
-4. Click the **Run History** button (clock icon) in the top bar of the right panel. The tooltip reads *"View run history"*.
-5. The page is replaced by the **Run History** panel. Click the **✕ (Close)** button in the top-left to return.
+To open Run History from the agent or pipeline page:
 
-     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/run-history-button.png" alt="Run History Button" />
+1. Go to the **Agents** or **Pipelines** menu and select the agent or pipeline you want to review.
+2. Select the three-dot menu (⋮) of the saved agent. Under the **AGENT** group, select **Run History**.
 
-<Tip>
-**Right Panel Must Be Visible**
+Alternatively, select the **History** clock icon (🕐) in the top bar of the test panel.
 
-The **Run History** button appears in the top bar of the embedded chat panel on the right side of the agent/pipeline page. If the right panel is collapsed, expand it first using the collapse toggle button.
-</Tip>
+
+     <img src="../../img/menus/agents/run-history-button.png" alt="Run History button in the agent menu." width="200"/>
 
 ## Run History View
 
-The Run History panel replaces the current page view and has a **two-panel layout**: a header bar at the top with a close button and "Run History" title, a filter bar, a left panel listing all past runs, and a right panel showing the selected conversation replay.
+The run list shows all past runs, newest first. Select a run to open its conversation in place, and use the arrows to move to the previous or next run. The conversation shows every message in the order it was exchanged, and you cannot change it. Select the close button to return to the list.
 
-     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/history-tab-view.png" alt="Hystory Tab View" />
+     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/history-tab-view.png" alt="Run History list with its filters." />
 
-**Filter Bar**
+**Run List**
 
-Above the run list, a row of filters lets you narrow down the list to the runs you care about:
+The run list has the following columns:
 
-     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/filter-bar.png" alt="Run History Filter Bar" />
-
-| Filter | Description |
-|--------|-------------|
-| **Trigger Type** | Filter by how the run was started: **Scheduled**, **Manual**, or **Test** |
-| **Status** | Filter by the run's outcome: **Success**, **Failed**, **Running**, **Awaiting approval**, **Skipped**, or **Blocked** |
-| **Version** | Filter by the agent/pipeline version used for the run |
-| **Schedule** | Filter by the specific schedule that triggered the run. Only shown for agents/pipelines that have at least one schedule configured |
-
-Each filter defaults to **All**. Selecting a value updates the run list immediately and is reflected in the page URL, so a filtered view can be bookmarked or shared. Once any filter is active, a **Clear filters** link appears to reset them all at once.
-
-<Info>
-**Trigger Type values**
-
-- **Scheduled**: The run was started automatically by a [schedule](../../menus/settings/schedules)
-- **Manual**: The run was started by a person, either directly or through a schedule's "Run now"
-- **Test**: The run was started from the embedded test chat
-</Info>
-
-**Left Panel: Run History List**
-
-The left panel displays all historical runs in a sortable list with the following columns:
-
-     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/run-list.png" alt="Run History List Columns" />
+     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/run-list.png" alt="Run History list with its columns." />
 
 | Column | Description |
 |--------|-------------|
-| **Date** | Timestamp when the run was executed (format: `dd-MM-yyyy, hh:mm AM/PM`) |
-| **Trigger Type** | How the run was started: **Scheduled**, **Manual**, or **Test** |
-| **Schedule** | The name of the schedule that triggered the run, shown as a clickable link that opens that schedule's editor. Reads "-" for runs not started by a schedule. Only shown for agents/pipelines that have at least one schedule configured |
-| **Status** | The outcome of a scheduled run (**Success**, **Failed**, **Running**, etc.). Reads "-" for runs not started by a schedule. Only shown for agents/pipelines that have at least one schedule configured |
-| **Version** | The version of the agent/pipeline used for this run |
-| **Duration** | How long the execution took (human-readable format) |
+| **Date** | When the run started, in the format `dd-MM-yyyy, hh:mm AM/PM` |
+| **Event** | How the run started, as listed in the **Event** filter |
+| **Schedule/Webhook** | The name of the schedule or webhook that started the run, or "-" for other runs |
+| **Status** | The outcome of the run, or "-" if the run has no status |
+| **Complexity** | The complexity level of the run. Shown only when complexity is turned on |
+| **Version** | The version used for the run |
+| **Duration** | How long the run took |
 
-Columns marked sortable (Date, Trigger Type, Version, Duration) have clickable headers to sort the list ascending or descending by that column. The **Schedule** and **Status** columns are not sortable.
-
-**Features:**
-
-- **Infinite scroll**: As you scroll down, more runs are automatically loaded
-- **Selection**: Click on any row to view its conversation in the right panel
-- **Visual indicator**: The selected run is highlighted
-- **Default order**: Newest runs appear first (sorted by Date descending)
-- **Three-dot menu (⋮)**: Each row has a context menu with [actions](#run-actions) available on hover
-
-**Right Panel: Chat Replay**
-
-The right panel shows the complete conversation for the selected run:
-
-- **All messages**: Both user inputs and agent/pipeline responses
-- **Message order**: Messages appear in the order they were exchanged
-- **Formatting**: Messages retain their original formatting, including code blocks and lists
-- **Read-only**: This is a replay view—you cannot modify or continue the conversation
-
-<Info>
-**Empty State**
-
-When no run is selected, the right panel remains empty. Select a run from the left panel to view its conversation.
-</Info>
+Select a header to sort the list. Newest runs appear first by default.
 
 **Run Actions**
 
-Each run row has a **three-dot menu (⋮)** that appears on hover, containing the following actions:
+Hover over a run and select the three-dot menu (⋮) to use these actions:
 
-     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/history-actions.png" alt="Hystory Tab View" />
+     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/history-action.png" alt="Run History action menu." width="200"/>
 
 | Action | Description |
 |--------|-------------|
-| **Share link** | Copies a direct URL to this specific run to the clipboard. Opening the link automatically navigates to the Run History panel and selects that run. |
-| **Delete** | Permanently removes this run record. A confirmation dialog titled "Remove run?" appears before deletion. |
-| **Restore chat** | Pre-populates the embedded test chat with the selected run's message history. **Note:** restores chat history only — agent/pipeline configuration, behavior, and settings are **not** reverted and may have changed since the run. |
-| **Analytics** | Opens a dedicated analytics page scoped to this run. Shown only for runs recent enough to carry usage-tracking data—see [Run Analytics](#run-analytics). |
+| **Share link** | Copies a link that opens this run in Run History |
+| **Restore chat** | Loads the run's messages into the test chat. It restores the chat history only, so the agent's or pipeline's settings are not reverted |
+| **Analytics** | Opens the cost, token, tool and health figures of this run. Shown only for runs with usage data. See [Run Analytics](#run-analytics) |
+| **Delete** | Permanently removes this run. Not available for runs started from chat |
 
-<Warning>
-**Permanent Deletion**
+## Use Run History
 
-Deleting a run is permanent and cannot be undone. Confirm carefully before removing any run record.
-</Warning>
+### View a Past Run
 
-## Using Run History
-
-### Viewing a Past Run
-
-1. Access Run History
-2. Browse the list of runs in the left panel
-3. Click on the run you want to review
-4. The complete conversation for that run appears in the right panel
+1. Open the **Run History** panel
+2. Browse the list of runs
+3. Select the run you want to review
+4. The complete conversation for that run appears in place
 5. Scroll through the messages to review the interaction
-6. Click **✕ (Close)** when done to return to the agent/pipeline page
+6. Select **✕ (Close)** when done to return to the agent/pipeline page
 
-     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/view-run.gif" alt="View-run" />
+     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/view-run.png" alt="Viewing a past run in the Run History panel." />
 
 ### Run Analytics
 
-Selecting **Analytics** from a run's three-dot menu opens a dedicated page scoped to that single run only—no other runs or ordinary chats are mixed in. The header shows the run date and the agent/pipeline version used. Use **Refresh data** to reload the figures, or **Export to Excel** to download them.
-     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/run-analytics.png" alt="Deleting a Run" />
+Selecting **Analytics** from a run's three-dot menu opens a dedicated page scoped to that single run only—no other runs or ordinary chats are mixed in. Use **Refresh data** to reload the figures, or **Export to Excel** to download them.
+
+<img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/run-analytics.png" alt="Run Analytics page for a single run." />
 
 
 <Tabs>
   <Tab title="Costs">
-  Opens by default. Five cards—**Total Cost**, **Input Token Cost**, **Output Token Cost**, **Cache Read Cost**, and **Cache Write Cost**—summarize spend for the run, with a note that costs are estimated from a local model-price table and may differ from your provider's invoice. Below the cards, **Cost by User** and **Cost by Model** tables break the same figures down by who ran the request or which model served it, with a **Share** column showing each row's percentage of the run's total cost.
+  Opens by default. Five cards—**Total Cost**, **Input Token Cost**, **Output Token Cost**, **Cache Read Cost** and **Cache Write Cost**—summarize spend for the run, with a note that costs are estimated from a local model-price table and may differ from your provider's invoice. Under the cards, **Cost by User** and **Cost by Model** tables break the same figures down by who ran the request or which model served it, with a **Share** column showing each row's percentage of the run's total cost.
   <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/analytics-costs-tab.png" alt="Run Analytics - Costs" />
   </Tab>
   <Tab title="Tokens">
-  Five cards—**Total Tokens**, **Input Tokens**, **Output Tokens**, **Cache Read**, and **Cache Write**—summarize token consumption for the run. **Token Usage by User** and **Token Usage by Model** tables break the same counts down by user or model, each with a **Share** column showing that row's percentage of the run's total tokens.
+  Five cards—**Total Tokens**, **Input Tokens**, **Output Tokens**, **Cache Read** and **Cache Write**—summarize token consumption for the run. **Token Usage by User** and **Token Usage by Model** tables break the same counts down by user or model, each with a **Share** column showing that row's percentage of the run's total tokens.
   <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/analytics-tokens-tab.png" alt="Run Analytics - Tokens" />
   </Tab>
   <Tab title="Tools">
-  A **Tool Details** table lists every tool called during the run, with its name, number of calls, number of distinct users, average latency, and error count. Use the search field to filter by tool name, and the pagination control to page through results (10, 20, or 50 rows at a time).
+  A **Tool Details** table lists every tool called during the run, with its name, number of calls, number of distinct users, average latency and error count. Use the search field to filter by tool name, and the pagination control to page through results (10, 20 or 50 rows at a time).
   <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/analytics-tools-tab.png" alt="Run Analytics - Tools" />
   </Tab>
   <Tab title="Health">
-  A **Health by Event Type** table groups the run's technical events by type, showing the total count, number of errors, error rate, and average latency for each. If the run has no recorded health events, the table reports that no health data is available.
+  A **Health by Event Type** table groups the run's technical events by type, showing the total count, number of errors, error rate and average latency for each. If the run has no recorded health events, the table reports that no health data is available.
   <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/analytics-health-tab.png" alt="Run Analytics - Health" />
+  </Tab>
+  <Tab title="Complexity">
+  Shows the complexity score of the run in **CU** (complexity units), its label and the percentile, for example "more complex than 80% of runs". A bar and a legend break the score down into **Context**, **Reasoning** and **Tools**. Below the breakdown, the tab lists the LLM calls, tool calls and peak prompt size of the run. The tab appears only when complexity is turned on for the platform and the run belongs to an agent. If the run has no score, the tab shows "Complexity data is unavailable for this run."
+  <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/analytics-complexity.png" alt="Run Analytics - Complexity" />
   </Tab>
 </Tabs>
 
 <Info>
 **Export to Excel**
 
-Downloads one worksheet per tab—Costs, Tokens, Tools, and Health—covering every row for this run, not just the rows visible on the current table page. Each worksheet also includes the project, agent/pipeline, version, and run date for reference.
+Downloads one worksheet per tab—Costs, Tokens, Tools, Health and Complexity (when shown)—covering every row for this run, not just the rows visible on the current table page. Each worksheet also includes the project, agent/pipeline, version, and run date for reference.
 </Info>
 
 <Note>
@@ -195,15 +138,27 @@ Downloads one worksheet per tab—Costs, Tokens, Tools, and Health—covering ev
 </Note>
 
 
-### Filtering Runs
+### Filter Runs
 
-To narrow the list down to a specific subset of runs:
+To narrow the list down to a specific subset of runs, select one or more values in the filter bar. The following filters are available:
 
-1. Open the Run History 
-2. In the filter bar above the list, select a value for **Trigger Type**, **Status**, **Version**, or **Schedule**
-3. The list updates immediately to show only the matching runs
-4. Combine multiple filters to narrow the results further
-5. Click **Clear filters** to return to the full, unfiltered list
+     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/filter-bar.png" alt="Run History filter bar with its filter selectors." />
+
+| Filter | Values |
+|--------|--------|
+| **Event** | **Scheduled**, **Manual**, **Webhook**, **Test**, **Chat**, **API** or **MCP** |
+| **Schedule/Webhook** | The schedules and webhooks of the agent or pipeline. Select one to show only its runs |
+| **Status** | **Running**, **Awaiting approval**, **Success**, **Failed**, **Skipped** or **Blocked** |
+| **Version** | The versions of the agent or pipeline. Select one to show only its runs |
+| **Complexity** | **Low**, **Medium**, **High**, **Extreme** or **Not scored yet**. Shown only when complexity is turned on for the platform |
+
+To apply a filter:
+
+1. Open the **Run History** panel.
+2. In the filter bar, select the filter, then select one or more values.
+3. The list updates immediately to show only the matching runs.
+4. Combine multiple filters to narrow the results further.
+5. Select **Clear filters** to return to the full, unfiltered list.
 
 <Tip>
 **Shareable Filtered Views**
@@ -211,16 +166,16 @@ To narrow the list down to a specific subset of runs:
 Selected filters are added to the page URL, so you can copy the browser address bar and share a specific filtered view (for example, all failed scheduled runs) with a teammate.
 </Tip>
 
-### Finding a Specific Run
+### Find a Specific Run
 
 Since runs are sorted by date (newest first) by default, you can:
 
 - **Recent runs**: Look at the top of the list
-- **Specific date**: Scroll down or click the **Date** column header to reverse the sort order
-- **Specific version**: Click the **Version** column header to sort alphabetically by version name, or use the **Version** filter to show only that version's runs
-- **By duration**: Click the **Duration** column header to sort by execution time
-- **By trigger or outcome**: Use the **Trigger Type** and **Status** filters to isolate, for example, only failed scheduled runs
-- **By schedule**: Use the **Schedule** filter to show only the runs started by a specific schedule
+- **Specific date**: Scroll down or select the **Date** column header to reverse the sort order
+- **Specific version**: Select the **Version** column header to sort alphabetically by version name, or use the **Version** filter to show only that version's runs
+- **By duration**: Select the **Duration** column header to sort by execution time
+- **By event or outcome**: Use the **Event** and **Status** filters to isolate, for example, only failed scheduled runs
+- **By schedule**: Use the **Schedule/Webhook** filter to show only the runs started by a specific schedule
 
 <Tip>
 **Load More Runs**
@@ -228,7 +183,7 @@ Since runs are sorted by date (newest first) by default, you can:
 If you have many historical runs, scroll to the bottom of the list to automatically load more entries.
 </Tip>
 
-### Comparing Versions
+### Compare Versions
 
 To compare how different versions of your agent or pipeline performed:
 
@@ -237,7 +192,7 @@ To compare how different versions of your agent or pipeline performed:
 3. Select the second run and review its conversation
 4. Compare the responses, duration, and behavior
 
-### Analyzing Performance
+### Analyze Performance
 
 To analyze execution performance:
 
@@ -245,29 +200,29 @@ To analyze execution performance:
 2. Select slower runs to identify what might have caused delays
 3. Compare durations across different versions to measure improvements
 
-### Copying a Run Link
+### Copy a Run Link
 
 To share a specific run with team members or save it for later reference:
 
-1. Hover over the run you want to share in the left panel
-2. Click the **⋮ (three-dot menu)** icon that appears
+1. Hover over the run you want to share
+2. Select the **⋮ (three-dot menu)** icon that appears
 3. Select **Share link**
 4. A success toast appears confirming the link was copied to your clipboard
-5. Share the link — when opened it navigates directly to the Run History panel with that run selected
+5. Share the link—when opened it navigates directly to the Run History panel with that run selected
 
      <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/copy-run.png" alt="Copy Run Link" />
 
-### Deleting a Run
+### Delete a Run
 
 If you need to remove a specific run from history:
 
-1. Hover over the run you want to delete in the left panel
-2. Click the **⋮ (three-dot menu)** icon that appears
+1. Hover over the run you want to delete
+2. Select the **⋮ (three-dot menu)** icon that appears
 3. Select **Delete**
 4. Confirm the deletion in the **"Remove run?"** dialog
 5. The run is permanently removed from history
 
-     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/run-delete.png" alt="Deleting a Run" />
+     <img src="../../img/how-tos/agents-pipelines/agents-pipelines-history/run-delete.png" alt="Delete option in a run row's menu." />
 
 <Warning>
 **Permanent Deletion**
@@ -275,25 +230,25 @@ If you need to remove a specific run from history:
 Deleting a run from history is permanent and cannot be undone. Make sure you want to remove the record before confirming.
 </Warning>
 
-### Restoring a Chat
+### Restore a Chat
 
-The **Restore chat** action pre-populates the embedded test chat (right panel of the agent/pipeline page) with the message history from a selected run. This lets you quickly resume or replay an earlier conversation without manually re-entering the same inputs.
+The **Restore chat** action loads the message history of a selected run into the test chat of the agent or pipeline. This lets you quickly resume or replay an earlier conversation without manually re-entering the same inputs.
 
 To restore a past conversation:
 
-1. Open the Run History panel by clicking the **clock icon** (🕐) in the right panel top bar
+1. Open the **Run History** panel by selecting the **clock icon** (🕐) in the test panel top bar
 2. Find the run whose conversation you want to restore
-3. Hover over that run row and click the **⋮ (three-dot menu)** icon
+3. Hover over that run row and select the **⋮ (three-dot menu)** icon
 4. Select **Restore chat**
-5.  The embedded chat on the right now shows the restored message history — continue the conversation from there
+5. The test chat shows the restored message history. Continue the conversation from there.
 
      ![Restoring a Conversation](../../img/how-tos/agents-pipelines/agents-pipelines-history/restore-chat.png)
 
 <Warning>
 **What Is Restored**
 
-* **Restore chat restores chat history only.** The agent's or pipeline's configuration, behavior, and settings are **not** reverted to their state at the time of the original run, and may have changed since then.
-* The **Restore chat** option is available for **Agents** and **Pipelines** only. It does not appear in the history panels for Toolkits or MCPs.
+- **Restore chat restores chat history only.** The agent's or pipeline's configuration, behavior, and settings are **not** reverted to their state at the time of the original run, and may have changed since then.
+- The **Restore chat** option is available for **Agents** and **Pipelines** only. It does not appear in the history panels for Toolkits or MCPs.
 </Warning>
 
 ## Common Use Cases
@@ -303,7 +258,7 @@ To restore a past conversation:
 
 **Steps**:
 
-1. Open the agent and click the **clock icon** (🕐) in the right panel top bar
+1. Open the agent and select the **clock icon** (🕐) in the test panel top bar
 2. Find the failed run by date or version
 3. Select the run to view the conversation
 4. Review the messages to identify:
@@ -318,9 +273,9 @@ To restore a past conversation:
 
 **Steps**:
 
-1. Open the pipeline and click the **clock icon** (🕐) in the right panel top bar
+1. Open the pipeline and select the **clock icon** (🕐) in the test panel top bar
 2. Review the Duration column across multiple runs
-3. Click the **Duration** column header to sort by execution time
+3. Select the **Duration** column header to sort by execution time
 4. Select the longest-running runs to see what operations were performed
 5. For a slow run recent enough to have usage data, open **Analytics** from its three-dot menu to review tool call counts, latency, and token usage on the **Tools** and **Tokens** tabs
 6. Optimize the pipeline based on the longest-running operations
@@ -331,10 +286,10 @@ To restore a past conversation:
 
 **Steps**:
 
-1. Create a new version of the agent and run the same test inputs on both versions
-2. Open the agent and click the **clock icon** (🕐) in the right panel top bar
-3. Click the **Version** column header to group runs by version
-4. Compare runs from the old version vs. the new version
+1. Create an updated version of the agent and run the same test inputs on both versions
+2. Open the agent and select the **clock icon** (🕐) in the test panel top bar
+3. Select the **Version** column header to group runs by version
+4. Compare runs from the old version with runs from the updated version
 5. Verify that the new version produces better results
 </Accordion>
 
@@ -343,7 +298,7 @@ To restore a past conversation:
 
 **Steps**:
 
-1. Open the agent and click the **clock icon** (🕐) in the right panel top bar
+1. Open the agent and select the **clock icon** (🕐) in the test panel top bar
 2. Find the relevant run by date
 3. Review the complete conversation
 4. Use **Share link** from the ⋮ menu to save a direct URL to the run for documentation
@@ -354,8 +309,8 @@ To restore a past conversation:
 
 **Steps**:
 
-1. Open the agent and click the **clock icon** (🕐) in the right panel top bar
-2. Review multiple runs in the left panel
+1. Open the agent and select the **clock icon** (🕐) in the test panel top bar
+2. Review multiple runs in the run list
 3. Study patterns in successful responses
 4. Identify common failure scenarios
 5. Use these insights to improve your agent's instructions or configuration
@@ -369,35 +324,35 @@ To restore a past conversation:
 **Solutions**:
 
 - **Verify runs**: Make sure the agent or pipeline has been executed at least once
-- **Check project**: Confirm you're viewing the correct agent/pipeline in the correct project
+- **Check project**: Confirm you are viewing the correct agent/pipeline in the correct project
 - **Wait for sync**: If you just ran the agent, wait a few seconds and refresh the page
 - **Check permissions**: Ensure you have access to view this agent/pipeline
 </Accordion>
 
 <Accordion title="Selected Run Shows No Messages">
-**Problem**: When you click a run, the right panel remains empty.
+**Problem**: When you select a run, the conversation area remains empty.
 
 **Solutions**:
 
 - **Wait for loading**: The conversation may still be loading—look for a loading indicator
-- **Check selection**: Ensure the run is highlighted in the left panel
+- **Check selection**: Ensure the run is highlighted in the run list
 - **Refresh**: Try selecting another run, then select the original run again
 - **Network issues**: Check your internet connection and try again
 </Accordion>
 
 <Accordion title="Cannot Delete a Run">
-**Problem**: The delete option doesn't appear or deletion fails.
+**Problem**: The delete option does not appear or deletion fails.
 
 **Solutions**:
 
 - **Hover properly**: Make sure you hover directly over the run row to reveal the ⋮ menu
-- **Use the menu**: Click the ⋮ icon and select **Delete**, then confirm in the dialog
+- **Use the menu**: Select the ⋮ icon and select **Delete**, then confirm in the dialog
 - **Check permissions**: You may not have permission to delete runs in this project
 - **Retry**: If deletion fails, wait a moment and try again
 </Accordion>
 
 <Accordion title="List Not Loading More Runs">
-**Problem**: Scrolling to the bottom doesn't load more historical runs.
+**Problem**: Scrolling to the bottom does not load more historical runs.
 
 **Solutions**:
 
@@ -421,15 +376,15 @@ To restore a past conversation:
 
 **Explanation**:
 
-- **Very short durations** (< 1 second): The agent/pipeline responded very quickly
-- **Very long durations** (> several minutes): The execution involved complex processing, multiple tool calls, or external API delays
+- **Very short durations** (less than 1 second): The agent/pipeline responded very quickly
+- **Very long durations** (more than several minutes): The execution involved complex processing, multiple tool calls, or external API delays
 - **This is normal**: Duration reflects actual execution time and can vary widely
 </Accordion>
 
 ## Best Practices
 
 <Accordion title="Regular Review">
-- **Check history periodically**: Click the clock icon (🕐) regularly to review your agent/pipeline runs and catch issues early
+- **Check history periodically**: Select the clock icon (🕐) regularly to review your agent/pipeline runs and catch issues early
 - **Monitor trends**: Track performance over time to identify degradation
 - **Version tracking**: Always note which version was used for important runs
 </Accordion>
@@ -441,7 +396,7 @@ To restore a past conversation:
 </Accordion>
 
 <Accordion title="Debugging Workflow">
-1. **Reproduce issues**: When a problem is reported, click the clock icon (🕐) and find the run in history first
+1. **Reproduce issues**: When a problem is reported, select the clock icon (🕐) and find the run in history first
 2. **Analyze context**: Review what led to the issue in the conversation
 3. **Test fixes**: After fixing, run the same scenario and compare in history
 4. **Document findings**: Use **Share link** from the ⋮ menu to save a direct URL to the key runs as documentation
@@ -449,7 +404,7 @@ To restore a past conversation:
 
 <Accordion title="Data Management">
 - **Clean old runs**: Periodically delete very old runs that are no longer needed
-- **Keep important runs**: Don't delete runs that serve as examples or evidence
+- **Keep important runs**: Do not delete runs that serve as examples or evidence
 - **Version milestones**: Keep at least one run from each major version for reference
 </Accordion>
 
@@ -465,6 +420,4 @@ To restore a past conversation:
 
 - [Agents Menu](../../menus/agents) - Learn about managing agents
 - [Pipelines Menu](../../menus/pipelines) - Learn about managing pipelines
-- [Entity Versioning](./entity-versioning) - Understanding version management
-- [Schedules](../../menus/settings/schedules) - Learn about scheduling agent/pipeline runs
 </Info>
