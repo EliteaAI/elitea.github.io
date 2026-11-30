@@ -2,7 +2,7 @@
 title: "Release Notes - 2.0.9"
 ---
 
-ELITEA 2.0.9 lets your agents and pipelines react to events in other systems and makes the platform easier to navigate. This release introduces webhooks for agents and pipelines, AI assistance for building pipelines, skill packages compatible with Claude and other AI tools, and scheduled agent evaluation. It also adds complexity scores for agents and pipelines, toolkit index schedules, the experimental Code Mode, the ELITEA command-line tool, project and user audit and synchronization of project members with Microsoft Entra ID groups. Besides, the left menu, chat input, chat sharing and Run History are redesigned, and the three builder modules are merged into one Elitea Builder.
+ELITEA 2.0.9 redesigns its left menu and makes the platform more intuitive and easier to navigate. This release introduces webhooks for agents and pipelines, AI assistance for building pipelines, skill packages compatible with Claude and other AI tools, and scheduled agent evaluation. It also adds complexity scores for agents and pipelines, toolkit index schedules, the experimental Code Mode and the ELITEA command line tool.
 
 * **Release version**: 2.0.9
 * **Released on**: December 06, 2026
@@ -10,43 +10,43 @@ ELITEA 2.0.9 lets your agents and pipelines react to events in other systems and
 
 ## New Features
 
-### Webhooks for Agents and Pipelines
+### Webhooks for Agents & Pipelines
 
-You can now start agents and pipelines automatically when something happens in another system, such as a GitHub or GitLab event or a Power Automate flow.
+You can now configure ELITEA to start agents and pipelines automatically if triggered by such actions as a GitHub or GitLab event or a Power Automate flow.
 
 * Create several webhooks for the same agent or pipeline. Each project member can create their own.
 * Manage webhooks on the new **Webhooks** page in **Settings** or in the **Webhooks** section of the agent or pipeline editor.
 * Webhook runs use the permissions and credentials of the webhook owner and appear in **Run History**.
 * Choose how a run handles sensitive actions: **Pause and ask me** or **Run without asking**.
-* Before you save a webhook, ELITEA checks that every toolkit can run without you and lets you sign in where needed.
 * Test a webhook with a sample request and see the result of its last delivery.
 
-<Warning>
-Existing pipeline webhooks get new URLs when your platform administrator moves them to the **Webhooks** page. Update the URL in each system that sends them. Agent webhooks from earlier releases must be created again.
-</Warning>
+<Info>
+
+* Existing pipeline webhooks get new URLs when your platform administrator moves them to the **Webhooks** page. Update the URL in each system that sends them.
+* Agent webhooks from earlier releases are not moved to the **Webhooks** page. Create them here to be able to manage all the webhooks in one place.
+
+</Info>
 
 **Benefits:** Event-driven automation with full control and visibility.
 
-{/* TODO: add link to the Webhooks documentation */}
-Details: [Configuring Webhooks](../how-tos/credentials-toolkits/how-to-use-webhooks#overview-of-webhooks-with-elitea).
+Details: [Webhooks](../menus/settings/webhooks), [Webhooks for Agents](../how-tos/credentials-toolkits/how-to-use-webhooks), [Pipeline Entry Point](../how-tos/pipelines/entry-point#webhook).
 
-<img src="../img/release-notes/rn_2.0.9_1_webhooks.png" alt="Webhooks page." />
+<img src="../img/menus/settings/project/webhooks/webhooks.png" alt="Webhooks page with the Settings menu, the filters, the table of webhooks and the button for creating a webhook." />
 
-### Build and Edit Pipelines with AI
+### Build & Edit Pipelines with AI
 
-You can now create and change pipelines with AI and compare pipeline versions, as you already can for agents and skills.
+You can now create and change pipelines with AI and compare pipeline versions in the same way as agents and skills.
 
 * Describe your goal with **Build with AI** and get a pipeline draft that is ready to save.
-* Describe the changes you need with **Edit with AI** and review them before you apply them.
+* Describe the changes you need with **Edit with AI** and review them before applying. Nothing is saved without your approval.
 * Fill in the fields of any node with AI from the node panel.
 * Compare two pipeline versions with **Compare versions** and edit each version right in the comparison.
 
 **Benefits:** Faster pipeline development with fewer mistakes.
 
-{/* TODO: add link to the Pipelines AI assistance documentation */}
-Details: [Build an Agent with AI](../how-tos/agents-pipelines/build-agent-with-ai#use-build-with-ai), [Compare Versions](../how-tos/agents-pipelines/entity-versioning#compare-versions).
+Details: {/* TODO: add link to docs */}.
 
-<img src="../img/release-notes/rn_2.0.9_2_pipeline-ai.png" alt="Edit with AI for a pipeline." />
+{/* TODO: add image */}
 
 ### Skill Packages
 
@@ -60,10 +60,11 @@ You can now import and export skills in the open Agent Skills format used by Cla
 
 **Benefits:** Reusable skills across ELITEA and other AI tools.
 
-{/* TODO: add link to the skill packages documentation */}
 Details: [Import a Skill](../menus/skills#import-a-skill).
 
-<img src="../img/release-notes/rn_2.0.9_3_skill-files.png" alt="Files tab on the skill page." />
+Details: {/* TODO: add link to docs */}.
+
+{/* TODO: add image */}
 
 ### Scheduled Agent Evaluation
 
@@ -72,37 +73,36 @@ Platform administrators can now check the quality of all agents on a schedule an
 * See the latest result of each agent: **Passed**, **Warning**, **Failed** or **Not Evaluated**, with the reason.
 * Run the evaluation every week or on demand, and select the projects to include.
 * Evaluate agents with test datasets, with real chats, or with both.
-* Project admins select the dataset for scheduled checks and decide whether project chats can be used.
+* Project administrators select the dataset for scheduled checks and decide whether project chats can be used.
 
 <Info>
-Scheduled evaluation is off by default. Evaluation with project chats is off until a project admin allows it. Scheduled runs use the budget of the agent author.
+Scheduled evaluation is off by default. Evaluation with project chats is off until a project administrator allows it. Scheduled runs use the budget of the agent author.
 </Info>
 
-**Benefits:** Early detection of agents that stopped working well.
+**Benefits:** Early detection of problematic agents.
 
-{/* TODO: add link to the Scheduled Agent Evaluation documentation */}
-Details: [Agent Evaluation](../how-tos/agents-pipelines/agent-evaluation#access-agent-evaluation).
+Details: {/* TODO: add link to docs */}.
 
-<img src="../img/release-notes/rn_2.0.9_4_agent-evaluation.png" alt="Agent Evaluation page in the Admin portal." />
+{/* TODO: add image */}
 
-### Agent and Pipeline Complexity
+### Agent & Pipeline Complexity
 
 You can now see how much work your agents and pipelines do when they run, on the new **Complexity** page in **Settings**.
 
-* See every agent and pipeline of the project with a **Low**, **Medium**, **High** or **Extreme** complexity label.
-* See how context, reasoning and tool calls add to the complexity, measured in Complexity Units (CU): 1 CU per 1,000 tokens of the largest prompt in the run (up to 30 CU), 1 CU per LLM call and 1 CU per tool call. Heavier tools count more, for example indexing (5 CU), code and file processing (3 CU) and search (2 CU).
+* Understand the complexity of every agent and pipeline of the project immediately from its complexity label.
+* See how context, reasoning and tool calls add to the complexity, measured in Complexity Units (CU).
 * Check the complexity of each run in **Run History**.
 * Select a period and export the list to Excel.
 
 <Info>
-Complexity is off by default and is turned on by platform administrators. It is available to project admins and editors. A higher complexity means more work, not lower quality.
+Complexity is off by default and is turned on by platform administrators. It is available to project administrators and editors. A higher complexity means more work, not lower quality.
 </Info>
 
 **Benefits:** Clear view of where the time and cost of runs come from.
 
-{/* TODO: add link to the Complexity documentation */}
+Details: [Complexity](../menus/settings/complexity).
 
-<img src="../img/release-notes/rn_2.0.9_5_complexity.png" alt="Complexity page." />
+<img src="../img/menus/settings/project/complexity/complexity.png" alt="Complexity page with the page header and the Agents and Pipelines table." />
 
 ### Toolkit Index Schedules
 
@@ -118,9 +118,9 @@ Existing index schedules are moved to the **Schedules** page and keep running.
 
 **Benefits:** All scheduled jobs in one place.
 
-Details: [Schedules](../menus/settings/schedules#how-to-create-a-schedule), [Schedule Indexing](../how-tos/indexing/schedule-indexing#configure-scheduled-indexing).
+Details: [Schedules](../menus/settings/schedules), [Schedule Indexing](../how-tos/indexing/schedule-indexing#configure-scheduled-indexing).
 
-<img src="../img/release-notes/rn_2.0.9_6_index-schedules.png" alt="Toolkit Index option on the schedule form." />
+{/* TODO: add image */}
 
 ### Code Mode (Experimental)
 
@@ -128,8 +128,8 @@ You can now let an agent complete tasks with many tool calls by writing one shor
 
 * Turn on **Code Mode** in the agent modules.
 * The agent handles many items in one step, for example filters or updates a long list of issues.
-* Programs run in an isolated sandbox, without internet access and without your credentials.
-* Actions that need your approval still ask for it.
+* Programs run in an isolated sandbox, without the internet access and without your credentials.
+* Sensitive actions ask for your approval.
 
 <Info>
 Code Mode is off by default. Platform administrators turn it on for the platform or for selected projects. It works for agents only.
@@ -149,21 +149,20 @@ You can now see what changed between your forked agent and the public agent it c
 
 **Benefits:** Easier updates of forked agents.
 
-{/* TODO: add link to the Compare to public version documentation */}
 Details: [Compare Versions](../how-tos/agents-pipelines/entity-versioning#compare-versions).
 
-<img src="../img/release-notes/rn_2.0.9_7_compare-public.png" alt="Compare to public version dialog." />
+{/* TODO: add image */}
 
 ### ELITEA CLI
 
 You can now work with ELITEA from the terminal with the new `elitea-cli` command-line tool.
 
 * Connect to several ELITEA environments and switch between them.
+* Start Claude Code or Codex with the models of your project.
 * Run agents and pipelines, and continue your chats.
 * Create and update agents and pipelines from files, so you can keep them in Git.
 * Manage toolkits and credentials. Secrets are never shown on screen.
 * Use the CLI in scripts and CI jobs.
-* Start Claude Code or Codex with the models of your project.
 
 <Info>
 Install the CLI with `npm install -g @eliteaai/elitea-cli`. To sign in, you need a personal token.
@@ -173,41 +172,16 @@ Install the CLI with `npm install -g @eliteaai/elitea-cli`. To sign in, you need
 
 {/* TODO: add link to the ELITEA CLI documentation */}
 
-### ELITEA MCP Client Improvements
+### Project & User Audit
 
-The ELITEA MCP Client is now easier to set up, update and troubleshoot.
+Platform administrators can now see who created, granted access, changed or deleted projects and users.
 
-* Update the client from the tray menu in one click.
-* Set up and test the connection in the new **Settings** window, without a terminal.
-* See clear messages when the URL, token or project is wrong, or the configuration file has a mistake.
-* One broken MCP server no longer stops the others. The tray icon and the **Servers** menu show the status.
-* Run diagnostics and export a support bundle with all secrets hidden.
-
-<Info>
-Requires ELITEA MCP Client 0.1.37 or later and Python 3.11 or later.
-</Info>
-
-**Benefits:** Fewer setup problems and faster support.
-
-Details: [Install the MCP Client](../integrations/mcp/create-and-use-client-stdio#install-the-elitea-mcp-client), [Configure the Client](../integrations/mcp/create-and-use-client-stdio#configure-the-client).
-
-<img src="../img/release-notes/rn_2.0.9_8_mcp-client.png" alt="ELITEA MCP Client tray menu." />
-
-### Project and User Audit
-
-Platform administrators can now see who created, changed or deleted projects and users, and who granted access, on the new **Audit** page in the Admin portal.
-
-* See project events: projects created, renamed or deleted, members added or removed and role changes.
-* See user events: users created, first sign-in, profile changes, access changes and deleted users.
+* See project- and user-related events on the new **Audit** page in the Admin portal.
 * Find every change of administrator rights in projects and on the platform.
 * Open an event to see who made the change and what changed.
-* All users can see when the project was created in **Settings → General** and when they first signed in to ELITEA in their profile.
+* All users can see when the project was created in **Settings** > **General** and when they first signed in to ELITEA in their profile.
 
 **Benefits:** Reliable evidence of access changes for audits.
-
-{/* TODO: add link to the Audit documentation */}
-
-<img src="../img/release-notes/rn_2.0.9_9_audit.png" alt="Audit page in the Admin portal." />
 
 ### Project Members from Microsoft Entra ID Groups
 
@@ -215,7 +189,7 @@ Platform administrators can now keep project members in sync with Microsoft Entr
 
 * Link each Entra ID group to the team project with the same name, or create a new project for it.
 * People added to the group join the project, and people removed from the group leave it.
-* Members added by hand stay in the project. Synced members are marked with an Entra icon in **Settings → Users**.
+* Members added by hand stay in the project. Synced members are marked with an Entra icon in **Settings** > **Users**.
 * Project admins can still change the roles of synced members.
 
 <Info>
@@ -223,10 +197,6 @@ Group synchronization is off by default and is set up by platform administrators
 </Info>
 
 **Benefits:** Project access that follows your organization's groups.
-
-{/* TODO: add link to the SCIM provisioning documentation */}
-
-<img src="../img/release-notes/rn_2.0.9_10_scim.png" alt="SCIM Provisioning section in the Admin portal." />
 
 ### Project Membership Notifications
 
@@ -237,11 +207,11 @@ You now get a notification when you are added to or removed from a team project.
 
 **Benefits:** Clear information about your project access.
 
-Details: [Notifications Center](../menus/settings/notifications#notifications-center).
+Details: [Notifications](../menus/settings/notifications).
 
 ### Open in New Tab
 
-You can now open ELITEA pages in a new browser tab with right-click, Ctrl+Click (Cmd+Click on macOS) or middle-click.
+You can now open ELITEA pages in a new browser tab with right click, middle click or `Ctrl + Click` (`Cmd + Click` on macOS).
 
 * Open menu items, settings, chats, agents, pipelines, skills, toolkits and other items in a new tab.
 * The new tab opens the correct project and version.
@@ -249,14 +219,14 @@ You can now open ELITEA pages in a new browser tab with right-click, Ctrl+Click 
 
 **Benefits:** Quick access to related items without leaving your work.
 
-### Copy Markdown and Copy Text
+### Copy Markdown & Copy Text
 
 You can now copy an answer as Markdown or as formatted text.
 
 * **Copy markdown** copies the answer with its Markdown formatting.
 * **Copy text** copies the answer as you see it, ready to paste into documents and emails.
 
-**Benefits:** Easier reuse of answers in other apps.
+**Benefits:** Easier reuse of answers in other applications.
 
 ### Get Workflow Runs in GitHub Toolkit
 
@@ -264,7 +234,6 @@ You can now find runs of GitHub Actions workflows with the new **Get Workflow Ru
 
 * List recent runs and filter them by workflow, branch or status.
 * Check the status and logs of a run with the existing workflow tools.
-* Workflow tools now show clear errors, for example when GitHub refuses to start a workflow.
 
 **Benefits:** Full control of GitHub workflows from agents.
 
@@ -272,57 +241,78 @@ Details: [GitHub Toolkit](../integrations/toolkits/github_toolkit).
 
 ## Changed Features
 
-### Redesigned Navigation, Chat Input and Editors
+### Redesigned Navigation, Chat Input & Editors
 
-The left menu, the chat input and the agent and skill pages are redesigned to give you more space and fewer clicks.
+The left sidebar, the chat input and the agent and skill pages are redesigned to give you more space and fewer clicks.
 
-* The left menu shows **New chat**, **Artifacts**, **Explore** and your chat history with pinned and recent chats.
+* The left sidebar shows **New chat**, **Artifacts**, **Explore** and your chat history with pinned and recent chats.
 * Open agents, pipelines, skills, toolkits, MCPs, applications and credentials from **Explore**.
-* Create new items with **+ Add** on each page. **Discover** replaces the **Catalog** for agents and skills.
-* The model selector and the context usage indicator move to the chat input.
-* Agent and skill pages open with the configuration only. Open the test chat with **Test Agent** or **Test Skill**.
+* **Discover** replaces the **Catalog** for agents and skills.
+* Test agents and skills with **Test Agent** or **Test Skill**.
 * Turn on agent modules from **+ Modules** in the **Tools** section, and open **Run History** from the actions menu.
-
-<Info>
-The **Catalog** and the separate menu items for agents, pipelines and other sections are replaced with **Explore**.
-</Info>
 
 **Benefits:** More workspace and faster navigation.
 
 {/* TODO: add link to the new navigation documentation */}
 
-<img src="../img/release-notes/rn_2.0.9_c1_navigation.png" alt="The new left menu with Explore and chat history." />
+{/* TODO: add image */}
 
-### One Elitea Builder Module
+### One ELITEA Builder Module
 
-**Agent & Pipeline Builder**, **Skill Builder** and **Project Context Builder** are merged into one **Elitea Builder** module.
+**Agent & Pipeline Builder**, **Skill Builder** and **Project Context Builder** are merged into one **ELITEA Builder** module.
 
 * Create and edit agents, pipelines, skills and project context from chat with one module.
 * Review each change before it is made, then select **Apply** or **Cancel**.
 
 <Info>
-Chats, agents and settings that used any of the old builder modules use **Elitea Builder** automatically.
+Chats, agents and settings that used any of the old builder modules use **ELITEA Builder** automatically.
 </Info>
 
-**Benefits:** One switch for building from chat, with full control over changes.
+**Benefits:** One module for building from chat, with full control over changes.
 
-Details: [Build an Agent with AI from Chat](../how-tos/agents-pipelines/build-agent-with-ai#build-an-agent-with-ai-from-chat).
+Details: [ELITEA Builder](../how-tos/modules/elitea-builder).
+
+{/* TODO: add image */}
+
+### ELITEA MCP Client Improvements
+
+The ELITEA MCP Client is now easier to set up, update and troubleshoot.
+
+* Update the client from the tray menu in one click.
+* Set up and test the connection without a terminal.
+* One broken MCP server no longer stops the others. The tray icon and the **Servers** menu show the status.
+* Run diagnostics and export a support bundle with all secrets hidden.
+
+<Note>
+System requirements:
+
+- ELITEA MCP Client 0.1.37 or later
+- Python 3.11 or later
+
+</Note>
+
+**Benefits:** Better setup experience and faster troubleshooting.
+
+Details: [Install the MCP Client](../integrations/mcp/create-and-use-client-stdio#install-the-elitea-mcp-client), [Configure the MCP Client](../integrations/mcp/create-and-use-client-stdio#configure-the-client).
 
 ### Share Chat Window
 
 You can now manage chat access and links in one **Share Chat** window.
 
 * Select **Share** in the chat menu. It replaces **Make public**, **Restrict access** and **Share externally**.
-* Give access to selected project members or to the whole team, and remove access at any time.
+* Give and remove access to your chats at any time.
 * Create read-only links for people outside the project and revoke them when needed.
 * See who can open the chat in the Participants panel.
-* Only the chat owner can change who has access.
+
+<Info>
+Only the chat owner can change who has access.
+</Info>
 
 **Benefits:** Simple and transparent chat sharing.
 
-Details: [Share Chats with External Users](../how-tos/chat/config-mnmt#share-chats-with-external-users), [How to Work with Users](../how-tos/chat/participants#how-to-work-with-users).
+{/* TODO: add link to docs */}
 
-<img src="../img/release-notes/rn_2.0.9_c2_share-chat.png" alt="Share Chat window with the Team tab." />
+{/* TODO: add image */}
 
 ### Chat Answers Keep Running When You Switch Chats
 
@@ -333,30 +323,31 @@ Answers now keep running when you open another chat or page.
 * See in the chat history which chats are still answering or have new results.
 * An answer stops only when you select **Stop**.
 
-**Benefits:** Work on several tasks at the same time.
+**Benefits:** Work on multiple tasks at the same time.
 
-### Unified Run History
+{/* TODO: add link to docs */}
+
+### Unified Interface for Run History of All Entities
 
 Run History now looks and works the same for agents, pipelines, skills, toolkits, indexes and MCPs.
 
 * See the same columns on every page, including where each run came from and its status.
 * See runs started from chats, the API, MCP, schedules and webhooks.
-* Filter by several values at once, now also for skills, toolkits, indexes and MCPs.
-* Open a run in place of the table and close it to return to the list.
+* Filter skills, toolkits, indexes and MCPs by several values at once.
+* Open a run from the table and close it to return to the list.
 
 **Benefits:** Faster search for failed runs and their causes.
 
-Details: [Agents and Pipelines History](../how-tos/agents-pipelines/agents-pipelines-history#accessing-run-history), [Toolkit Run History](../how-tos/credentials-toolkits/toolkit_history_tab#run-history-view).
+(?) Details: [Agents and Pipelines History](../how-tos/agents-pipelines/agents-pipelines-history#accessing-run-history), [Toolkit Run History](../how-tos/credentials-toolkits/toolkit_history_tab#run-history-view).
 
-<img src="../img/release-notes/rn_2.0.9_c3_run-history.png" alt="Unified Run History table with filters." />
+{/* TODO: add link to docs */}
 
 ### Up to 10 Chat Starters
 
-Agents and pipelines can now have up to 10 chat starters.
+Agents and pipelines can now have up to ten chat starters.
 
-* Platform administrators set the limit from 1 to 10. The default is still 4.
-* See how many starters you added and how many are allowed.
-* Chats with more than 4 starters show the rest under **+N more** or **Show more**.
+* Platform administrators set the limit from one to ten. The default is four.
+* Chats with more than four starters show the rest under **+ N more** or **Show more**.
 
 <Info>
 Lowering the limit never removes existing starters.
@@ -364,7 +355,7 @@ Lowering the limit never removes existing starters.
 
 **Benefits:** More quick ways to start a chat.
 
-Details: [Chat Starters](../menus/agents#chat-starters).
+(?) Details: [Chat Starters](../menus/agents#chat-starters).
 
 ### Grouped Steps in Pipeline Run Details
 
@@ -377,7 +368,7 @@ Pipeline **Run details** now group steps by the agent, pipeline or task they bel
 
 Details: [Run Details Dialog](../how-tos/pipelines/pipeline-runs#run-details-dialog).
 
-### Optional Project and Repository in Toolkits
+### Optional Project & Repository in Toolkits
 
 You can now use one toolkit for several projects or repositories in GitHub, Bitbucket, Azure DevOps and QTest.
 
@@ -416,7 +407,7 @@ Details: [ADO Repos Toolkit](../integrations/toolkits/ado_repos_toolkit).
 * [#7583](https://github.com/EliteaAI/elitea_issues/issues/7583) The chat scrolls automatically as new answer content appears.
 * [#7525](https://github.com/EliteaAI/elitea_issues/issues/7525) Users with the viewer role save their personal **Memory** settings without an error.
 * [#7460](https://github.com/EliteaAI/elitea_issues/issues/7460) Agents no longer skip repeated tool calls in long chats and report success without running the tool.
-* [#7388](https://github.com/EliteaAI/elitea_issues/issues/7388) **Build with AI** attaches all skills you ask for, not only five.
+* [#7388](https://github.com/EliteaAI/elitea_issues/issues/7388) **Build with AI** attaches all skills you ask for.
 * [#7320](https://github.com/EliteaAI/elitea_issues/issues/7320) Agent validation shows toolkit connection errors instead of a general error.
 * [#7315](https://github.com/EliteaAI/elitea_issues/issues/7315) Messages on the agent page are sent after the connection is lost and restored.
 * [#7286](https://github.com/EliteaAI/elitea_issues/issues/7286) Indexing Excel files with merged cells or links over a whole column no longer creates millions of empty rows.
@@ -427,7 +418,6 @@ Details: [ADO Repos Toolkit](../integrations/toolkits/ado_repos_toolkit).
 
 ## Known Issues
 
-* [#7515](https://github.com/EliteaAI/elitea_issues/issues/7515) With **Auto** model selection and a reasoning effort selected, every message fails when no model in the project supports that effort, and no warning is shown.
-* [#7153](https://github.com/EliteaAI/elitea_issues/issues/7153) Selecting the **Auto** model in a project where Auto is turned off leaves the run spinning, and stopping it shows an error.
+* [#7515](https://github.com/EliteaAI/elitea_issues/issues/7515) With **Auto** model and a reasoning effort selected, every message fails when no model in the project supports that effort, and no warning is shown.
+* [#7153](https://github.com/EliteaAI/elitea_issues/issues/7153) Selecting the **Auto** model in a project where **Auto** is turned off leaves the run spinning, and stopping it shows an error.
 * [#3151](https://github.com/EliteaAI/elitea_issues/issues/3151) PPT files fail to be read or indexed from Artifacts or SharePoint.
-
