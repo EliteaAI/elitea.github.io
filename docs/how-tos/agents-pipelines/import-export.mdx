@@ -204,12 +204,16 @@ The steps are the same as for an agent. Only the following points differ:
 
 Skills are imported from the **Skills** menu. The flow is shorter than for agents, and these points differ:
 
+<Note>
+You can import skills exported from Claude Code: a single skill as a `.skill` file, or a Claude plugin as a `.zip` file.
+</Note>
+
 | Item | Skill import |
 |------|--------------|
 | **Where** | **Skills** menu. Select **Add skill**, then **Import from file** |
-| **Files** | `.md`, `.zip` or `.skill` files. Other types show "Only .md, .zip or .skill files can be imported." |
+| **Files** | `.md`, `.zip` or `.skill` files. A `.skill` file saved by Claude creates the skill with all its files. Other types show "Only .md, .zip or .skill files can be imported." |
 | **ZIP layout** | `SKILL.md` at the root or in one top-level folder. All other files become files of the skill |
-| **Plugin ZIP** | A ZIP file of a Claude plugin imports every skill and every command as its own skill. Either all of them are imported or none |
+| **Plugin ZIP** | A ZIP file of a Claude plugin, such as Engineering, PDF Viewer or Design, imports every skill and every command as its own skill. Either all of them are imported or none. MCP servers, agents and hooks of the plugin are not imported |
 | **Dialog** | The **Import parameters** dialog shows the **Project** selector and a card with the **Description**, **Instructions** and **Files**. There are no toolkits, credentials or model settings to review |
 | **Required fields** | The frontmatter must contain `name` and `description` |
 | **Rules** | The name has up to 64 characters: lowercase letters, digits and hyphens. The description has 1 to 2304 characters |
