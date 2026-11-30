@@ -1,6 +1,7 @@
 ---
 title: "Skills"
-description: "Skills are reusable, Markdown-based instruction sets that give an agent a focused, named capability, and can also run on their own — directly, through the API, or as a chat participant."
+description: "Skills are reusable, Markdown-based instruction sets that give an agent a focused, named capability. They can also run on their own, through the API or as a chat participant."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-11-30 | EliteaUI release/2.0.9@8427155 | elitea-sdk release/2.0.9@4fb907a | elitea_core release/2.0.9@8aebcd6*/}
 ---
 
 ## Overview
@@ -10,10 +11,10 @@ description: "Skills are reusable, Markdown-based instruction sets that give an 
     Write once, attach to many agents. Updates to a Skill apply everywhere it is used.
   </Card>
   <Card title="On-Demand" icon="bolt">
-    Invoke any attached Skill mid-conversation by typing `~skill-name`, or run a Skill on its own from its Run panel, the API, or as a chat participant.
+    Invoke any attached Skill during a conversation by entering `~skill-name`, or run a Skill on its own from its Test panel, through the application programming interface (API) or as a chat participant.
   </Card>
   <Card title="Versioned" icon="code-branch">
-    Maintain multiple named versions alongside the always-present `base`, so you can iterate without breaking existing agents.
+    Maintain multiple named versions alongside the always-present `base`, so you can iterate without breaking agents that use the Skill.
   </Card>
 </CardGroup>
 
@@ -23,124 +24,161 @@ description: "Skills are reusable, Markdown-based instruction sets that give an 
 |---|---|
 | Shared reasoning templates | A "write unit tests" or "summarize findings" instruction used by multiple agents |
 | Persona or tone guidance | A "formal-communication" Skill injected when the agent sends external messages |
-| Domain-specific procedures | A step-by-step QA checklist or release-note writing guide |
+| Domain-specific procedures | A step-by-step quality assurance (QA) checklist or release-note writing guide |
 | Modular agent construction | Build a large agent from small, independently tested Skills |
-| Standalone capability | Running a Skill directly — without an agent — from its own Run panel, the API, or as a chat participant |
+| Standalone capability | Running a Skill directly, without an agent, from its own Test panel, through the API or as a chat participant |
 
 <Note>
-**Skills Have No Toolkit Access On Their Own**
+**Skills have no toolkit access on their own**
 
-When a Skill runs by itself — from its Run panel, the API, or as a chat participant — it runs as a pure instruction-and-model turn, with no toolkits, MCPs, or other tools attached. An agent that attaches the Skill can still use its own toolkits alongside the Skill's instructions.
+When a Skill runs by itself, from its Test panel, through the API or as a chat participant, it runs as a pure instruction-and-model turn. No toolkits, Model Context Protocols (MCPs) or other tools are attached. An agent that attaches the Skill can still use its own toolkits alongside the Skill's instructions.
 </Note>
 
 ---
 
-## Access Skills
+## Navigate the Skills Menu
 
-<Warning>
-**Project Scope**
+In the main sidebar, select **Explore**, then select **Skills** to open the **Skills** page. The page shows the title, a toolbar and the Skill list for the current project. The list supports card and table views, search, tag and folder filters, pinning Skills to the top of the list, and organizing Skills into folders.
 
-Skills are only available inside **team (non-public) projects**. The **Skills** menu item is hidden when the Public project is selected. Switch to a team or personal project to see it.
-</Warning>
+Skills are intended for team and private projects. In the Public project, the **Skills** menu item is hidden for users without the Skills publish permission. If you cannot see it, use the **project switcher** in the sidebar to select a team or private project.
 
-To open the Skills area:
+<img src="../img/menus/skills/skills-access.png" alt="Skills page with the toolbar and the list of Skills in the current project." />
 
-1. Select the correct project from the **project switcher** at the top of the left sidebar.
-2. Select **Skills** in the main navigation sidebar.
-The **Skills** page opens, showing the **Skills** tab — a scrollable list (or card grid) of all Skills in the current project.
+The toolbar contains the following controls, from left to right:
 
-    ![Skills Access](../img/menus/skills/skills-access.png)
+| Control | Description |
+| --- | --- |
+| **Yours** / **Team** and **Discover** tabs | Switch between the Skills in your project and the Skill catalog. The first tab is named **Yours** in a private project and **Team** in a team project. The Public project does not show the tabs. |
+| **Table view** / **Card list view** | Switch the list between a table and cards. Not shown on the **Discover** tab. |
+| **Search skills** | Search the list. On the **Discover** tab, it searches the catalog. |
+| **Filters** button | Opens or closes the filters panel. The button tooltip shows **Show filters**, **Hide filters** or the number of active filters, for example **Filters · 2 on**. |
+| **Add** | Opens a menu with **New Skill**, **Import from file** and **Build with AI**. See [Create a Skill](#create-a-skill). |
+
+The list is sorted by creation date, newest first.
+
+### Filters Panel
+
+Select the **Filters** button to open the filters panel next to the list. In the **Yours** or **Team** tab, the panel contains the **Folders** section and the **Tags** section. Select one or more tags to show only the Skills that have them, or select a folder to show only its Skills. The number of selected tags and folders appears on the **Filters** button. When a folder is open, the **Tags** section lists only the tags of the Skills in that folder.
+<img src="../img/menus/skills/skills-filter-tab.png" alt="Filters panel for Skills." width="300" />
+
+### Discover Tab
+
+The **Discover** tab opens the Skill catalog: the Skills that users have published to ELITEA Catalog. You can run a Skill from the catalog without copying it to your project, add it to an agent, or fork it to get your own copy.
+
+<img src="../img/menus/skills/skills-discover-tab.png" alt="Discover tab for Skills."  />
+The catalog groups Skills into categories, which appear in this order:
+
+| Category | What it lists |
+| --- | --- |
+| **Trending** | Skills sorted by the number of likes, highest first. |
+| **My Liked** | Skills that you liked. |
+| **New** | Skills published within the last 14 days by default. A platform administrator can change this period to between 7 and 60 days. |
+| Named categories | Skills grouped by the category they were published under, in alphabetical order. |
+| **Other** | Skills that have no category. |
+
+**Trending** is shown by default. **My Liked** and **New** appear when you select them in the filters panel. Each category shows a limited number of cards. Select **Show more** to see more Skills in the category and **Show less** to collapse it. A Skill can appear in more than one category, for example in **Trending** and in its own category. To narrow the catalog, select one or more categories in the filters panel, or use **Search skills**.
+
+Each card shows the Skill icon and name, a **New** label for recently published Skills, its authors and a like button. If you have permission to run Skills, the card also has a **Run** button. Select a card to open the details dialog:
+
+| Element | Description |
+| --- | --- |
+| Description and **INSTRUCTIONS** | The description of the Skill and the instructions of the published version. |
+| Version selector | Select the published version to run. It appears only when you can run Skills and the Skill has more than one published version. |
+| **Run** | Runs the Skill from the catalog without opening the Skill editor. |
+| **Add to Agent** | Attaches the Skill to one or more agents in the current project. |
+| Like button | Likes the Skill. Likes decide the order in **Trending** and fill **My Liked**. |
+| Three-dot menu (⋮) | **Export** downloads the Skill, **Fork** creates your own copy, **Share** copies a link that opens the catalog with this Skill selected, and **Run History** opens the run history. |
 
 ---
 
 ## Organize Skills into Folders
 
-Folders help you organize Skills into logical groups for better navigation and management. You can create folders, move Skills between folders, and control folder access within team projects.
+Folders help you organize Skills into logical groups for better navigation and management. You can create folders, move Skills between folders and control folder access within team projects. Folders are available only in the **Yours** or **Team** tab of the **Skills** page. The **Discover** tab and the Public project do not show them.
 
-![Skill folder section](../img/menus/folders/folder-section.png)
+<img src="../img/menus/folders/folder-section.png" alt="Folders section in the filters panel of the Skills page." />
 
-**Create a Folder:**
+**Create a Folder**
 
-1. In the **Skills** dashboard right panel, locate the **Folders** section.
-2. Select **+ Create Folder**.
+1. On the **Skills** page, select the **Filters** button to open the filters panel, then locate the **Folders** section.
+2. Select the **+** (**Create folder**) icon in the section header.
 3. Enter a folder name (up to 128 characters).
 4. Select **Save**.
 
-     <img src="../img/menus/folders/folder-create.png" alt="Create folder" width="430" />
+   <img src="../img/menus/folders/folder-create.png" alt="Create folder dialog with the folder name field." width="430" />
 
-**Move a Skill to a Folder:**
+**Move a Skill to a Folder**
 
-1. **Hover over a Skill card:** A "Move to folder" icon (folder with arrow) appears on the card.
-2. **Click the folder icon:** Opens a menu with folder options.
-3. **Select a folder from the list:** The menu displays:
-   - **+ Create Folder** option at the top
-   - A scrollable list of existing folders
-   - Pinned folders are marked with a pin icon
-   - The current folder (if any) is highlighted and marked with a checkmark
-4. The Skill is moved to the selected folder.
+1. Hover over a Skill card. The **Move to folder** icon (folder with arrow) appears on the card. In the table view, open the row's three-dot menu (⋮) and select **Move to folder**.
+2. Select the icon. A menu opens with the following items:
+   - **Create Folder** at the top
+   - A scrollable list of folders, with pinned folders marked by a pin icon
+   - A checkmark on the current folder, if any
+3. Select a folder. ELITEA moves the Skill to it.
 
-    <img src="../img/menus/folders/add-to-folder.png" alt="Add to folder" width="430" />
+   <img src="../img/menus/folders/add-to-folder.png" alt="Move to folder menu with the list of folders." width="430" />
 
-**View Folder Contents:**
+**View Folder Contents**
 
-Click any folder in the Folders panel to filter the Skills list to show only Skills in that folder. The folder name appears in the header, and the Skills count updates to reflect the filtered view. Click **X** to close the folder view and return to the full list.
+Select any folder in the **Folders** section of the filters panel to filter the Skill list to show only Skills in that folder. The folder name appears in the header, and the Skill count updates to reflect the filtered view. Select **X** to close the folder view and return to the full list.
 
-    <img src="../img/menus/skills/folder-content-skill.png" alt="Folder content" />
+<img src="../img/menus/skills/folder-content-skill.png" alt="Skills list filtered to the contents of one folder." />
 
-**Manage Folders:**
+**Manage Folders**
 
-Each folder card in the right panel has a three-dot menu (⋮) with the following options:
-    <img src="../img/menus/folders/folder-actions.png" alt="Folder actions" width="200" />
+Each folder in the filters panel has a three-dot menu (⋮) with the following options:
+
+<img src="../img/menus/folders/folder-actions.png" alt="Three-dot menu of a folder with the folder actions." width="200" />
+
 | Action | Description |
 | --- | --- |
+| **Pin on top** / **Unpin** | Pin the folder to the top of the folders list, or remove the pin |
 | **Rename** | Change the folder name |
-| **Pin to top** | Pin the folder to the top of the folders list |
-| **Delete** | Permanently remove the folder (Skills inside are moved back to the main list, not deleted) |
-| **Manage Access** *(Team projects only)* | Control which team members can view the folder |
+| **Manage permissions** *(Team projects only)* | Control which team members can view the folder |
+| **Delete** | Permanently remove the folder (Skills inside move back to the main list and are not deleted) |
 
-**Remove a Skill from a Folder:**
+**Remove a Skill from a Folder**
 
-1. Open the Skill card's three-dot menu (⋮).
-2. Select **Remove from Folder**.
-3. The Skill returns to the main Skills list and the folder icon is removed from its card.
+1. Hover over the Skill card and select the **Move to folder** icon.
+2. Select **Remove from folder**.
+3. ELITEA returns the Skill to the main Skill list and removes the folder icon from its card.
 
 <Note>
-Folders are available in team and personal projects. In team projects, folder access can be restricted to specific users. The Public project does not support folders.
+Folders are available in team and private projects, in the **Yours** or **Team** tab only. In team projects, folder access can be restricted to specific users. The Public project does not support folders.
 </Note>
 
 ### Folder Permission Management
 
 In team projects, you can control which users can view and modify specific folders by setting permission exceptions. By default, users retain the permissions granted by their project roles. Permission exceptions can only restrict access.
 
-**Access Folder Permissions:**
+**Access Folder Permissions**
 
-1. In the **Skills** dashboard right panel, locate the folder in the **Folders** list.
+1. On the **Skills** page, open the filters panel and locate the folder in the **Folders** section.
 2. Select the folder's three-dot menu (⋮).
-3. Select **Manage Access**.
-4. The Manage Permissions dialog opens.
-    <img src="../img/menus/folders/folder-permissions-open.png" alt="Folder permissions open" width="500" />
+3. Select **Manage permissions**. The Manage Permissions dialog opens.
 
-**Add Permission Exceptions:**
+   <img src="../img/menus/folders/folder-permissions-open.png" alt="Manage Permissions dialog for a folder." width="500" />
 
-1. In the Manage Permissions dialog, select **+ Add Exception**.
+**Add Permission Exceptions**
+
+1. In the Manage Permissions dialog, select **Add Exceptions**. If the folder already has exceptions, select the **Add exception** icon.
 2. Search for and select one or more users from the project.
 3. Choose a permission level: **Read-only** or **No access**.
-4. Select **Add**. The selected users are added to the permissions table.
+4. Select **Save**. The selected users appear in the permissions table.
 
-    <img src="../img/menus/folders/folder-add-exceptions.png" alt="Folder add exceptions" width="500" />
+   <img src="../img/menus/folders/folder-add-exceptions.png" alt="Add exception form with the user search and the permission level." width="500" />
 
-**Permission Levels:**
+**Permission Levels**
 
-| Permission Level | Description |
+| Permission level | Description |
 | --- | --- |
 | **Read/write (default)** | User can view folder contents and modify folder settings |
 | **Read-only** | User can view folder contents but cannot modify folder settings or move Skills |
 | **No access** | User cannot see the folder or its contents |
 
-**Edit Permission Exceptions:**
+**Edit Permission Exceptions**
 
-- To modify an existing exception, locate the user in the permissions table and select the **Edit** (pencil) icon in the Actions column. Change the permission level to your desired setting and select **Save**. 
-- To remove an exception and return the user to default permissions, change the permission level to **Read/write (default)**. When saved, the user is removed from the exceptions table and inherits permissions based on their project role.
+- To modify an exception, locate the user in the permissions table and select the **Edit** (pencil) icon in the Actions column. Change the permission level and select **Save**.
+- To remove an exception and return the user to default permissions, change the permission level to **Read/write (default)**. After you save, ELITEA removes the user from the exceptions table, and the user inherits permissions from their project role.
 
 <Note>
 Permission exceptions apply only to the folder itself. Users with no access to a folder cannot see it in their folders list or view its contents.
@@ -150,48 +188,52 @@ Permission exceptions apply only to the folder itself. Users with no access to a
 
 ## Create a Skill
 
-You can create a Skill from the Skills page, directly from the agent editor, or from chat using the Skill Builder module.
+You can create a Skill from the Skills page, directly from the agent editor or from chat using the Elitea Builder module.
 
-<Tip>
-**Create from Chat:**
+### From Chat
 
-You can also create and update Skills directly from chat using the **Skill Builder** module. When enabled, you can describe your skill requirements in natural language, and the conversation will create or update the Skill for you. The created skill automatically opens in Canvas mode for review and is added to your project. See [Skill Builder](../how-tos/modules/skill-builder) for details.
-</Tip>
+You can create Skills directly from your chat conversation using the **Elitea Builder** module. When the module is turned on, ask the AI to create a Skill with specific behavior, and it creates the Skill based on your description.
+
+To create a Skill from chat:
+
+1. Turn on the **Elitea Builder** module in the chat modules, or in the default modules of your project settings.
+2. In your chat, describe the Skill you want to create, for example "Create a Skill that reviews pull request descriptions".
+3. If your request is missing information, the AI asks you clarifying questions. Answer them to continue.
+4. After the AI creates the Skill, it opens for review and editing. A chip with the Skill name also appears in the chat, so you can reopen the Skill later.
+
+**Example prompts**
+
+- "Create a Skill called code-review-assistant that reviews Python code for PEP 8 compliance"
+- "Build a Skill that writes release notes from a list of changes"
+- "Make a Skill that summarizes meeting notes into action items"
+
+<Note>
+The **Elitea Builder** module is shown only if MCPs are available in your project. The created Skill is added to your project and appears on the **Skills** page. You can also update Skills, create versions and attach Skills to agents from chat. For more information, see [Elitea Builder](../how-tos/modules/elitea-builder).
+</Note>
 
 ### From the Skills Page
 
-1. Select the **`+ Skill`** button in the top section of the left sidebar, or go to the Skills page and select **Create** in the empty state if no Skills exist yet.
-  - Alternatively, use the global **`+` Create** button in the sidebar and select **Skill** from the dropdown.
-  The **New Skill** form opens with three accordion sections: **General**, **Instructions**, and **Run settings**.
+1. On the **Skills** page, select **Add** > **New Skill**. If no Skills exist yet, you can also select the create button in the empty state.
+   The **New Skill** form opens. 
 
-       ![Create Skill](../img/menus/skills/skills-create.png)
-2. In the **General** section, complete the following fields. Then, in the **Instructions** section, enter your skill instructions in the Markdown or CodeMirror editor.
+    <img src="../img/menus/skills/skills-create.png" alt="New Skill form with the General, Instructions and Run settings sections." />
 
-   | Field | Required | Example |
+2. Complete the fields in the following table. The **Name**, **Description** and **Instructions** fields are required. **Save** becomes available when all three are filled in.
+
+   | Field | Required | Description |
    |---|---|---|
-   | **Name** | Yes | `code-reviewer`|
-   | **Description** | Yes | `Reviews code for quality issues and suggests improvements.` |
-   | **Tags** | No | `qa`, `review` |
+   | **Skill icon**  | No | The icon next to the **Name** field. Select it to choose or upload an icon. See the **Skill icon** callout after the steps. |
+   | **Name**  | Yes | The unique name of the Skill, for example `code-reviewer`. Use lowercase letters, digits and hyphens only. The name must not start or end with a hyphen, must not contain consecutive hyphens and must not contain `claude` or `anthropic`. The maximum length is 64 characters. |
+   | **Description**  | Yes | A short summary of what the Skill does, for example `Reviews code for quality issues and suggests improvements.` The maximum length is 2,304 characters. |
+   | **Tags**  | No | Tags that help you filter the Skill list, for example `qa` and `review`. |
+   | **Instructions** | Yes | The instructions that the Skill gives to the model, written in Markdown. Use the toggle in the section header to switch between edit and preview. The new Skill form starts in edit mode. A character counter shows how many characters are left. Your platform administrator sets the maximum (default 50,000 characters). |
+   | **Include project context**| No | Turned on by default. Turn it off to leave the project context out of the Skill's system prompt when the Skill runs on its own, through the API or as a chat participant. |
 
-  <Note>
-  **Name rules**
+   <img src="../img/menus/skills/new-skill-configurations.png" alt="New Skill configurations." width="500" />
 
-  Name must use lowercase letters, digits, and hyphens only. It must not start or end with a hyphen. The maximum length is 64 characters. It must not contain `claude` or `anthropic`.
-  </Note>
 
-  In the **Instructions** section:
-  - Use the toggle button group in the section header to switch between **Edit mode** and **Preview mode**. New and freshly opened Skill editors default to **Preview mode**, rendering the Markdown instead of showing raw text.
-  - A character counter at the bottom of the editor shows the remaining characters. The maximum is configured by your platform administrator (default **50,000 characters**) and is enforced consistently in the manual editor, the AI Edit dialog, and AI-generated drafts. Lowering this limit never truncates instructions you already saved — it only blocks new growth beyond the limit.
-   
-     ![Skill Parameters](../img/menus/skills/skills-parameters.png)
+   **Example instructions**
 
-  <Note>
-  **YAML Frontmatter**
-
-  In Edit mode, you can start your instructions with a YAML frontmatter block specifying `name:` and `description:`. These values stay in sync with the Skill's **Name** and **Description** fields in the General section. Only a block that parses as valid YAML is treated as frontmatter — otherwise the full text is treated as instructions. The character counter counts only the instructions body, excluding any frontmatter block.
-  </Note>
-
-   **Example instructions:**
    ```
    ## Code Review
 
@@ -207,510 +249,588 @@ You can also create and update Skills directly from chat using the **Skill Build
    3. **Suggestions** — concrete fix for each issue.
    ```
 
-   In the **Run settings** section, optionally turn off **Include project context** — when disabled, the project context is left out of the Skill's system prompt when it runs on its own (directly, through the API, or as a chat participant).
-
    <Note>
-   The Skill's **Model** is not set here. It is chosen later, from the model selector in the Run chat's input toolbar once the Skill is saved — see [Run a Skill from the Editor](#run-a-skill-from-the-editor). Run settings have no effect when an agent attaches this Skill — attaching agents use their own model and settings instead.
+   You do not set the Skill's **Model** here. After you save the Skill, choose the model from the model chip in the Test panel's chat input bar. Run settings have no effect when an agent attaches this Skill. Attaching agents use their own model and settings.
    </Note>
 
 3. Select **Save** in the tab bar at the top of the page.
 
-After you select **Save**, the Skill configuration page opens. 
+After you select **Save**, the Skill editor opens.
 
-<video controls width="100%" aria-label="Full skill creation flow from form to saved Skill.">
-  <source src="../img/menus/skills/skill-create-full.mp4" type="video/mp4" />
-</video>
+<Note>
+You can export a skill from Claude Code and import it into ELITEA. Select **Add** > **Import from file** on the **Skills** page.
+</Note>
 
-### Upload a Skill Icon
 
-In the **General** section, the Skill icon is editable when your role includes the upload icon permission.
+### Skill Details Page
 
-1. Open the Skill editor.
-2. In **General**, select the Skill icon.
-3. Upload a new icon or select an existing icon from the icon gallery.
-4. Select **Save**.
+The Skill details page is where you configure, test and manage a Skill. It has a header with the version controls, a workspace with the Settings and Files views, and a Test panel that opens only when you need it.
 
-The selected icon is stored in the Skill version metadata and is shown in Skill lists, attached Skill cards, and mention lists.
+    <img src="../img/menus/skills/skill-details.png" alt="Skill editor with Settings and Files views." />
 
-If needed, you can also remove an uploaded icon from the icon gallery.
+**Header:**
 
-   ![Skill Icon](../img/menus/skills/skill-icon.png)
+| Control | Description |
+| --- | --- |
+| **Skill name** | Shown as the page title in the breadcrumb. |
+| **VERSION** selector | Switches between the versions of the Skill.|
+| **Save**, **Save As Version** and **Discard** | Save the changes to the current version, save them as a new version, or revert them. Shown only if you can edit the Skill. |
+| **Actions menu (⋮)** | Opens the Skill actions listed in the table in this section. |
+
+**Workspace:**
+
+The workspace has two views, **Settings** and **Files** with the file count. The **Settings** view places the configuration sections in two columns.
+
+| Column | Sections |
+| --- | --- |
+| **Left** | **General**, **Run settings** and **Information**. **Run settings** and **Information** start collapsed. |
+| **Right** | **Instructions**, with the **Test** button, the edit and preview toggle, and the **Files** bar. |
+
+The **Edit with AI** button is in the header of the **Settings** view. Select **Test** in the **Instructions** section to open the Test panel.
+
+**Skill actions menu**
+
+The three-dot menu groups its actions under **VERSION** and **SKILL**. Actions act on the selected version or on the whole Skill, as the group name shows, and some appear only when they apply.
+
+<img src="../img/menus/skills/skill-actions.png" alt="Skill actions" />
+
+| Group | Action | Description |
+| --- | --- | --- |
+| **VERSION** | **Set as a default** | Makes the selected version the default version. Not available for the version that is already the default. |
+| | **Export** | Downloads the selected version as a `.md` or `.zip` file.|
+| | **Share** | Copies the link to the selected version. |
+| | **Compare versions** | Compares two versions. Shown when the Skill has at least two versions and you can edit it. |
+| | **Fork** | Copies the selected version to another project.|
+| | **Publish** / **Unpublish** | Publishes a draft version to ELITEA Catalog, or removes a published version. |
+| | **Delete** | Deletes the selected version. Disabled for the default version and for the `base` version. |
+| **SKILL** | **Share** | Copies the link to the Skill. |
+| | **Pin to top** / **Unpin from top** | Pins the Skill to the top of the Skills list, or removes the pin. |
+| | **Run History** | Opens the run history of the Skill. |
+| | **Delete skill** | Deletes the Skill with all of its versions. |
+
+
+<Info>
+**Skill icon**
+
+Select the icon next to the **Name** field to choose an icon from the list or select **Import** to upload an image. Uploaded images must be BMP, ICO, GIF, JPEG, JPG, PNG, TIFF or WebP files smaller than 500 KB. They appear in the **Uploaded** section, where you can also remove them. You can change the icon when you create or edit a Skill. This requires the upload icon permission.
+
+<img src="../img/menus/skills/skill-icon.png" alt="Icon gallery for choosing or uploading a Skill icon." width="500" />
+</Info>
+
+### Add Files to a Skill
+
+A Skill can bundle supporting files with its instructions, such as references, templates and scripts. Keep the instructions in `SKILL.md` short and move detailed material into files. The model opens a file only when it needs it, so a large Skill does not fill the prompt with content that most runs do not use.
+
+**How Skill files work**
+
+1. In the Skill editor, switch from the **Settings** view to the **Files** view. Select **+** (**Add files**) in the file tree header, then select one or more files to upload.
+   <img src="../img/menus/skills/file-settings-tab.png" alt="Files view in the Skill editor." width="250" />
+2. In the instructions, refer to each file by its path relative to the Skill, for example `references/guide.md`. Tell the model when to open it, for example "For the checklist format, read `references/checklist.md`."
+   <img src="../img/menus/skills/skill-files.png" alt="Skill files in the Skill editor."/>
+3. When an agent uses the Skill, or you invoke it with `~`, the model receives the instructions and a list of the Skill's files with their sizes. It reads a file only when the instructions point to it.
+
+<Info>
+If the instructions do not mention an open file, the editor shows a warning that the model may never open that file. Select **Copy path** in the file header to paste the exact path into the instructions.
+<img src="../img/menus/skills/skill-files-warning.png" alt="Skill files warning." />
+</Info>
+
+**Limitations**
+
+| Limitation | Value | Description |
+| --- | --- | --- |
+| File size | 10 MB by default | The maximum size of a single file. |
+| File count | 500 by default | The maximum number of files in one Skill version. |
+| File types | No restriction | You can add a file of any type. The model can read only text files. It can run only Python (`.py`) scripts, and only when a script runner is available. |
+
+Your platform administrator can change the file size and file count limits.
+
+**Manage files**
+
+| Action | How | Description |
+| --- | --- | --- |
+| Add files | **Add files** or **Upload files** | Select one or more files. To add a file to a folder, select **Upload here** in the folder's three-dot menu (⋮). Folders are created from the file path, so they have no separate create action. |
+| Open a file | Select the file | View a text file of up to 1 MB. Other files show a **Download** button. |
+| Replace a file | **Replace with upload…** | Upload a new file to the same path. Uploading to an occupied path is skipped. |
+| Rename or move | **Rename** or **Rename folder** | Edit the full path. A path with a folder name moves the file into that folder. |
+| Download, copy path | **Download**, **Copy path** | Download the file, or copy its path for the instructions. |
+| Delete | **Delete** or **Delete folder** | Remove the file or the folder with its files. This cannot be undone. |
+
+Keep the following rules in mind:
+
+- ELITEA saves file changes immediately. **Save** and **Discard** apply only to the Skill's settings and instructions.
+- You cannot edit file text in ELITEA. To change a file, download it, edit it and use **Replace with upload…**.
+- `SKILL.md` is the instructions file. Edit it in the instructions pane. You cannot upload, rename or delete it as a file.
+- A path must be relative to the Skill. Paths are not case-sensitive, so `Guide.md` and `guide.md` conflict.
+
+**Where files are stored**
+
+ELITEA stores Skill files in the storage of the project that owns the Skill, in a dedicated `skill-files` bucket. Each file belongs to one Skill version, and its path is saved with that version. Identical content is stored once and shared by the versions that use it. When no version uses the content any longer, for example after you delete or replace the file, ELITEA removes it from storage. Other projects cannot see the files. Skill files are managed only in the Skill editor. They do not appear in the **Artifacts** menu. Publishing or forking a Skill copies its files to the target project.
+
+**Files and versions**
+
+Files belong to a Skill version. **Save as Version** copies them to the new version. Export produces a `.zip` file when the version has files, and publishing includes them. When a Skill version is published, or you have no permission to edit it, only **Download** and **Copy path** are available. To change the files of a published version, create a new version.
+
 
 ### Generate a Skill with AI
 
-Instead of filling in the form manually, select **Generate with AI** in the **General** section header to open the **Generate skill** dialog.
+Instead of filling in the form manually, select **Build with AI** in the **General** section header of the new Skill form, or select **Add** > **Build with AI** on the **Skills** page. The **Build with AI** dialog opens.
+<img src="../img/menus/skills/skills-create.png" alt="Create Skill dialog" />
 
-1. Describe what you want the Skill to do in the input field.
+1. Describe what you want the Skill to do, its inputs and the expected output format in the input field.
+   <img src="../img/menus/skills/build-ai-dialog.png" alt="Build with AI dialog" width="450"/>
 
-   **Example prompt:**
+   **Example prompt**
+
    ```
    Create a skill that reviews pull request descriptions. It should check that the PR
    has a clear summary, lists affected components, includes test coverage notes,
    and flags any missing ticket references.
    ```
 
-2. ELITEA drafts a **Name**, **Description**, and **Instructions** for you.
-3. Review and edit the draft in the dialog.
-4. Select **Approve** to apply it to the form, then select **Save**.
+2. Select **Generate Draft**. ELITEA drafts a **Name**, **Description** and **Instructions** for you.
+3. Review and edit the draft in the dialog. To change your description, select **Back to prompt**.
+   <img src="../img/menus/skills/build-ai-review.png" alt="Build with AI review" width="450"/>
 
-    <video controls width="100%" aria-label="Full skill creation flow from form to saved Skill.">
-     <source src="../img/menus/skills/skills-build-ai.mp4" type="video/mp4" />
-    </video>
+4. Select **Create Skill**. ELITEA creates the Skill with the `base` version and opens it in the Skill editor. No further save is required.
+
 
 ### Edit a Skill with AI
 
-You can also refine an existing Skill with **Edit with AI**.
+You can also refine a Skill with **Edit with AI**.
 
-1. Open an existing Skill.
-2. Select **Edit with AI**.
-3. Describe the changes you want.
-4. Select **Generate Draft**.
-5. Review the generated draft step by step.
-6. Select **Save** or **Save as Version**.
+1. Open a Skill. In the **Settings** view and select the **Edit with AI**.
+2. Describe the changes you want, for example `Add a rule to flag pull requests that have no linked ticket. Shorten the output format to a summary and a list of issues, and remove the suggestions section.` then select **Generate Draft**.
+3. Review the generated draft in three steps: **General**, **Instructions** and **Summary**. Use **Previous** and **Next** to move between the steps, or **Refine Prompt** to change your request.
+4. Select **Save** or **Save as Version**. If you save a version, enter a unique version name.
 
-   <video controls width="100%" aria-label="Edit a Skill with AI.">
-     <source src="../img/menus/skills/skill-edit-withai.mp4" type="video/mp4" />
-   </video>
+   <img src="../img/menus/skills/edit-ai.png" alt="Edit a Skill with AI" />
 
 ---
 
-## Run and Test a Skill
+## Test Skill
 
-A Skill can be run on its own — without being attached to any agent — directly from its editor, through the Run API, or as a chat participant. The Skill editor's right panel gives you two different chat experiences depending on whether the version has unsaved changes.
+Test a Skill after you write its instructions. You can test it in the Test panel of the Skill editor, or run a published Skill directly from ELITEA Catalog with the **Run** button, without opening the Skill editor.
+
+A Skill that runs on its own, in the Test panel, through the API or as a chat participant, is a pure instruction-and-model turn with no toolkits, MCPs or other tools. The model and settings that you configure in the Test panel apply only when the Skill runs on its own. Agents that attach the Skill use their own model and settings.
+
+### Test Panel
+
+The Test panel is a live chat with the Skill that opens next to the editor, so you can test changes without leaving the page. The panel is closed by default. To open it, select **Test** in the header of the instructions pane. In the **Files** view, select **Test** in the file header. Drag the divider between the editor and the panel to change the panel width. ELITEA remembers the width for agents and skills.
+   <img src="../img/menus/skills/skill-test-panel.png" alt="Skill Test Panel" width="400"/>
+
+The panel works in one of two modes:
+
+| Mode | When it applies | What happens |
+| --- | --- | --- |
+| Run | The instructions and **Include project context** have no unsaved changes, and you have permission to run the Skill. | ELITEA runs the saved version and saves the conversation to the run history. |
+| Test of unsaved changes | You changed the instructions or **Include project context** and did not save, or you do not have permission to run the Skill. | ELITEA runs the draft from the editor. A banner shows that the run is not saved to the history. |
+
+Save your changes to switch from the second mode to the first. Changing only the model does not switch the mode, because ELITEA saves the model directly to the Skill version.
+
+**Controls in the Test panel header:**
+   <img src="../img/menus/skills/skill-test-controls.png" alt="Skill Test Controls" width="400"/>
+| Control | Description |
+| --- | --- |
+| **Context management** pill | Appears after the first message in the **Run** mode and shows the token usage of the conversation. It is not shown in the **Test of unsaved changes** mode. |
+| **Fullscreen mode** | Expands the panel to the full width of the page and hides the editor. Select it again to return to the split view. |
+| **Clear the chat** | Erases the current conversation and starts a new run. Unavailable when the chat is empty. |
+| **Run History** | Opens the run history of the Skill. See [Run History](#run-history). |
+| **Close** (the **X** icon) | Closes the panel. |
+
+**Manage Context Budget**
+
+In the **Run** mode, context management keeps the conversation within the token limit of the model. After you send the first message, the **Context management** pill appears in the Test panel header and shows the token usage. Select it to see the details. For more information, see the [Context & Budget Management guide](../how-tos/chat/ctxt-bdgt).
+
+### Select & Configure the AI Model
+
+Before sending a message, you can choose which AI model processes the Skill and optionally adjust its parameters.
+
+1. Select the **model chip** in the chat input bar to open the model selector dropdown.
+2. Choose the desired model from the list (for example, `gpt-4o`, `gpt-5.1`), or select **Auto** at the top of the list to let ELITEA pick a model for each message automatically.
+3. Select the **Model Settings** icon (⚙️) next to the model chip to adjust generation parameters.
+
+   <img src="../img/menus/ai-models/model-select.png" alt="Model selector and Model Settings in the Skill Test panel." width="400" />
+
+ELITEA saves the model and its parameters to the Skill version when you have permission to update the Skill and the version is not locked. Otherwise, they apply only to the current Test panel session. Saved settings are included when you export or [publish](../how-tos/agents-pipelines/skill-publishing) the version. To publish a Skill, select a model that is shared in the project.
+
+<Info>
+**Auto Model Selection**
+
+**Auto** sends each message to the model that fits it best, based on the task and current availability—shown in the dropdown with the hint "Based on your task and real-time usage." Choose a specific model instead if you need consistent, repeatable results.
+
+Auto only appears in the model selector when a project administrator has turned it on for the project in **Settings** > **General** > **Chat Configuration** > **Auto model selection** (options: **Use platform default**, **Enabled**, **Disabled**). If it is disabled at the project or platform level, the option does not appear.
+</Info>
+
+<Tabs>
+  <Tab title="Reasoning Models (e.g. GPT-5.1)">
+    | Parameter | Description |
+    |-----------|-------------|
+    | **Reasoning** | Controls the depth of logical thinking and problem-solving. |
+
+    The levels offered depend on the selected model. Most reasoning models offer **Low**, **Medium** *(default)* and **High**. Some also offer **Minimal** or the deeper **Extra high** and **Max** levels. A model that supports only a single fixed level shows that constraint instead of a selector.
+
+    | Level | Behavior |
+    |-------|----------|
+    | **Minimal** | Barely any reasoning, for quick answers to simple tasks |
+    | **Low** | Fast, surface-level reasoning with concise answers and minimal steps |
+    | **Medium** | Balanced reasoning with clear explanations and moderate multi-step thinking *(default)* |
+    | **High** | Deep, thorough reasoning with detailed step-by-step analysis (may be slower) |
+    | **Extra high** | Very deep reasoning for hard problems. Slower and costlier |
+    | **Max** | No limit on reasoning. The slowest and most expensive level |
+
+    <img src="../img/menus/ai-models/model-settings-reasoning.png" alt="Model settings for a reasoning model with the Reasoning level selector." width="400" />
+  </Tab>
+  <Tab title="Standard Models (e.g. GPT-4o)">
+    | Parameter | Description |
+    |-----------|-------------|
+    | **Creativity** | Controls response randomness. Lower values produce focused, deterministic outputs; higher values produce more varied and creative responses. |
+
+    | Level | Behavior |
+    |-------|----------|
+    | **1** | Highly focused and deterministic outputs |
+    | **2** | Mostly focused with slight variation |
+    | **3** | Balanced between focus and creativity *(default)* |
+    | **4** | More varied and creative responses |
+    | **5** | Maximum creativity and diversity |
+
+    <img src="../img/menus/ai-models/model-settings-creativity.png" alt="Model settings for a standard model with the Creativity level selector." width="400" />
+  </Tab>
+</Tabs>
+
+**Max Completion Tokens** *(All Models)*
+
+| Option | Description |
+|--------|-------------|
+| **Default** | No custom ELITEA limit. The provider and model apply their own native output limit *(default)* |
+| **Custom** | Manually enter a specific token limit for responses (starts at 4096) |
+
+### Chat with the Skill
+
+To test the Skill, enter a message that matches the task the Skill is written for, then select **Send**. The Skill answers by following its instructions, so a good test message is a request the instructions are meant to handle. For example, to test a pull request review Skill, paste a pull request description.
+
+A Skill is not an agent, so its chat has no chat starters and no welcome message. The `~` mention is also unavailable in the Test panel, because the Skill you test is already the one that answers.
+
+The chat input differs between the two modes of the Test panel:
+
+| Feature | Run mode | Test of unsaved changes mode |
+| --- | --- | --- |
+| Attachments | You can attach files to a message. | Not available. |
+| Saved to the run history | Yes. | No. |
+| Read-only runs | A run that belongs to another user opens as read-only. Select **Clear the chat** to start your own run. | Not applicable. |
+| Send | Available. | Unavailable while the instructions are over the character limit. Shorten the instructions to send a message. |
+
+For each response, you can use the following actions:
+
+| Action | Description |
+| --- | --- |
+| **Copy** | **Copy markdown** copies the response as Markdown source, exactly as the model returned it. **Copy text** copies it as formatted text without Markdown symbols. |
+| **Regenerate** | Gets a new response. |
+| **Delete** | Removes the output from the chat. |
+
+In the **Test of unsaved changes** mode, you can also edit one of your earlier messages and send it again.
 
 <Note>
-**Run Settings Apply Only When the Skill Runs on Its Own**
-
-The model and settings configured for a Skill's Run chat are used only when this Skill runs on its own — from its Run panel, the API, or as a chat participant. Agents that attach this Skill use their own model and settings instead.
+Each test message runs the Skill on its own, so the Skill cannot use toolkits, MCPs or other tools. To test how a Skill works together with an agent's toolkits, attach the Skill to the agent and test the agent.
 </Note>
 
-Each Skill version also has a **Run settings** accordion with an **Include project context** toggle — turn it off to leave the project context out of the Skill's system prompt when it runs on its own.
+### Voice Capabilities
 
-### Run a Skill from the Editor
+The Skill chat supports voice input and voice output, so you can dictate prompts and have responses read back to you.
 
-1. Open the Skill and save any pending changes, so the editor shows the persistent **Run** chat instead of the ephemeral Test chat.
-2. Select the **model chip** in the Run chat's input toolbar to choose the AI model this Skill runs with, the same control used in an agent's embedded chat. Select the **Model Settings** icon next to it to adjust generation parameters (for example reasoning effort or temperature).
-   - The selected model and its parameters save directly to the Skill version, and are included when you [export](#export-a-skill) or [publish](../how-tos/agents-pipelines/skill-publishing) that version.
-   - **Auto** is also available in the model chip, the same way it is in Agent chats — with **Auto** selected, ELITEA chooses the model for each run automatically.
-3. Send a message in the chat panel the same way you would in an agent chat.
-4. Use **Clear the chat** to start a new run, the same control used in agent chats.
-5. Select **View run history** to open the Skill's [Run History](#view-skill-run-history).
+| Feature | How to start | Description |
+| --- | --- | --- |
+| **Voice Input** | Select the **microphone** icon in the input toolbar. Select **Stop** to finish. | Dictate a prompt. A live transcript appears in the input field, and ELITEA inserts the final text at the cursor. |
+| **Text-to-Speech** | Select **Read out** in the action bar of a response. | Reads the response aloud and highlights the text as it plays. A playback pill in the input area has **Pause** and **Resume** controls. |
+| **Speaking Mode** | With the input field empty, select the **voicewave** icon in place of **Send**. Select **✕** in the voicewave pill to exit. | A hands-free loop. ELITEA records your speech, sends it after three seconds of silence, reads the response aloud and then listens again. Speaking Mode is available in the **Run** mode only. |
 
-Skills published to **ELITEA Catalog** can also be run directly from there with a one-click **Run** button, without opening the Skill editor.
-
-### Use Voice Capabilities
-
-The Skill Run and Test chat panels support the same voice features as the agent chat interface.
-
-<CardGroup cols={3}>
-  <Card title="Voice Input" icon="microphone">
-    Dictate prompts into the chat input field. Transcribed text is inserted at the cursor in real time.
-  </Card>
-  <Card title="Text-to-Speech" icon="volume-high">
-    Have Skill responses read aloud. Pause and resume playback from a mini-player pill in the input area.
-  </Card>
-  <Card title="Speaking Mode" icon="waveform-lines">
-    Hands-free voice loop. ELITEA records, sends, speaks the response, and listens again — automatically.
-  </Card>
-</CardGroup>
-
-**Voice Input**
-
-Select the **microphone** icon in the message input toolbar to start recording. Speak your prompt. A live transcript appears in the input field as you talk. Select **Stop** to finish. The final transcript is committed to the input field.
 
 <Note>
-**Voice input**
+**Speech models**
 
-Voice Input uses a server-side automatic speech recognition (ASR) model if it is configured in **Settings** > **AI Configuration**. Otherwise, it falls back to the browser Web Speech API. If neither is available, the microphone icon is hidden.
+Voice Input uses the speech recognition model configured in **Settings** > **AI Providers**, or falls back to the Web Speech API of the browser. If neither is available, the microphone icon is hidden. Text-to-Speech uses the configured text-to-speech model, or falls back to the SpeechSynthesis API of the browser.
 </Note>
-
-**Text-to-Speech**
-
-A **Read out** button appears in the action bar below each Skill response. Select it to start playback. The text is highlighted as it is read. A playback pill in the input area provides **Pause** and **Resume** controls.
-
-<Note>
-**Text-to-speech**
-
-When a text-to-speech (TTS) model is configured in **Settings** > **AI Configuration**, ELITEA uses it for audio generation. Otherwise, playback falls back to the browser SpeechSynthesis API.
-</Note>
-
-**Speaking Mode**
-
-**Speaking Mode** is a continuous, hands-free voice loop. Leave the input field empty, then select the **voicewave** icon shown in place of the Send button to activate it. ELITEA records your speech, sends your prompt after three seconds of silence, plays back the response, and then starts listening again. Select **✕** in the voicewave pill to exit.
-
-![Speaking Mode](../img/menus/skills/skills-voice.png)
 
 ---
 
-## View Skill Run History
+## Run History
 
-Each Skill has its own **Run History** page, reached by selecting **View run history** from the Skill's Run panel (or the equivalent action for a Catalog Skill).
+Each Skill has its own **Run History** page. Select **Run History** in the Test panel header or in the **⋮** menu of the Skill editor to open it.
 
-![Run history](../img/menus/skills/run-history.png)
+<img src="../img/menus/skills/run-history.png" alt="Run History page with the list of past runs of a Skill." width="150"/>
+
+The Run History page shows a list of past runs. Use the filters above the list to narrow it, and the row-level menu to restore a run's conversation or open its analytics. Runs created from a chat participant appear in this list but cannot be deleted from it. The Skill's own standalone runs can be deleted.
+
+   <img src="../img/menus/skills/skill-run-history.png" alt="Skill run history screenshot." />
+
+**Filters**
+
+Each filter is a multi-select list with an **All** option. The filter shows **All**, the name of the single selected value, or the number of selected values. Select **Clear filters** to reset them.
+
+| Filter | Description |
+| --- | --- |
+| **Status** | Shows only runs with the selected status: **Running**, **Success** or **Failed**. |
+| **Version** | Shows only runs of the selected Skill versions. A search field appears when the Skill has more than 10 versions. |
+
+**Columns**
+
+To sort the list, select a column header. The first selection sorts the list in ascending order. Select the same header again to reverse the order. All five columns can be sorted. The list is sorted by **Date**, newest first, by default. ELITEA sorts only the runs that are loaded, so scroll down to load more runs before you sort them.
+
+| Column | Description |
+| --- | --- |
+| **Date** | The date and time when the run started. |
+| **Event** | How the run was started. The value is **Chat** for Skill runs. |
+| **Status** | The result of the run: **Running**, **Success** or **Failed**. |
+| **Version** | The Skill version that the run used. |
+| **Duration** | How long the run took. |
 
 
-The Run History page uses the same list layout as [Agents and Pipelines History](../how-tos/agents-pipelines/agents-pipelines-history): a list of past runs with **Date**, **Version**, and **Duration** columns, and a row-level menu to restore a run's conversation or open its analytics. Runs created from a chat participant appear in this same list but cannot be deleted from it, unlike the Skill's own standalone runs.
+---
 
 ### Per-Run Analytics
 
-Selecting the analytics action on a run opens a dedicated analytics view scoped to that single run, reusing the same four-tab layout used for agent and pipeline run analytics:
+Select the analytics action on a run to open an analytics view for that single run. It reuses the tabbed layout of agent and pipeline run analytics. A Skill run shows the **Costs**, **Tokens** and **Health** tabs, plus the **Tools** tab when the run has tool calls:
 
 <Tabs>
   <Tab title="Costs">
   Cost totals for the run, broken down the same way as agent run analytics.
-  ![Costs](../img/menus/skills/analytics-costs.png)
+
+  <img src="../img/menus/skills/analytics-costs.png" alt="Costs tab of the run analytics view." />
   </Tab>
   <Tab title="Tokens">
   Token totals for the run, broken down the same way as agent run analytics.
-  ![Tokens](../img/menus/skills/analytics-tokens.png)
+
+  <img src="../img/menus/skills/analytics-tokens.png" alt="Tokens tab of the run analytics view." />
   </Tab>
   <Tab title="Health">
-  Shows failed calls for the run when any occurred, otherwise a per-event-type health breakdown.
-  ![Health](../img/menus/skills/analytics-health.png)
+  Failed calls for the run when any occurred, otherwise a per-event-type health breakdown.
+
+  <img src="../img/menus/skills/analytics-health.png" alt="Health tab of the run analytics view." />
   </Tab>
 </Tabs>
 
-The header shows the run's date, version, and model. Use **Refresh** to reload the figures, or **Export to Excel** to download them.
+The header shows the run's date, version and model. Use **Refresh data** to reload the figures, or **Export to Excel** to download them.
 
 <Note>
-Per-run analytics for a Skill is not available for shared/read-only chats.
+Per-run analytics for a Skill is not available for shared or read-only chats.
 </Note>
 
 ---
 
 ## Create & Manage Versions
 
-Skills support **versioning**, allowing you to maintain multiple iterations of a Skill without breaking existing agents that depend on it. Every Skill has a `base` version, and you can create additional named versions to test changes, iterate on improvements, or maintain different variants for different use cases.
+A Skill starts with a **base** version. Create more versions to keep iterations of the Skill, compare them, publish one or delete one. Version actions apply to the version selected in the **VERSION** selector.
 
-**Key Version Concepts:**
+- **Save**: Saves the changes to the current version.
+- **Save As Version**: Enter a unique version name and select **Save** to create a new version. The name `base` is reserved.
+- **Discard**: Drops the unsaved changes.
 
-- **base version**: The always-present initial version of every Skill. Cannot be deleted.
-- **Default version**: The version agents use when a Skill is attached without specifying a particular version. Can be changed to any version except those currently attached to agents.
-- **Named versions**: Additional versions you create (e.g., "v2", "updated-for-api-v3"). Each must have a unique name within the Skill.
-- **Version selector**: Dropdown in the Skill editor tab bar that shows all versions, their creators, and creation dates.
+The **VERSION** selector lists versions newest first, with the **base** version at the bottom. Each entry shows the version name, the date and time, and the author. A pin icon marks the default version, and a published icon marks a published version. You can search by version name, author name or author email.
 
-**Common Version Operations:**
+<img src="../img/menus/skills/version-selector.png" alt="Version selector dropdown in the Skill editor tab bar." />
 
-| Operation | How to Access | Description |
-|-----------|---------------|-------------|
-| **Create version** | **Save As Version** button in tab bar | Save current changes as a new named version |
-| **Switch versions** | Version selector dropdown in tab bar | Navigate between existing versions to view or edit |
-| **Set default** | **⋮** menu > **Set as a default** | Make a version the default for agent attachments |
-| **Compare versions** | **⋮** menu > **Compare Versions** | View side-by-side differences and selectively merge changes |
-| **Delete version** | **⋮** menu > **Delete** | Remove a version (not available for base or default versions) |
+The version actions are in the three-dot menu (⋮) under **VERSION**, as described in [Skill Details Page](#skill-details-page):
 
-![Version Selector](../img/menus/skills/version-selector.png)
-
-
-<Note>
-For detailed information about version management patterns, best practices, naming conventions, and the complete Compare Versions workflow, see [Entity Versioning](../how-tos/agents-pipelines/entity-versioning). The reference documentation describes agent versioning, but skill versioning works the same way.
-</Note>
+| Action | Description | Guide |
+| --- | --- | --- |
+| **Compare versions** | Opens a wizard that compares the selected version with another one for **Instructions**, **Files** (when either version has files) and **Run settings**. You can save edits on each side, and closing the wizard with unsaved edits asks you to confirm the discard. | [Compare Versions](../how-tos/agents-pipelines/entity-versioning#compare-versions) |
+| **Publish** / **Unpublish** | Publishes a `draft` version to Skill Discover tab through a wizard with the steps **Preparation**, **Validation** and **Publishing**. Select **Unpublish** at any time to remove it. | [Skill Publishing](../how-tos/agents-pipelines/skill-publishing) |
+| **Export** | Downloads the selected version as a `.md` or `.zip` file. | [Export Version](../how-tos/agents-pipelines/entity-versioning#export-version) |
+| **Import** | Creates a Skill from a `.md`, `.zip` or `.skill` file. Select **Add** > **Import from file** on the **Skills** page. ELITEA always creates the imported Skill with the `base` version. | [Import a Skill](../how-tos/agents-pipelines/import-export#import-a-skill) |
+| **Fork** | Copies the selected version to another project. | [Forking](../how-tos/agents-pipelines/forking) |
 
 
-### Export a Skill
-
-1. Open the Skill and go to the version you want to export.
-2. Select the **⋮** overflow menu in the tab bar.
-3. Under the **VERSION** section, select **Export**.
-4. A `.md` file for the current version is downloaded to your machine.
-
-    ![Export Skill](../img/menus/skills/skills-export.png)
-
-### Import a Skill
-
-1. On the **Skills** page, select the **Import** icon button in the top toolbar.
-2. A file picker opens. Select the `.md` export file from your machine.
-3. The **Import parameters** dialog appears, showing:
-   - **PROJECT** — a project selector (defaults to the currently selected project). Change it to import the Skill into a different project.
-   - **MAIN ENTITY** — a preview card showing the Skill name, type, description, and instructions from the file.
-4. Select **Import** to create the Skill, or select **Cancel** to abort.
-
-    <video controls width="100%" aria-label="Import a Skill.">
-      <source src="../img/menus/skills/skills-import.mp4" type="video/mp4" />
-    </video>
 
 <Note>
-**Imported version**
-
-Imported Skills are always created with the `base` version, regardless of the version stored in the export file.
+You cannot delete the `base` version or the default version. ELITEA also blocks deleting a published version, a version attached to agents, and the only version of a Skill. Unpublish the version or detach it from the agents first. When you delete the default version, ELITEA makes another version the default.
 </Note>
 
-### Fork a Skill
-
-You can fork a Skill version from the Skill editor or from ELITEA Catalog.
-
-1. Open the Skill version you want to reuse.
-2. Open the **⋮** overflow menu.
-3. Select **Fork**.
-4. Complete the import flow.
-
-   <video controls width="100%" aria-label="Fork a Skill.">
-     <source src="../img/menus/skills/skill-fork.mp4" type="video/mp4" />
-   </video>
-
-The fork action uses the Skill fork export payload and creates a copy in your selected project.
+For the default version, sharing, deleting, naming conventions and best practices, see the [**Entity Versioning guide**](../how-tos/agents-pipelines/entity-versioning).
 
 ---
 
-### Publish a Skill
-
-Skills can be published to **ELITEA Catalog** and later unpublished.
-
-1. Open the Skill version you want to publish.
-2. Open the **⋮** overflow menu.
-3. Select **Publish**.
-4. Complete the publish flow.
-
-The publish flow validates the Skill version, then publishes it to ELITEA Catalog. Published Skills can be listed in the public catalog and reused in other projects.
-
-   ![Publish Skill](../img/menus/skills/skill-publish.png)
-
-To remove a published Skill, open the same menu and select **Unpublish**.
-
-For the full flow, see [Skill Publishing](../how-tos/agents-pipelines/skill-publishing).
-
-### Delete a Skill
-
-<Warning>
-**Delete warning**
-
-Deleting a Skill removes it from all agents it is attached to, and from every chat where it was added as a participant. This action cannot be undone.
-</Warning>
-
-1. Open the **⋮ menu** in the editor tab bar.
-2. Under the **SKILL** section, select **Delete skill**.
-3. Enter the Skill name to confirm, then select **Delete**.
-
-   ![Delete Skill](../img/menus/skills/skills-delete.png)
-
-
----
-
-## Use Skills from ELITEA Catalog
-
-Published Skills are available in **ELITEA Catalog**.
-
-From the catalog, you can:
-
-- Browse published Skills by category
-- Open Skill details
-- Export a published Skill
-- Fork a published Skill into your project
-- Attach a public Skill to one or more agents in the current project
-
-The catalog also tracks public Skill counts and refreshes when a Skill is published or unpublished.
-
-   ![Skills Catalog](../img/menus/skills/skills-catalog.png)
-
-When you attach a public Skill from ELITEA Catalog, the system sends the selected public Skill version to one or more agent versions in the current project.
-
-For the full flow, see **[ELITEA Catalog](./agents-studio)**
-
----
-
-## Use Skill in Agent
+## Use Skills in Agents
 
 Skills are attached at the **agent version** level, not to the agent as a whole. You must save the agent before Skills can be attached.
 
-<Info>
+<Note>
 **Skill limit**
 
-The maximum number of Skills attachable to a single agent version is configured by your platform administrator and returned by the API — the fallback value if the API does not specify one is **50** (previously a fixed **5**). The counter in the Skills section always shows how many are currently attached against this limit (e.g., `2/50 skills added`). Lowering the limit never removes Skills already attached — it only blocks new attaches.
-</Info>
-
-1. In **Agents**, open the agent you want to configure.
-2. In the agent configuration form, scroll to the **Skills** accordion section (below the Instructions and Toolkits sections).
-3. Select the **`+ Skill`** button to open the skill picker dropdown.
-   - The button is disabled and shows a tooltip if the agent has not been saved yet (`Save the agent first, then add skills`) or if the Skill limit has been reached (`Maximum number of skills reached`).
-4. Search for the Skill by name in the **Search skills…** field, or browse the list. The dropdown loads additional Skills as you scroll past the first page, so it can list every candidate Skill even when the project has many of them.
-5. Click a Skill to attach it. It attaches immediately using the Skill's `base` version.
-   - Skills already attached to the agent version are excluded from the list to prevent duplicates.
-
-    ![Skills agent](../img/menus/skills/skills-add-agent.png)
-   
-
-To create a new Skill from the agent editor:
-
-1. Select **`+ Skill`** in the Skills accordion.
-2. Select **Create new** at the bottom of the picker dropdown.
-3. You are taken to the Skill creation form.
-
-If the selected attached version is later deleted, the Skill card shows this warning banner:
-
-> *The attached skill version no longer exists. Select a valid version or remove this skill.*
-
-If no Skills are attached to the agent, the mention list in chat shows:
-
-> *No skills attached to this agent*
-
-<Note>
-**Searching Attached Skills**
-
-Once an agent version has more than 8 attached Skills, a **Search attached skills** box appears above the list of attached Skill cards, so you can filter down to the one you need. With 8 or fewer attached, no search box is shown.
+Your platform administrator configures the maximum number of Skills attachable to a single agent version, and the API returns it. If the API does not specify a value, the fallback is **50**. The counter in the Skills section shows how many Skills are attached against this limit (for example, `2/50 skills added.`). Lowering the limit never removes Skills already attached. It only blocks new attachments.
 </Note>
 
+
+**Attach a Skill:**
+
+1. On the agent details page, go to the **Skills** section in the right column, below **Tools**.
+2. Select the **`+ Skill`** button to open the skill picker.
+3. Search for the Skill by name, then select it to attach. It attaches using the Skill `base` version by default.
+
+     <img src="../img/menus/agents/skill-add.png" alt="Attach skill" width="500"/>
+
+**Change the Attached Version:**
+
+Each attached Skill card shows the active version name. Select the version name to open a **Versions** dropdown and select a different version. The attachment updates automatically.
+
+**Remove a Skill:**
+
+Hover over the Skill card and select the **Remove skill** (trash) icon. Confirm in the dialog.
+
 ---
-
-**Change the Attached Version**
-
-Each attached Skill card shows the currently active version name below the Skill's name. To change which version the agent uses:
-
-1. On the Skill card inside the agent **Skills** section, select the version name, for example `base`.
-2. A **Versions** dropdown appears, listing all available versions.
-3. Select the version you want. The attachment is updated automatically. The old version is detached and the new version is attached.
-4. The selected version is highlighted with a check mark.
-
-    ![Change Attached Version](../img/menus/skills/skills-agent-version.png)
-
----
-
 
 ## Use Skills in Chat
 
-Independently of any agent, you can add a Skill directly to a chat as a participant — the same way you would add an agent, pipeline, toolkit, or MCP — so it runs on its own, without an agent in between.
+Independently of any agent, you can add a Skill directly to a chat as a participant, the same way you add an agent, pipeline, toolkit or MCP. The Skill then runs on its own, without an agent in between.
 
 <Note>
-**Skills Can Be Used Without Being Added to the Chat**
+**Skills can be used without being added to the chat**
 
-Adding a Skill as a participant is not the only way to use it. If your project has the **Project skills in chat** setting turned on (**Settings > General > Chat Configuration**), any chat in the project can use any Skill in that project — even one never added as a participant or attached to the chat's agent:
+Adding a Skill as a participant is not the only way to use it. If your project has the **Project skills in chat** setting turned on (**Settings** > **General** > **Chat Configuration**), any chat in the project can use any Skill in that project, even a Skill that was never added as a participant or attached to the chat's agent:
 
-- **Automatically** — the model checks the project's Skills for one that fits the request and uses it on its own, with no action needed from you.
-- **On demand** — type `~skill-name` to invoke a specific project Skill directly, the same way you [mention](#mention-a-skill-in-chat) a Skill already attached or added to the chat.
+- **Automatically**: the model checks the project's Skills for one that fits the request and uses that Skill, with no action needed from you.
+- **On demand**: enter `~skill-name` to invoke a specific project Skill directly, the same way you mention a Skill already attached or added to the chat.
 
-The setting offers three choices — **Use platform default**, **Enabled**, or **Disabled** — and defaults to off platform-wide. If your platform administrator has disabled it for the whole platform, individual projects cannot turn it back on.
+The setting offers three choices: **Use platform default**, **Enabled** and **Disabled**. It is off by default on the whole platform. If your platform administrator has turned it off for the whole platform, individual projects cannot turn it on.
 </Note>
 
 ### Add a Skill to the Conversation
 
 1. In the chat input toolbar, select the **`+`** button.
 2. Select the **Skills** category from the menu.
-3. Search for the Skill by name (placeholder: *"Search skills..."*), or browse **your project's Skills** and **Catalog Skills** separately.
+3. Search for the Skill by name (placeholder: *Search skills...*), or browse **your project's Skills** and **Catalog Skills** separately.
 4. Select a Skill to add it to the chat as a participant.
-   - Select **Create Skill** at the bottom of the list to create a brand-new Skill inline from the chat, without leaving the conversation.
-   
-   ![Skills Chat](../img/menus/skills/skill-add-chat.png)
+   - Select **Create Skill** at the bottom of the list to create a Skill from the chat, without leaving the conversation.
 
+   <img src="../img/menus/skills/skill-add-chat.png" alt="Skills menu in the chat input toolbar with the list of project and catalog Skills." />
 
-Once added, the Skill appears in the chat input as its own participant chip, with:
+After you add a Skill, it appears in the chat input as its own participant chip, with:
 
 - A **Switch Skill** button to swap in a different Skill without leaving the chat.
 - A **version selector**, if the Skill has more than one version, to pick which version responds.
 - A **Skill settings** (gear) button that opens the Skill editor inline, if you have permission to edit Skills.
-- A **Switch to a model** option, letting you swap the Skill participant for a plain AI model mid-conversation.
+- A **Switch to a model** option, so you can swap the Skill participant for a plain AI model during the conversation.
 
-   ![Skills Chat](../img/menus/skills/skill-chat.png)
-
-
-If the Skill or its pinned version is later removed, the chip shows a warning:
+<img src="../img/menus/skills/skill-chat.png" alt="Skill participant chip in the chat input with its version selector and settings button." />
 
 <Note>
-**Lifecycle Sync**
+**Lifecycle sync**
 
-If a Skill participant is deleted, or unpublished from the public catalog, it is automatically removed as a participant from every chat that had it added. Renaming a Skill or changing its icon refreshes those details across every chat where it is a participant.
+When a Skill participant is deleted or unpublished from the public catalog, ELITEA automatically removes it from every chat where it was added as a participant. Renaming a Skill or changing its icon refreshes those details across every chat where the Skill is a participant.
 </Note>
 
-### Mention a Skill in Chat
+**Mention a Skill in Chat**
 
-Once a Skill is attached to an agent, or added to the chat as a participant, you can invoke it explicitly by typing `~` (tilde) followed by the Skill name in the chat composer.
+After a Skill is attached to an agent, or added to the chat as a participant, you can invoke it explicitly by entering `~` (tilde) followed by the Skill name in the chat input.
 
-1. In a chat conversation, type `~` in the message input.
-2. A **Mention skill** dropdown appears above the input. The suggestions are grouped by where the Skill comes from:
-   - **Attached to agent** — Skills attached to the active agent's current version.
-   - **Skills in this chat** — Skills added to this conversation as chat participants.
-   - If neither group has any Skills, the dropdown shows an empty-state message appropriate to the context (for example *"No skills attached to this agent"*).
-3. Type additional characters to filter the list, or use the arrow keys to highlight a Skill.
-4. Press **Enter** or select the Skill name to insert it as a mention token in your message.
-5. Send the message. The responding agent or model receives and executes that Skill's instructions for this turn.
+1. In a chat conversation, enter `~` in the message input.
+2. A **Mention skill** dropdown appears next to the input. The suggestions are grouped by where the Skill comes from:
+   - **Attached to agent**: Skills attached to the active agent's current version.
+   - **Skills in this chat**: Skills added to this conversation as chat participants.
+   - If neither group has any Skills, the dropdown shows an empty-state message that fits the context (for example, `No skills attached to this agent`).
+3. Enter more characters to filter the list, or use the arrow keys to highlight a Skill.
+4. Press **Enter** or select the Skill name to insert it as a mention in your message.
+5. Send the message. The responding agent or model receives and runs that Skill's instructions for this turn.
 
-   ![Skill Mention](../img/menus/skills/skills-agent-mention.gif)
+A single message can mention a limited number of Skills. The default is five, and your platform administrator can change it. ELITEA rejects a message with more mentions.
+
+<img src="../img/menus/skills/skills-agent-mention.png" alt="Mention skill dropdown that opens when you enter the tilde character in the chat input." />
 
 <Note>
-**Mentioning vs. Adding**
-
-Mentioning a Skill that is already attached to the agent or already a participant in the chat does not add a new participant — it just references that Skill for the current message. To add a Skill to the conversation itself, use the **`+`** button described above.
+Mentioning a Skill that is already attached to the agent or already a participant in the chat does not add a participant. It only references that Skill for the current message. To add a Skill to the conversation, use the **`+`** button described earlier.
 </Note>
 
-### Skills in Chat Templates
+### Add Skills to a Chat Template
 
-[Chat templates](../how-tos/chat/config-mnmt#work-with-chat-templates) can include Skills as participants alongside Agents, Pipelines, Toolkits, MCPs, and Users.
+[Chat templates](../how-tos/chat/config-mnmt#work-with-chat-templates) can include Skills as participants alongside Agents, Pipelines, Toolkits, MCPs and Users.
 
-1. Go to **Settings > General > Chat Configuration** and open or create a chat template.
+1. Go to **Settings** > **General** > **Chat Configuration** and open or create a chat template.
 2. In the participant picker, select the **Skills** tab.
-3. Search for and select one or more Skills to add as template participants. Catalog Skills are marked with a **Catalog** badge.
+3. Search for and select one or more Skills to add as template participants. A **Catalog** badge marks Catalog Skills.
 4. Select **Save**.
 
-Every chat created from that template starts with its Skill participants already attached, the same way Agent or Pipeline participants are.
-
----
+Every chat created from that template starts with its Skill participants already attached, the same as with Agent or Pipeline participants.
 
 ---
 
 ## Troubleshooting
 
+You can find answers to common questions or solutions to known issues in the broader ELITEA documentation.
+
 <AccordionGroup>
   <Accordion title="The Skills Menu Item Is Missing from the Sidebar">
-    The Skills menu item is hidden when the **Public project** is selected. Open the project switcher at the top of the sidebar and select a team or personal project. If the item is still missing, contact your platform administrator to verify you have the required permissions.
+    **Cause:** The Skills menu item is hidden in the **Public project** for users without the Skills publish permission.
+
+    **Solution:** Open the project switcher at the top of the sidebar and select a team or private project. If the item is still missing, contact your platform administrator to verify that you have the required permissions.
   </Accordion>
 
-  <Accordion title="The Save Button Is Disabled on the Skill Creation or Edit Form">
-    The **Save** button requires all of the following:
-    - **Name** is non-empty and matches the allowed pattern (lowercase letters, digits, hyphens; no leading/trailing hyphens; no `claude` or `anthropic`).
-    - **Description** is non-empty.
-    - **Instructions** are non-empty.
-    - At least one field has been changed since the last save.
-    - None of the three fields exceed their character limits (the Instructions limit is configured by your platform administrator; the default is 50,000 characters).
+  <Accordion title="The Save Button Is Unavailable on the Skill Creation or Edit Form">
+    **Cause:** The **Save** button requires all of the following:
+    - **Name** is not empty and matches the allowed pattern (lowercase letters, digits and hyphens; no leading, trailing or consecutive hyphens; no `claude` or `anthropic`).
+    - **Description** is not empty.
+    - **Instructions** are not empty.
+    - At least one field has changed since the last save.
+    - None of the three fields exceeds its character limit. Your platform administrator sets the Instructions limit. The default is 50,000 characters.
 
-    Check the character counters next to each field and the validation error messages below the inputs.
+    **Solution:** Check the character counters next to each field and the validation messages under the inputs.
   </Accordion>
 
-  <Accordion title="The + Skill Button in the Agent Editor Is Disabled">
-    Two conditions disable the button:
-    - **Agent not yet saved** — save the agent first. The tooltip reads *"Save the agent first, then add skills"*.
-    - **Limit reached** — the agent version already has the maximum number of Skills attached (configured by your platform administrator, default 50). Remove one before adding another. The tooltip reads *"Maximum number of skills reached"*.
+  <Accordion title="The + Skill Button in the Agent Editor Is Unavailable">
+    **Cause:** One of three conditions makes the button unavailable:
+    - **Agent not yet saved.** The tooltip reads `Save the agent first, then add skills`.
+    - **Published or embedded version.** The agent version cannot be modified. The tooltip reads `This agent version is published or embedded and can not be modified`.
+    - **Limit reached.** The agent version already has the maximum number of Skills attached. Your platform administrator sets the limit. The default is 50. The tooltip reads `Maximum number of skills reached`.
+
+    **Solution:** Save the agent, or remove a Skill before you add another.
   </Accordion>
 
   <Accordion title="A Skill Card Shows a Warning Banner">
-    The banner *"The attached skill version no longer exists. Select a valid version or remove this skill."* means the specific named version attached to this agent has been deleted from the Skill. Either select a different version from the version dropdown on the card, or remove the Skill and re-attach it.
+    **Cause:** The banner `The attached skill version no longer exists. Select a valid version or remove this skill.` means that the named version attached to this agent was deleted from the Skill.
+
+    **Solution:** Select a different version from the version dropdown on the card, or remove the Skill and attach it again.
   </Accordion>
 
-  <Accordion title="The Mention Skill Dropdown Does Not Appear When I Type ~ in Chat">
-    The `~` trigger only shows the dropdown if the current chat has at least one Skill available — either attached to the active agent, or added to the chat as a participant. Check the agent's **Skills** section in the agent editor, or add a Skill to the chat using the **`+`** button, then try again.
+  <Accordion title="The Mention Skill Dropdown Does Not Appear When You Enter ~ in Chat">
+    **Cause:** The `~` trigger shows the dropdown only if the current chat has at least one Skill available, either attached to the active agent or added to the chat as a participant.
+
+    **Solution:** Check the agent's **Skills** section in the agent editor, or add a Skill to the chat with the **`+`** button, then try again.
   </Accordion>
 
   <Accordion title="A Chat Skill Participant Shows an Unavailable Warning">
-    - *"This skill is no longer available. Switch to a model or remove it from the chat."* means the Skill itself was deleted or unpublished.
-    - *"This skill version is no longer available. Select another version or switch to a model."* means only the pinned version is gone.
+    **Cause:** One of two messages appears:
+    - `This skill is no longer available. Switch to a model or remove it from the chat.` means that the Skill was deleted or unpublished.
+    - `This skill version is no longer available. Select another version or switch to a model.` means that only the pinned version is gone.
 
-    Select a different version from the version selector, switch the participant to a plain model, or remove it from the chat.
+    **Solution:** Select a different version from the version selector, switch the participant to a plain model, or remove the participant from the chat.
   </Accordion>
 
-  <Accordion title="The Run Chat Still Shows the Ephemeral Test Chat Instead of a Persistent Run">
-    The Skill editor falls back to the ephemeral Test chat whenever the current version has unsaved draft changes, or you do not have permission to run the Skill. Save your changes first to switch to the persistent Run chat.
+  <Accordion title="The Test Panel Does Not Save the Run to the History">
+    **Cause:** The Test panel runs the draft from the editor, and shows a banner that the run is not saved, when the instructions or **Include project context** have unsaved changes, or when you do not have permission to run the Skill.
+
+    **Solution:** Save your changes to switch the Test panel to the **Run** mode, which saves runs to the history.
   </Accordion>
 
-  <Accordion title="Save As Version Fails with 'A Version with That Name Already Exists'">
-    Each version name within a Skill must be unique. Choose a different name. Also note that the name `base` is reserved and cannot be used as a custom version name.
+  <Accordion title="Save As Version Fails Because the Version Name Already Exists">
+    **Cause:** Each version name within a Skill must be unique. The name `base` is reserved and cannot be used as a custom version name.
+
+    **Solution:** Choose a different name.
   </Accordion>
 
   <Accordion title="Import Fails or Does Not Create the Skill">
-    - Only `.md` files exported from Elitea are accepted.
-    - Ensure the target project is selected correctly in the **Import parameters** dialog.
-    - If the Skill name in the file contains uppercase letters, spaces, or invalid characters, the import will be rejected. Edit the file or re-export from a corrected Skill.
+    **Cause:** One of the following applies:
+    - The file is not a `.md`, `.zip` or `.skill` file.
+    - The target project in the **Import parameters** dialog is not the one you want.
+    - The Skill name in the file contains uppercase letters, spaces or invalid characters, and ELITEA rejects the import.
+
+    **Solution:** Select a supported file, check the target project, and correct the Skill name in the file or export the Skill again from a corrected Skill.
   </Accordion>
 </AccordionGroup>
 
 ---
 
-<Info>
-**Guides & References**
-
-- **[Skill Builder](../how-tos/modules/skill-builder)** — Create and update Skills directly from chat
-- **[Agents](./agents)** — Configure agents and attach Skills, Toolkits, and MCPs
-- **[Chat](./chat)** and **[Chat Configuration & Management](../how-tos/chat/config-mnmt)** — Add Skills as chat participants and chat template participants
-- **[Agents and Pipelines History](../how-tos/agents-pipelines/agents-pipelines-history)** — Run history and run analytics layout shared with Skills
-- **[Analytics](./settings/analytics)** — Project-wide usage dashboard, including the Skills tab
-- **[Skill Publishing](../how-tos/agents-pipelines/skill-publishing)** — Publish a Skill version to ELITEA Catalog
-- **[Project Context](./settings/project-context)** — Define shared background context injected into every AI interaction
-- **[Entity Versioning](../how-tos/agents-pipelines/entity-versioning)** — Version management patterns for agents, pipelines, and Skills
-- **[Export and Import](../how-tos/agents-pipelines/import-export)** — Exporting and importing Elitea entities
-</Info>
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Skill Builder](../how-tos/modules/skill-builder)
+- [Agents](./agents)
+- [Chat](./chat)
+- [Analytics](./settings/analytics)
+- [Project Context](./settings/project-context)
+- [Export and Import](../how-tos/agents-pipelines/import-export)
+</Callout>
