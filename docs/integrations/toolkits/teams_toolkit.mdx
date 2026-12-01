@@ -24,7 +24,7 @@ Integrating Teams with ELITEA brings chat and channel collaboration directly int
 <Info>
 **Scope of this toolkit**
 
-The Teams toolkit intentionally does **not** support reading channel messages (this requires the `ChannelMessage.Read.All` application permission, which needs admin consent and is out of scope), and does **not** support editing or deleting messages that have already been sent. See the [FAQ](#-faq) below for details.
+The Teams toolkit does **not** have a tool dedicated to reading a channel's message history, and does **not** support editing or deleting messages that have already been sent. Searching channel messages with `search_teams_messages` is possible only when the optional `ChannelMessage.Read.All` scope is granted, which requires Entra admin consent. See the [FAQ](#-faq) below for details.
 </Info>
 
 ## Toolkit's Account Setup and Configuration in Teams
@@ -37,7 +37,7 @@ The Teams credential supports two modes, chosen with a toggle at the top of the 
 - **Default app** — your ELITEA administrator has already registered and configured an Entra ID (Azure AD) app for Teams in the Admin Portal. It's used automatically — **no Azure AD work is required on your part**. You can skip the rest of this section entirely and go to [Step 1](#step-1-create-teams-credentials).
 - **Custom app** — you register and manage your own Entra ID app registration, exactly as described below, and enter its Client ID, Client Secret, and related fields directly on the credential.
 
-If you're not sure which applies to your organization, open **Credentials → + Credential → Teams** and check whether a **Default app** option is available; if not, or if you need a dedicated app for this credential, use **Custom app** and follow the registration steps in this section.
+If you're not sure which applies to your organization, open **Credentials** > **Add** > **Teams** and check whether a **Default app** option is available; if not, or if you need a dedicated app for this credential, use **Custom app** and follow the registration steps in this section.
 </Info>
 
 ### Registering an App in Azure Active Directory (Azure AD)
@@ -121,15 +121,16 @@ To allow ELITEA to act on a signed-in user's teams, channels and chats, configur
     | `Chat.Create` | Create a new 1:1 or group chat when one doesn't already exist | Needed for `send_chat_message` when messaging people instead of an existing chat |
     | `ChatMessage.Send` | Send a chat message | Needed for `send_chat_message` |
     | `ChannelMessage.Send` | Post or reply in a channel | Needed for `send_channel_message` |
+    | `ChannelMessage.Read.All` | Search and read channel messages. **Optional - requires Entra admin consent** | Needed for `search_teams_messages` to return channel messages. Grant it only when your Entra admin has granted consent |
 
     <Tip>
     The exact scope names are entered into the **Scopes** field of the ELITEA credential — see [Step 1](#step-1-create-teams-credentials) below. Grant only the scopes needed for the tools you plan to enable.
     </Tip>
 
     <Info>
-    **Reading channel messages is not supported**
+    **Channel message search needs admin consent**
 
-    There is intentionally no scope listed above for reading channel messages. That capability requires `ChannelMessage.Read.All`, an **application permission** that needs tenant admin consent, and is out of scope for this toolkit.
+    `ChannelMessage.Read.All` is optional and is not requested by default. Microsoft requires Entra admin consent for it. Leave it out unless your Entra admin has granted consent for your app registration.
     </Info>
 
 6.  **Add Permissions:** Click **"Add permissions"** at the bottom of the panel to add the selected scopes to your application registration.
@@ -170,9 +171,9 @@ To integrate Teams with ELITEA, you need to follow a three-step process: **Creat
 
 Before creating a toolkit, you must first create Teams credentials in ELITEA. The Teams credential always authenticates with **Delegated (User OAuth)** access, but it offers **two modes** for where the OAuth app itself comes from: **Default app** (administrator-managed) or **Custom app** (your own Azure AD app registration).
 
-1. **Navigate to Credentials Menu:** Open the sidebar and select **[Credentials](../../menus/credentials)**.
-2. **Create New Credential:** Click the **`+ Credential`** button.
-3. **Select Teams:** Choose **Teams** as the credential type.
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../menus/credentials)**.
+2. **Create New Credential:** Select the **`Add`** button. The **New Credential** page opens.
+3. **Select Teams:** On the **Choose the credentials type** page, select the **Teams** card. You can use the **Search credentials** field to find it.
 
      ![Teams Credential - Navigate](../../img/integrations/toolkits/teams/teams-cred-navigate.png)
 
@@ -224,12 +225,13 @@ Before creating a toolkit, you must first create Teams credentials in ELITEA. Th
              | Permission | What it enables |
              |---|---|
              | `User.ReadBasic.All` | Look up people by email: chat members, senders and recipients |
-             | `Chat.Read` | Read your chats and chat messages: `list_chats`, `find_chat_messages`, `search_teams_messages` |
+             | `Chat.Read` | Read your chats and chat messages: `list_chats`, `find_chat_messages`. `search_teams_messages` also needs `ChannelMessage.Read.All` |
              | `ChatMessage.Send` | Send chat messages as you: `send_chat_message` |
              | `Chat.Create` | Start a new 1:1 or group chat when `send_chat_message` finds no existing chat |
              | `Team.ReadBasic.All` | List the teams you are a member of: `list_teams`, team names, connection test |
              | `Channel.ReadBasic.All` | List the channels of a team: `list_channels`, channel names |
              | `ChannelMessage.Send` | Post and reply in channels as you: `send_channel_message` |
+             | `ChannelMessage.Read.All` | Search and read channel messages: `search_teams_messages` across channels. **Requires Entra admin consent.** Off by default; leave it off unless your Entra admin has granted consent |
 
              ELITEA passes the ticked permissions to Microsoft at sign-in as-is. Microsoft decides what the issued token actually holds: **a token always carries every permission you already approved for this Entra app**, so unticking a box here does not remove access you granted previously. To actually revoke a permission, remove it on the app's page at [myapps.microsoft.com](https://myapps.microsoft.com) (or ask your Entra admin), then sign in again. To strictly limit what a toolkit can do, use a separate Entra app that only has the permissions you intend to grant it.
              </Info>
@@ -268,9 +270,9 @@ If a toolkit using this credential will be used in a **scheduled** run, confirm 
 
 Once your credentials are configured, create the Teams toolkit:
 
-1. **Navigate to Toolkits Menu:** Open the sidebar and select **[Toolkits & Indexes](../../menus/toolkits)**.
-2. **Create New Toolkit:** Click the **`+ Toolkit`** button.
-3. **Select Teams:** Choose **Teams** from the list of available toolkit types.
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../menus/toolkits)**.
+2. **Create New Toolkit:** Select the **`Add`** button.
+3. **Select Teams:** On the **Choose the toolkit type** page, select the **Teams** card. You can use the **Search toolkits** field to find it.
 
      ![Teams Toolkit - Navigate](../../img/integrations/toolkits/teams/teams-toolkit-navigate.png)
 
@@ -309,7 +311,7 @@ In the **Tools** section of the toolkit form, each group (**Read**, **Create & u
 <Note>
 **Channel messages can be sent and replied to, but not read**
 
-**Send channel message** can post to and reply within a channel, but there is no tool to read existing channel messages — only **Search teams messages** can surface a channel message, as a search hit. This mirrors the Microsoft Graph permission model: reading channel content directly requires an admin-consented application permission that this toolkit does not request.
+**Send channel message** can post to and reply within a channel, but there is no tool to read existing channel messages — only **Search teams messages** can surface a channel message, as a search hit, and only when the credential includes the optional `ChannelMessage.Read.All` scope. Microsoft requires Entra admin consent for this scope, so it is off by default.
 </Note>
 
 <Tip title="Mentions and Importance">
@@ -355,8 +357,8 @@ Now you can add the configured Teams toolkit to your agents, pipelines, or use i
 1. **Navigate to Agents:** Open the sidebar and select **[Agents](../../menus/agents)**.
 2. **Create or Edit Agent:** Either create a new agent or select an existing agent to edit.
 3. **Add Teams Toolkit:**
-     * In the **"TOOLS"** section of the agent configuration, click the **"+Toolkit"** icon
-     * Select your configured Teams toolkit from the dropdown list
+     * In the **Tools** section of the agent configuration, select the **Toolkit** button
+     * Select your configured Teams toolkit from the dropdown list (use **Search toolkits...** to find it)
      * The toolkit will be added to your agent with the previously configured tools enabled
 
      ![Teams Toolkit - Add to Agent](../../img/integrations/toolkits/teams/teams-add-agent.png)
@@ -732,7 +734,7 @@ A credential must use one mode or the other — ELITEA rejects a credential with
 </Accordion>
 
 <Accordion title="Can the Teams toolkit read channel messages?">
-**No, by design.** Reading channel messages via Microsoft Graph requires the `ChannelMessage.Read.All` **application** permission, which needs tenant admin consent and is intentionally out of scope for this toolkit. The toolkit can still **post** to a channel or **reply** to a channel post (`send_channel_message`), and channel content can surface indirectly as a search hit via `search_teams_messages` — but there is no tool dedicated to reading a channel's message history.
+**Only through search, and only with admin consent.** The toolkit has no tool dedicated to reading a channel's message history. It can **post** to a channel or **reply** to a channel post (`send_channel_message`). Channel messages appear in `search_teams_messages` results only when the credential includes the optional `ChannelMessage.Read.All` scope, which requires Entra admin consent. The scope is off by default. In Custom app mode, tick it under **Scopes** and sign in again once your Entra admin has granted consent. In Default app mode, ask your administrator to enable it on the app.
 </Accordion>
 
 <Accordion title="Can the Teams toolkit edit or delete messages that were already sent?">

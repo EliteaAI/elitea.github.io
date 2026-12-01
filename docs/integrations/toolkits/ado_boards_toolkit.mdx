@@ -66,9 +66,9 @@ To integrate Azure DevOps Boards with ELITEA, follow this three-step process: **
 
 ### Step 1: Create Azure DevOps Credentials
 
-1. **Navigate to Credentials Menu:** Open the sidebar and select **[Credentials](../../menus/credentials)**.
-2. **Create New Credential:** Click the **`+ Create`** button.
-3. **Select Azure DevOps:** Choose **Ado** as the credential type.
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../menus/credentials)**.
+2. **Create New Credential:** Select the **`Add`** button. The **New Credential** page opens.
+3. **Select Azure DevOps:** On the **Choose the credentials type** page, select the **Ado** card. You can use the **Search credentials** field to find it.
 
     <img src="../../img/integrations/toolkits/ado/ado-credentials-access.png" alt="Azure DevOps Credential Access" />
 
@@ -92,9 +92,9 @@ Use **[Secrets](../../menus/settings/secrets)** for your PAT instead of entering
 
 ### Step 2: Create the Azure DevOps Boards Toolkit
 
-1. **Navigate to Toolkits Menu:** Open the sidebar and select **[Toolkits & Indexes](../../menus/toolkits)**.
-2. **Create New Toolkit:** Click the **`+ Toolkit`** button.
-3. **Select Azure Boards:** Choose **Azure Boards (ADO Board)** from the available toolkit types.
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../menus/toolkits)**.
+2. **Create New Toolkit:** Select the **`Add`** button.
+3. **Select Azure Boards:** On the **Choose the toolkit type** page, select the **Azure Boards (ADO Board)** card. You can use the **Search toolkits** field to find it.
 
     <img src="../../img/integrations/toolkits/ado/ado-board-toolkit-access.png" alt="Azure Boards Toolkit Access" />
 
@@ -107,14 +107,14 @@ Use **[Secrets](../../menus/settings/secrets)** for your PAT instead of entering
     | **Ado Configuration** | Select your Azure DevOps credential. A credential may be pre-selected — verify it is correct or change it as needed. | `Azure DevOps - Boards Access` |
     | **PgVector Configuration** | PgVector connection for vector database (required for indexing tools) | `elitea-pgvector` |
     | **Embedding Model** | Embedding model for semantic search | `text-embedding-3-small` |
-    | **Project** | Your Azure DevOps project name | `ProjectAlpha` |
+    | **Project** | (Optional) Default Azure DevOps project name. Tools that accept a `project` argument can work on another project that the credential can access, so you can leave this empty | `ProjectAlpha` |
     | **Limit** | Default result limit for board queries (can be overridden by agent instructions) | `5` |
 
 5. **Enable Desired Tools:** Select the checkboxes next to the specific boards tools you want to enable. Enable only the tools your agents will actually use.
     * **[Make Tools Available by MCP](../mcp/make-tools-available-by-mcp)** — (optional) Make selected tools accessible through external MCP clients.
 6. **Save Toolkit:** Click **Save**.
 
-  <video src="../../img/integrations/toolkits/ado/ado-board-toolkit-create.mp4" controls></video>
+    <img src="../../img/integrations/toolkits/ado/ado-board-toolkit-config.png" alt="ADO Board Toolkit Config" />
 
 #### Available Boards Tools
 
@@ -197,29 +197,27 @@ After configuring the toolkit, test individual tools from the Toolkit detail pag
 
 #### In Agents
 
-1. **Navigate to Agents:** Open the sidebar and select **[Agents](../../menus/agents)**.
+1. **Go to Agents:** In the sidebar, under **Explore**, select **[Agents](../../menus/agents)**.
 2. **Create or Edit Agent:** Create a new agent or select an existing one.
-3. **Add the Toolkit:** In the **TOOLS** section, click **"+Toolkit"** and select your ADO Boards toolkit.
+3. **Add the Toolkit:** In the **Tools** section, select the **Toolkit** button, then use the **Search toolkits...** field to find and select your ADO Boards toolkit.
 
 <img src="../../img/integrations/toolkits/ado/ado-board-agent-add.png" alt="Add to Agent" />
 
 #### In Pipelines
 
-1. **Navigate to Pipelines:** Open the sidebar and select **[Pipelines](../../menus/pipelines)**.
+1. **Go to Pipelines:** In the sidebar, under **Explore**, select **[Pipelines](../../menus/pipelines)**.
 2. **Create or Edit Pipeline:** Create a new pipeline or select an existing one.
-3. **Add the Toolkit:** In the **TOOLS** section, click **"+Toolkit"** and select your ADO Boards toolkit.
+3. **Add the Toolkit:** On the flow canvas, select a **Toolkit** node and choose your ADO Boards toolkit in its **Toolkit** field, or select an **LLM** node and choose it in its **Toolkits & MCPs** field.
 
 <img src="../../img/integrations/toolkits/ado/ado-board-pipeline-add.png" alt="Add to Pipeline" />
 
 #### In Chat
 
-1. **Navigate to Chat:** Open the sidebar and select **[Chat](../../menus/chat)**.
-2. **Start New Conversation:** Click **+ Conversation** or open an existing conversation.
+1. **Go to Chat:** In the sidebar, under **Explore**, select **[Chat](../../menus/chat)**.
+2. **Start New Conversation:** Open a new conversation, or open an existing one.
 3. **Add ADO Boards Toolkit to Conversation:**
-   - Click the **`+`** icon in the chat input toolbar (tooltip: *Add files, agents, toolkits and more…*)
-   - Hover over **Toolkits** in the popup menu
-   - Search for your ADO Boards toolkit by name
-   - Enable the toolkit to add it to your conversation
+   - Select the **`+`** icon in the chat input toolbar.
+   - Hover over **Toolkits** in the menu, then use the **Search toolkits** field to find your ADO Boards toolkit and select it.
 4. **Verify Toolkit Added:** The ADO Boards toolkit appears in the **PARTICIPANTS** panel on the right side under the **Toolkits** section.
 5. **Use Toolkit in Chat:** You can now directly interact with your Azure Boards projects by asking questions or requesting actions that will trigger the ADO Boards toolkit tools.
 
