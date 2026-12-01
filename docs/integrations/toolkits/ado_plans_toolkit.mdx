@@ -66,9 +66,9 @@ To integrate Azure DevOps Test Plans with ELITEA, follow this three-step process
 
 ### Step 1: Create Azure DevOps Credentials
 
-1. **Navigate to Credentials Menu:** Open the sidebar and select **[Credentials](../../menus/credentials)**.
-2. **Create New Credential:** Click the **`+ Create`** button.
-3. **Select Azure DevOps:** Choose **Ado** as the credential type.
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../menus/credentials)**.
+2. **Create New Credential:** Select the **`Add`** button. The **New Credential** page opens.
+3. **Select Azure DevOps:** On the **Choose the credentials type** page, select the **Ado** card. You can use the **Search credentials** field to find it.
 
     <img src="../../img/integrations/toolkits/ado/ado-credentials-access.png" alt="Azure DevOps Credential Access" />
 
@@ -92,11 +92,11 @@ Use **[Secrets](../../menus/settings/secrets)** for your PAT instead of entering
 
 ### Step 2: Create the Azure DevOps Test Plans Toolkit
 
-1. **Navigate to Toolkits Menu:** Open the sidebar and select **[Toolkits](../../menus/toolkits)**.
-2. **Create New Toolkit:** Click the **`+ Create`** button.
-3. **Select Azure Test Plans:** Choose **Azure Test Plans (ADO Test Plans)** from the available toolkit types.
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../menus/toolkits)**.
+2. **Create New Toolkit:** Select the **`Add`** button.
+3. **Select Azure Test Plans:** On the **Choose the toolkit type** page, select the **Azure Test Plans (ADO Test Plans)** card. You can use the **Search toolkits** field to find it.
 
-    <img src="../../img/integrations/toolkits/ado/ado-plans-toolkit-access.gif" alt="Azure Test Plans Toolkit Access" />
+     <img src="../../img/integrations/toolkits/ado/ado-plans-toolkit-access.png" alt="Azure Test Plans Toolkit Access" />
 
 4. **Configure Toolkit Settings:**
 
@@ -107,7 +107,7 @@ Use **[Secrets](../../menus/settings/secrets)** for your PAT instead of entering
     | **Ado Configuration** | Select your Azure DevOps credential. A credential may be pre-selected — verify it is correct or change it as needed. | `Azure DevOps - Test Plans Access` |
     | **PgVector Configuration** | PgVector connection for vector database (required for indexing tools) | `elitea-pgvector` |
     | **Embedding Model** | Embedding model for semantic search | `text-embedding-3-small` |
-    | **Project** | Your Azure DevOps project name | `ProjectAlpha` |
+    | **Project** | (Optional) Default Azure DevOps project name. Tools that accept a `project` argument can work on another project that the credential can access, so you can leave this empty | `ProjectAlpha` |
     | **Limit** | Default result limit for test plan queries (can be overridden by agent instructions) | `5` |
 
 5. **Enable Desired Tools:** Select the checkboxes next to the specific test plans tools you want to enable. Enable only the tools your agents will actually use.
@@ -175,27 +175,27 @@ After configuring the toolkit, test individual tools from the Toolkit detail pag
 
 #### In Agents
 
-1. **Navigate to Agents:** Open the sidebar and select **[Agents](../../menus/agents)**.
+1. **Go to Agents:** In the sidebar, under **Explore**, select **[Agents](../../menus/agents)**.
 2. **Create or Edit Agent:** Create a new agent or select an existing one.
-3. **Add the Toolkit:** In the **TOOLKITS** section, click **"+Toolkit"** and select your ADO Test Plans toolkit.
+3. **Add the Toolkit:** In the **Tools** section, select the **Toolkit** button, then use the **Search toolkits...** field to find and select your ADO Test Plans toolkit.
 
-<img src="../../img/integrations/toolkits/ado/ado-plans-agent-add.gif" alt="Add to Agent" />
+      <img src="../../img/integrations/toolkits/ado/ado-plans-agent-add.png" alt="Add to Agent" />
 
 #### In Pipelines
 
-1. **Navigate to Pipelines:** Open the sidebar and select **[Pipelines](../../menus/pipelines)**.
+1. **Go to Pipelines:** In the sidebar, under **Explore**, select **[Pipelines](../../menus/pipelines)**.
 2. **Create or Edit Pipeline:** Create a new pipeline or select an existing one.
-3. **Add the Toolkit:** In the **TOOLKITS** section, click **"+Toolkit"** and select your ADO Test Plans toolkit.
+3. **Add the Toolkit:** On the flow canvas, select a **Toolkit** node and choose your ADO Test Plans toolkit in its **Toolkit** field, or select an **LLM** node and choose it in its **Toolkits & MCPs** field.
 
-<img src="../../img/integrations/toolkits/ado/ado-plans-pipeline-add.gif" alt="Add to Pipeline" />
+     <img src="../../img/integrations/toolkits/ado/ado-plans-pipeline-add.png" alt="Add to Pipeline" />
 
 #### In Chat
 
-1. **Navigate to Chat:** Open the sidebar and select **[Chat](../../menus/chat)**.
-2. **Start New Conversation:** Click **+Create** or open an existing conversation.
-3. **Add the Toolkit:** In the **Participants** section, click to add a toolkit and select your ADO Test Plans toolkit.
+1. **Go to Chat:** In the sidebar, under **Explore**, select **[Chat](../../menus/chat)**.
+2. **Start New Conversation:** Open a new conversation, or open an existing one.
+3. **Add the Toolkit:** Select the **`+`** icon in the chat input toolbar, hover over **Toolkits**, then use the **Search toolkits** field to find and select your ADO Test Plans toolkit.
 
-<img src="../../img/integrations/toolkits/ado/ado-plans-chat-add.gif" alt="Add to Chat" />
+     <img src="../../img/integrations/toolkits/ado/ado-plans-chat-add.png" alt="Add to Chat" />
 
 <Info title="Example Chat Usage">
 - "Show me all test plans for the current project."
