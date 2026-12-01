@@ -28,7 +28,7 @@ Top-level groups (current):
 
 1. Home
    - home/glossary.md
-   - home/introduction.md
+   - home/index.md
 2. Release Notes
    - release-notes/rn_current.md (Current: RN 1.6.0)
    - release-notes/archived/rn9.md … rn1.md (RN 1.5.2 → 1.0.0)
