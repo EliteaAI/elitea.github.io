@@ -235,7 +235,12 @@ The SharePoint credential supports **three** authentication modes: **Default app
     | **Field** | **Description** | **Example** |
     |-----------|----------------|-------------|
     | **Display Name** | Descriptive name for this credential | `SharePoint - Contoso Marketing Site` |
-    | **Site URL** | Full URL of your SharePoint site | `https://contoso.sharepoint.com/sites/MarketingTeam` |
+
+    <Info>
+    **The Site URL is set on the toolkit**
+
+    The credential has no **Site URL** field: you enter the site on each toolkit (see [Step 2](#step-2-create-sharepoint-toolkit)), so one credential can serve several sites. A credential saved earlier with a Site URL keeps working: a toolkit without a Site URL of its own uses that one.
+    </Info>
 
     <img src="../../img/integrations/toolkits/sharepoint/sharepoint-cred-configs.png" alt="SharePoint Credential Configuration" />
 
@@ -251,8 +256,8 @@ The SharePoint credential supports **three** authentication modes: **Default app
 
              <img src="../../img/integrations/toolkits/sharepoint/default-app-sharepoint.png" alt="Default App SharePoint" width="400"/>
 
-             <Warning title="Default app currently requests all scopes">
-             On the [Elitea Next](https://next.elitea.ai/) environment, the Default app is configured with **all available Microsoft Graph scopes** — there is no way to request only a subset of permissions in this mode. If you need to limit the credential to specific scopes, use **Custom app** instead.
+             <Warning title="The Default app's scopes are set by your administrator">
+             A Default app signs in with the SharePoint scopes your ELITEA administrator chose for it in the Admin Portal; you can't narrow them on the credential. On the [Elitea Next](https://next.elitea.ai/) environment the Default app asks for all of them. If you need to limit the credential to specific scopes, use **Custom app** instead and tick only the permissions you need under **Scopes**.
              </Warning>
         </Tab>
 
@@ -330,7 +335,7 @@ If a toolkit using this credential will be used in a **scheduled** run, confirm 
 <Info>
 **Site URL Format**
 
-The Site URL must follow the format `https://<tenant>.sharepoint.com/sites/<site>`. For App-Only, the tenant name is extracted from this URL to construct the ACS endpoint. For Delegated, the full URL is passed to the Microsoft Graph sites API.
+The toolkit's **Site URL** must follow the format `https://<tenant>.sharepoint.com/sites/<site>`. For App-Only, the tenant name is extracted from this URL to construct the ACS endpoint. For Delegated, the full URL is passed to the Microsoft Graph sites API.
 
 | Example | URL |
 |---------|-----|
@@ -414,7 +419,8 @@ Once your credentials are configured, create the SharePoint toolkit:
     | **Toolkit Name** | Descriptive name for your toolkit (required) | `SharePoint - Marketing Documents` |
     | **Description** | Optional description for the toolkit purpose | `Toolkit for accessing the Marketing Team SharePoint site` |
     | **Credentials** | Select your previously created SharePoint credential | `SharePoint - Contoso Marketing Site` |
-    | **Site Path** | (Optional) SharePoint site path relative to the tenant URL. Use this when the credential's **Site URL** is only the tenant root, so the same credential can be reused across multiple toolkits each pointing at a different site. Leave empty when the credential's **Site URL** already includes the site path | `sites/MarketingTeam` or `teams/Platform` |
+    | **Site URL** | Full URL of the SharePoint site this toolkit works with (required). See [Site URL Format](#step-1-create-sharepoint-credentials) | `https://contoso.sharepoint.com/sites/MarketingTeam` |
+    | **Site Path** | (Optional) SharePoint site path relative to the tenant URL. Use this when the **Site URL** is only the tenant root (`https://contoso.sharepoint.com`). Leave empty when the **Site URL** already includes the site path | `sites/MarketingTeam` or `teams/Platform` |
     | **PgVector Configuration** | (Optional) Select PgVector connection for indexing and semantic search features | Your PgVector configuration |
     | **Embedding Model** | (Optional) Select embedding model for text processing and semantic search | `amazon.titan-embed-text-v2:0` |
 
@@ -888,7 +894,7 @@ This step is only required for a **Delegated (User OAuth)** mode (Default app or
 1. **Check Library/List Title:** Verify you are using the exact title of the document library or list as it appears in SharePoint. Titles must be spelled correctly.
 2. **Use `get_lists` First:** Run the `get_lists` tool to retrieve the exact title of all visible lists on your site before attempting to read a specific one.
 3. **Use `get_files_list` Without Filters:** Call `get_files_list` without specifying a folder to list all files and discover the correct library and path names.
-4. **Verify the Site URL:** Confirm the Site URL in your credential points to the root of the site collection where the target library or list lives.
+4. **Verify the Site URL:** Confirm the toolkit's **Site URL** points to the root of the site collection where the target library or list lives.
 </Accordion>
 
 <Accordion title="File Path Errors When Reading Documents">
@@ -928,7 +934,7 @@ This step is only required for a **Delegated (User OAuth)** mode (Default app or
 <Accordion title="OneNote Tools Return 401 Unauthorized Error">
 **Problem:** OneNote tool calls succeed with Delegated credentials but return a `401 Unauthorized` response from `graph.microsoft.com/.../onenote/...`.
 
-**Cause:** The OAuth token was issued without the `Notes.ReadWrite.All` delegated permission — either the scope was never added to the Azure AD app, admin consent was not granted, or the token was issued before the scope was added.
+**Cause:** The OAuth token was issued without the OneNote permission the tool needs: `Notes.Read.All` to read, `Notes.ReadWrite.All` to create, change or delete. Either the scope was never added to the Azure AD app, admin consent was not granted, or the token was issued before the scope was added. The steps below use `Notes.ReadWrite.All`; for reading only, `Notes.Read.All` is enough.
 
 **Troubleshooting Steps:**
 
@@ -938,13 +944,14 @@ This step is only required for a **Delegated (User OAuth)** mode (Default app or
 4. **Re-login:** Click **Log in** again in your ELITEA SharePoint credential to obtain a fresh token that includes the `Notes.ReadWrite.All` scope.
 
 <Info title="Required OneNote Scopes">
-The following scopes are required for OneNote indexing and tool operations:
+Reading and indexing OneNote content work with the default read-only scopes. Writing needs `Notes.ReadWrite.All`:
 
 | **Scope** | **Purpose** |
 |-----------|-------------|
-| `Notes.ReadWrite.All` | Read and write access to all OneNote notebooks and pages |
-| `Sites.ReadWrite.All` | Access to the SharePoint site where notebooks are hosted |
-| `Files.ReadWrite.All` | Access to files referenced from OneNote pages |
+| `Notes.Read.All` | Read notebooks, sections, pages and attachments, and index them (ticked by default) |
+| `Notes.ReadWrite.All` | Also create, change and delete notebooks, sections and pages (`onenote_create_*`, `onenote_update_page`, `onenote_replace_page_content`, `onenote_delete_page`) |
+| `Sites.Read.All` | Access to the SharePoint site where notebooks are hosted (ticked by default) |
+| `Files.Read.All` | Access to files referenced from OneNote pages (ticked by default) |
 </Info>
 
 <Info title="Scope format">
@@ -967,7 +974,7 @@ If you encounter issues not covered in this guide or need additional assistance 
 <Accordion title="What are the required credential fields for the SharePoint toolkit?">
 **Common to every mode:**
 
-* **Display Name** and **Site URL** — the full URL of your SharePoint site in the format `https://<tenant>.sharepoint.com/sites/<site>`.
+* **Display Name**. The **Site URL** is set on the toolkit, not on the credential.
 
 The remaining required fields depend on the authentication mode:
 
@@ -980,14 +987,14 @@ The remaining required fields depend on the authentication mode:
 * **Client ID** — The Application (client) ID from your Azure AD app registration.
 * **Client Secret** — The client secret value generated in Azure AD.
 * **OAuth Discovery Endpoint** — Azure AD base URL in the format `https://login.microsoftonline.com/{tenant_id}`.
-* **Scopes** — Space-separated OAuth permission scopes, e.g. `Sites.ReadWrite.All Files.ReadWrite.All Lists.ReadWrite.All`.
+* **Scopes** — checkboxes; the read-only `Sites.Read.All`, `Files.Read.All` and `Notes.Read.All` are ticked by default. See [Available Scopes](#step-1-create-sharepoint-credentials).
 
 **App-only (Client Credentials)** — two fields:
 
 * **Client ID** — The Application (client) ID from your Azure AD app registration.
 * **Client Secret** — The client secret value generated in Azure AD.
 
-For App-only, the tenant is derived automatically from the Site URL; you do not need to enter it separately. A credential must use one mode or the other — ELITEA rejects a credential with neither a selected app nor a Client ID/Client Secret pair.
+For App-only, the tenant is derived automatically from the toolkit's Site URL; you do not need to enter it separately. A credential must use one mode or the other — ELITEA rejects a credential with neither a selected app nor a Client ID/Client Secret pair.
 </Accordion>
 
 <Accordion title="Do I need to complete the AppInv.aspx step even if I already granted Microsoft Graph permissions in Azure AD?">
@@ -1037,8 +1044,8 @@ https://login.microsoftonline.com/{tenant_id}
 ```
 </Accordion>
 
-<Accordion title="What is the correct format for the Site URL in the SharePoint credential?">
-The Site URL must follow the format `https://<tenant>.sharepoint.com/sites/<site>`:
+<Accordion title="What is the correct format for the Site URL in the SharePoint toolkit?">
+The toolkit's Site URL must follow the format `https://<tenant>.sharepoint.com/sites/<site>` (or the tenant root together with a **Site Path**):
 
 * ✔️ `https://contoso.sharepoint.com/sites/MarketingTeam`
 * ✔️ `https://epam.sharepoint.com/sites/EPAMAlitaDoc`
@@ -1065,12 +1072,12 @@ The other tools (`get_files_list`, `read_document`, `read_list`, `get_lists`, `g
 
 To use OneNote tools:
 1. Configure your SharePoint credential using the **Default app** or **Custom app** tab.
-2. **Default app:** no further configuration needed. **Custom app:** set the **OAuth Discovery Endpoint** to `https://login.microsoftonline.com/{tenant_id}` and **Scopes** to include at minimum: `Sites.ReadWrite.All Files.ReadWrite.All Lists.ReadWrite.All Notes.ReadWrite.All`.
+2. **Default app:** no further configuration needed. **Custom app:** set the **OAuth Discovery Endpoint** to `https://login.microsoftonline.com/{tenant_id}` and keep `Notes.Read.All` ticked under **Scopes** (ticked by default) to read OneNote. Also tick `Notes.ReadWrite.All` to create, change or delete OneNote content.
 3. Complete the OAuth **Log in** flow to authorize.
 </Accordion>
 
 <Accordion title="Can I use the same SharePoint credential across multiple toolkits?">
-**Yes.** One SharePoint credential can be used by multiple SharePoint toolkits. Each toolkit can target the same site with different tools enabled, or you can create separate toolkits for different use cases (e.g., one for document reading, another for list management) while sharing the same credential.
+**Yes.** One SharePoint credential can be used by multiple SharePoint toolkits. The site is set on each toolkit (**Site URL**), so toolkits sharing one credential can work with different sites, or with the same site and different tools enabled (e.g., one for document reading, another for list management).
 </Accordion>
 
 <Accordion title="Can I use the same toolkit across different workspaces (Private vs. Team Projects)?">
@@ -1099,7 +1106,7 @@ Verify that admin consent was granted for the API permissions in Azure AD. Witho
 Check that the Client Secret has not expired. Review the expiration date in Azure AD under Certificates & Secrets and regenerate if needed.
 
 **4. Site URL Accuracy:**
-Confirm the Site URL in your ELITEA credential exactly matches the site collection where App-Only access was granted.
+Confirm the Site URL in your ELITEA toolkit exactly matches the site collection where App-Only access was granted.
 
 **5. Permission Level:**
 If the error occurs on write operations (upload, create item), verify that `Right="FullControl"` or `Right="Write"` was specified in the AppInv.aspx XML — `Right="Read"` is insufficient for write operations.

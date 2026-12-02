@@ -198,8 +198,8 @@ Before creating a toolkit, you must first create Teams credentials in ELITEA. Th
 
              <img src="../../img/integrations/toolkits/teams/default-app.png" alt="Default App Configuration" width="300"/>
 
-             <Warning title="Default app currently requests all scopes">
-             On the [Elitea Next](https://next.elitea.ai/) environment, the Default app is configured with **all available Microsoft Graph Teams scopes** — there is no way to request only a subset of permissions in this mode. If you need to limit the credential to specific scopes, use **Custom app** instead and tick only the permissions you need under **Scopes**.
+             <Warning title="The Default app's scopes are set by your administrator">
+             A Default app signs in with the Teams scopes your ELITEA administrator chose for it in the Admin Portal; you can't narrow them on the credential. On the [Elitea Next](https://next.elitea.ai/) environment the Default app asks for all of them. If you need to limit the credential to specific scopes, use **Custom app** instead and tick only the permissions you need under **Scopes**.
              </Warning>
 
         </Tab>
@@ -406,9 +406,9 @@ You can also add the toolkit by typing **`#`** in the chat input box and searchi
 If no valid OAuth token is available when a Teams tool is called, ELITEA raises an authorization request for the toolkit. When this happens:
 
 - A prompt appears asking: *"Authorization is required for toolkit "\<toolkit name>". Authorize now or skip it for this run?"*
-- Selecting **Authorize** opens an OAuth dialog (titled **"Configuration OAuth"**) with **Cancel** and **Authorize** buttons.
+- Selecting **Authorize** opens a sign-in dialog titled **"Toolkit Authorization — \<toolkit name>"** with **Cancel** and **Authorize** buttons. It says *"Sign in with your Microsoft account to connect MS Teams."* With a Default app it says *"Sign in with your Microsoft account to use this toolkit. Sign-in settings are managed by your administrator."* and asks for no Client ID or Client Secret.
 - The dialog lists every permission the sign-in asks for. With a Default app the list is set by your administrator and can't be changed there.
-- Completing the sign-in shows a **"Successful authentication!"** confirmation and the message **"✓ Authorization successful! Your credentials and session have been saved. Please send your message again to use the authorized MCP server."**
+- Completing the sign-in shows a **"Successful authentication!"** confirmation and the message **"✓ Authorization successful! You are signed in. Please send your message again to use the toolkit."**
 - Send your message again to continue with the now-authorized toolkit.
 </Info>
 
