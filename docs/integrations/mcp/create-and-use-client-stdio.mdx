@@ -305,14 +305,18 @@ Select the Elitea icon in the system tray to open the menu. The menu changes wit
 | **Restart MCP Server** | The client is running | Restarts the servers with the current `config.json`. It reads **Restart MCP Server to Apply Changes** when the file changed. |
 | **Servers** | After the first start | Shows one row per server with its tool count: `✓` registered with its tools, `⚠` declined (name already in use) or `✗` failed. Select a declined or failed row to open its error file. **Retry Failed Servers** reloads only the failed servers. |
 | **Configuration** | Always | Opens and checks `config.json`, opens the **Settings…** window and shows the current settings. |
-| **Check for Updates** | Update checks are on | Checks for a later version of the client. |
+| **Check for Updates** | `"update_check"` is `true` (the default) in `config.json` | Checks for a later version of the client. |
 | **Update to x.y.z and Restart** | An update is available | Upgrades the client and restarts the tray. |
 | **Logs** | Always | Opens the tray log and the logs folder, and turns detailed logging on or off. |
 | **Help** | Always | Runs the diagnostics and exports a support bundle for a bug report. |
 | **About** | Always | Opens a window with the version and the licence of the client. |
 | **Quit** | Always | Stops the servers, if they are running, and removes the tray icon. To use the client again, run `elitea-mcp tray`. |
 
+<Info>
+**Turn Update Checks On or Off**
 
+The tray checks for a later version of the client at startup and then every 24 hours. To turn the checks off, add `"update_check": false` to `config.json`. The **Check for Updates** item then does not show in the tray menu. To turn the checks on again, set `"update_check": true` or remove the setting. To change the interval, set `"update_check_interval_hours"` to the number of hours you want.
+</Info>
 
 #### Configuration
 
@@ -367,18 +371,22 @@ The bundle masks the token, the `env` and `headers` values and URLs, but a secre
 
 Now you make the tools from your local client available to your Elitea agents. Each server that the client registers appears as a local MCP that you create in Elitea.
 
-1. **Open the MCPs menu**
-     - In the main navigation, select **MCPs**
-     - Select **+ MCP**
-     - Select the local MCP server that the client registered, such as "Playwright"
+1. **Open the MCPs page**
+     - In the sidebar, select **Explore** > **MCPs**
+     - Select **Add MCP**
+     - In the **Local** group of the type picker, select the local MCP server that the client registered, such as "Playwright"
+
+       <img src="../../img/integrations/mcp/mcp-client/mcp-menu-elitea.png" alt="MCP menu in Elitea."  />
 
 2. **Enter the details**
      - **Name:** Enter a clear name, such as "Playwright Browser Automation"
      - **Description:** Optional. Describe what the MCP does.
      - **Tools:** Review the list of tools and clear the ones you do not need. Enable only the tools your use case requires.
-     - Select **Save** to finish. The new MCP card appears in the **MCPs** menu with its connection status.
+     - Select **Save** to finish. The new MCP card appears on the **MCPs** page with its connection status.
 
-Check the connection status on the MCP card in the **MCPs** menu:
+       <img src="../../img/integrations/mcp/mcp-client/elitea-mcp-configs.png" alt="Elitea MCP configs."  width="400" />
+
+Check the connection status on the MCP card on the **MCPs** page:
 
 * **Connected** (grey): the MCP is connected, and its tools are available for use.
 * **Disconnected** (orange): the MCP cannot reach the server, so its tools are unavailable. Check the tray for the cause.
@@ -389,10 +397,10 @@ Now you can add the MCP to your agents, pipelines, or use it directly in chat.
 
 ### In Agents:
 
-1. **Navigate to Agents:** Open the sidebar and select **[Agents](../../menus/agents)**.
+1. **Go to Agents:** In the sidebar, select **Explore** > **[Agents](../../menus/agents)**.
 2. **Create or Edit Agent:** Either create a new agent or select an existing agent to edit.
 3. **Add MCP:**
-     * In the **"Tools"** section of the agent configuration, select the **+MCP** button
+     * In the **Tools** section of the agent configuration, select the **MCP** button
      * Select your MCP, such as "Playwright", from the dropdown list
      * Select **Save** to save the agent
 
@@ -406,7 +414,7 @@ Your agent can now use the tools of the MCP.
 
 Pipelines have a dedicated **MCP** node on the flow canvas, separate from the **Toolkit** node.
 
-1. **Navigate to Pipelines:** Open the sidebar and select **[Pipelines](../../menus/pipelines)**.
+1. **Go to Pipelines:** In the sidebar, select **Explore** > **[Pipelines](../../menus/pipelines)**.
 2. **Create or Edit Pipeline:** Either create a new pipeline or select an existing pipeline to edit.
 3. **Add an MCP Node:** On the flow canvas, add an **MCP** node from the node picker.
 4. **Pick the MCP:**
