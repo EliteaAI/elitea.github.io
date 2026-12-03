@@ -1,16 +1,16 @@
 ---
 title: "Usage"
-accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.8*/}
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-02 | EliteaUI release/2.0.9@39d83ef | elitea-sdk release/2.0.9@e6748a0 | elitea_core release/2.0.9@1461134 | usage main@48bdb97*/}
 ---
 
-In **Usage**, you can review your budget consumption of platform-shared models, with usage broken down by model, source, agent, pipeline, skill, and (in team projects) by member, and export usage data to Excel.
+In **Usage**, you can review your budget consumption of platform-shared models, with usage broken down by model, source, agent, pipeline and skill (and by member in team projects). You can also export usage data to Excel.
 
 To open **Usage**, in **Settings**, select **Usage**.
 
 <img src="../../img/menus/settings/project/usage/usage.png" alt="Usage page." />
 
 <Note>
-**Usage** is shown only when your platform administrator has turned on cost budgets for the platform. If it is off, the **Usage** tab does not appear in Settings.
+**Usage** is shown only when your platform administrator has turned on cost budgets for the platform. If cost budgets are turned off, the **Usage** tab does not appear in **Settings**.
 </Note>
 
 **Usage** includes these elements:
@@ -22,13 +22,13 @@ To open **Usage**, in **Settings**, select **Usage**.
 - **Tabs** — **Whole project** and **My usage**, hidden in private projects, since there is only one scope to view.
 - **Content area** — the scrollable panel below the tabs, rendering the budget status, KPI cards, charts, tables, and (in team projects) the Members table, all for the selected period.
 
-At the bottom of the content area, ELITEA shows when the displayed data was last updated — for example, *Updated just now* or *Updated 5m ago* — with a small inline refresh icon next to it, as an alternative to the **Refresh** button in the page header.
+At the bottom of the content area, ELITEA shows when the displayed data was last updated — for example, *Updated just now* or *Updated 5m ago*. A refresh icon next to it works like the Refresh button in the page header.
 
 <img src="../../img/menus/settings/project/usage/usage_updated.png" width="125" alt="Last updated indicator in Usage." />
 
-## How to Work with Usage
+## Understand Usage Data
 
-Select **About Usage** in the page header for an explanation of what counts toward the budget shown:
+Select **About Usage** in the page header to see what counts toward the budget:
 
 - In a private project, requests made without selecting a team project are charged there — including requests made with personal access tokens from external tools such as Claude Code, IDE extensions, and scripts.
 - In every scope, only requests to platform-managed shared models count toward the budget. Usage of models configured with your own provider credentials is billed by that provider and is not included here.
@@ -36,6 +36,10 @@ Select **About Usage** in the page header for an explanation of what counts towa
 <img src="../../img/menus/settings/project/usage/usage_about.png" width="300" alt="About Usage info popover." />
 
 For the current period, ELITEA may still be collecting usage figures. In that case, it shows this message: *Usage figures are still being collected for this period. They may lag live activity by a short time.*
+
+While usage data loads, ELITEA shows a loading indicator. While data refreshes, ELITEA dims the content and makes the content unavailable until the refresh completes.
+
+If the data cannot be loaded, ELITEA shows this message: *Usage data is currently unavailable. Please try again later.* 
 
 ### Limitations
 
@@ -46,17 +50,17 @@ For the current period, ELITEA may still be collecting usage figures. In that ca
 
 ### Select a Period
 
-Each period in **Usage** is a calendar month. If more than one past calendar month has recorded usage, the page header shows a period selector instead of a plain label. It lists the current month and up to three past months that have usage, each with its date range; only months with usage are listed.
+Each period in **Usage** is a calendar month. If more than one past calendar month has recorded usage, the page header shows a period selector instead of a plain label. It lists the current month and up to three past months that have usage, each with its date range.
 
 <img src="../../img/menus/settings/project/usage/usage_period.png" width="300" alt="Period selector in Usage." />
 
 <Note>
-If you switch tabs or scope and the period you had selected has no data for the new scope, ELITEA shows a toast and falls back to the current period.
+If you switch tabs or scope and the period you had selected has no data for the new scope, ELITEA shows a toast and changes to the current period.
 </Note>
 
-For a past (closed) period, ELITEA shows that period's final totals, without a budget limit, percentage used, or forecast — these only apply to the current period.
+For a closed past period, ELITEA shows the final totals of that period. The budget limit, percentage used and forecast apply only to the current period.
 
-<video src="../../img/menus/settings/project/usage/usage_closed-period.mp4" controls alt="Video demonstrating usage data for a closed period."></video>
+<video src="../../img/menus/settings/project/usage/usage_closed-period.mp4" controls></video>
 
 ### Export Usage Data
 
@@ -64,16 +68,16 @@ You can export usage data to an Excel file.
 
 To export usage data:
 
-1. In **Settings** > **Usage**, select the export button in the page header.
+1. In **Settings** > **Usage**, select the **Export to Excel** button in the page header.
 2. Wait for ELITEA to prepare the export.
 
-ELITEA disables export while usage data is still loading. On the **Whole project** tab, exporting also fetches the full member list — regardless of any active search filter or page — before building the file.
+The **Export to Excel** button is unavailable while usage data loads. On the **Whole project** tab, exporting also fetches the full member list — regardless of any active search filter or page — before building the file.
 
 If export fails, ELITEA shows a toast: *Unable to export usage data. Please try again.* If a manual refresh fails, ELITEA shows a separate toast: *Unable to refresh usage data. Please try again.*
 
 ## Usage Tabs
 
-In **Usage**, you work with two tabs:
+**Usage** has two tabs:
 
 <CardGroup cols={2}>
 	<Card title="Whole project" icon="briefcase">
@@ -84,9 +88,11 @@ In **Usage**, you work with two tabs:
 	</Card>
 </CardGroup>
 
-<Info title="Tab switcher visibility">
-In a private project, ELITEA treats the project budget as your own budget, so you see no switcher. In a team project, you can switch between the whole-project view and your personal usage view.
-</Info>
+<Note>
+In a private project, ELITEA treats the project budget as your own budget, so you see no tab switcher. In a team project, you can switch between the whole-project view and your personal usage view.
+</Note>
+
+ELITEA keeps the selected period in the page URL, so a reloaded or shared link opens the same period. The page opens **My usage** when the URL contains `scope=user`.
 
 ### KPI Cards
 
@@ -102,7 +108,7 @@ ELITEA shows four summary cards for the selected scope and period.
 <img src="../../img/menus/settings/project/usage/usage_kpi.png" alt="KPI cards in Usage." />
 
 <Note>
-Whether you can see cost amounts for this scope is determined by ELITEA; project members who cannot see amounts still see every card, with percentages or token counts in place of currency values.
+Project administrators and owners of private projects can see cost amounts. Other project members see every card, with percentages or token counts in place of currency values.
 </Note>
 
 Where a prior period is available for comparison, **SPENT** and **TOKENS** also show a delta chip against that period.
@@ -111,19 +117,21 @@ Where a prior period is available for comparison, **SPENT** and **TOKENS** also 
 
 At the top of the content area, ELITEA shows the current budget status for the selected scope and month.
 
-- A title combining the scope and month, for example *Project usage · October 2026*, with a chip showing when the month resets (or **Closed** for a past month).
+- A title combining the scope and month, for example *Project usage · October 2026*. A chip next to it shows when the month resets, for example *Resets Nov 1 (in 12 days)*, or **Closed** for a past month.
 - If you can see cost amounts: the amount spent, the limit (when one applies), and the percentage used.
 - A progress bar, with a **Forecast** tick marking the projected end-of-month spend when enough data is available.
-- A status line explaining where you stand — for example, that the month is closed, that no limit applies, that you are on track, or that the forecast is expected to exceed the limit on a specific day.
-- A hint line explaining the limit: whether it was set specifically for this scope, inherited from the platform default, or that no limit applies.
+- A status line that describes the budget state. For example: *October 2026 is closed.*, *On track: forecast $12.00 (60% of limit) by Oct 31.*, *Forecast to exceed the limit on Oct 20 (forecast $25.00).* or *Limit reached. Requests to shared models are blocked until Nov 1.* If no limit applies, the line shows the forecast instead.
+- A hint line that explains the limit. For a current period, ELITEA shows *A limit was set specifically for this scope.* (or *Your personal limit in this project.* in **My usage**), *No specific limit is set, so the platform default applies.* or *No limit is currently applied to this scope.* For a past period, ELITEA shows *Limits aren't shown for past periods.*
 
 <img src="../../img/menus/settings/project/usage/usage_budget-status.png" alt="Budget status card in Usage." />
 
-If the budget is nearing its limit, ELITEA shows a warning message naming the percentage used. If the budget is exceeded, ELITEA shows an error message explaining that requests to platform-shared models are unavailable until the limit is increased or the current budget month resets.
+If the budget is nearing its limit, ELITEA shows this warning: *This budget is nearing its limit. N% has been used.* If the budget is exceeded, ELITEA shows this error: *This budget has been reached. Requests to platform-shared models are unavailable until the limit is increased or the current budget period resets.*
 
-### Spend Over Time
+ELITEA calculates the forecast as the average spend per elapsed day multiplied by the number of days in the month. The forecast needs at least three elapsed days of data. Before that, the **FORECAST** card shows **—** with the text *not enough data yet*, and the status line shows *Forecast available from day 3.* If a limit applies, ELITEA also calculates the day on which the forecast reaches the limit, and shows it in the status line when that day is within the month.
 
-This chart shows usage across the selected month, titled **Spend over time** if you can see cost amounts, or **Tokens over time** otherwise. Dates are shown in UTC.
+### Spent Over Time
+
+This chart shows usage across the selected month, titled **Spent over time** if you can see cost amounts, or **Tokens over time** otherwise. Dates are shown in UTC.
 
 - **Group by** — **Model**, **Source**, or **Member** (member grouping is only offered in **Whole project** scope, when you can see amounts, and when the data includes a member breakdown).
 - **Daily** / **Weekly** — switches the bar granularity. Weekly bars start on Monday and are clipped to the month.
@@ -133,7 +141,7 @@ Select a legend entry to show or hide that series in the chart.
 
 If no usage is recorded for the month, ELITEA shows *No usage recorded for this period yet.* instead of the chart.
 
-<video src="../../img/menus/settings/project/usage/usage_spent-over-time.mp4" controls alt="Video demonstrating the Spend over time chart."></video>
+<video src="../../img/menus/settings/project/usage/usage_spent-over-time.mp4" controls></video>
 
 ### This Month vs Last Month
 
@@ -151,9 +159,9 @@ This chart does not appear when there is no data for the previous month to compa
 
 <img src="../../img/menus/settings/project/usage/usage_spent-by-source.png" width="400" alt="Spent by source chart in Usage." />
 
-Select a source in the legend to highlight it in the **Spend over time** chart above; select it again to clear the highlight.
+Select a source in the legend to highlight it in the **Spent over time** chart above; select it again to clear the highlight.
 
-<video src="../../img/menus/settings/project/usage/usage_spent-by-source_select.mp4" controls alt="Video demonstrating selecting a source to highlight it in the Spend over time chart."></video>
+<video src="../../img/menus/settings/project/usage/usage_spent-by-source_select.mp4" controls></video>
 
 ### Models
 
@@ -184,7 +192,7 @@ Paid-tool usage is tracked separately from model usage and is never counted towa
 
 ### Top Agents/Pipelines
 
-ELITEA shows up to five top agents or pipelines for the selected period, titled **Top spending agents/pipelines** by default, or **Top running agents/pipelines** when sorted by runs. This section is hidden when there is no agent or pipeline usage for the period.
+ELITEA shows up to five top agents or pipelines for the selected period, titled **Top Spent Agents/Pipelines** by default, or **Top Run Agents/Pipelines** when sorted by runs. This section is hidden when there is no agent or pipeline usage for the period.
 
 | Column | Description |
 | --- | --- |
@@ -194,13 +202,13 @@ ELITEA shows up to five top agents or pipelines for the selected period, titled 
 | **Per run** | Average spend per run. |
 | **vs prior** | Change against the comparable prior period. Shown only when prior-period data is available. |
 
-Select any column header to sort by it. Select **View in Analytics** to open the equivalent breakdown in [Analytics](./analytics.mdx), filtered to the last 30 days.
+Select any column header to sort by it. Select **View in Analytics** to open the equivalent breakdown in [Analytics](./analytics), filtered to the last 30 days.
 
 <img src="../../img/menus/settings/project/usage/usage_top-agents-pipelines.png" width="400" alt="Top spending agents/pipelines table in Usage." />
 
 ### Top Skills
 
-ELITEA shows up to five top skills for the selected period, titled **Top spending skills** by default, or **Top running skills** when sorted by runs. This section is hidden when there is no skill usage for the period.
+ELITEA shows up to five top skills for the selected period, titled **Top Spent Skills** by default, or **Top Run Skills** when sorted by runs. This section is hidden when there is no skill usage for the period.
 
 | Column | Description |
 | --- | --- |
@@ -209,7 +217,7 @@ ELITEA shows up to five top skills for the selected period, titled **Top spendin
 | **Avg per run** | Average spend per use. |
 | **Spend** (or **Share**, if you cannot see amounts) | Amount spent on that skill, or its share of total spend. |
 
-There is no **vs prior** column for skills. Select any column header to sort by it. Select **View in Analytics** to open the equivalent breakdown in [Analytics](./analytics.mdx), filtered to the last 30 days.
+There is no **vs prior** column for skills. Select any column header to sort by it. Select **View in Analytics** to open the equivalent breakdown in Analytics, filtered to the last 30 days.
 
 <img src="../../img/menus/settings/project/usage/usage_top-skills.png" width="400" alt="Top spending skills table in Usage." />
 
@@ -250,15 +258,15 @@ The table includes a row for each project member, plus a pinned **System / unatt
 Select **Member** or **Spent** to sort the table by that column. The **Used** value is highlighted when the member is at or over the warning threshold — 80% of their limit by default.
 
 <Note>
-Viewing **Members** requires platform-administrator access. If you do not have it, ELITEA shows *Unable to load the member breakdown.* with a **Retry** button instead of the table.
+Viewing **Members** requires project administrator access. If you do not have it, ELITEA shows *Unable to load the member breakdown.* with a **Retry** button instead of the table.
 </Note>
 
 If ELITEA cannot read some members' spend records, it shows a warning that the list reflects current members only, and that spend for members who have left the project is missing.
 
-**Members** includes a search field that filters members by name or email. If the search returns no matches, ELITEA shows *No members match this search.* The table is paginated, showing 10 members per page by default.
+**Members** includes a search field that filters members by name or email. If the search returns no matches, ELITEA shows *No members match this search.* If no member has usage in the period, ELITEA shows *No member usage recorded for this period.*
 
-<Info title="See Also">
-See also:
+The table is paginated, showing 10 members per page by default.
 
-- [Analytics](./analytics.mdx)
-</Info>
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Analytics](./analytics)
+</Callout>

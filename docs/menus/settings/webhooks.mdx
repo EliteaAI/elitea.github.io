@@ -1,6 +1,6 @@
 ---
 title: "Webhooks"
-accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | rewritten 2026-11-27 | EliteaUI main@b837922 | elitea-sdk main@65106c0 | elitea_core main@34ebdb0*/}
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | created 2026-11-27 | EliteaUI main@b837922 | elitea-sdk main@65106c0 | elitea_core main@34ebdb0*/}
 
 ---
 
@@ -76,20 +76,9 @@ Two more limits apply:
 - **Running runs per project**—all webhooks of a project together can have a limited number of running runs. The platform sets this limit, and the default is 10. When the project reaches it, ELITEA refuses new requests of every webhook in the project in the same way.
 - **Waiting runs per webhook**—a run that waits for approval does not count as a running run, so waiting runs do not block new requests. A webhook can have up to 10 waiting runs. If another run needs approval, ELITEA ends it as **Failed** with the reason *too many runs waiting for approval* and sends a notice to the owner.
 
-Select the **More actions** icon of a webhook to see these actions:
+### Webhook Filters
 
-- **Run with sample** runs the webhook with a sample body that you enter.
-- **Edit** opens the details of the webhook.
-- **Pause** turns the webhook off without deleting it. For a paused webhook, the action is **Resume**.
-- **Rotate secret** replaces the secret of the webhook.
-- **Change owner** assigns the webhook to another project member. This action is available to project administrators.
-- **Delete** deletes the webhook. ELITEA asks you to confirm the deletion.
-
-The actions you see depend on your permissions and on the webhook. For example, usually only the owner of a webhook or a project administrator can edit, pause or delete it.
-
-### Filters
-
-To narrow the list of the webhooks displayed in the table, use these filters:
+You can use the filters to narrow the list. To remove all filters, select **Clear filters**.
 
 <img src="../../img/menus/settings/project/webhooks/webhooks_filters.png" alt="Webhooks filters: Search, Type, Webhook type, Status, owner search and Enabled." />
 
@@ -102,6 +91,19 @@ To narrow the list of the webhooks displayed in the table, use these filters:
 | **Enabled** | Whether the webhook is on (**Yes**) or paused (**No**). |
 
 Project administrators also see an **Owner** filter. Other project members see only the webhooks they own.
+
+### Webhook Actions
+
+Select the **More actions** icon of a webhook to see these actions:
+
+- **Run with sample** runs the webhook with a sample body that you enter.
+- **Edit** opens the details of the webhook.
+- **Pause** turns the webhook off without deleting it. For a paused webhook, the action is **Resume**.
+- **Rotate secret** replaces the secret of the webhook.
+- **Change owner** assigns the webhook to another project member. This action is available to project administrators.
+- **Delete** deletes the webhook. ELITEA asks you to confirm the deletion.
+
+The actions you see depend on your permissions and on the webhook. For example, usually only the owner of a webhook or a project administrator can edit, pause or delete it.
 
 ## Webhook Details
 
@@ -191,10 +193,12 @@ You cannot change the type of a saved webhook.
 
 <img src="../../img/menus/settings/project/webhooks/webhooks_details_approval-rule.png" width="400" alt="Approval Rule section with the options Pause and ask me and Run without asking." />
 
+**Run without asking** is available only if your project administrator has turned on **Run without approval** in **General** settings. If that project-wide setting is off, every webhook in the project must ask for approval on a sensitive action.
+
 If you select **Run without asking**, anyone who has the secret of the webhook can start runs that act without approval. Treat the secret like a password: rotate it when people leave the project, and never paste it into chats or screenshots.
 
 <Callout icon="book" color="#C9B896" title="See Also">
-For detailed information about **Approval Rule**, see [Schedules](./schedules#schedule-settings).
+For detailed information about **Approval Rule**, see [Run Without Approval](./general#run-without-approval).
 </Callout>
 
 ### Runs Panel
@@ -252,7 +256,7 @@ For a failed run, the expanded card also has the **Run again** button. It opens 
 If a run has the status **Awaiting approval**, its details show the **Action needed** card instead. The card says that the run is paused before a sensitive tool call. Select **Approve** to continue the run or **Reject** to end it as **Failed**.
 
 <Callout icon="book" color="#C9B896" title="See Also">
-For more information about approvals, see [Schedules](./schedules).
+For more information about approvals, see [Approval Rule](./schedules#approval-rule).
 </Callout>
 
 **Run with sample**
