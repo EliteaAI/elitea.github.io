@@ -62,9 +62,7 @@ Some modules have additional prerequisites:
 |--------|--------------------------|
 | **Image Creation** | <ul><li>An image generation provider toolkit must be configured for the project.</li></ul> |
 | **Web Search** | <ul><li>A web-search toolkit must be configured and enabled at the platform level.</li></ul> |
-| **Agent & Pipeline Builder** | <ul><li>MCP features must be enabled on the platform.</li><li>Agents must carry the **`mcp`** tag to be callable as tools.</li></ul> |
-| **Skill Builder** | <ul><li>MCP features must be enabled on the platform.</li><li>The user must have skill management permissions.</li></ul> |
-| **Project Context Builder** | <ul><li>MCP features must be enabled on the platform.</li><li>The user must have project context edit permissions.</li></ul> |
+| **Elitea Builder** | <ul><li>MCP features must be enabled on the platform.</li><li>A valid ELITEA personal access token is required.</li><li>The user must have permission to create or edit agents, skills or project context in the current project.</li></ul> |
 | **Data Analysis** | None. |
 | **Ask User** | None. The module works only in interactive sessions; it auto-skips in non-interactive or API runs. |
 | **Planner** | <ul><li>An LLM model that supports tool invocation must be selected.</li></ul> |
@@ -139,7 +137,7 @@ Most modules work independently, but you can combine some of them to get better 
 
 | Combination | Why |
 |-------------|-----|
-| **Ask User** + **Skill Builder**, **Project Context Builder**, or **Agent & Pipeline Builder** | Builders can pause and ask clarifying questions instead of guessing at missing details or requesting them through plain chat responses. |
+| **Ask User** + **Elitea Builder** | **Elitea Builder** can pause and ask clarifying questions instead of guessing at missing details or requesting them through plain chat responses. |
 | **Python Sandbox** + **Data Analysis** | Data Analysis parses uploaded files and structures data, while Python Sandbox provides a code execution environment for custom logic beyond what Data Analysis covers alone. |
 | **Swarm Mode** + **Smart Tools Selection**, **Data Analysis**, or **Python Sandbox** | Peer agents in a swarm can each use these modules independently within the shared chat. |
 
