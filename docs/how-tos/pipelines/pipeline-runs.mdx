@@ -1,26 +1,26 @@
 ---
 title: "Pipeline Runs"
-description: "Pipeline runs represent the execution of your workflow, capturing the complete execution state and progression through nodes. Each run maintains a detailed time"
 ---
 
-## Overview
 
-A pipeline run tracks:
+A pipeline run records the following information:
 
-* **Timeline** - Chronological sequence of node executions with timestamps
-* **State snapshots** - Variable values before and after each node execution
-* **Run status** - Current execution state (In Progress, Completed, Error, Stopped, Interrupt)
-* **Node progression** - Which nodes have executed and which is currently active
-* **Error information** - Detailed error messages and stack traces when failures occur
+| Information | Description |
+|-------------|-------------|
+| **Timeline** | The steps that ran, in order, with the time of each step. |
+| **State snapshots** | The value of each state variable before and after each step. |
+| **Run status** | The state of the run: **In progress**, **Completed**, **Error**, **Stopped** or **Interrupt**. |
+| **Step progress** | Which steps ran and which step is running. |
+| **Error information** | The error message when a run fails. |
 
-<Info title="Run Execution Methods">
-Pipelines can be executed from two locations:
+You can run a pipeline from one of two places:
 
-* **Pipeline Editor** (Run tab) - Direct execution environment
-* **Chat → Canvas** - Conversational execution interface
+* **Pipeline editor**: In the canvas toolbar, select **Test Pipeline**. The test panel opens on the right, and the run chip appears in the state bar of the canvas.
+* **Chat**: Add the pipeline to a chat and send a message. To see the run chip, open the pipeline in the Canvas panel.
 
-Both methods provide identical run tracking and state management capabilities.
-</Info>
+<Note>
+The standalone pipeline editor has no **Run** or **Configuration** tab. The Canvas panel in Chat has the **Configuration** and **Flow editor** tabs, and it has no **Test Pipeline** button. The run chip is not saved: it is lost when you reload the page. To review past runs, use Run History.
+</Note>
 
 ---
 
@@ -28,87 +28,91 @@ Both methods provide identical run tracking and state management capabilities.
 
 **Pipeline Run States**
 
-Each pipeline run progresses through distinct execution states. The current state is displayed in the **Run Chipset** within the Flow View (Configuration tab).
+Each pipeline run has one of the following states. The run chip and the header of the Run Details dialog show the state.
 
-| State | Visual Indicator | Description | Available Actions |
-|-------|------------------|-------------|-------------------|
-| **In Progress** | ![In progress](../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/in-progress.png) | Pipeline is actively executing nodes | Stop execution |
-| **Completed** | ![In progress](../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/completed.png) | All nodes executed successfully | View details, Delete run |
-| **Error** | ![In progress](../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/error.png) | Execution failed with an exception | View error details, Delete run |
-| **Stopped** | ![In progress](../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/stopped.png) | Manually stopped by user | View partial results, Delete run |
-
-<Info title="Run State Visibility">
-Run states are visible in the **Flow View** (Configuration tab), where the Run Chipset displays current and recent runs with their status indicators.
-</Info>
+| State | Icon | Description | Available actions |
+|-------|------|-------------|-------------------|
+| **In progress** | <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/in-progress.png" alt="In progress icon." /> | The pipeline is running steps | **Stop run** |
+| **Completed** | <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/completed.png" alt="Completed icon." /> | All steps finished | View details, **Delete run** |
+| **Error** | <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/error.png" alt="Error icon." /> | The run failed | View the error, **Delete run** |
+| **Stopped** | <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/stopped.png" alt="Stopped icon." /> | A user stopped the run | View partial results, **Delete run** |
+| **Interrupt** | The icon of **Stopped**, in grey | The run paused at an interrupt point and waits for a user action | View details, **Delete run** |
 
 ---
 
 ## Accessing Run Information
 
-The **Run Chipset** appears in the **Configuration tab** (Flow View) and provides access to detailed run information.
+The run chip appears in the state bar at the top of the flow canvas. It shows the text *Run N details*, for example "Run 1 details". The chip is visible in **Flow** mode, and it is hidden in **Yaml** mode.
 
-### From Flow View (Pipeline Editor)
+### From the Pipeline Editor
 
-**Run Chipset Display:**
+The chip shows a status icon, the run label and an icon that stops or deletes the run. Hover over the status icon to see the state, for example "Run is in progress".
 
-* **Single Run**: Shows one run chipset with status icon and run name
-* **Multiple Runs**: Shows current run + history icon (🕐 clock icon) to access previous runs
-    * Click the history icon to view a dropdown of all previous runs
-    * Current/most recent run is always displayed separately
-    * Each run in the dropdown can be opened (click run name) or deleted (click delete icon)
+* **One run**: The canvas shows one chip.
+* **Several runs**: The canvas shows the chip of the latest run and a clock icon. Select the clock icon to open a menu of the earlier runs. In the menu, select a run label to open the run, or select the delete icon to remove the run.
+* **View details**: Select the label of a chip to open the Run Details dialog.
 
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/history-icon.gif" alt="History" width="300" />
+    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/history-icon.gif" alt="Clock icon that opens the menu of earlier runs." width="300" />
 
-### From Chat Interface
+<Note>
+**Delete run** removes the run from the canvas at once and asks for no confirmation.
+</Note>
 
-Access run information from chat executions through Canvas mode:
+### From Chat
 
-1. Navigate to Chat and add/select a pipeline
-2. Execute pipeline with input or conversation starters
-3. Click **Settings**(gear) button → Canvas view opens
-4. Click **Flow Editor** tab
-5. View Run Chipset and click run name for details
+To see the runs of a pipeline that you ran in Chat:
 
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/run-from-chat.gif" alt="Chat Run" width="600" />
+1. In **Chat**, add the pipeline as a participant and send a message to run it.
+2. Select the **Edit pipeline** icon of the pipeline. The Canvas panel opens with the name and the version of the pipeline.
+3. Select the **Flow editor** tab.
+4. Select the label of a run chip to open the Run Details dialog.
 
-<Tip title="Chat to Canvas Workflow">
-The Chat → Canvas → Flow Editor path provides the same run tracking capabilities as direct pipeline execution.
-</Tip>
+
+If the pipeline is not saved yet, the **Flow editor** tab shows "Save the pipeline to access the flow editor."
+
+### Run History
+
+The run chip and the Run Details dialog have no link to Run History. To open it from the test panel, select the clock icon (**Run History**) in the header of the panel. For more information, see [Agents and Pipelines History](../agents-pipelines/agents-pipelines-history).
 
 ### Run Details Dialog
 
-Click on any run name in the chipset to open the **Run Details Dialog**, which provides comprehensive information about the execution.
-
-**Dialog Sections:**
+Select the label of a run chip to open the **Run Details** dialog. The dialog has no title. It shows the following sections:
 
 1. **Header**
-    * Run name/label
-    * Current status badge
-    * Action buttons (Stop/Delete)
-    * Close button
+    * The name of the run, for example "Run 1"
+    * The status badge: **In progress**, **Completed**, **Error**, **Stopped** or **Interrupt**
+    * The **Stop run** icon while the run is in progress. For any other state, the **Delete run** icon
+    * The **Close run details** icon. Esc also closes the dialog
 
-2. **Timeline Section**
-    * **Timeline Step**: Shows current node being executed (or last completed node)
-    * **Status Indicator**: Real-time status of the current node
-    
-    | Status | Description | Visual Indicator |
-    |--------|-------------|------------------|
-    | **In Progress** | Node is actively executing | ![In progress](../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/inprogress-indicator.png) |
-    | **Completed** | Node finished successfully | ![In progress](../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/completed-indicator.png) |
-    | **Error** | Node failed with an error | ![In progress](../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/error-indicator.png) |
-    | **Stopped** | Manually stopped by user | ![In progress](../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/stopped-indicator.png) |
-    
-    * **Visual Timeline**: Stepper component showing all executed nodes
-        * Each step shows timestamp (HH:mm:ss format)
-        * Click any step to view its state details
-        * Green connector line indicates successful progression
-        * Red connector line indicates error occurred
-3. **States Section**
-    * Expandable accordion for each state variable
-    * **Before** and **After** values for each node execution
-    * Full-screen view button for detailed inspection
+    The buttons are icons without text.
 
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/run-details.gif" alt="Run Details" width="600" />
+2. **Timeline**
+    * **Timeline step**: The name of the selected step. While the run is in progress, the dialog selects the latest step for you.
+    * **Status line**: Text in the form *step*: *state*, shown only while the run is in progress, failed or interrupted:
+
+    | Run state | Status line |
+    |-----------|-------------|
+    | **In progress** | **Performing**, with a spinner |
+    | **Error** | **Error**, with a red icon |
+    | **Interrupt** | `User action waiting...`, with an attention icon |
+
+    * **Stepper**: Shows each executed step as a dot. Each dot shows the name of the step and its time (HH:mm:ss). The stepper scrolls horizontally when it is wider than the dialog. Select a dot to show the values of that step in the **States** section.
+    * **Colors**: The dots and the connector lines are green. When the run is in the **Error** state, all of them are red. The colors show the state of the run, not of a single step.
+
+3. **States**
+    * One accordion for each state variable, named after the variable. The first accordion is expanded.
+    * **Before** and **After** panels with the values of the variable for the selected step. **Before** is the value after the previous step. For the first step, **Before** is empty.
+    * A full-screen icon on each panel that opens the value in a larger view.
+
+    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/run-details.gif" alt="Run Details dialog with the timeline and the States section." width="600" />
+
+### Grouped Steps
+
+Steps that belong to the same nested run, such as a nested agent, a nested pipeline or a toolkit, appear as one group in the timeline. A run loads with its groups collapsed.
+
+* **Group**: A collapsed group shows the name of the group and a badge with the number of its steps. The badge shows `99+` for more than 99 steps.
+* **Expand or collapse a group**: Select the icon next to the name of the group. Its tooltip reads "Expand *name* (*N* steps)" or "Collapse *name* (*N* steps)". If you collapse a group that holds the selected step, the selection moves to the group.
+* **Expand all steps**: A switch in the header of the timeline. It is off by default. It appears only when at least one group has two or more steps. When you change it, ELITEA resets your choices for single groups, and the icon of each group then reverses the current mode.
 
 ---
 
@@ -116,36 +120,28 @@ Click on any run name in the chipset to open the **Run Details Dialog**, which p
 
 ### Real-Time Monitoring
 
-**During Active Execution:**
+During an active run:
 
-* **Run Chipset**: Shows blue circular progress indicator in Flow View
-* **Timeline Tracking**: Run Details Dialog displays current node and timestamp
-* **Node Highlighting**: Active node highlighted in Configuration tab
-* **Chat Progress**: Results stream progressively in Run or Chat interface
+* **Run chip**: Shows a spinner.
+* **Timeline**: The status line shows *step*: **Performing**.
+* **Canvas**: The node that is running is highlighted.
+* **Results**: The results appear in the test panel or in the chat as the run progresses.
 
-**Monitoring Current State:**
+To check the current state of a run:
 
-1. Click run name in Run Chipset
-2. Run Details Dialog opens
-3. Timeline shows current node execution
-4. States section displays real-time variable values
-
-### Active Execution Indicators
-
-**Flow View (Configuration Tab):**
-
-* Run chipset displays with blue progress spinner
-* Current node highlighted on canvas
-* Timeline step shows "Performing" status
+1. Select the label of the run chip.
+2. The Run Details dialog opens.
+3. In the timeline, check the step that is running.
+4. In the **States** section, check the values of the selected step.
 
 ### Output Viewing
 
-**State Inspection:**
+To inspect the state of a run:
 
-* Open Run Details Dialog
-* Expand state variable accordions
-* View before/after values for each node
-
+* Open the Run Details dialog.
+* Select a step in the timeline.
+* Expand the accordion of a state variable.
+* Compare its **Before** and **After** values.
 
 ---
 
@@ -153,14 +149,14 @@ Click on any run name in the chipset to open the **Run Details Dialog**, which p
 
 ### Error State Details
 
-When a run enters **Error** state, the Run Details Dialog provides:
+When a run enters the **Error** state, the Run Details dialog shows:
 
-* **Error message**: Exception details displayed in red
-* **Failed node**: Timeline highlights node where error occurred
-* **State snapshot**: Variable values at time of failure
-* **Stack trace**: Technical error information in chat interface
+* **Error message**: A red box under the timeline. It shows the readable message of the response if there is one. A long message scrolls.
+* **Status line**: Shows *step*: **Error**, where *step* is the last step of the run.
+* **State snapshot**: Select a step in the timeline to see the values of the state variables at that step.
+* **Red timeline**: All dots and connector lines are red.
 
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/error-handling.png" alt="Error Hnadling" width="500" />
+<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/error-handling.png" alt="Run Details dialog of a failed run with the error message." width="500" />
 
 ---
 
@@ -178,12 +174,14 @@ state:
     value: 10
 ```
 
-**Always map node outputs:**
+**Map node outputs to state variables:**
 ```yaml
-- id: "Fetch Data"
-  type: "function"
-  function: "jira_toolkit||search"
-  output: ["search_results", "messages"]  # Required!
+- id: CreateJiraTicket
+  type: toolkit
+  tool: create_issue
+  toolkit_name: Jira
+  input: [ticket_summary]
+  output: [ticket_result, messages]
 ```
 </Accordion>
 
@@ -214,10 +212,9 @@ interrupt_after:
 
 **In Production:**
 
-* Monitor run history for patterns
-* Track error rates in Monitoring tab
-* Set appropriate step limits
-* Configure conversation starters for guidance
+* Review past runs in Run History to find patterns
+* Set an appropriate step limit
+* Add conversation starters to guide users
 </Accordion>
 
 ---
@@ -260,7 +257,7 @@ state:
 * Use interrupt points to verify hardcoded values are applied
 * Test with multiple hardcoded scenarios (edge cases, invalid data)
 
-<Tip title="Combining with Interrupts">
+<Note title="Combining with Interrupts">
 Set hardcoded values + interrupt points to step through execution with controlled data:
 
 ```yaml
@@ -272,7 +269,7 @@ state:
 interrupt_before:
   - "Processing Node"  # Pause to inspect
 ```
-</Tip>
+</Note>
 </Accordion>
 
 <Accordion title="Error: Entry Point Not Defined">
@@ -286,28 +283,28 @@ Please define 'entry_point' in the schema.
 
 **Solution**:
 
-1. Open pipeline in Configuration tab
-2. Click three dots (⋮) on the node that should start execution
-3. Select "Entry Point" from the menu
-4. Save the pipeline
+1. Open the pipeline in the Flow editor.
+2. Select the node that should start the run.
+3. In the footer of the node panel, select **Make Entrypoint**. The button is not available for Condition and Decision nodes.
+4. Save the pipeline.
 
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/make-entrypoint.gif" alt="Entry Point Configuration" width="350" />
+Before this error can appear, **Test Pipeline** is unavailable and shows "Set an entry point to test the pipeline."
 </Accordion>
 
-<Accordion title="Error: Missing Required Parameter">
+<Accordion title="Error: Missing Required Input Mapping Parameters">
 **Error Message:**
 ```
-Missing required parameter: issue_key
-During task with name 'Fetch Jira Ticket'
+Agent node '<id>' is missing required input_mapping parameters: {...}. Required: {...}, Provided: {...}
 ```
 
-**Cause**: Node's input_mapping references undefined or empty state variable.
+**Cause**: The input mapping of an Agent node does not map a parameter that the agent requires.
 
 **Solution**:
 
-1. Check if variable is defined in `state` section
-2. Verify previous nodes populate the variable
-3. Add default value if appropriate:
+1. Open the Agent node and find the parameters in the **Required** list of the message.
+2. Map each missing parameter to a state variable in the input mapping of the node.
+3. Check that the variable is defined in the `state` section and that previous nodes populate it.
+4. Add a default value if appropriate:
 
 ```yaml
 state:
@@ -317,87 +314,29 @@ state:
 ```
 </Accordion>
 
-<Accordion title="Error: Node Transition Undefined">
+<Accordion title="Error: Transition Target Is Not a Node">
 **Error Message:**
 ```
-Transition target 'Next Step' not found
+Node `Review` points to `Next Step` in `transition`, which is not a node id
 ```
 
-**Cause**: Node's transition points to non-existent node.
+**Cause**: The transition of a node points to a node that does not exist.
 
 **Solution**:
 
-1. Open Flow Designer
-2. Check connection from failing node
-3. Ensure target node exists and is properly named
-4. Update transition to correct node ID or END
-</Accordion>
-
-<Accordion title="Error: State Variable Type Mismatch">
-**Error Message:**
-```
-Expected type 'int' but got 'str' for variable 'count'
-```
-
-**Cause**: Variable assigned value of wrong type.
-
-**Solution**:
-
-* Ensure type conversion in Code nodes:
-
-```yaml
-- id: "Convert Types"
-  type: "code"
-  code:
-    type: "fixed"
-    value: |
-      count_str = alita_state.get('count', '0')
-      {"count": int(count_str)}  # Convert to int
-  output: ["count"]
-  structured_output: true
-```
-</Accordion>
----
-<Accordion title="Interpreting Error Messages">
-**Understanding Error Structure:**
-
-```
-Error during task with name 'Node Name':
-[Exception Type]: Error details here
-
-Stack trace:
-  File "...", line X, in function
-    code line causing error
-
-Current state:
-  variable1: value1
-  variable2: value2
-```
-
-**Key Components:**
-
-1. **Node Name**: Where the error occurred
-2. **Exception Type**: Type of Python error (KeyError, ValueError, etc.)
-3. **Error Details**: Specific message about what went wrong
-4. **Stack Trace**: Technical execution path (focus on end)
-5. **Current State**: State variables at time of error
-
-**Reading Tips:**
-
-* Focus on the **last exception** in the stack trace
-* Check **Current State** section for variable values
-* Node Name tells you exactly where to look in your pipeline
-* Exception Type hints at the category of problem
+1. Open the pipeline in the Flow editor.
+2. Check the connection from the node named in the message.
+3. Make sure that the target node exists and that its name matches.
+4. Update the transition to the correct node ID or to END.
 </Accordion>
 
 ---
 
-<Info title="Related Documentation">
-* **[Pipeline Overview](./overview)** - Understanding pipeline concepts and architecture
-* **[Pipeline Nodes](./nodes/overview)** - Complete guide to all node types
-* **[Pipeline States](./states)** - Managing state variables and data flow
-* **[Flow Editor](./flow-editor)** - Visual pipeline design and editing
-* **[YAML Configuration](./yaml)** - Text-based pipeline definition
-* **[Agents and Pipelines History](../agents-pipelines/agents-pipelines-history)** - Detailed history tab guide
-* **[Troubleshooting](../../support/troubleshooting)** - Common issues and solutions
-</Info>
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Pipeline Overview](./overview)
+- [Pipeline Nodes](./nodes/overview)
+- [Pipeline States](./states)
+- [Flow Editor](./flow-editor)
+- [YAML Configuration](./yaml)
+- [Troubleshooting](../../support/troubleshooting)
+</Callout>
