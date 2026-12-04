@@ -1,37 +1,31 @@
 ---
 title: "Modules"
 sidebarTitle: "Modules Overview"
-accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.8*/}
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | created 2026-12-04 | EliteaUI release/2.0.9@bd6fa0a | elitea-sdk release/2.0.9@7dad010 | elitea_core release/2.0.9@3a3796a*/}
 ---
 
 A module is a built-in capability that extends what a chat or agent can do beyond standard chat and toolkit actions. Each module adds a specific function, such as generating images, analyzing uploaded data, running Python code, or asking clarifying questions.
 
 <Note title="Not Available for Pipelines">
-Modules are available only to chats and agents. Pipelines do not have a **MODULES** section and cannot use modules.
+Modules are available only to chats and agents. Pipelines cannot use modules, only attachments.
 </Note>
 
-Modules exist so that advanced capabilities stay optional. You — or your project administrator for team projects — can turn on only the modules currently required, which keeps chats and agents focused and avoids unnecessary token usage.
+Modules exist so that advanced capabilities stay optional. You—or your project administrator for team projects—can turn on only the modules required, which keeps chats and agents focused and avoids unnecessary token usage.
 
-ELITEA provides eleven modules:
+ELITEA provides ten modules:
 
 <CardGroup cols={3}>
   <Card title="Image Creation" icon="image" href="../chat-conversations/image-generation">
     Generates, views, and manages AI-generated images using an image-capable model.
   </Card>
   <Card title="Web Search" icon="globe" href="./web-search">
-    Allows the LLM to search the Internet, read web pages, and cite its sources.
+    The LLM can search the Internet, read web pages and cite its sources.
   </Card>
   <Card title="Data Analysis" icon="chart-bar" href="../chat-conversations/data-analysis-internal-tool">
     Performs Pandas-based data analysis on uploaded files using natural language queries.
   </Card>
-  <Card title="Agent & Pipeline Builder" icon="sitemap" href="../chat-conversations/agents-&-pipeline-builder">
-    Creates and updates agents and pipelines from chat, and calls tagged agents and MCP-enabled toolkits.
-  </Card>
-  <Card title="Skill Builder" icon="wand-magic-sparkles" href="./skill-builder">
-    Creates and edits skills directly from chat.
-  </Card>
-  <Card title="Project Context Builder" icon="folder-tree" href="./project-context-builder">
-    Creates and edits project context directly from chat.
+  <Card title="Elitea Builder" icon="sitemap" href="./elitea-builder">
+    Creates and edits agents, pipelines, skills and project context directly from chat.
   </Card>
   <Card title="Ask User" icon="circle-question" href="./ask-user">
     Pauses agent execution to ask structured clarifying questions instead of guessing when data is missing.
@@ -48,10 +42,13 @@ ELITEA provides eleven modules:
   <Card title="Smart Tools Selection" icon="bolt" href="../chat-conversations/smart-tools-selection-internal-tool">
     Loads toolkit schemas and tools on demand to reduce token usage when many toolkits are configured.
   </Card>
+  <Card title="Code Mode (beta)" icon="code" href="./code-mode">
+    Lets an agent write one program that calls its tools, instead of calling them one by one.
+  </Card>
 </CardGroup>
 
 <Note title="Attachments in Agent Configuration">
-In agent configuration, **Attachments** also appears as a toggle in **MODULES** alongside other modules.
+In agent configuration, **Attachments** also appears in the **Modules** list alongside other modules.
 </Note>
 
 For team projects, the list of modules available for its members depends on project configuration.
@@ -68,21 +65,20 @@ Some modules have additional prerequisites:
 |--------|--------------------------|
 | **Image Creation** | <ul><li>An image generation provider toolkit must be configured for the project.</li></ul> |
 | **Web Search** | <ul><li>A web-search toolkit must be configured and enabled at the platform level.</li></ul> |
-| **Agent & Pipeline Builder** | <ul><li>MCP features must be enabled on the platform.</li><li>Agents must carry the **`mcp`** tag to be callable as tools.</li></ul> |
-| **Skill Builder** | <ul><li>MCP features must be enabled on the platform.</li><li>The user must have skill management permissions.</li></ul> |
-| **Project Context Builder** | <ul><li>MCP features must be enabled on the platform.</li><li>The user must have project context edit permissions.</li></ul> |
+| **Elitea Builder** | <ul><li>MCP features must be enabled on the platform.</li><li>A valid ELITEA personal access token is required.</li><li>The user must have permission to create or edit agents, skills or project context in the current project.</li></ul> |
 | **Data Analysis** | None. |
 | **Ask User** | None. The module works only in interactive sessions; it auto-skips in non-interactive or API runs. |
 | **Planner** | <ul><li>An LLM model that supports tool invocation must be selected.</li></ul> |
 | **Python Sandbox** | <ul><li>Deno must be installed on the server, which an administrator configures.</li></ul> |
 | **Swarm Mode** | <ul><li>At least one child agent must be configured in the parent agent's toolkits.</li></ul> |
 | **Smart Tools Selection** | None. |
+| **Code Mode (beta)** | <ul><li>A platform administrator must make Code Mode available for the project.</li><li>Deno must be installed on the server, which an administrator configures.</li><li>The module is available only for agents.</li></ul> |
 
 ## Default Behavior
 
 All ELITEA modules are turned off by default, both for new chats and for new agents.
 
-Project administrators — or you in your private project — can turn modules on in [Settings > General](../../menus/settings/general). In this case, these modules are turned on for all new chats and agents.
+Project administrators—or you in your private project—can turn modules on in [Settings > General](../../menus/settings/general). In this case, these modules are turned on for all new chats and agents.
 
 Default settings are overridden if you turn the module on explicitly for your project, chat or agent.
 
@@ -103,7 +99,7 @@ To set the default state of a module for all new chats and agents in a project:
 
 All changes apply only to new chats and agents. Existing chats or agents will not be affected.
 
-<img src="../../img/menus/settings/project/general/gen_default-modules.png" alt="Default Modules section in Project Settings > General" />
+<img src="../../img/menus/settings/project/general/gen_default-modules.png" alt="Default Modules section in Project Settings > General." />
 
 ### For a Chat
 
@@ -117,7 +113,7 @@ All changes apply only to new chats and agents. Existing chats or agents will no
 Modules are hidden from the **Modules** list until their prerequisites are met.
 </Info>
 
-<img src="../../img/how-tos/chat-conversations/internal-tools/modules_chat.png" alt="Modules in the chat input toolbar" />
+<img src="../../img/how-tos/chat-conversations/internal-tools/modules_chat.png" alt="Modules in the chat input toolbar." />
 
 ### For an Agent
 
@@ -125,8 +121,8 @@ To configure modules for an agent and any new chats run by this agent:
 
 1. Select **Agents**.
 2. Select the agent to configure, or create a new agent.
-3. In the **TOOLS** section, find **MODULES**.
-4. Find the necessary module. Select **Show all** if you do not see it immediately.
+3. In the **TOOLS** section, select **Modules**.
+4. Find the necessary module. To find it faster, enter its name in the search field of the list.
 5. Toggle the module on.
 6. Select **Save**.
 
@@ -136,7 +132,7 @@ All changes apply only to new chats run by this agent. Existing chats or agents 
 An agent that already has Swarm Mode turned on cannot be added as a child agent to another swarm-enabled agent. Turn Swarm Mode off on an agent before using it as a child.
 </Warning>
 
-<img src="../../img/how-tos/chat-conversations/internal-tools/modules_agent.png" alt="MODULES subsection in the agent TOOLS configuration" />
+<img src="../../img/how-tos/chat-conversations/internal-tools/modules_agent.png" alt="Modules list in the TOOLS section of the agent configuration." />
 
 
 ## How to Use Modules Together
@@ -145,12 +141,11 @@ Most modules work independently, but you can combine some of them to get better 
 
 | Combination | Why |
 |-------------|-----|
-| **Ask User** + **Skill Builder**, **Project Context Builder**, or **Agent & Pipeline Builder** | Builders can pause and ask clarifying questions instead of guessing at missing details or requesting them through plain chat responses. |
+| **Ask User** + **Elitea Builder** | **Elitea Builder** can pause and ask clarifying questions instead of guessing at missing details or requesting them through plain chat responses. |
 | **Python Sandbox** + **Data Analysis** | Data Analysis parses uploaded files and structures data, while Python Sandbox provides a code execution environment for custom logic beyond what Data Analysis covers alone. |
 | **Swarm Mode** + **Smart Tools Selection**, **Data Analysis**, or **Python Sandbox** | Peer agents in a swarm can each use these modules independently within the shared chat. |
 
 <Callout icon="book" color="#C9B896" title="See Also">
-See also:
 - [Chat](../../menus/chat)
 - [Agent](../../menus/agents)
 - [General Settings](../../menus/settings/general)
