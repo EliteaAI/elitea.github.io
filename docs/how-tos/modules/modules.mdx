@@ -10,16 +10,16 @@ A module is a built-in capability that extends what a chat or agent can do beyon
 Modules are available only to chats and agents. Pipelines do not have a **MODULES** section and cannot use modules.
 </Note>
 
-Modules exist so that advanced capabilities stay optional. You — or your project administrator for team projects — can turn on only the modules currently required, which keeps chats and agents focused and avoids unnecessary token usage.
+Modules exist so that advanced capabilities stay optional. You—or your project administrator for team projects—can turn on only the modules required, which keeps chats and agents focused and avoids unnecessary token usage.
 
-ELITEA provides nine modules:
+ELITEA provides ten modules:
 
 <CardGroup cols={3}>
   <Card title="Image Creation" icon="image" href="../chat-conversations/image-generation">
     Generates, views, and manages AI-generated images using an image-capable model.
   </Card>
   <Card title="Web Search" icon="globe" href="./web-search">
-    Allows the LLM to search the Internet, read web pages, and cite its sources.
+    The LLM can search the Internet, read web pages and cite its sources.
   </Card>
   <Card title="Data Analysis" icon="chart-bar" href="../chat-conversations/data-analysis-internal-tool">
     Performs Pandas-based data analysis on uploaded files using natural language queries.
@@ -41,6 +41,9 @@ ELITEA provides nine modules:
   </Card>
   <Card title="Smart Tools Selection" icon="bolt" href="../chat-conversations/smart-tools-selection-internal-tool">
     Loads toolkit schemas and tools on demand to reduce token usage when many toolkits are configured.
+  </Card>
+  <Card title="Code Mode (beta)" icon="code" href="./code-mode">
+    Lets an agent write one program that calls its tools, instead of calling them one by one.
   </Card>
 </CardGroup>
 
@@ -69,12 +72,13 @@ Some modules have additional prerequisites:
 | **Python Sandbox** | <ul><li>Deno must be installed on the server, which an administrator configures.</li></ul> |
 | **Swarm Mode** | <ul><li>At least one child agent must be configured in the parent agent's toolkits.</li></ul> |
 | **Smart Tools Selection** | None. |
+| **Code Mode (beta)** | <ul><li>A platform administrator must make Code Mode available for the project.</li><li>Deno must be installed on the server, which an administrator configures.</li><li>The module is available only for agents.</li></ul> |
 
 ## Default Behavior
 
 All ELITEA modules are turned off by default, both for new chats and for new agents.
 
-Project administrators — or you in your private project — can turn modules on in [Settings > General](../../menus/settings/general). In this case, these modules are turned on for all new chats and agents.
+Project administrators—or you in your private project—can turn modules on in [Settings > General](../../menus/settings/general). In this case, these modules are turned on for all new chats and agents.
 
 Default settings are overridden if you turn the module on explicitly for your project, chat or agent.
 
@@ -95,7 +99,7 @@ To set the default state of a module for all new chats and agents in a project:
 
 All changes apply only to new chats and agents. Existing chats or agents will not be affected.
 
-<img src="../../img/menus/settings/project/general/gen_default-modules.png" alt="Default Modules section in Project Settings > General" />
+<img src="../../img/menus/settings/project/general/gen_default-modules.png" alt="Default Modules section in Project Settings > General." />
 
 ### For a Chat
 
@@ -109,7 +113,7 @@ All changes apply only to new chats and agents. Existing chats or agents will no
 Modules are hidden from the **Modules** list until their prerequisites are met.
 </Info>
 
-<img src="../../img/how-tos/chat-conversations/internal-tools/modules_chat.png" alt="Modules in the chat input toolbar" />
+<img src="../../img/how-tos/chat-conversations/internal-tools/modules_chat.png" alt="Modules in the chat input toolbar." />
 
 ### For an Agent
 
@@ -128,7 +132,7 @@ All changes apply only to new chats run by this agent. Existing chats or agents 
 An agent that already has Swarm Mode turned on cannot be added as a child agent to another swarm-enabled agent. Turn Swarm Mode off on an agent before using it as a child.
 </Warning>
 
-<img src="../../img/how-tos/chat-conversations/internal-tools/modules_agent.png" alt="MODULES subsection in the agent TOOLS configuration" />
+<img src="../../img/how-tos/chat-conversations/internal-tools/modules_agent.png" alt="MODULES subsection in the agent TOOLS configuration." />
 
 
 ## How to Use Modules Together
@@ -142,7 +146,6 @@ Most modules work independently, but you can combine some of them to get better 
 | **Swarm Mode** + **Smart Tools Selection**, **Data Analysis**, or **Python Sandbox** | Peer agents in a swarm can each use these modules independently within the shared chat. |
 
 <Callout icon="book" color="#C9B896" title="See Also">
-See also:
 - [Chat](../../menus/chat)
 - [Agent](../../menus/agents)
 - [General Settings](../../menus/settings/general)
