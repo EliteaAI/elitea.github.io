@@ -1,22 +1,27 @@
 ---
 title: "Elitea Builder"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | created 2026-12-04 | EliteaUI release/2.0.9@bd6fa0a | elitea-sdk release/2.0.9@7dad010 | elitea_core release/2.0.9@3a3796a*/}
 ---
 
-**Elitea Builder** module connects the chat to the ELITEA Model Context Protocol (MCP) server. With it, you can create, update and delete agents, pipelines, skills, project context and other project settings directly from the chat.
+The **Elitea Builder** module connects the chat to the ELITEA Model Context Protocol (MCP) server. With this module, you can create, update and delete agents, pipelines, skills, project context and other project settings directly from the chat.
 
-**Key features:**
+<Note>
+On this page, we will use the term *entity* as a general term for an agent, pipeline, skill or project context.
+</Note>
+
+**Key features**:
 
 - One module for agents, pipelines, skills and project context
 - Changes to other project settings, such as toolkits, chats, configurations and artifacts
-- Only the fields you ask for change; everything else stays as it is
+- Only the fields you ask for change, and all other fields stay the same
 - Clarifying questions in an interactive card when information is missing, on any model
 - A **Confirm change** card before anything is deleted or replaced
 - A backup version before the agent or pipeline instructions are edited
 - A chip in the chat for every created or updated entity
 
-<Note>
+<Warning>
 **Elitea Builder** replaces three modules: **Agent & Pipeline Builder**, **Skill Builder** and **Project Context Builder**. Chats and agents that had any of these three modules turned on have **Elitea Builder** turned on.
-</Note>
+</Warning>
 
 ## Prerequisites
 
@@ -27,9 +32,9 @@ To use **Elitea Builder**, you need:
 - A role with permission to create or edit agents, skills or project context in the current project
 - **Elitea Builder** turned on in your chat or agent
 
-## How to Turn On Elitea Builder
+## Turn On Elitea Builder
 
-The default state of the **Elitea Builder** module—on or off—[is defined in the project settings](../../menus/settings/general#default-modules).
+The project settings define the default state of the **Elitea Builder** module—on or off. For more information, see [Default Modules](../../menus/settings/general#default-modules).
 
 If **Elitea Builder** is turned off by default, you can turn it on for your current chat or agent.
 
@@ -37,72 +42,82 @@ If **Elitea Builder** is turned off by default, you can turn it on for your curr
 
 1. Go to the chat.
 2. Select `+` in the chat input toolbar.
-3. Select **Modules** → **Elitea Builder** in the list.
+3. Select **Modules** > **Elitea Builder** in the list.
 4. Toggle **Elitea Builder** on.
 
-{/* {{TODO: screenshot of Elitea Builder in the chat Modules list}} */}
+<img src="../../img/how-tos/chat-conversations/internal-tools/elitea-builder/elitea-builder_chat.png" alt="Elitea Builder toggle in the Modules list of the chat input toolbar." />
 
 ### For an Agent
 
 1. Select **Agents**.
 2. Select the agent to configure, or create a new agent.
-3. In the **TOOLS** section, find **MODULES**.
-4. Find **Elitea Builder**. Select **Show all** if you do not see it immediately.
+3. In the **TOOLS** section, find **Modules**.
+4. Find **Elitea Builder**. If you do not see **Elitea Builder**, select **Show all**.
 5. Toggle **Elitea Builder** on.
 6. Select **Save**.
 
-All changes apply only to new chats run by this agent. Existing chats will not be affected. In the agent's test chat, the module works from the next message, even before you save the agent.
+<img src="../../img/how-tos/chat-conversations/internal-tools/elitea-builder/elitea-builder_agent.png" alt="Elitea Builder toggle in the Modules list of the TOOLS section in the agent configuration." />
 
-{/* {{TODO: screenshot of Elitea Builder in the agent MODULES section}} */}
-
-<Note>
-**Elitea Builder** is not available for pipelines. A pipeline cannot create or edit entities, but you can create and edit pipelines with **Elitea Builder** from a chat or an agent.
-</Note>
+Changes apply only to new chats that this agent runs. Chats that already started do not change. In the agent's test chat, the module works from the next message, even before you save the agent.
 
 ## How Elitea Builder Works
 
 When **Elitea Builder** is turned on, the chat handles every change in the same order:
 
-1. **Find.** The chat looks up the entity by name in the current project.
-2. **Read.** The chat reads the current state of the entity. It never changes an entity from memory.
-3. **Propose.** The chat prepares the change with only the fields that must change. ELITEA checks the change against the platform limits and shows what is wrong, if anything.
-4. **Apply.** ELITEA saves the change and returns a short summary.
+1. **Find**. The chat looks up the entity by name in the current project.
+2. **Read**. The chat reads the current state of the entity. It never changes an entity from memory.
+3. **Propose**. The chat prepares the change with only the fields that must change. ELITEA checks the change against the platform limits and shows what is wrong, if anything.
+4. **Apply**. ELITEA saves the change and returns a short summary.
 
-If the entity changes between reading and saving, for example, because someone else edited it, ELITEA does not save the change. The chat reads the entity again and repeats the change once.
+If the entity changes between reading and saving, for example, because someone else edited the entity, ELITEA does not save the change. The chat reads the entity again and repeats the change once.
 
 **Elitea Builder** acts only when you clearly ask to create, change, view, list or delete an ELITEA entity. A general question, for example, "How can I improve my communication skills?", gets a normal answer.
 
 ### What You Can Manage
 
-**Elitea Builder** works with the following entities:
+**Elitea Builder** works with these entities:
 
 | Entity | What you can do |
 |--------|-----------------|
 | Agents | Create, update and delete agents. Change the name, description, instructions, model settings, variables, conversation starters, welcome message and tags. Add toolkits, MCP servers, other agents, pipelines and skills to an agent. |
 | Pipelines | Create, update and delete pipelines. Change the pipeline YAML node by node. |
 | Skills | Create, update and delete skills. Change the name, description, instructions, tags and Run settings. Add a skill to an agent. |
-| Project context | Create, update and delete the project context. Change the content, the activation description and the enabled state. |
+| Project context | Create, update and delete the project context. Change the content, the activation description and whether the project context is turned on. |
 | Other project settings | Run the same operations as the ELITEA MCP server for toolkits, chats, configurations, artifacts, secrets and analytics. |
+
+### Available Tools
+
+When **Elitea Builder** is turned on, the chat gets the following tools. In the chat, each tool call appears under the **Elitea Builder** toolkit with the tool name, for example, **Elitea Builder: post_elitea_core_builder_find**.
+
+| Tool | Key parameters | Description |
+|------|----------------|-------------|
+| `post_elitea_core_builder_find` | `type`, `query`, `limit` | Finds agents, pipelines, skills, toolkits, MCP servers, models and configurations by name in the current project. With the type `operation`, finds an operation for other project settings. Returns up to 25 results. |
+| `post_elitea_core_builder_read` | `type`, `id`, `version_id` | Returns the current state of an entity, or the arguments of an operation. Toolkits, MCP servers, models and configurations cannot be read. |
+| `post_elitea_core_builder_propose` | `type`, `op`, `id` or `name`, `version_id`, `changes` | Prepares a change without saving it: `create`, `update`, `delete` or `call` for an operation. Returns the changed fields, problems found and an ID for the change. |
+| `post_elitea_core_builder_apply` | `changeset_id` | Saves a prepared change once and returns a summary and a chip. |
+| `post_elitea_core_builder_ref` | `topic` | Loads the guidance for one entity type, or the pipeline authoring reference. |
 
 ### Clarifying Questions
 
 If required information is missing or your request matches more than one entity, the chat asks you up to four questions in an interactive card. For example, if two agents have the same name, the card asks which agent to change.
 
+<img src="../../img/how-tos/chat-conversations/internal-tools/elitea-builder/elitea-builder_create_questions.png" alt="Clarifying question card that asks which severity scale the skill must use, with three options and a field for another option." />
+
 This card works with or without the **Ask User** module. Nothing is created or changed before you answer.
 
 ### Confirmation of Changes
 
-Before a change that cannot be undone, the chat shows the **Confirm change** card. ELITEA shows this card for the following changes:
+Before a change that cannot be undone, the chat shows the **Confirm change** card. ELITEA shows this card for these changes:
 
 - Delete an agent, pipeline, skill or project context
 - Delete another project setting
 - Replace a secret, S3 credentials or artifact buckets
 
-The card shows a summary of the change and the changed fields: removed values in red and added values in green. To save the change, select **Apply**. To discard the change, select **Cancel**.
+The card shows a summary of the change and the changed fields with their old and new values. To save the change, select **Apply**. To discard the change, select **Cancel**.
 
-ELITEA refuses to apply such a change without your confirmation, regardless of the model you select. Other changes, such as creating an agent or editing its instructions, are applied without the card.
+ELITEA refuses to apply such a change without your confirmation, regardless of the model you select. ELITEA applies other changes, such as creating an agent or editing its instructions, without the confirmation card.
 
-{/* {{TODO: screenshot of the Confirm change card}} */}
+<img src="../../img/how-tos/chat-conversations/internal-tools/elitea-builder/elitea-builder_confirm-change.png" alt="Confirm change card for deleting the incident-triage skill, with the Apply and Cancel buttons." />
 
 <Note>
 In runs without a user, such as scheduled runs and webhook triggers, the chat cannot show cards. In such runs, **Elitea Builder** does not apply changes that need confirmation and tells you that the change must be confirmed in an interactive chat.
@@ -116,11 +131,11 @@ In runs without a user, such as scheduled runs and webhook triggers, the chat ca
 - **Credentials**: The chat never passes passwords, tokens or keys as arguments. You enter them yourself in the credential form.
 - **Proposal time**: A prepared change is valid for 30 minutes. After that, the chat must prepare the change again.
 
-ELITEA checks the following limits before it saves a change:
+ELITEA checks these limits before it saves a change:
 
 | Field | Limit |
 |-------|-------|
-| Skill name | 1-64 characters: lowercase letters, digits and single hyphens. It cannot contain `claude` or `anthropic`. |
+| Skill name | 1-64 characters: lowercase letters, digits and single hyphens. The name cannot contain `claude` or `anthropic`. |
 | Skill description | Up to 2,304 characters |
 | Project context content | Up to 2,500 characters |
 | Project context activation description | Up to 300 characters |
@@ -129,7 +144,7 @@ ELITEA checks the following limits before it saves a change:
 
 If a change breaks a limit, ELITEA saves nothing. The chat names the limit and, for skill names, suggests a valid name.
 
-## How to Use Elitea Builder
+## Use Elitea Builder
 
 **Elitea Builder** uses the model you select for the chat or agent. No additional configuration is needed.
 
@@ -138,68 +153,78 @@ If a change breaks a limit, ELITEA saves nothing. The chat names the limit and, 
 <Accordion title="Step 1: Enter Your Request in the Chat">
 Describe the agent, pipeline, skill or project context to create. Include the name, the purpose and any toolkits, agents or skills to add.
 
-**Examples:**
+**Examples**:
 
 - `Create an agent called "Code Reviewer" that reviews Python code for PEP 8 compliance and security issues`
 - `Create a skill called "incident-triage" that classifies incidents by severity`
 
-The following information is required:
+This information is required:
 
-- **Agent**: Name and description. If you do not give a description, the chat writes one from the agent purpose.
-- **Pipeline**: Name and YAML instructions
-- **Skill**: Name, description and instructions
-- **Project context**: Content
+- for **agents**: Name and description. If you do not give a description, the chat writes one from the agent purpose.
+- for **pipelines**: Name and YAML instructions
+- for **skills**: Name, description and instructions
+- for **project context**: Content
 
-If you do not name a model, the agent uses the project default model.
+If you do not name a model, the agent uses the default model of the project.
 </Accordion>
 
 <Accordion title="Step 2: Answer Clarifying Questions (If Needed)">
-If required information is missing, the chat asks you in the question card. Answer the questions to continue.
+If required information is missing, the chat asks you questions in the question card. Answer the questions to continue.
 </Accordion>
 
 <Accordion title="Step 3: Review the Result">
 - The chat replies with a summary of what it created or changed.
-- A chip for the entity appears in the chat. Select the chip to open the entity in Canvas.
-- The entity is added to your project, and you can find it later in **Agents**, **Pipelines**, **Skills** or **Settings** > **Project Context**.
 
-{/* {{TODO: screenshot of the result summary with the entity chip}} */}
+  <img src="../../img/how-tos/chat-conversations/internal-tools/elitea-builder/elitea-builder_create_review.png" alt="Chat with the incident-triage skill chip next to the skill open in Canvas for review and editing." />
+
+- A chip for the entity appears in the chat. Select the chip to open the entity in Canvas.
+
+  <img src="../../img/how-tos/chat-conversations/internal-tools/elitea-builder/elitea-builder_create_chip.png" alt="Chat reply that confirms the created incident-triage skill, with the skill chip below the text." />
 </Accordion>
 
+ELITEA adds the entity to your project. You can find it later in **Agents**, **Pipelines**, **Skills** or **Settings** > **Project Context**.
+
+<img src="../../img/how-tos/chat-conversations/internal-tools/elitea-builder/elitea-builder_create_added.png" alt="Skills page with the incident-triage skill added to the project." />
+
 <Note>
-Created entities are not automatically added to the current chat. You can add them to the chat if needed.
+ELITEA does not add created entities to the current chat automatically. You can add them to the chat yourself.
 </Note>
 
 ### Update an Entity from Chat
 
-Describe exactly what to change. For example:
-
-- `In the agent "Code Reviewer", add a rule: always answer in French`
+Describe exactly what to change, for example, `In the agent "Code Reviewer", add a rule: always answer in French`.
 
 The chat changes only what you ask for. All other fields and all other lines of the instructions stay as they are.
 
-When the chat edits the instructions of an agent or pipeline, ELITEA first saves a backup version. The reply names it in the **Backup** line, for example, `base-mcp-backup-1`.
+<img src="../../img/how-tos/chat-conversations/internal-tools/elitea-builder/elitea-builder_edit.png" alt="Chat request to add the tag testing to the skill and the updated skill in Canvas with the new tag." />
+
+When the chat edits the instructions of an agent or pipeline, ELITEA first saves a backup version. The reply names the backup version in the **Backup** line, for example, `base-mcp-backup-1`.
 
 ### Delete an Entity from Chat
 
-Ask the chat to delete the entity. For example:
+Ask the chat to delete the entity, for example, `Delete the skill "incident-triage"`.
 
-- `Delete the skill "incident-triage"`
+The **Confirm change** card appears. Select **Apply** to delete the entity, or **Cancel** to keep it:
 
-The **Confirm change** card appears. Select **Apply** to delete the entity, or **Cancel** to keep it.
+<img src="../../img/how-tos/chat-conversations/internal-tools/elitea-builder/elitea-builder_delete.png" alt="Chat request to delete the incident-triage skill and the Confirm change card with the Apply and Cancel buttons." />
+
+After you select **Apply**, the chat reports the deletion:
+
+<img src="../../img/how-tos/chat-conversations/internal-tools/elitea-builder/elitea-builder_deleted.png" alt="Chat reply that confirms the incident-triage skill is deleted." />
 
 ## Best Practices
 
 <Accordion title="Requests">
-- Give the name, purpose, model and all items to add in your first request to reduce clarifying questions
+- To reduce clarifying questions, give the name, purpose, model and all items to add in your first request.
 - Use the exact names of existing toolkits, agents and skills. The chat adds only items it finds and asks about the rest.
-- Ask for one entity at a time when the changes depend on each other
-- Review the created entity in Canvas before you use it in production
+- Ask for one entity at a time when the changes depend on each other.
+- Review the created entity in Canvas before you use it in production.
 </Accordion>
 
 <Accordion title="Module Configuration">
-- Turn on **Elitea Builder** by default in the project settings if your team often creates agents, skills or project context
-- Turn on **Elitea Builder** only for agents that must manage entities
-- Use roles and permissions to control who can create and change entities
+- If your team often creates agents, skills or project context, turn on **Elitea Builder** by default in the project settings.
+- Turn on **Elitea Builder** only for agents that must manage entities.
+- Use roles and permissions to control who can create and change entities.
 </Accordion>
 
 ## Troubleshooting
@@ -229,9 +254,10 @@ The **Confirm change** card appears. Select **Apply** to delete the entity, or *
 </Accordion>
 
 <Callout icon="book" color="#C9B896" title="See Also">
-- [Ask User](../modules/ask-user)
-- [Personal Tokens](../../menus/settings/personal-tokens)
-- [Project Context](../../menus/settings/project-context)
-- [Skills](../../menus/skills)
 - [Agents](../../menus/agents)
+- [Skills](../../menus/skills)
+- [Project Context](../../menus/settings/project-context)
+- [Personal Tokens](../../menus/settings/personal-tokens)
+- [Create and Edit Agents from Canvas](../chat-conversations/how-to-create-and-edit-agents-from-canvas)
+- [Create and Edit Pipelines from Canvas](../chat-conversations/how-to-create-and-edit-pipelines-from-canvas)
 </Callout>
