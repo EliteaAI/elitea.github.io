@@ -1,337 +1,154 @@
 ---
-title: "Guide: Configuring Webhooks to Trigger Elitea Agents"
-sidebarTitle: "Webhooks for Agents"
-description: "This guide provides comprehensive instructions for configuring ELITEA webhooks in GitHub and GitLab to trigger your Elitea agents. When a specified event occurs"
+title: "Configure Webhooks"
 ---
 
-This document covers setting up webhooks in GitHub and GitLab, configuring your Elitea agent to receive them securely, and examples for testing your setup.
+A webhook lets GitHub, GitLab or another service start an ELITEA agent or pipeline when an event occurs. This guide covers the setup in GitHub and GitLab. For the ELITEA side, it refers to the pages for agents and pipelines.
 
-## Overview of Webhooks with Elitea
+## How Webhooks Work
 
-Webhooks are automated messages sent from apps when something happens. In this context:
-1.  An event occurs in GitHub or GitLab (e.g., a new pull request).
-2.  GitHub/GitLab sends an HTTP POST request (the webhook) containing data about the event (the payload) to a pre-configured Elitea URL.
-3.  Eliea validates the webhook (using a shared secret) and routes the payload to the specified agent.
-4.  Your Elitea agent receives the payload as `user_input` and can then perform actions based on its instructions and the received data (e.g., analyze code, post comments, interact with other tools).
+1. An event occurs in GitHub or GitLab, for example a pull request opens.
+2. The service sends an HTTP `POST` request with the event data (the payload) to the webhook URL that ELITEA generates.
+3. ELITEA verifies the request with the secret of the webhook.
+4. If the request is valid, ELITEA starts a run of the agent or pipeline. The JSON body becomes the input of the run. A body that is not JSON is passed as `{"raw_payload": "<text>"}`. The body can be up to 512 KB.
 
-This enables powerful CI/CD integrations, automated code reviews, notifications, and more.
+## Create the Webhook in ELITEA
 
-## Key Terms
+Create the webhook before you set up the sender. ELITEA generates the URL and the secret that you enter in GitHub or GitLab.
 
-*   **Webhook:** An automated HTTP callback triggered by an event.
-*   **Payload:** The data sent by the webhook, typically in JSON format, describing the event.
-*   **Secret (Webhook Secret):** A token used by both the sending service (GitHub/GitLab) and Elitea to verify that the webhook request is legitimate and not tampered with.
-*   **HMAC Signature:** (Hash-based Message Authentication Code) A cryptographic signature generated using the secret and the payload. GitHub uses this to ensure payload integrity and authenticity.
-*   **`{{alita_deployment_url}}`:** The base URL of your Elitea instance (e.g., `https://nexus.elitea.ai`).
-*   **`{{project_id}}`:** The ID of your project within Elitea.
-*   **`{{agent_version_id}}`:** The specific version ID of the Elitea agent you want to trigger. This is **not** the agent ID; it's the ID for a particular saved version of an agent.
+- For an agent, see [Webhooks](../../menus/agents#webhooks) in the agents guide.
+- For a pipeline, see [Webhooks](../pipelines/entry-point#webhooks) in the pipelines guide.
+- To manage the webhooks of the whole project, see [Webhooks settings](../../menus/settings/webhooks).
 
+In the webhook form, select the **Type** that matches the sender: **GitHub**, **GitLab** or **Custom**. For **GitLab**, also select the **Authentication** method. After you select **Save**, the **Webhook is ready** dialog shows the **URL** and the **Secret**. Copy both, because ELITEA does not show the secret again after you close the dialog. If you lose it, rotate or regenerate the secret.
 
-## Prerequisites
+<img src="../../img/how-tos/credentials-toolkits/webhook/webhook-ready-dialog.png" alt="Webhook is ready dialog with the URL and the secret." />
 
-Before you begin, ensure you have:
-*   Access to an Elitea instance with privileges to view project IDs and agent version IDs.
-*   An Elitea agent that you want to trigger via webhook.
-*   The `Project ID` and `Agent Version ID` for your Elitea agent.
-*   Administrator or owner access to the GitHub or GitLab repository where you want to set up the webhook.
+The webhook URL has the following form:
 
-## Elitea Agent Configuration for Webhooks
-
-Before setting up the webhook in GitHub or GitLab, you must configure your Elitea agent to expect and validate webhooks.
-
-1.  **Navigate to your Elitea Agent:** Open the configuration page for the agent you want to use with webhooks.
-2.  **Set the Webhook Secret:**
-    *   Open Agent Advanced settings and locate the `webhook_secret` field.
-    *   Generate a strong, random string to use as your secret. Store this securely.
-    *   Enter this secret string into the `webhook_secret` field in your Elitea agent's settings.
-    *   Save your agent configuration.
-
-    ![Secret Configuration](../../img/how-tos/credentials-toolkits/webhook/webhook-secret1.png)
-    
-    ![Secret Configuration2](../../img/how-tos/credentials-toolkits/webhook/webhook-secret2.png)
-
-
-**Important:** The secret you set in the Elitea agent **must exactly match** the secret you configure in GitHub or GitLab.
-
-## How Elitea Processes Webhook Payloads
-
-When a valid webhook is received by Elitea:
-*   Eliea uses the configured `webhook_secret` for that agent to verify the signature (for GitHub) or token (for GitLab).
-*   If valid, the entire JSON body of the webhook payload is passed to your agent as the `user_input`.
-*   Your agent's instructions should be designed to parse this JSON payload to extract the necessary information.
+```text wrap
+https://<your_elitea_instance>/api/v2/elitea_core/hooks/prompt_lib/<project_id>/<webhook_uuid>
+```
 
 ## Setting Up a Webhook in GitHub
 
-1.  **Navigate to Repository Settings:** Go to your GitHub repository, then click on **Settings** > **Webhooks** (in the sidebar).
-2.  **Add Webhook:** Click the **Add webhook** button.
-3.  **Configure the Webhook:**
-    *   **Payload URL:** Construct the URL as follows:
-        `{{alita_deployment_url}}/api/v1/applications/webhook/prompt_lib/{{project_id}}/{{agent_version_id}}/github`
-        *   Replace `{{alita_deployment_url}}` with your Elitea instance URL (e.g., `https://nexus.elitea.ai`).
-        *   Replace `{{project_id}}` with your Elitea project ID.
-        *   Replace `{{agent_version_id}}` with the specific version ID of your configured Elitea agent.
-        Example: `https://nexus.elitea.ai/api/v1/applications/webhook/prompt_lib/12/321/github`
-    *   **Content type:** Select `application/json`.
-    *   **Secret:** Enter the **exact same secret string** you configured in your Elitea agent's `webhook_secret` field.
-    *   **SSL verification:** "Enable SSL verification" (recommended).
-    *   **Which events would you like to trigger this webhook?**
-        *   E.g. select "Let me select individual events" and choose the specific events relevant to your agent (e.g., "Pull requests," "Pushes").
-    *   **Active:** Ensure this checkbox is checked.
-4.  Click **Add webhook**.
+To set up the webhook in GitHub, you must be the owner of the repository or have admin access to it.
 
-    ![GitHub Webhook Configuration](../../img/how-tos/credentials-toolkits/webhook/github_webhook.png)
+1. In the repository, go to **Settings** > **Webhooks**.
+2. Select **Add webhook**.
+    <img src="../../img/how-tos/credentials-toolkits/webhook/github-webhook-add.png" alt="GitHub Add webhook page." />
+3. In **Payload URL**, paste the URL from ELITEA.
+4. In **Content type**, select `application/json`.
+5. In **Secret**, paste the secret from ELITEA.
+6. Under **SSL verification**, keep **Enable SSL verification** selected.
+7. Under **Which events would you like to trigger this webhook?**, select **Let me select individual events**, and then select the events that your agent or pipeline handles, for example **Pull requests** or **Pushes**.
+8. Select **Active**.
+9. Select **Add webhook**.
 
+    <img src="../../img/how-tos/credentials-toolkits/webhook/github_webhook.png" alt="GitHub Add webhook page with the Payload URL, Content type, Secret and events fields." />
 
-> **Note:** GitHub uses the `X-Hub-Signature-256` header for the HMAC signature, calculated using your secret and the payload body. Elitea will use this header and your agent's `webhook_secret` to verify the request.
-
-To test the webhook integration, send a ping request. Then, click on the webhook to view the request details. Observe the status code and other details of the webhook request. Ideally, you should see a 200 response code.
-From this view, you can also inspect the exact payload sent to the agent, which helps in configuring the agent's instructions.
-
-![GitHub Webhook Configuration](../../img/how-tos/credentials-toolkits/webhook/github_webhook2.png)
-
-![GitHub Webhook Configuration](../../img/how-tos/credentials-toolkits/webhook/github_webhook3.png)
+GitHub sends a `ping` event after you add the webhook. ELITEA answers `200` and starts no run. To check the delivery, select the webhook, open **Recent Deliveries** and select a delivery. The details show the status code, the headers and the exact payload, which helps you write the instructions of the agent or pipeline. ELITEA verifies the `X-Hub-Signature-256` header, which is an HMAC-SHA256 signature of the request body.
 
 ## Setting Up a Webhook in GitLab
 
-1.  **Navigate to Repository Settings:** Go to your GitLab project, then navigate to **Settings** > **Webhooks**.
+To set up the webhook in GitLab, you must have the Maintainer or Owner role in the project. The steps depend on the **Authentication** method that you selected in ELITEA.
 
-     ![GitLab Webhook Configuration](../../img/how-tos/credentials-toolkits/webhook/gitlab_webhook.png)
+1. In the project, go to **Settings** > **Webhooks**.
+2. Select **Add new webhook**.
+    <img src="../../img/how-tos/credentials-toolkits/webhook/gitlab-webhook-add.png" alt="GitLab Add new webhook page." />
+3. In **URL**, paste the URL from ELITEA.
+4. Optional: enter a **Name** and a **Description**.
+5. Set up the authentication:
+    - For **Signing token** (recommended), generate the token in GitLab before you save the webhook in ELITEA. For the steps, see [Generate a Signing Token in GitLab](#generate-a-signing-token-in-gitlab).
+    - For **Secret token**, paste the secret from ELITEA into **Secret token** in GitLab.
+6. In the **Trigger** section, select the events that start the run, for example **Push events** or **Merge request events**.
+7. Keep **Enable SSL verification** selected.
+8. Select **Add webhook**.
 
+    <img src="../../img/how-tos/credentials-toolkits/webhook/gitlab_webhook.png" alt="GitLab Webhooks settings page with the Add new webhook button." />
 
-2.  **Configure the Webhook:**
-    *   **URL:** Construct the URL similarly to GitHub, but with `/gitlab` at the end:
-        `{{alita_deployment_url}}/api/v1/applications/webhook/prompt_lib/{{project_id}}/{{agent_version_id}}/gitlab`
-        *   Replace placeholders as described for GitHub.
-        Example: `https://nexus.elitea.ai/api/v1/applications/webhook/prompt_lib/12/322/gitlab`
-    *   **Secret token:** Enter the **exact same secret string** you configured in your Elitea agent's `webhook_secret` field. GitLab will send this token in the `X-Gitlab-Token` header.
-    *   **Trigger:** Select the events you want to trigger this webhook (e.g., "Push events," "Merge request events").
-    *   **Enable SSL verification:** Ensure this is checked (recommended).
-3.  Click **Add webhook**.
-   
-    ![GitLab Webhook Configuration2](../../img/how-tos/credentials-toolkits/webhook/gitlab_webhook2.png)
+ELITEA verifies the request in one of two ways:
 
-> **Note:** GitLab sends its authentication token in the `X-Gitlab-Token` header. Elitea will use this header and your agent's `webhook_secret` to verify the request.
+- With **Secret token**, ELITEA checks the `X-Gitlab-Token` header.
+- With **Signing token**, ELITEA checks the `webhook-signature` header and rejects deliveries more than five minutes old.
 
-To test the configured webhook you can use test functionality on the created webhook , or click the edit button and observe the sent request details 
+To test the webhook, open the **Test** list for the webhook and select an event type. To view the requests, select **Edit** for the webhook and open **Recent events**. For each request, **View details** shows the headers and the body. **Resend Request** sends the request again.
 
- ![GitLab Webhook Configuration3](../../img/how-tos/credentials-toolkits/webhook/gitlab_webhook3.png)
- 
- ![GitLab Webhook Configuration4](../../img/how-tos/credentials-toolkits/webhook/gitlab_webhook4.png)
+**Generate a Signing Token**
 
-## Use Case Example
+With the **Signing token** method, GitLab generates the token and ELITEA stores it. ELITEA cannot save the webhook without the token, and GitLab needs the URL from ELITEA. For this reason, generate the token first, save the webhook in ELITEA, and then complete the webhook in GitLab.
 
-A common use case is automated pull request (PR) or merge request (MR) review:
-1.  **Event:** A new PR is opened in GitHub.
-2.  **Webhook Trigger:** The configured webhook sends the PR details to your Elitea agent.
-3.  **Agent Action:**
-    *   The Elitea agent receives the payload.
-    *   It uses its GitHub toolkit instruction to fetch more details like changed files or review comments.
-    *   The agent analyzes the changes based on predefined criteria.
-    *   It then posts its findings as a comment back on the PR.
+1. Select **Generate signing token**.
+2. Copy the token immediately, because GitLab shows it only once. The token starts with `whsec_`.
+     <img src="../../img/how-tos/credentials-toolkits/webhook/gitlab-signin-token.png" alt="GitLab generate signing token dialog." width="550" />
+3. In ELITEA, create the webhook for the agent or pipeline. For **Type**, select **GitLab**, and for **Authentication**, select **Signing token**.
+4. In **Signing token**, paste the token from GitLab, and select **Save**.
+     <img src="../../img/how-tos/credentials-toolkits/webhook/gitlab-signin-elitea-add.png" alt="ELITEA add GitLab signing token dialog." width="400" />
+5. In the **Webhook is ready** dialog, copy the **URL**. The dialog shows no secret, because GitLab holds the signing token.
+6. In GitLab, return to the **Add new webhook** page, and paste the URL in **URL**.
+7. In the **Trigger** section, select the events that start the run, and select **Add webhook**.
 
-GitHub and GitLab webhooks can be triggered by a wide variety of events, allowing for diverse automation scenarios.
+If you close the GitLab page before step 8, generate a new token and repeat the steps. To replace the token of an existing webhook, select **Rotate secret** in ELITEA and paste the new token.
 
-## Simulating Webhook Requests
+## Test the Webhook
 
-It's often useful to test your webhook setup without actually triggering events in GitHub/GitLab. You can use tools like Postman or write simple scripts.
+You can test a webhook without waiting for GitHub or GitLab to send an event:
 
+- In ELITEA, select **Run with sample** in the menu of the webhook, paste a sample body for example `{"action": "opened"}` and select **Run**. The run appears in the **Runs** panel of the webhook.
+- In GitHub or GitLab, send a test delivery as described in the previous sections.
 
-### Python Example (Simulating Github/GitLab)
+For a custom client, send a `POST` request to the URL. For the **Custom** type, set the header `X-Webhook-Token` to the secret.
 
-This Python script demonstrates sending a webhook request similar to how Github/GitLab might, using the webhook request.
-
-```python
-import requests
-import hashlib
-import hmac
-import json
-
-def get_user_input():
-    """Get user configuration"""
-    while True:
-        platform = input("Platform (github/gitlab): ").lower().strip()
-        if platform in ['github', 'gitlab']:
-            break
-        print("Enter 'github' or 'gitlab'")
-    
-    project_id = int(input("Project ID: "))
-    app_version_id = int(input("App Version ID: "))
-    secret = input("Webhook Secret: ").strip()
-    
-    return platform, project_id, app_version_id, secret
-
-def get_sample_payload(platform):
-    """Get sample payload based on platform"""
-    if platform == 'github':
-        return {
-            "zen": "Responsive is better than fast.",
-            "hook_id": 12345678,
-            "repository": {
-                "id": 35129377,
-                "name": "sample-repo",
-                "full_name": "user/sample-repo"
-            }
-        }
-    else:  # gitlab
-        return {
-            "object_kind": "push",
-            "event_name": "push",
-            "ref": "refs/heads/master",
-            "user_name": "John Smith",
-            "project": {
-                "id": 15,
-                "name": "Sample Project"
-            }
-        }
-
-def send_webhook(platform, project_id, app_version_id, secret, payload):
-    """Send webhook with appropriate headers"""
-    
-    # Build URL
-    base_url = "https://nexus.elitea.ai/api/v1/applications/webhook/prompt_lib"
-    url = f"{base_url}/{project_id}/{app_version_id}/{platform}"
-    
-    # Convert payload to JSON
-    payload_json = json.dumps(payload, separators=(',', ':'))
-    
-    # Set headers based on platform
-    if platform == 'github':
-        # GitHub uses HMAC-SHA256 signature
-        signature = hmac.new(
-            secret.encode('utf-8'),
-            payload_json.encode('utf-8'),
-            hashlib.sha256
-        ).hexdigest()
-        
-        headers = {
-            'Content-Type': 'application/json',
-            'X-Hub-Signature-256': f'sha256={signature}',
-            'X-GitHub-Event': 'ping'
-        }
-    else:  # gitlab
-        # GitLab uses token directly
-        headers = {
-            'Content-Type': 'application/json',
-            'X-Gitlab-Token': secret,
-            'X-Gitlab-Event': 'Push Hook'
-        }
-    
-    print(f"Sending {platform.upper()} webhook to: {url}")
-    
-    try:
-        response = requests.post(url, data=payload_json, headers=headers, timeout=30)
-        
-        print(f"Status: {response.status_code}")
-        print(f"Response: {response.text}")
-        
-        if response.status_code == 200:
-            print("✅ Success!")
-        else:
-            print("❌ Failed")
-            
-    except requests.exceptions.RequestException as e:
-        print(f"Error: {e}")
-
-def main():
-    print("🎯 Webhook Sender")
-    print("=" * 30)
-    
-    # Get configuration
-    platform, project_id, app_version_id, secret = get_user_input()
-    
-    # Get sample payload
-    payload = get_sample_payload(platform)
-    
-    # Send webhook
-    send_webhook(platform, project_id, app_version_id, secret, payload)
-
-if __name__ == "__main__":
-    main()
-```
 ## Troubleshooting
 
-If you encounter issues setting up or using webhooks with your Elitea agent, refer to these common problems and solutions:
+You can find answers to common questions or solutions to known issues in the broader ELITEA documentation. The following entries cover the most common webhook problems.
 
-*   **Secret Mismatch:**
-    *   **Symptom:** Elitea rejects the webhook with an error (e.g., HTTP 401 Unauthorized or 403 Forbidden). GitHub/GitLab webhook delivery logs might show failed attempts.
-    *   **Solution:**
-        1.  Verify that the secret string in your Elitea agent's `webhook_secret` configuration field is *exactly* the same as the secret configured in your GitHub or GitLab webhook settings.
-        2.  Ensure it's also identical to the value used in your Postman `webhooksecret` global variable if you are using Postman for testing.
-        3.  Secrets are case-sensitive. Double-check for any discrepancies in capitalization, extra spaces, or missing characters.
+<AccordionGroup>
+  <Accordion title="The sender receives 404">
+    **Cause:** ELITEA gives the same `404` answer when the URL is wrong, when the webhook is unknown, when the **Type** does not match the sender, and when the secret or signature is wrong. This way, a sender learns nothing about the webhook.
 
-*   **Incorrect Agent Version ID or Project ID:**
-    *   **Symptom:** Webhook requests result in an HTTP 404 Not Found error from Elitea, or the request seems to be ignored.
-    *   **Solution:**
-        1.  Confirm you are using the correct `agent_version_id` in the Payload URL. This is specific to a *saved version* of your agent. It is **not** the shorter, often numerical, `agent_id`.
-        
-        
-    ![Agent_version_id](../../img/how-tos/credentials-toolkits/webhook/version_id.png)
+    **Solution:** Compare the URL with the one in the webhook in ELITEA. Check that the **Type** matches the sender. Check that the secret in GitHub or GitLab is identical to the secret from ELITEA, including capitalization and spaces. If you rotated the secret, update the sender.
+  </Accordion>
+  <Accordion title="The signature does not match, although the secrets are identical">
+    **Cause:** GitHub and GitLab sign the exact raw body of the request. A proxy or another service that changes the body before it reaches ELITEA breaks the signature.
 
+    **Solution:** Remove any service that modifies the request between the sender and ELITEA.
+  </Accordion>
+  <Accordion title="The sender receives 409 webhook_disabled">
+    **Cause:** The webhook is turned off. ELITEA also turns it off when the agent or pipeline starts to use a toolkit that needs a person to sign in.
 
-*   **Webhook Body Modified After Hash Generation (Primarily for GitHub):**
-    *   **Symptom:** Elitea reports a signature mismatch, even if the secrets are confirmed to be identical.
-    *   **Solution:**
-        1.  The HMAC signature (used by GitHub) is calculated based on the *exact* raw body of the webhook payload. If any proxy, middleware, or even subtle re-encoding modifies the request body between GitHub (or your testing tool) and Elitea, the signature will no longer match.
-        2.  Ensure there are no services in the path that might alter the payload.
-    
+    **Solution:** Make sure that every connection of the toolkits shows **OK**, and then turn on the webhook with the **Active** switch.
+  </Accordion>
+  <Accordion title="The sender receives 413, 429 or 503">
+    **Cause:** The body is larger than 512 KB (`413`), too many runs are active (`429`), or no run slot is free (`503`).
 
-*   **Malformed Payload URL:**
-    *   **Symptom:** HTTP 404 Not Found errors from Elitea, or GitHub/GitLab reporting that the webhook endpoint cannot be reached.
-    *   **Solution:**
-        1.  Carefully re-examine the entire Payload URL.
-        2.  Check `{{alita_deployment_url}}` (your Elitea instance base URL).
-        3.  Verify `{{project_id}}` and `{{agent_version_id}}`.
-        4.  Ensure the URL correctly ends with `/github` for GitHub webhooks or `/gitlab` for GitLab webhooks.
-        5.  Look for typos, missing slashes, or extra characters.
+    **Solution:** Reduce the size of the payload, or try again later. The `429` and `503` answers include a `Retry-After` header.
+  </Accordion>
+  <Accordion title="The run does not start or the agent does not act on the payload">
+    **Cause:** The webhook is accepted but the run fails or waits for approval. The **Approval rule** of the webhook can pause the run until you decide.
 
-
-*   **Eliea Agent Not Correctly Configured to Expect Webhooks:**
-    *   **Symptom:** The agent might not process the payload as expected, even if the request reaches Elitea.
-    *   **Solution:**
-        1. Double-check that your agent's instructions are designed to handle webhook payloads. You can test this by manually providing a sample webhook payload as `user_input` in the Elitea UI
+    **Solution:** Open the run in the **Runs** panel of the webhook and read the **Run logs**. Check that the instructions of the agent or pipeline handle the JSON payload of the event.
+  </Accordion>
+</AccordionGroup>
 
 ## FAQ
 
-**Q: What data does my Elitea agent receive from the webhook?**
-**A:** Your Elitea agent receives the entire JSON payload sent by GitHub or GitLab as `user_input`. The structure of this payload varies depending on the event type (e.g., push, pull request, issue comment). You can review recent webhook deliveries and their payloads in your repository’s GitHub or GitLab webhook settings for easy debugging and reference.
+<AccordionGroup>
+  <Accordion title="What data does the run receive?">
+    The run receives the JSON body of the request. The structure depends on the event type, for example push, pull request or issue comment. To see a real payload, open the delivery in the webhook settings of GitHub or GitLab.
+  </Accordion>
+  <Accordion title="How secure is the integration?">
+    The security relies on the secrecy of the secret and on HTTPS. With **GitHub** and with a GitLab **Signing token**, ELITEA verifies a signature of the body. With a GitLab **Secret token** and with **Custom**, the secret is sent as a header, and a copied request can be sent again. Treat the secret like a password.
+  </Accordion>
+  <Accordion title="What do I do if the secret is exposed?">
+    Regenerate the secret in ELITEA, and then paste the new secret into GitHub or GitLab. **Regenerate** stops the old secret immediately. **Rotate** keeps the old secret valid for 24 more hours, so you can update the sender without losing deliveries. For the steps, see [Rotate a Webhook Secret](../../menus/agents#rotate-a-webhook-secret). For a GitLab signing token, generate a token in GitLab and paste it into ELITEA.
+  </Accordion>
+  <Accordion title="Where do I see whether deliveries arrive?">
+    In ELITEA, the webhook card shows the last delivery and its status, and the **Runs** panel lists each run. In GitHub, open **Settings** > **Webhooks**, select the webhook and open **Recent Deliveries**. In GitLab, open **Settings** > **Webhooks**, select **Edit** for the webhook and open **Recent events**.
+  </Accordion>
+</AccordionGroup>
 
-
-**Q: How secure is this webhook integration?**
-**A:** The security of the integration relies heavily on the secrecy of your `webhook_secret` and the use of HTTPS.
-    *   **For GitHub:** The `X-Hub-Signature-256` HMAC signature, calculated using your secret, ensures that the payload has not been tampered with in transit and that it genuinely originated from a source that knows the secret (i.e., your GitHub configuration).
-    *   **For GitLab:** The `X-Gitlab-Token` header acts as a shared secret for authentication.
-    *   Always use HTTPS for your Payload URL to encrypt the data in transit, including the payload and any sensitive headers.
-
-**Q: What should I do if my webhook secret is compromised?**
-**A:** If you suspect your webhook secret has been exposed, you must act quickly:
-    1.  Generate a new, strong, random secret string.
-    2.  Immediately update the `webhook_secret` in your Elitea agent's configuration with this new secret and save the agent (this may generate a new `agent_version_id`).
-    3.  Update the secret in your GitHub and/or GitLab webhook settings to match the new secret. If the `agent_version_id` changed, update the Payload URL as well.
-    This will invalidate any further webhook requests attempting to use the old, compromised secret.
-
-
-**Q: Where can I monitor if my webhooks are being delivered successfully and if Elitea is processing them?**
-**A:**
-    *   **GitHub:** In your repository's **Settings > Webhooks** page, select your configured webhook. The "Recent Deliveries" tab provides a log of attempts, showing HTTP status codes, request/response headers, and payloads for successful and failed deliveries.
-    *   **GitLab:** In your project's **Settings > Webhooks** page, select your configured webhook. You can view recent events and their delivery status. Clicking on an event often shows details of the request and response.
-
-
-## Support and Contact Information
-
-If you encounter persistent issues not covered in this guide, require further assistance with Elitea Agents, or have questions specific to your webhook integration with Elitea, please contact the designated Elitea Support Team:
-
-*   **Email:** `SupportAlita@epam.com` (or your organization's specific Elitea support channel)
-
-To help the support team assist you efficiently, please be prepared to provide the following details:
-
-*   **Eliea Environment:** (e.g., "Nexus," "Alita Lab," specific deployment name)
-*   **Eliea Project ID** and the **Agent Version ID** being used.
-*   **GitHub/GitLab Repository:** The repository where the webhook is configured.
-*   **Detailed Issue Description:** A clear explanation of the problem, steps to reproduce it, the expected behavior, and the actual behavior observed.
-*   **Relevant Configurations:** Screenshots of your GitHub/GitLab webhook settings and your Elitea agent's webhook-related configuration.
-*   **Error Messages:** Full text of any error messages from GitHub/GitLab delivery logs or Elitea agent logs.
-*   **Sample Payload (if applicable):** A sample of the webhook payload that is causing issues.
-
-## Summary
-
-Configuring webhooks provides a powerful mechanism to connect your GitHub and GitLab repositories directly with your Elitea agents, enabling automated, event-driven workflows. By carefully setting up your Payload URLs, managing your shared secrets securely, and ensuring your Elitea agent is correctly configured to process incoming payloads, you can significantly enhance your CI/CD pipelines, automate code review processes, and implement custom notifications. Always refer to the official documentation for GitHub, GitLab, and Elitea for the most up-to-date information and advanced configurations.
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Webhooks in agents](../../menus/agents#webhooks)
+- [Webhooks in pipelines](../pipelines/entry-point#webhooks)
+- [Webhooks settings](../../menus/settings/webhooks)
+</Callout>
