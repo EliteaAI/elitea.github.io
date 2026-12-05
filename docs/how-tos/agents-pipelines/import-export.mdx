@@ -1,49 +1,45 @@
 ---
-title: "Import/Export Agents and Pipelines"
-description: "ELITEA provides Import and Export functionality that allows you to backup, migrate, share, and version-control your agents and pipelines. You can export agents "
+title: "Import/Export"
+description: "Export agents, pipelines and skills to files, and import them into another project to back up, migrate, share and version-control your work."
 ---
 
 ## Introduction
 
+The Import/Export feature works the same way for agents, pipelines and skills. This guide describes the steps for agents. Where pipelines or skills behave differently, the difference is highlighted in a separate section.
+
 The Import/Export feature supports:
 
-- **Individual agents and pipelines** - Export single entities
-- **Nested dependencies** - Agents referencing other agents
-- **Multiple file formats** - `.md` for single entities, `.zip` for multi-entity exports
+- **Individual entities** - Export a single agent, pipeline or skill
+- **Nested dependencies** - Agents and pipelines that reference other agents or pipelines, and agents that use skills
+- **Multiple file formats** - `.md` for a single entity and `.zip` for multi-entity exports. Skills can also be imported from `.skill` files
 
 ---
 
-## Export Functionality
+## Export
 
-### Exporting an Agent or Pipeline
+### Export an Agent
 
-1. **Navigate to the Entity:**
-      - Go to the **Agents** menu (or **Pipelines** menu for pipelines)
-      - Open the specific agent or pipeline you want to export
+1. Go to the **Agents** menu and open the agent you want to export.
+2. Select the three-dot menu (⋮) in the toolbar and, under **VERSION**, select **Export**. The file downloads to your device.
 
-2. **Initiate Export:**
-      - Click the **three-dot menu (⋮)** in the toolbar
-      - Select **Export** from the dropdown menu
-      - The file will automatically download to your local device
+The export includes only the currently selected version of the agent. The file is a Markdown file with YAML frontmatter for the configuration and the instructions as the Markdown body. It is named `<agent-name>.agent.md`, and the version name is added for a version other than `base`: `<agent-name>.<version>.agent.md`.
 
-3. **File Format:**
-      - Agents and pipelines are exported as **Markdown (`.md`)** files
-      - Only the **currently selected version** of the agent or pipeline is included in the export
-      - Each file contains YAML frontmatter with configuration and Markdown body with instructions
+<img src="../../img/how-tos/agents-pipelines/import-export/agent-export.png" alt="Exporting an agent from the three-dot menu." width="150" />
 
-<img src="../../img/how-tos/agents-pipelines/import-export/agent-export.gif" alt="Agent Export" />
+<Info>
+**Exporting Agents with Nested Dependencies**
 
-<Info title="Exporting Agents with Nested Dependencies">
-When you export an agent or pipeline that contains nested agents (agents referencing other agents), the system automatically includes all dependencies in the export:
+When an agent references other agents or pipelines, the export includes all of them:
 
-- If the agent has **nested dependencies**, the export will be a **ZIP file** containing multiple `.md` files (one for the main agent and one for each nested dependency)
-- If the agent has **no nested dependencies**, the export will be a single **`.md` file**
-
-The system automatically detects and packages all required dependencies to ensure a complete export.
+- If the agent has **nested dependencies**, the export is a **ZIP file** with one `.md` file for the main agent and one for each nested agent or pipeline. The main file lists them in the `nested_agents` and `nested_pipelines` keys.
+- If the agent has **no nested dependencies**, the export is a single `.md` file.
+- Skills attached to the agent are written to the `skills` key of the agent file. Their files are added to the ZIP file.
 </Info>
 
-<Info title="Export File Structure (Markdown Format)">
-The exported `.md` file includes the **selected version** of the agent or pipeline:
+<Info>
+**Export File Structure (Markdown Format)**
+
+The exported `.md` file includes the selected version of the agent. Other keys, such as `welcome_message`, `conversation_starters`, `variables`, `tags` and `skills`, appear when the agent has them:
 
 ```markdown
 ---
@@ -112,170 +108,124 @@ Your instructions for the agent go here in Markdown format.
 ```
 </Info>
 
+<Warning>
+**Security Note**
 
-<Warning title="Security Note">
-Authentication credentials and API keys for toolkits are **NOT** included in exports. You must reconfigure these during import.
+Authentication credentials, API keys and database connection strings for toolkits are **not** included in exports. You must reconfigure them after import.
 </Warning>
 
+The **Export** item is disabled if you do not have the export permission in the project.
+
+### Export a Pipeline or Skill
+
+The steps are the same as for an agent. Only the following points differ:
+
+| Item | Pipeline | Skill |
+|------|----------|-------|
+| **Where** | **Pipelines** menu. Open the pipeline, select the three-dot menu (⋮) and, under **VERSION**, select **Export** | **Skills** menu. Open the skill, select the three-dot menu (⋮) and, under **VERSION**, select **Export**. You can also use **Export** in the row menu of the skills list, or in the menu of a skill on the **Discover** tab |
+| **File name** | `<pipeline-name>.pipeline.md` | `<skill-name>.md`. A version other than `base` adds the version name |
+| **Format** | One `.md` file with no Markdown body. The pipeline definition (state, entry point, nodes and interrupts) and the graph layout are stored in the frontmatter | An `.md` file with the instructions as the body. A skill with attached files exports as a `.zip` file that contains a folder with `SKILL.md` and all attached files |
+| **Dependencies** | Nested agents and pipelines are added to a `.zip` file, as for agents | None |
+
 ---
 
-## Import Functionality
+## Import
 
-ELITEA allows you to import agents and pipelines from exported files. Both agents and pipelines support single-entity (`.md`) and multi-entity (`.zip`) imports.
+Import creates an agent, pipeline or skill from an exported file in the project you choose. Agents and pipelines use the Import Wizard. Skills use a separate import dialog with the same look.
 
-<Warning title="Credentials Configuration Required">
-After importing agents or pipelines, you must manually reconfigure authentication credentials for all toolkits. Credentials are **NOT** included in exports for security reasons. Ensure you have the necessary API keys, tokens, and connection details ready before testing imported entities.
+<Warning>
+**Credentials Configuration Required**
 
-**What Gets Imported:**
-
-1. Toolkit type and name are imported
-2. Selected tools are preserved
-3. Settings (non-credential) are imported
-4. Model settings default to the destination project's configured LLM, Embedding, and PgVector settings — you can customize these individually after import
+After importing, you must configure authentication credentials for all toolkits again. Credentials are **not** included in exports for security reasons. Have the necessary API keys, tokens and connection details ready before testing imported entities.
 </Warning>
 
-<Info title="Permission Requirement">
-Importing requires the appropriate import permission in the destination project. The **Import** button is disabled if this permission is not granted. Contact your project administrator if you need access.
-</Info>
----
+**What gets imported:**
 
-### Importing Agents
+1. The toolkit type and name
+2. The selected tools
+3. The settings that are not credentials
+4. The model: an imported version keeps its model when the destination project has it. Otherwise the first model of the project is used. You can change the model settings after import
 
-Agents can be imported individually from `.md` files or in bulk from `.zip` files with automatic dependency resolution.
+<Info>
+**Permission Requirement**
 
-#### Importing Agent from .md File (Single Entity)
-
-Use `.md` file import when you want to import a single agent.
-
-**Step 1: Select .md File**
-
-1. Navigate to **Agents** menu
-2. Click the **Import** button in the toolbar
-3. Select the `.md` file from the file dialog
-4. The file is parsed and the Import Wizard opens
-
-<img src="../../img/how-tos/agents-pipelines/import-export/import-agent-md.gif" alt="Select .md" />
-
-<Info title="Import Wizard Interface">
-The Import Wizard displays in a single-column modal dialog:
-
-**Project Selector** — at the top of the modal, select the destination project.
-
-**Entity Cards** — the modal shows one card per entity:
-
-- **Main entity** — the primary agent or pipeline being imported
-- **Nested entities** — any dependent agents (ZIP imports only)
-
-Each card shows the entity name and type (agent/pipeline). Click **Show details** to expand the card and review:
-- Description, Instructions (agents) or Pipeline Diagram (pipelines)
-- Toolkits and their tools
-- Welcome message, Conversation starters, Modules, Step limit
-
-**Credentials warning** — a notice at the bottom reminds you to configure authentication for any toolkits that require it.
+Importing agents and pipelines requires the `models.applications.export_import.import` permission in the destination project. Importing skills requires the `models.applications.skills.create` permission. Without it, **Import** is disabled and the tooltip reads "Insufficient permissions to import in this project."
 </Info>
 
-**Step 2: Select Project and Review Configuration**
+### Import an Agent from a .md File
 
-1. **Select Project Destination:**
-       - At the top of the modal, find the **Project** selector
-       - Click the dropdown to select the destination project
+Use a `.md` file to import a single agent.
 
-2. **Review Entity Card:** The wizard displays the entity as a card showing its name and type (agent or pipeline)
-       - Click **Show details** on the card to expand full configuration
-       - Expanded details include: Description, Instructions, Toolkits and their tools, Welcome message, Conversation starters, Modules, and Step limit
+1. Go to the **Agents** menu.
+2. Select **Add agent**, then select **Import from file**.
+3. Select the `.md` file. The file is parsed and the **Import parameters** dialog opens.
 
-       <img src="../../img/how-tos/agents-pipelines/import-export/import-agent-details.gif" alt="Show details" width="450" />
+    <img src="../../img/menus/agents/agent-create.png" alt="Selecting a .md file to import." />
 
-3. **Model and Embedding Remapping:** The system automatically maps LLM and embedding models to the destination project's defaults. You can adjust model settings individually after import.
+4. In **Project**, select the destination project. Your personal project is selected by default.
+5. Review the agent card. Select **Show details** to expand it. The card shows the **Description**, **Instructions**, toolkits and their tools, **Welcome message**, **Chat starters**, **Editor Notes**, **Internal tools**, **Tags** and the **Step Limit** and **Ignore Project Context** settings.
 
-4. **Credentials warning:** A warning at the bottom of the modal reminds you that any toolkits requiring authentication will need credentials configured manually after import
+     <img src="../../img/how-tos/agents-pipelines/import-export/import-agent-details.gif" alt="Expanded agent card in the Import parameters dialog." width="450" />
 
-**Step 3: Import**
+6. Select **Import**. The **Import Complete** screen lists the imported agents, pipelines, toolkits and skills. Toolkits that need extra configuration are listed in a separate section. Select **Got it** to open the imported agent.
 
-   - **Click Import** at the bottom of the modal. Upon successful import, the modal transitions to an **Import Complete** screen showing the imported agents, pipelines, and toolkits. Toolkits that require additional credential configuration are highlighted in an "Action required" section.
-
-     <img src="../../img/how-tos/agents-pipelines/import-export/import-agent.gif" alt="Agent Import" />
-
----
-
-#### Importing Agents from .zip File (Multiple Entities)
-
-Use `.zip` file import when you want to import multiple agents with dependencies (nested agents).
-
-**Step 1: Select .zip File**
-
-1. Navigate to **Agents** menu
-2. Click the **Import** button in the toolbar
-3. Select a `.zip` file from the file dialog
-4. All `.md` files in the ZIP are extracted and parsed; versions from files with the same agent name are merged
-5. The Import Wizard opens showing all agents
-
-<img src="../../img/how-tos/agents-pipelines/import-export/import-agent-zip.gif" alt="Agents from .zip" />
+     <img src="../../img/how-tos/agents-pipelines/import-export/import-agent.png" alt="Importing an agent." width="450" />
 
 
-**Step 2: Select Project and Review Configuration**
+<Info>
+**Toolkits During Import**
 
-1. **Select Project Destination:**
-
-      - At the top of the modal, find the **Project** selector
-      - Click the dropdown to select the destination project
-
-2. **Review Entity Cards:** The wizard displays a **Main entity** section for the primary agent and a **Nested entities** section for each dependency
-      - Click **Show details** on any card to expand its configuration
-      - Each card shows: Description, Instructions, Toolkits, Welcome message, Conversation starters, Modules, and Step limit
-
-3. **Model and Embedding Remapping:** The system automatically maps LLM and embedding models to the destination project's defaults. You can adjust model settings individually after import.
-
-     <img src="../../img/how-tos/agents-pipelines/import-export/import-agent-zip-config.gif" alt="Agents from .zip" width="450" />
-
-
-**Step 3: Import**
-
-   - **Click Import** at the bottom of the modal. Upon successful import, the modal transitions to an **Import Complete** screen showing all imported agents, pipelines, and toolkits. Toolkits that require credentials are highlighted in an "Action required" section.
-
-     <img src="../../img/how-tos/agents-pipelines/import-export/import-agent-nested.gif" alt="Agents from .zip" />
-
-
-<Info title="ZIP File Structure:">
-ZIP files can contain multiple `.md` files representing different agents:
+If a toolkit with the same type and name already exists in the destination project, it is reused and the selected tools are added to it. Toolkit types that are deprecated are skipped, and a message names them.
 </Info>
 
----
+### Import Agents from a .zip File
 
-### Importing Pipelines
+Use a `.zip` file to import several agents with their nested dependencies. The steps are the same as for a `.md` file, with these differences:
 
-Pipelines are imported from `.md` or `.zip` files. If the pipeline has nested dependencies (referenced agents or pipelines), the export will be a ZIP archive containing all required entities.
+- You select a `.zip` file instead of a `.md` file. All `.md` files in the archive are parsed. Versions from files with the same agent name are merged into one agent, and a version with an empty name or the name `latest` becomes `base`.
+- The wizard lists the primary agent under **Main entity** and each dependency under **Nested entities**. Agents that use skills also show a **Skills** section where you select the skills to import.
+- All agents, pipelines, toolkits and skills are imported together.
 
+   <img src="../../img/how-tos/agents-pipelines/import-export/import-agent-zip.png" alt="Importing agents from a .zip file." width="450" />
 
-**Step 1: Select Import File**
+### Import a Pipeline
 
-1. Navigate to **Pipelines** menu
-2. Click the **Import** button in the toolbar
-3. Select the `.md` or `.zip` file from the file dialog
-4. The file is parsed and the Import Wizard opens
+The steps are the same as for an agent. Only the following points differ:
 
+- In step 1, go to the **Pipelines** menu and select **Add pipeline**, then **Import from file**.
+- The file can be a `.md` or a `.zip` file. If the pipeline has nested agents or pipelines, the export is a ZIP file, and the import works as for agents.
+- The expanded card has no **Instructions**. It shows a **Pipeline Diagram** instead, which you can open in full screen.
+- The graph layout of the pipeline is imported. If the file has no layout, one is generated.
 
-**Step 2: Select Project and Review Configuration**
-
-1. **Select Project Destination:**
-     - At the top of the modal, find the **Project** selector
-     - Click the dropdown to select the destination project
-     - You must have the `models.applications.export_import.import` permission in the target project
-
-2. **Review Entity Card:** The wizard displays the pipeline as a card showing its name and type
-     - Click **Show details** to expand full configuration
-     - Expanded details include: Description, a live **Pipeline Diagram** (Mermaid, with fullscreen view option), Toolkits and their tools, Welcome message, Conversation starters, and Step limit
-
-3. **Model and Embedding Remapping:** The system automatically maps LLM and embedding models to the destination project's defaults. You can adjust model settings individually after import.
-
-     ![Importing Pipelines](../../img/how-tos/agents-pipelines/import-export/import-pipeline-config.gif)
+   <img src="../../img/how-tos/agents-pipelines/import-export/import-pipeline-config.png" alt="Reviewing a pipeline in the Import parameters dialog." width="450" />
 
 
-**Step 3: Import**
+### Import a Skill
 
-   - **Click Import** at the bottom of the modal. Upon successful import, the modal transitions to an **Import Complete** screen showing the imported pipeline and its toolkits. Toolkits that require credentials are highlighted in the "Action required" section.
+Skills are imported from the **Skills** menu. The flow is shorter than for agents, and these points differ:
 
-     ![Importing Pipelines](../../img/how-tos/agents-pipelines/import-export/import-pipeline-complete.gif)
+<Note>
+You can import skills exported from Claude Code: a single skill as a `.skill` file, or a Claude plugin as a `.zip` file.
+</Note>
+
+| Item | Skill import |
+|------|--------------|
+| **Where** | **Skills** menu. Select **Add skill**, then **Import from file** |
+| **Files** | `.md`, `.zip` or `.skill` files. A `.skill` file saved by Claude creates the skill with all its files. Other types show "Only .md, .zip or .skill files can be imported." |
+| **ZIP layout** | `SKILL.md` at the root or in one top-level folder. All other files become files of the skill |
+| **Plugin ZIP** | A ZIP file of a Claude plugin, such as Engineering, PDF Viewer or Design, imports every skill and every command as its own skill. Either all of them are imported or none. MCP servers, agents and hooks of the plugin are not imported |
+| **Dialog** | The **Import parameters** dialog shows the **Project** selector and a card with the **Description**, **Instructions** and **Files**. There are no toolkits, credentials or model settings to review |
+| **Required fields** | The frontmatter must contain `name` and `description` |
+| **Rules** | The name has up to 64 characters: lowercase letters, digits and hyphens. The description has 1 to 2304 characters |
+| **Limits** | By default 10 MB per file, 30 MB per version and 500 files per version. A ZIP file over a limit is refused before upload. An administrator can change the limits |
+| **Result** | A message confirms the import and the dialog closes. There is no **Import Complete** screen. A single skill imported into the current project opens in the editor |
+| **Versions** | The imported skill has one version named `base`. The version name from the file is ignored |
+
+<Note>
+**Same Name**
+
+Importing a skill with the name of an existing skill creates a separate skill. The existing skill is not replaced, and no warning appears.
+</Note>
 
 ---
 
@@ -286,10 +236,11 @@ Pipelines are imported from `.md` or `.zip` files. If the pipeline has nested de
 <Accordion title="Version Control">
 - Export regularly to maintain backups
 - Use descriptive naming for easy identification
+- Export the version you want to keep, since only the selected version is included
 </Accordion>
 
 <Accordion title="Documentation">
-- Add clear descriptions to your agents and pipelines
+- Add clear descriptions to your agents, pipelines and skills
 - Document dependencies and special requirements
 </Accordion>
 
@@ -301,20 +252,20 @@ Pipelines are imported from `.md` or `.zip` files. If the pipeline has nested de
 ### Import Recommendations
 
 <Accordion title="Pre-Import Checks">
-- Verify destination project has required toolkits
-- Ensure necessary models are available
-- Check you have appropriate permissions
+- Verify the destination project has the required toolkits
+- Ensure the necessary models are available
+- Check that you have the import permission in the destination project
 </Accordion>
 
 <Accordion title="Review Before Importing">
-- Expand entity cards using **Show details** to review configuration before importing
-- Verify model remapping is correct for your destination project
+- Expand entity cards using **Show details** to review the configuration before importing
+- Check which model each imported version will use
 </Accordion>
 
 <Accordion title="Post-Import Configuration">
 - Reconfigure toolkit credentials
-- Test imported agents/pipelines
-- Verify nested dependencies work correctly
+- Test imported agents, pipelines and skills
+- Verify that nested dependencies work correctly
 </Accordion>
 
 <Accordion title="Project Organization">
@@ -327,91 +278,105 @@ Pipelines are imported from `.md` or `.zip` files. If the pipeline has nested de
 
 ## Troubleshooting
 
-<Accordion title="Issue: Model Not Available">
-**Cause:** The model specified in the import file doesn't exist in destination project
+<Accordion title=" Model Not Available">
+**Cause:** The model specified in the import file does not exist in the destination project
 
-**Solution:** 
-- Select an alternative model from the dropdown
+**Solution:**
+- The first model of the destination project is used instead. Select another model in the imported agent or pipeline
 - Add the required model configuration to the project first
 </Accordion>
 
-<Accordion title="Issue: Missing Toolkit">
-**Cause:** Referenced toolkit not installed in destination project
+<Accordion title=" Missing Toolkit">
+**Cause:** The referenced toolkit is not available in the destination project
 
 **Solution:**
 - Install the missing toolkit in the destination project before importing
 - Or import to a different project where the toolkit is available
 </Accordion>
 
-<Accordion title="Issue: Permission Denied">
-**Cause:** The user does not have the `models.applications.export_import.import` permission in the destination project
+<Accordion title=" Permission Denied">
+**Cause:** You do not have the import permission in the destination project
 
 **Solution:**
-- Request the `models.applications.export_import.import` permission from your project administrator
+- Request the `models.applications.export_import.import` permission for agents and pipelines, or the `models.applications.skills.create` permission for skills, from your project administrator
 - Import to a different project where you have this permission
 </Accordion>
 
-<Accordion title="Issue: Invalid Import Format">
-**Cause:** The `.md` file doesn't have proper YAML frontmatter structure
+<Accordion title=" Unsupported File Type">
+**Cause:** The file is not one of the supported types
+
+**Solution:**
+- Use a `.md` or `.zip` file for agents and pipelines
+- Use a `.md`, `.zip` or `.skill` file for skills
+</Accordion>
+
+<Accordion title=" Invalid Import Format">
+**Cause:** The `.md` file does not have a proper YAML frontmatter structure. The message "Not supported file" names the file and the missing metadata
 
 **Solution:**
 - Verify the file starts with `---`
-- Check YAML syntax is valid
-- Ensure closing `---` is present
+- Check that the YAML syntax is valid
+- Ensure the closing `---` is present
+- For a skill, make sure the frontmatter contains `name` and `description`
 </Accordion>
 
-<Accordion title="Issue: Import Button Disabled">
+<Accordion title=" Import Button Disabled">
 **Possible Causes:**
-- No project selected
-- Missing `models.applications.export_import.import` permission in the destination project
+- No project is selected
+- You do not have the import permission in the destination project
+- The number of skills selected for an agent is above the limit of the destination project
+- A skill ZIP file is above the size or file limits
 
 **Solution:**
 - Select a destination project from the dropdown
-- Verify you have the `models.applications.export_import.import` permission in the target project
+- Verify your permission in the destination project
+- Clear some of the selected skills, or reduce the size of the skill files
 </Accordion>
 
-<Accordion title="Issue: Failed to Parse MD File">
+<Accordion title=" Failed to Parse MD File">
 **Possible Causes:**
 - Invalid YAML frontmatter
 - Missing closing `---` delimiters
 - Corrupted file encoding
 
 **Solution:**
-- Open file in text editor and verify format
+- Open the file in a text editor and verify the format
 - Ensure UTF-8 encoding
-- Re-export from source if possible
+- Re-export from the source if possible
 </Accordion>
 
-<Accordion title="Issue: Nested Agent Not Found">
+<Accordion title=" Nested Agent Not Found">
 **Possible Causes:**
-- Referenced agent not included in ZIP
-- Import UUID mismatch
-- Agent imported to different project
+- The referenced agent is not included in the ZIP file
+- The agent was imported to a different project
 
 **Solution:**
-- Include all dependent agents in same import
-- Verify all `.md` files are in ZIP
-- Import all entities to same project
+- Include all dependent agents in the same import
+- Verify that all `.md` files are in the ZIP file
+- Import all entities to the same project
 </Accordion>
 
-<Accordion title="Issue: Toolkit Tools Not Available">
+<Accordion title=" Toolkit Tools Not Available">
 **Possible Causes:**
 - Toolkit version mismatch
 - Tool deprecated or renamed
 - Toolkit not properly configured
 
 **Solution:**
-- Update toolkit to latest version
-- Review toolkit configuration
+- Update the toolkit to the latest version
+- Review the toolkit configuration
 - Select alternative tools if available
 </Accordion>
 
 ---
-<Info title="Additional Resources">
+
+<Info>
+**Additional Resources**
+
 - **[Entity Versioning](./entity-versioning):** Learn about version management
 - **[Credentials Menu](../../menus/credentials):** Configure authentication credentials for toolkits
 - **[Agents Menu](../../menus/agents):** Complete agents documentation
 - **[Pipelines Menu](../../menus/pipelines):** Complete pipelines documentation
+- **[Skills Menu](../../menus/skills):** Complete skills documentation
 - **[Toolkits Menu](../../menus/toolkits):** Complete toolkits documentation
 </Info>
----

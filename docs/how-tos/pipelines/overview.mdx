@@ -1,6 +1,6 @@
 ---
-title: "Pipelines Overview"
-description: "Welcome to the Pipeline Building Blocks guide! This comprehensive resource will help you understand and master ELITEA Pipelines—powerful visual workflows that a"
+title: "How Do Pipelines Work?"
+sidebar_label: "How Do Pipelines Work?"
 ---
 
 ## What are ELITEA Pipelines?
@@ -28,13 +28,19 @@ Unlike traditional automation tools that require programming knowledge, ELITEA P
   <Card title="Data-Driven" icon="database">
     Pipelines maintain their own memory (called "state") to track information as they execute, ensuring data flows smoothly between steps.
   </Card>
+  <Card title="AI-Assisted Building" icon="sparkles">
+    Describe a pipeline in plain text and let **Build with AI** draft it. For a saved pipeline, use **Edit with AI** to propose changes. You review each draft before you apply it.
+  </Card>
+  <Card title="Event-Driven Runs" icon="webhook">
+    Start a pipeline from a chat message, a webhook that an external system calls, or a schedule.
+  </Card>
 </CardGroup>
 
 ## How Do Pipelines Work?
 
 A pipeline operates by executing a sequence of **nodes**, where each node represents a specific action or decision. Here's how it works:
 
-1. **Start at the Entry Point**: Every pipeline begins at a designated starting node
+1. **Start at the Entry Point**: Every pipeline begins at a designated starting node. A run starts when a user sends a chat message, when an external system calls a webhook, or when a schedule runs. For more information, see [Pipeline Trigger Types](./entry-point).
 2. **Execute Nodes Sequentially**: The pipeline moves from one node to the next, performing actions and making decisions
 3. **Manage State**: Information collected during execution is stored in the pipeline's state and can be used in subsequent steps
 4. **Follow Connections**: Nodes are linked together, with the pipeline following these connections based on conditions or simple transitions
@@ -52,6 +58,7 @@ Pipelines excel at automating workflows that involve multiple steps, decisions, 
 | **Data Processing** | Extracts, transforms, and loads data from multiple sources with validation and error handling |
 | **Approval Workflows** | Routes requests through multiple approvers with conditional logic based on criteria |
 | **Report Generation** | Collects data from various systems, analyzes it, and produces formatted reports |
+| **Event-Driven Automation** | Starts when an external system, such as GitHub or GitLab, calls the URL of a webhook. For example, a pull request opens and the pipeline reviews it |
 | **Scheduled Automation** | Runs on a recurring schedule (e.g. daily, weekly) with no user triggering it—such as syncing data, sending digest reports, or running routine maintenance tasks |
 
 ## Pipelines vs Agents: When to Use Which?
@@ -79,8 +86,9 @@ Understanding pipelines requires familiarity with their core components. Each bu
 | **[States](./states)** | Pipeline's memory system for storing and managing data | Track information collected during execution and pass data between nodes | State variables, data types, input vs messages, state initialization |
 | **[Nodes](./nodes/overview)** | Individual actions or steps in your pipeline workflow | Perform specific tasks like interacting with users, calling services, making decisions, or processing data | 10 different node types organized into 4 categories (Interaction, Execution, Control Flow, Utility) |
 | **[Connections](./nodes-connectors)** | Links between nodes that control execution flow | Define how the pipeline moves from one step to the next, including conditional branching | Simple transitions, conditional edges, decision edges, router outputs, data mapping |
-| **[Entry Point](./entry-point)** | Designated starting node of your pipeline | Define where execution begins when the pipeline is triggered | Entry point syntax, validation rules, using different node types as starting points |
+| **[Entry Point](./entry-point)** | Designated starting node of your pipeline | Define where execution begins when the pipeline is triggered | Entry point syntax, validation rules, using different node types as starting points, chat message, webhook and schedule triggers |
 | **[Flow Editor](./flow-editor)** | Visual interface for designing pipelines graphically | Build complex workflows using drag-and-drop without writing code | Creating nodes visually, connecting nodes, configuring parameters, debugging |
+| **[Build and Edit with AI](./build-pipeline-with-ai)** | AI assistant that drafts a pipeline or proposes changes from a plain-language description | Create a pipeline, change a saved pipeline or configure a single node without writing YAML | Build with AI, Edit with AI, reviewing a draft, node-level AI |
 | **[YAML Configuration](./yaml)** | Text-based format for defining pipelines programmatically | Enable advanced customization, version control, and programmatic pipeline generation | YAML schema, syntax rules, node configuration, complete examples |
 
 ---
@@ -92,6 +100,7 @@ Explore the building blocks in this order:
 1. **[States](./states)** - Understand how pipelines store and manage data
 2. **[Nodes](./nodes/overview)** - Learn about the different actions and components available
 3. **[Connections](./nodes-connectors)** - Discover how to control the flow between nodes
-4. **[Entry Point](./entry-point)** - Define where your pipeline begins
+4. **[Entry Point](./entry-point)** - Define where your pipeline begins and how a chat message, a webhook or a schedule starts it
 5. **Choose your interface**: [Flow Editor](./flow-editor) for visual design, or [YAML Configuration](./yaml) for programmatic control
+6. **[Build and Edit with AI](./build-pipeline-with-ai)** - Draft a new pipeline or change a saved one from a description
 

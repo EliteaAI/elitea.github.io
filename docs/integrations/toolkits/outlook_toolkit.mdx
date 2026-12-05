@@ -31,7 +31,7 @@ The Outlook credential supports two modes, chosen with a toggle at the top of th
 - **Default app** — your ELITEA administrator has already registered and configured an Entra ID (Azure AD) app for Outlook in the Admin Portal. It's used automatically — **no Azure AD work is required on your part**. You can skip the rest of this section entirely and go to [Step 1](#step-1-create-outlook-credentials).
 - **Custom app** — you register and manage your own Entra ID app registration, exactly as described below, and enter its Client ID, Client Secret, and related fields directly on the credential.
 
-If you're not sure which applies to your organization, open **Credentials → + Credential → Outlook** and check whether a **Default app** option is available; if not, or if you need a dedicated app for this credential, use **Custom app** and follow the registration steps in this section.
+If you're not sure which applies to your organization, open **Credentials** > **Add** > **Outlook** and check whether a **Default app** option is available; if not, or if you need a dedicated app for this credential, use **Custom app** and follow the registration steps in this section.
 </Note>
 
 ### Registering an App in Azure Active Directory (Azure AD)
@@ -149,9 +149,9 @@ To integrate Outlook with ELITEA, you need to follow a three-step process: **Cre
 
 Before creating a toolkit, you must first create Outlook credentials in ELITEA. The Outlook credential always authenticates with **Delegated (User OAuth)** access, but it offers **two modes** for where the OAuth app itself comes from: **Default app** (administrator-managed) or **Custom app** (your own Azure AD app registration).
 
-1. **Navigate to Credentials Menu:** Open the sidebar and select **[Credentials](../../menus/credentials)**.
-2. **Create New Credential:** Click the **`+ Credential`** button.
-3. **Select Outlook:** Choose **Outlook** as the credential type.
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../menus/credentials)**.
+2. **Create New Credential:** Select the **`Add`** button . The **New Credential** page opens.
+3. **Select Outlook:** On the **Choose the credentials type** page, select the **Outlook** card. You can use the **Search credentials** field to find it.
 
      ![Outlook Toolkit](../../img/integrations/toolkits/outlook/outlook-cred-naviagte.png)
 
@@ -199,7 +199,7 @@ Leave **Mailbox** empty to use your own mailbox. Set it only to open a **shared 
              |-------|----------|-------------|
              | **Client ID** | Required | Azure AD Application (client) ID from your app registration |
              | **Client Secret** | Required | Azure AD Client Secret Value generated in your app registration |
-             | **OAuth Discovery Endpoint** | Optional | OAuth discovery endpoint, in the format `https://login.microsoftonline.com/{tenant_id}`, where `{tenant_id}` is the **Directory (tenant) ID** from your app registration |
+             | **OAuth Discovery Endpoint** | Required | OAuth discovery endpoint, in the format `https://login.microsoftonline.com/{tenant_id}`, where `{tenant_id}` is the **Directory (tenant) ID** from your app registration |
              | **Scopes** | Optional | Microsoft Graph delegated mail permissions, presented as **checkboxes**. Defaults to `Mail.Read` if none are ticked; `offline_access` is requested automatically unless **Auto Refresh Token** is off. See the table below |
              | **Auto Refresh Token** | Optional (default: enabled) | Automatically refresh the access token using the `offline_access` scope |
     
@@ -254,9 +254,9 @@ If a toolkit using this credential will be used in a **scheduled** run, confirm 
 
 Once your credentials are configured, create the Outlook toolkit:
 
-1. **Navigate to Toolkits Menu:** Open the sidebar and select **[Toolkits & Indexes](../../menus/toolkits)**.
-2. **Create New Toolkit:** Click the **`+ Toolkit`** button.
-3. **Select Outlook:** Choose **Outlook** from the list of available toolkit types.
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../menus/toolkits)**.
+2. **Create New Toolkit:** Select the **`Add`** button (tooltip: *Add toolkit*).
+3. **Select Outlook:** On the **Choose the toolkit type** page, select the **Outlook** card. You can use the **Search toolkits** field to find it.
 
      ![Outlook Toolkit](../../img/integrations/toolkits/outlook/outlook-toolkit-navigate.png)
 
@@ -359,8 +359,8 @@ Now you can add the configured Outlook toolkit to your agents, pipelines, or use
 1. **Navigate to Agents:** Open the sidebar and select **[Agents](../../menus/agents)**.
 2. **Create or Edit Agent:** Either create a new agent or select an existing agent to edit.
 3. **Add Outlook Toolkit:**
-     * In the **"TOOLS"** section of the agent configuration, click the **"+Toolkit"** icon
-     * Select your configured Outlook toolkit from the dropdown list
+     * In the **Tools** section of the agent configuration, select the **Toolkit** button
+     * Select your configured Outlook toolkit from the dropdown list (use **Search toolkits...** to find it)
      * The toolkit will be added to your agent with the previously configured tools enabled
 
       ![Outlook Toolkit](../../img/integrations/toolkits/outlook/outlook-add-agent.png)

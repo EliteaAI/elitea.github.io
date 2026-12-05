@@ -1,9 +1,7 @@
 ---
 title: "Agent Evaluation"
-description: "Evaluate agent performance using test cases, evaluation dimensions, and structured feedback."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-05 | EliteaUI release/2.0.9@a40da9b | elitea-sdk release/2.0.9@63b5146 | elitea_core release/2.0.9@ac66da0*/}
 ---
-
-## Overview
 
 **Agent Evaluation** lets you measure how well an agent performs against a repeatable set of test cases, using criteria you define yourself. Instead of judging agent quality by spot-checking a few chat replies, you build a repeatable process. You create a **Dataset** of representative inputs, define **Dimensions** that describe what "good" looks like (tone, accuracy, following instructions, structure, etc.) and combine them into a **Suite**. Running the suite scores the agent against the dataset and produces consistent, comparable results.
 
@@ -29,10 +27,6 @@ Per-case, per-dimension scores for every run, plus a full history you can revisi
 </Card>
 </CardGroup>
 
-<Note title="Beta Feature">
-Agent Evaluation is currently in Beta. The interface and available options may continue to evolve.
-</Note>
-
 ## Prerequisites
 
 * You need an existing agent to evaluate. See [Agents](../../menus/agents) if you have not created one yet.
@@ -54,23 +48,20 @@ Platform-scope dimensions are managed in a separate, platform-wide admin console
 
 1. Open the agent you want to evaluate.
 2. Click the **three-dot menu** (⋮) on the agent.
-3. Select **Evaluate** (Beta).
+3. Select **Evaluate**.
 
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/evaluation-access.png" alt="Evaluation Access" />
+<img src="../../img/how-tos/agents-pipelines/agent-evaluation/evaluation-access.png" alt="Evaluation Access" width="250" />
 
 This opens the **Evaluation** workspace for that agent, where you manage Suites, Dimensions, Datasets and the Results History.
 
-<Tip title="Documentation Shortcut">
-Inside the Evaluation workspace, click the documentation icon on any page's header to open the [Agent Evaluation FAQ](./agent-evaluation-faq) in a new tab for quick answers to common questions.
-</Tip>
+<Info>
+**Navigation Shortcuts**
 
-<Note>
-**Breadcrumb Navigation**
+On every evaluation page, the **Evaluation** breadcrumb opens a **Navigate to...** dropdown of the agent's suites instead of navigating away—pick one to jump straight to it, no back button needed. The suite you came from (if any) is pinned to the top of the list with a **Previous** badge.
+<img src="../../img/how-tos/agents-pipelines/agent-evaluation/eval-breadcrumb.png" alt="Evaluation breadcrumb with the Navigate to dropdown of suites." width="450" />
 
-On every evaluation page, the **Evaluation (Beta)** breadcrumb opens a **Navigate to...** dropdown of the agent's suites instead of navigating away—pick one to jump straight to it, no back button needed. The suite you came from (if any) is pinned to the top of the list with a **Previous** badge.
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/eval-breadcrumb.png" alt="Suite General" width="450" />
-
-</Note>
+To get quick answers to common questions, select the documentation icon on any page's header. It opens the [Agent Evaluation FAQ](./agent-evaluation-faq) in a new tab.
+</Info>
 
 ## Suites
 
@@ -82,24 +73,23 @@ A dimension **binding** carries suite-specific settings—such as weight, target
 
 **Create a Suite**
 
-The first time you open **Evaluate (Beta)** for an agent, no suites exist yet—the **Suites** panel shows an empty state prompting you to create one, because you need a suite before you can run an evaluation.
+The first time you open **Evaluate** for an agent, no suites exist yet—the **Suites** panel shows an empty state prompting you to create one, because you need a suite before you can run an evaluation.
 
-1. In the Evaluation workspace, click **New Suite**.
+1. In the Evaluation workspace, select **New Suite**.
      <img src="../../img/how-tos/agents-pipelines/agent-evaluation/new-suite-button.png" alt="New Suite Button" width="350" />
-2. In the **Create Suite** dialog, enter a **Suite Name** (required) and an optional **Description**, then click **Save**.
+2. In the **Create Suite** dialog, complete the fields. **Suite Name** is required and **Description** is optional.
+3. Select **Save**.
 
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/create-suite.png" alt="Suite General" width="450" />
+     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/create-suite.png" alt="Create Suite dialog with the Suite Name and Description fields." width="450" />
 
-3. Saving creates the suite and opens it for configuration. Under **General**, set the remaining fields:
+4. Saving creates the suite and opens it for configuration. Under **General**, set the remaining fields:
 
      | Field | Description |
      | --- | --- |
-     | **Judge Model** | The LLM used to score any AI-evaluated dimensions in this suite. Defaults to **Auto**, which uses the project's default model (shown in the Auto option's label when one is configured) and falls back to it any time the field is left unset. |
+     | **Judge Model** | The large language model (LLM) used to score any AI-evaluated dimensions in this suite. Defaults to **Auto**, which uses the project's default model (shown in the Auto option's label when one is configured) and falls back to it any time the field is left unset. |
      | **Version** | The agent version this suite evaluates. Locked while an evaluation run for this suite is in progress, since a run is scoped to one version—otherwise you can change it at any time. |
 
      <img src="../../img/how-tos/agents-pipelines/agent-evaluation/suite-configs.png" alt="Suite General" width="350" />
-
-4. Click **Save** to store these changes. Use **Discard** to drop unsaved edits in this section.
 
 <Note>
 A new suite starts with no dataset and no dimensions attached. Attach them from the **Dataset** and **Dimensions** sections of the same page (see below)—the **Evaluate** button stays disabled until a version, a dataset with at least one active case, and at least one dimension are all set.
@@ -121,18 +111,17 @@ The **Run Limits** section of a suite (collapsed by default) controls how much a
 | **Tokens per run** / **Cost per run, USD** | Optional budget for the whole run. |
 | **When the run token limit is reached** | **Stop the run** or **Only report**. Only enabled once a per-run token limit is set. |
 | **Store tool outputs** | On by default. Turn off to exclude tool outputs from the stored trajectory when they might hold sensitive data—tool names and inputs are always kept, and secrets are masked either way. |
+| **Include in auto-evaluation** | Off by default. Select it to let the scheduled evaluation run this suite for the agent. The suite must have a dataset. When several suites are selected, the oldest one is used. Saved with **Save**. Not available for pipelines. |
 
       <img src="../../img/how-tos/agents-pipelines/agent-evaluation/run-limit.png" alt="Run Limit" title="Run Limit" width="400" />
 
 <Note>
-Token limits count both input and output tokens, including cached input tokens. Cost limits are checked only after a run finishes; a per-run **token** limit is the only setting that can stop a run early, and only when set to **Stop the run**.
-</Note>
+**Run Limit Behavior**
 
-<Warning>
-**Case Time Limit**
+Token limits count both input and output tokens, including cached input tokens. Cost limits are checked only after a run finishes. Only a per-run token limit set to **Stop the run** can stop a run early.
 
 A case that hits its time limit is not treated as a platform error. Every dimension bound to the suite is skipped for that case—except the two built-in latency dimensions, which score it at their worst value—and the run continues normally. The case still counts toward the run's results, flagged as timed out.
-</Warning>
+</Note>
 
 ### Run Estimate
 
@@ -168,11 +157,29 @@ Selecting a dataset from **Manage Datasets** opens its case list.
 
 <img src="../../img/how-tos/agents-pipelines/agent-evaluation/dataset-page.png" alt="Dataset Case List" />
 
-* **Dataset list**—every dataset created for the agent, showing its case count and description, with a badge marking datasets that are **Available across the project**. Click a dataset to view its cases. Click **+** to create another.
-* **Case table **—one row per case, with sortable **Input**, **Expected Output**, **Expected Trajectory**, **Source** and **Variables** columns. **Source** shows how you created the case—**Manual**, **Import** or **Chats** (the last for both chats and run history, since both are promoted conversations)—and **Variables** shows how many key-value pairs the case defines, or **—** when it has none.
-* **+ Case**—opens the add-case menu.
-* **Delete icon** (top right, next to **+ Case**)—deletes the dataset itself.
-* **Row actions**—hover a row to reveal its edit (pencil) and delete (trash) icons, for editing or removing that individual case.
+The page has the following elements:
+
+| Element | Description |
+| --- | --- |
+| **Dataset list** | Every dataset created for the agent, showing its case count and description, with a badge marking datasets that are **Available across the project**. Select a dataset to view its cases. Select **+** to create another. |
+| **Case table** | One row per case, with sortable **Input**, **Expected Output**, **Expected Trajectory**, **Source** and **Variables** columns. **Source** shows how you created the case—**Manual**, **Import** or **Chats**. **Chats** covers both chats and run history, because both are promoted conversations. **Variables** shows how many key-value pairs the case defines, or **—** when it has none. |
+| **+ Case** | Opens the add-case menu. |
+| **Delete icon** | Top right, next to **+ Case**. Deletes the dataset itself. |
+| **Row actions** | Hover a row to reveal its edit (pencil) and delete (trash) icons, for editing or removing that individual case. |
+
+In **Manage Datasets**, the **Scheduled evaluation dataset** list sets the dataset that the scheduled evaluation runs on the agent. Select **None** or one of the agent's datasets. ELITEA saves the choice immediately. The list is available for agents only, and the list is read-only without permission to update suites. The scheduled evaluation picks the first match from this order:
+
+1. The agent's **Scheduled evaluation dataset**
+2. A suite of the agent with **Include in auto-evaluation** selected
+3. The agent's only suite that has a dataset
+4. The project's default dataset
+5. The platform health check, which sends generic probes and the agent's first conversation starters
+
+<Note>
+**Project default dataset**
+
+A project admin can set the project's default dataset in project settings > **General** > **Evaluation** \{\{TODO: confirm the navigation path to project settings > General\}\}. The **Default dataset** list accepts only datasets marked **Available across the project**. **None (platform health check)** is the default choice.
+</Note>
 
 ## Test Cases
 
@@ -305,21 +312,25 @@ An Admin (or the owner of a personal project) can move a dimension between the *
      <img src="../../img/how-tos/agents-pipelines/agent-evaluation/new-demension.png" alt="New Dimension" />
 
 
-<Info>
 **Example of Evaluation Instructions**
 
-For a dimension measuring tone, **Evaluation Instructions** might read: "Score the response from 1-100 based on how polite and professional it sounds. A courteous response that avoids slang, sarcasm or curt phrasing should score above 80. A response that is rude, dismissive or uses inappropriate language should score below 40." Specific, concrete instructions keep scoring by the AI judge more consistent across cases.
-</Info>
+For a dimension that measures tone with the **Score (1-100)** scale, enter the following text in **Evaluation Instructions**:
+
+```text wrap
+Score the response from 1-100 based on how polite and professional it sounds.
+A courteous response that avoids slang, sarcasm or curt phrasing should score above 80.
+A response that is rude, dismissive or uses inappropriate language should score below 40.
+```
+
+Specific, concrete instructions keep scoring by the AI judge more consistent across cases.
 
 <Note>
+**Evaluator and Code Validation**
+
 A dimension can only have one evaluator. If you want both an AI score and a human score for the same criterion, create two separate dimensions—one set to AI, one set to Human.
+
+An automatic safety check runs before you can save a validation script. It rejects any import outside a fixed list of safe standard-library modules (such as `math`, `re`, `json`, `datetime` and `hashlib`), calls to unsafe built-in functions (such as `exec`, `eval`, `open` or `getattr`) and any access—direct or through a string—to dunder attributes such as `__globals__` or `__subclasses__`. Any Editor or Admin can create and edit Code-evaluated dimensions.
 </Note>
-
-<Info>
-**Code Validation Safety**
-
-An automatic safety check runs before you can save a validation script. It rejects any import outside a fixed list of safe standard-library modules (such as `math`, `re`, `json`, `datetime` and `hashlib`), calls to unsafe built-in functions (such as `exec`, `eval`, `open` or `getattr`), and any access—direct or through a string—to dunder attributes such as `__globals__` or `__subclasses__`. Any Editor or Admin can create and edit Code-evaluated dimensions; this is not restricted to Admins.
-</Info>
 
 ### Built-in Platform Dimensions
 
@@ -372,13 +383,13 @@ Use a completed suite to measure agent performance and review its results.
    <source src="../../img/how-tos/agents-pipelines/agent-evaluation/run-evaluation.mp4" type="video/mp4"/>
  </video>
 
-<Info title="Automatic Batching and Scaling">
-When multiple AI dimensions share the same Evaluation Target, the platform automatically batches them into a single AI judge call per test case, rather than one call per dimension. The platform also splits oversized batches and, if needed, trims evidence or rubric text automatically so a call always fits the judge model's context window. This works without configuration, and the run always completes successfully.
-</Info>
+<Note>
+**Batching and Run Interruptions**
 
-<Info title="Run Timing and Interruptions">
-A run that makes no progress for an extended period (for example, because the process executing it restarted) is automatically marked as errored rather than left stuck; start a new run if this happens. A run also stops automatically, keeping whatever it scored so far, if it runs for several hours straight, if it is cancelled, or if it exhausts a token/cost budget configured in the suite's [Run Limits](#run-limits).
-</Info>
+When several AI dimensions share the same Evaluation Target, the platform batches them into one AI judge call per test case instead of one call per dimension. It splits oversized batches and, if needed, trims evidence or rubric text, so every call fits the judge model's context window. No configuration is required.
+
+A run that makes no progress for an extended period, for example because the process that executes it restarted, is marked as errored. If this happens, start a new run. A run also stops and keeps the scores it already has when you cancel it, when it runs for several hours without finishing or when it exhausts a token or cost budget set in the suite's [Run Limits](#run-limits).
+</Note>
 
 ### Review Results
 
@@ -468,7 +479,7 @@ Each case in the **Case list** has a **View details** button, separate from expa
   | --- | --- |
   | **Input** | The text sent to the agent. |
   | **Actual Output** | The agent's response during this run. |
-  | **Expected Output** | The case's reference answer, or "No expected output" when the case doesn't define one. |
+  | **Expected Output** | The case's reference answer. When the case does not define one, the column shows "No expected output provided." For a case taken from a stored chat turn, it shows "Taken from a stored chat turn, so there is no expected output." |
   | **Agent Instructions** | The agent's structure/instructions—shown only when the case's structure was in scope for scoring and the run captured it. |
 
       <img src="../../img/how-tos/agents-pipelines/agent-evaluation/case-details-content.png" alt="Case details content" />
@@ -535,7 +546,20 @@ Human-scored dimensions let a run continue without waiting. The cases appear as 
 3. Select a run to view its full results in the panel beside the table.
 4. Use the row actions menu to **Share** (copies a link to the run), **Export to Excel**, open **Analytics** (only shown for runs with analytics data available) or **Delete** a run (deleting requires the appropriate permission).
 
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/result-history.png" alt="Result History"/>
+      <img src="../../img/how-tos/agents-pipelines/agent-evaluation/result-history.png" alt="Result History"/>
+
+Runs started by the scheduled evaluation carry a badge in the run row:
+
+* **Scheduled**—the run was started by the scheduled evaluation.
+* **History**—the run scored stored chat turns without running the agent. The tooltip shows the number of turns, chats and days. The results of a history run start with an information banner.
+
+In a history run, a case from a private chat shows a **Content hidden** badge. Only the chat author and project admins see the case text. Everyone else sees only the scores. In **View details**, **Open the source chat** opens the original chat. For a private chat, only its author sees the link.
+
+**Scheduled evaluation**
+
+Platform admins configure the scheduled evaluation in the Admin Portal, and it is off by default. When the scheduled evaluation runs, it evaluates the agent's default version as the agent owner, using the owner's credentials and budget. ELITEA bills the judge cost to the owner. ELITEA creates the runs and a generated, unshared **Platform health check** dataset in the agent's project. Runs for agents that need human approval or a personal sign-in end as **Not Evaluated**.
+
+History runs score up to a limited number of recent chat turns, and a run with too few usable turns ends as **Not Evaluated** ("Not enough chat history"). ELITEA reads chats only after a project admin selects **Evaluate agents from chat history** in project settings > **General** > **Evaluation**. The setting is off by default, and a dialog asks the admin to confirm the change. The scan includes private chats. It masks secrets such as keys and tokens, but it does not mask personal data.
 
 <Note>
 Deleting a dimension from the library removes it everywhere it is used going forward, but finished runs keep a frozen snapshot of the dimensions as they were scored at the time. Historical results stay exactly as they were.

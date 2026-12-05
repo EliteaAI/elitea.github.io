@@ -145,9 +145,9 @@ To integrate GitHub with ELITEA, you need to follow a three-step process: **Crea
 
 Before creating a toolkit, you must first create GitHub credentials in ELITEA:
 
-1. **Navigate to Credentials Menu:** Open the sidebar and select **[Credentials](../../menus/credentials)**.
-2. **Create New Credential:** Click the **`+ Create`** button.
-3. **Select GitHub:** Choose **GitHub** as the credential type.
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../menus/credentials)**.
+2. **Create New Credential:** Select the **`Add`** button. The **New Credential** page opens.
+3. **Select GitHub:** On the **Choose the credentials type** page, select the **GitHub** card. You can use the **Search credentials** field to find it.
      ![Github credential](../../img/integrations/toolkits/github/github-cred-navigate.png)
 
 4. **Configure Credential Details:**
@@ -190,9 +190,9 @@ Use **[Secrets](../../menus/settings/secrets)** for sensitive authentication dat
 
 Once your credentials are configured, create the GitHub toolkit:
 
-1. **Navigate to Toolkits Menu:** Open the sidebar and select **[Toolkits](../../menus/toolkits)**.
-2. **Create New Toolkit:** Click the **`+ Create`** button.
-3. **Select GitHub:** Choose **GitHub** from the list of available toolkit types.
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../menus/toolkits)**.
+2. **Create New Toolkit:** Select the **`Add`** button.
+3. **Select GitHub:** On the **Choose the toolkit type** page, select the **GitHub** card. You can use the **Search toolkits** field to find it.
 
      ![Github Toolkit](../../img/integrations/toolkits/github/github-toolkit-navigate.png)
 
@@ -206,7 +206,7 @@ Once your credentials are configured, create the GitHub toolkit:
      * **PgVector Configuration:** Select a PgVector connection for vector database integration
      * **Embedding Model:** Select an embedding model for text processing and semantic search capabilities
 7. **Configure Repository Settings:**
-     * **Repository:** Enter the repository name in the format `owner/repository-name` (e.g., `MyOrg/my-project`)
+     * **Repository:** (Optional) Default repository in the format `owner/repository-name` (e.g., `MyOrg/my-project`). Tools that accept a `repo_name` argument can work on another repository that the credential can access, so you can leave this empty.
      * **Main Branch:** Specify the main branch name (typically `main` or `master`)
      * **Active Branch:** Set the active working branch (defaults to `main`)
 8. **Enable Desired Tools:** In the **"Tools"** section, select the checkboxes next to the specific GitHub tools you want to enable. **Enable only the tools your agents will actually use** to follow the principle of least privilege
@@ -217,7 +217,7 @@ Once your credentials are configured, create the GitHub toolkit:
 
 #### Available Tools:
 
-The GitHub toolkit provides 44 tools for interacting with GitHub repositories and managing development workflows. In the toolkit configuration form, tools are grouped by the effect they have on your repository:
+The GitHub toolkit provides 45 tools for interacting with GitHub repositories and managing development workflows. In the toolkit configuration form, tools are grouped by the effect they have on your repository:
 
 
 | **Category** | **Tool Name** | **Description** | **Primary Use Case** |
@@ -231,6 +231,7 @@ The GitHub toolkit provides 44 tools for interacting with GitHub repositories an
 | | **Get me** | Retrieves authenticated user information | Get details about the current GitHub user or app |
 | | **Get pull request** | Retrieves details of a specific pull request | Access comprehensive information about a PR |
 | | **Get workflow logs** | Gets logs from a workflow execution | Debug and analyze workflow performance |
+| | **Get workflow runs** | Lists recent workflow runs, newest first, with optional filters for workflow, branch, status and event. Returns each run's `id`, which you pass to **Get workflow status** and **Get workflow logs** | Find the run ID of a workflow without calling the generic API |
 | | **Get workflow status** | Retrieves the status of a workflow run | Monitor automated workflow execution |
 | | **Grep file** | Searches for patterns within a specific file | Find specific text patterns or code snippets in files |
 | | **List branches in repo** | Lists all branches in the repository | Manage and overview repository branching structure |

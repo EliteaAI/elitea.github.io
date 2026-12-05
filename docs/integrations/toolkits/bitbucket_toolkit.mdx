@@ -103,9 +103,10 @@ To integrate Bitbucket with ELITEA, you need to follow a three-step process: **C
 
 Before creating a toolkit, you must first create Bitbucket credentials in ELITEA:
 
-1. **Navigate to Credentials Menu:** Open the sidebar and select **[Credentials](../../menus/credentials)**.
-2. **Create New Credential:** Click the **`+ Create`** button.
-3. **Select Bitbucket:** Choose **Bitbucket** as the credential type.
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../menus/credentials)**.
+2. **Create New Credential:** Select the **`Add`** button. The **New Credential** page opens.
+    <img src="../../img/integrations/toolkits/bitbucket/bitbucket-cred-navigate.png" alt="Bitbucket Credential Navigation" />
+3. **Select Bitbucket:** On the **Choose the credentials type** page, select the **Bitbucket** card. You can use the **Search credentials** field to find it.
 4. **Configure Credential Details:**
 
     | **Field** | **Description** | **Example** |
@@ -120,7 +121,7 @@ Before creating a toolkit, you must first create Bitbucket credentials in ELITEA
 5. **Test Connection:** Click **Test Connection** to verify your credentials are valid and ELITEA can connect to Bitbucket
 6. **Save Credential:** Click **Save** to create the credential
 
-     <img src="../../img/integrations/toolkits/bitbucket/bitbucket-credential-create.gif" alt="Credentials" />
+     <img src="../../img/integrations/toolkits/bitbucket/bitbucket-cred-config.png" alt="Credentials" />
 
 <Tip title="Security Recommendation">
 It's highly recommended to use **[Secrets](../../menus/settings/secrets)** for API Tokens instead of entering them directly. Create a secret first, then reference it in your credential configuration.
@@ -131,9 +132,10 @@ It's highly recommended to use **[Secrets](../../menus/settings/secrets)** for A
 
 Once your credentials are configured, create the Bitbucket toolkit:
 
-1. **Navigate to Toolkits Menu:** Open the sidebar and select **[Toolkits](../../menus/toolkits)**.
-2. **Create New Toolkit:** Click the **`+ Create`** button.
-3. **Select Bitbucket:** Choose **Bitbucket** from the list of available toolkit types.
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../menus/toolkits)**.
+2. **Create New Toolkit:** Select the **`Add`** button.
+3. **Select Bitbucket:** On the **Choose the toolkit type** page, select the **Bitbucket** card. You can use the **Search toolkits** field to find it.
+    <img src="../../img/integrations/toolkits/bitbucket/bitbucket-toolkit-navigate.png" alt="Bitbucket Toolkit Navigation" />
 4. **Configure Toolkit Settings:**
 
     | **Field** | **Description** | **Example** |
@@ -143,8 +145,8 @@ Once your credentials are configured, create the Bitbucket toolkit:
     | **Bitbucket Configuration** | Select credentials | `Bitbucket - Main Workspace` |
     | **PgVector Configuration** | Select a PgVector connection for vector database integration (required for indexing features) | `elitea-pgvector` |
     | **Embedding Model** | Select an embedding model for text processing and semantic search (required for indexing features) | `amazon.titan-embed-text-v2:0` |
-    | **Project** | Enter your Bitbucket workspace ID | `my-workspace` |
-    | **Repository** | Enter the repository name | `my-project-repo` |
+    | **Project** | (Optional) Default Bitbucket workspace ID. Tools that accept a project argument can work on another workspace that the credential can access | `my-workspace` |
+    | **Repository** | (Optional) Default repository name. Tools that accept a repository argument can work on another repository, so you can leave this empty | `my-project-repo` |
     | **Branch** | Enter the main branch name | `main` |
     | **Cloud** | Check this checkbox if using Bitbucket Cloud (leave unchecked for Bitbucket Server) | ✓ (checked) |
 
@@ -152,9 +154,7 @@ Once your credentials are configured, create the Bitbucket toolkit:
        * **[Make Tools Available by MCP](../mcp/make-tools-available-by-mcp)** - (optional checkbox) Enable this option to make the selected tools accessible through external MCP clients
 6. **Save Toolkit:** Click **Save** to create the toolkit
    
-    <video width="750" controls>
-        <source src="../../img/integrations/toolkits/bitbucket/bitbucket-toolkit-create.mp4" type="video/mp4"/>
-    </video>
+         <img src="../../img/integrations/toolkits/bitbucket/bitbucket-toolkit-config.png" alt="Bitbucket Toolkit Configuration" />
 
 #### Available Tools:
 
@@ -223,41 +223,41 @@ Now you can add the configured Bitbucket toolkit to your agents, pipelines, or u
 ---
 #### In Agents:
 
-1. **Navigate to Agents:** Open the sidebar and select **[Agents](../../menus/agents)**
+1. **Go to Agents:** In the sidebar, under **Explore**, select **[Agents](../../menus/agents)**
 2. **Create or Edit Agent:** Either create a new agent or select an existing agent to edit
 3. **Add Bitbucket Toolkit:**
-     * In the **"TOOLKITS"** section of the agent configuration, click the **"+Toolkit"** icon
-     * Select your desired Bitbucket toolkit from the dropdown menu
+     * In the **Tools** section of the agent configuration, select the **Toolkit** button
+     * In the dropdown, use the **Search toolkits...** field to find your Bitbucket toolkit, then select it
      * The toolkit will be added to your agent with the previously configured tools enabled
 
-     <img src="../../img/integrations/toolkits/bitbucket/bitbucket-agent-add.gif" alt="Agent" />
+      <img src="../../img/integrations/toolkits/bitbucket/bitbucket-add-agent.png" alt="Agent" />
 
 ---
 
 #### In Pipelines:
 
-1. **Navigate to Pipelines:** Open the sidebar and select **[Pipelines](../../menus/pipelines)**
+1. **Go to Pipelines:** In the sidebar, under **Explore**, select **[Pipelines](../../menus/pipelines)**
 2. **Create or Edit Pipeline:** Either create a new pipeline or select an existing pipeline to edit
 3. **Add Bitbucket Toolkit:**
-     * In the **"TOOLKITS"** section of the pipeline configuration, click the **"+Toolkit"** icon
-     * Select your desired Bitbucket toolkit from the dropdown menu
-     * The toolkit will be added to your pipeline with the previously configured tools enabled
+     * On the flow canvas, add or select a node that uses a toolkit: a **Toolkit** node, or an **LLM** node to let the model choose tools
+     * On a **Toolkit** node, select the **Toolkit** field and choose your Bitbucket toolkit. On an **LLM** node, select the **Toolkits & MCPs** field and choose your Bitbucket toolkit
+     * The toolkit is attached to the pipeline with its configured tools enabled
 
-     <img src="../../img/integrations/toolkits/bitbucket/bitbucket-pipeline-add.gif" alt="Pipeline" />
+     <img src="../../img/integrations/toolkits/bitbucket/bitbucket-add-pipeline.png" alt="Pipeline" />
 
 ---
 
 #### In Chat:
 
-1. **Navigate to Chat:** Open the sidebar and select **[Chat](../../menus/chat)**
-2. **Start New Conversation:** Click **+Create** or open an existing conversation
+1. **Go to Chat:** In the sidebar, under **Explore**, select **[Chat](../../menus/chat)**
+2. **Start New Conversation:** Open a new conversation, or open an existing one
 3. **Add Toolkit to Conversation:**
-     * In the chat Participants section, look for the **Toolkits** element
-     * Click to add a toolkit and select your desired Bitbucket toolkit from the available options
-     * The toolkit will be added to your conversation with all previously configured tools enabled
+     * Select the **+** icon in the chat input toolbar
+     * Hover over **Toolkits** in the menu, then use the **Search toolkits** field to find your Bitbucket toolkit and select it
+     * The toolkit appears in the **Participants** panel under **Toolkits**, with its configured tools enabled
 4. **Use Toolkit in Chat:** You can now directly interact with your Bitbucket repository by asking questions or requesting actions that will trigger the toolkit tools
 
-     <img src="../../img/integrations/toolkits/bitbucket/bitbucket-chat-add.gif" alt="Chat" />
+     <img src="../../img/integrations/toolkits/bitbucket/bitbucket-chat-add.png" alt="Chat" />
 
 <Info title="Example Chat Usage:">
 - "Create a new feature branch called 'user-authentication'"

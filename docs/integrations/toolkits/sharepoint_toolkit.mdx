@@ -34,7 +34,7 @@ The SharePoint credential supports three authentication modes, selected by a tab
 - **Custom app** — you register and manage your own Entra ID app registration and use **Delegated (User OAuth)** access on behalf of a signed-in user, with its Client ID, Client Secret, and related fields entered directly on the credential.
 - **App-only** — a legacy mode where the application acts as itself (no signed-in user), using `client_id` + `client_secret` and, for SharePoint Online, the `AppInv.aspx` site grant described below.
 
-If you're not sure which applies to your organization, open **Credentials → + Create → SharePoint** and check whether a **Default app** option is available; if not, or if you need a dedicated app for this credential, use **Custom app** or **App-only** and follow the registration steps in this section.
+If you're not sure which applies to your organization, open **Credentials** > **Add** > **SharePoint** and check whether a **Default app** option is available; if not, or if you need a dedicated app for this credential, use **Custom app** or **App-only** and follow the registration steps in this section.
 </Info>
 
 ### Registering an App in Azure Active Directory (Azure AD)
@@ -224,9 +224,9 @@ The SharePoint credential supports **three** authentication modes: **Default app
 
 **Steps to create a SharePoint credential:**
 
-1. **Navigate to Credentials Menu:** Open the sidebar and select **[Credentials](../../menus/credentials)**.
-2. **Create New Credential:** Click the **`+ Create`** button.
-3. **Select SharePoint:** Choose **SharePoint** as the credential type.
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../menus/credentials)**.
+2. **Create New Credential:** Select the **`Add`** button. The **New Credential** page opens.
+3. **Select SharePoint:** On the **Choose the credentials type** page, select the **SharePoint** card. You can use the **Search credentials** field to find it.
 
      <img src="../../img/integrations/toolkits/sharepoint/sharepoint-cred-access.png" alt="SharePoint Access" />
 
@@ -242,7 +242,7 @@ The SharePoint credential supports **three** authentication modes: **Default app
     The credential has no **Site URL** field: you enter the site on each toolkit (see [Step 2](#step-2-create-sharepoint-toolkit)), so one credential can serve several sites. A credential saved earlier with a Site URL keeps working: a toolkit without a Site URL of its own uses that one.
     </Info>
 
-    <img src="../../img/integrations/toolkits/sharepoint/sharepoint-cred-configs.png" alt="SharePoint Credential Configuration" />
+    <img src="../../img/integrations/toolkits/sharepoint/sharepoint-cred-configs.png" alt="SharePoint Credential Configuration" width="500"/>
 
 5. **Select the authentication tab:** In the credential form, choose **"Default app"**, **"Custom app"**, or **"App-only"** depending on your access model.
 
@@ -406,9 +406,9 @@ Use **[Secrets](../../menus/settings/secrets)** for sensitive values (Client Sec
 
 Once your credentials are configured, create the SharePoint toolkit:
 
-1. **Navigate to Toolkits Menu:** Open the sidebar and select **[Toolkits](../../menus/toolkits)**.
-2. **Create New Toolkit:** Click the **`+ Create`** button.
-3. **Select SharePoint:** Choose **SharePoint** from the list of available toolkit types.
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../menus/toolkits)**.
+2. **Create New Toolkit:** Select the **`Add`** button (tooltip: *Add toolkit*).
+3. **Select SharePoint:** On the **Choose the toolkit type** page, select the **SharePoint** card. You can use the **Search toolkits** field to find it.
 
      <img src="../../img/integrations/toolkits/sharepoint/sharepoint-toolkit-access.png" alt="SharePoint Toolkit Access" />
 
@@ -829,7 +829,7 @@ Would you like me to read any of these documents in full?
 
 **Troubleshooting Steps:**
 
-1. **Verify Site URL Format:** Ensure the SharePoint Site URL follows the exact format `https://<tenant>.sharepoint.com/sites/<site>`. The URL must start with `https://` and contain `.sharepoint.com`. Remove any trailing slashes.
+1. **Verify Site URL Format:** Ensure the **Site URL** in the toolkit follows the exact format `https://<tenant>.sharepoint.com/sites/<site>`. The URL must start with `https://` and contain `.sharepoint.com`. Remove any trailing slashes.
 2. **Check Client ID (Custom app / App-only only):** Double-check that the **Application (client) ID** is entered correctly, matching the value on the Azure AD app registration Overview page. Not applicable in Default app mode.
 3. **Check Client Secret (Custom app / App-only only):** Ensure the **Client Secret Value** (not the Secret ID) is accurate and has not expired. If the secret has expired, generate a new one in Azure AD. In Default app mode, ask your administrator to check the app's secret instead — the Admin Portal rotates it for all credentials using that app automatically once replaced.
 4. **Verify App-Only Access (App-only mode only):** If using App-only (Client Credentials) authentication, confirm that you completed the `AppInv.aspx` step to grant App-Only access to the SharePoint site collection. Without this step, authentication tokens will be issued but access to the site will be denied. This step is **not required** for a Delegated mode (Default app or Custom app).
@@ -1097,7 +1097,7 @@ The most common cause is using the wrong field name or an invalid choice value. 
 Systematically re-examine the following:
 
 **1. App-Only Access via AppInv.aspx:**
-Confirm you completed the `AppInv.aspx` step for the exact site collection specified in your Site URL. App-Only permissions granted on one site collection do not apply to sub-sites or other site collections.
+Confirm you completed the `AppInv.aspx` step for the exact site collection specified in the toolkit's Site URL. App-Only permissions granted on one site collection do not apply to sub-sites or other site collections.
 
 **2. Azure AD Admin Consent:**
 Verify that admin consent was granted for the API permissions in Azure AD. Without admin consent, application permissions have no effect.

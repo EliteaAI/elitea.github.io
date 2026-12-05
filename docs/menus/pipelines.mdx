@@ -1,13 +1,12 @@
 ---
 title: "Pipelines"
-description: "What are ELITEA Pipelines?"
+
 ---
 
-## Overview
 
-ELITEA Pipelines are workflow automation tools that let you visually design and execute complex sequences of actions and decisions. Each pipeline orchestrates multi-step processes by connecting nodes — LLM interactions, toolkit integrations, conditional logic, and custom code execution — to interact with external services and data sources, from data processing and decision-making to integrations with platforms like Jira, GitHub, and Salesforce.
+ELITEA Pipelines are workflow automation tools that you can use to visually design and execute complex sequences of actions and decisions. Each pipeline orchestrates multi-step processes by connecting nodes—large language model (LLM) interactions, toolkit integrations, conditional logic, and custom code execution—to interact with external services and data sources, from data processing and decision-making to integrations with platforms like Jira, GitHub, and Salesforce.
 
-**Why Use Pipelines?**
+**Why Use Pipelines**
 
 Unlike manual task execution or simple automation, pipelines provide a structured approach to complex workflow automation:
 
@@ -19,7 +18,7 @@ Unlike manual task execution or simple automation, pipelines provide a structure
     Design and configure workflows using the drag-and-drop Flow Designer or the YAML Editor.
   </Card>
   <Card title="Service Integration" icon="plug">
-    Connect toolkits, agents, MCPs, and nested pipelines within a single workflow.
+    Connect toolkits, agents, Model Context Protocol (MCP) servers, and nested pipelines within a single workflow.
   </Card>
   <Card title="Reusability" icon="recycle">
     Create modular, reusable workflows that can be nested and combined for different use cases.
@@ -31,7 +30,7 @@ Unlike manual task execution or simple automation, pipelines provide a structure
 
 **How Pipelines Work**
 
-Build a workflow by connecting nodes — LLM calls, agent interactions, toolkit operations, code execution, routers, decision points, and human-in-the-loop approvals — then configure the model settings and conversation flow. Once configured, the pipeline executes autonomously: following the defined logic, making decisions based on conditions, and leveraging integrated services to complete tasks while adapting to dynamic inputs.
+Build a workflow by connecting nodes—LLM calls, agent interactions, toolkit operations, code execution, routers, decision points, and human-in-the-loop approvals—then configure the model settings and conversation flow. Once configured, the pipeline executes autonomously: following the defined logic, making decisions based on conditions, and leveraging integrated services to complete tasks while adapting to dynamic inputs.
 
 **Key Capabilities**
 
@@ -40,7 +39,7 @@ Build a workflow by connecting nodes — LLM calls, agent interactions, toolkit 
     Implement complex decision trees using Router and Decision nodes for dynamic workflow paths.
   </Card>
   <Card title="Human-in-the-Loop" icon="user-check">
-    Pause a run for a human decision using the HITL node, then resume automatically once approved, edited, or rejected.
+    Pause a run for a human decision using the Human-in-the-Loop (HITL) node, then resume automatically once approved, edited, or rejected.
   </Card>
   <Card title="State Management" icon="database">
     Track and modify workflow state throughout execution using State Modifier nodes.
@@ -53,32 +52,39 @@ Build a workflow by connecting nodes — LLM calls, agent interactions, toolkit 
 By leveraging ELITEA Pipelines, you can automate complex processes, reduce manual effort, and create scalable workflow solutions that adapt to your organization's evolving needs.
 
 
-## Navigating the Pipelines Menu
+## Navigate the Pipelines Menu
 
-The Pipelines menu is accessible from the main platform navigation. Upon entering the Pipelines section, you'll see a dashboard listing all created pipelines for your project, switchable between **Card View** and **Table View** using the toggle in the top-right corner, with a **Search Bar** and **Filter by Tags** to narrow down the list. Pin a pipeline to keep it at the top of the list.
+In the main sidebar, select **Explore**, then select **Pipelines** to open the **Pipelines** page. The page shows the title, a toolbar and the pipeline list for the current project. The list supports card and table views, search, tag and folder filters, pinning pipelines to the top of the list, and organizing pipelines into folders.
 
-<img src="../img/menus/pipeline/pipeline-menu-open.png" alt="Pipeline_Menu" />
+<img src="../img/menus/pipeline/pipeline-menu-open.png" alt="Pipelines page with the toolbar and the pipeline list." />
+
+**Filters Panel**
+
+Select the **Filters** button to open the filters panel next to the list. The panel contains the **Folders** section and the **Tags** section. Select one or more tags to show only the pipelines that have them, or select a folder to show only its pipelines. The number of selected tags and folders appears on the **Filters** button.
+
+<img src="../img/menus/pipeline/filter-pipeline.png" alt="Filters panel for pipelines." width="300" />
+
 ---
 
 ## Organize Pipelines into Folders
 
-Folders help you organize pipelines into logical groups for better navigation and management. You can create folders, move pipelines between folders, and control folder access within team projects.
+Folders help you organize pipelines into logical groups for better navigation and management. You can create folders, move pipelines between folders, and control folder access within team projects. Folders are in the filters panel of the **Pipelines** page. The Public project does not show them.
 
-![Pipeline folder section](../img/menus/folders/folder-section.png)
+<img src="../img/menus/folders/folder-section.png" alt="Folders section of the filters panel." />
 
 **Create a Folder:**
 
-1. In the **Pipelines** dashboard right panel, locate the **Folders** section.
-2. Select **+ Create Folder**.
+1. On the **Pipelines** page, select the **Filters** button to open the filters panel, then locate the **Folders** section.
+2. Select the **+** (**Create folder**) icon in the section header.
 3. Enter a folder name (up to 128 characters).
 4. Select **Save**.
 
-     <img src="../img/menus/folders/folder-create.png" alt="Create folder" width="430" />
+     <img src="../img/menus/folders/folder-create.png" alt="Create Folder dialog with the folder name field." width="430" />
 
 **Move a Pipeline to a Folder:**
 
-1. **Hover over a Pipeline card:** A "Move to folder" icon (folder with arrow) appears on the card.
-2. **Click the folder icon:** Opens a menu with folder options.
+1. **Hover over a pipeline card:** A "Move to folder" icon (folder with arrow) appears on the card.
+2. **Select the folder icon:** Opens a menu with folder options.
 3. **Select a folder from the list:** The menu displays:
    - **+ Create Folder** option at the top
    - A scrollable list of existing folders
@@ -86,33 +92,35 @@ Folders help you organize pipelines into logical groups for better navigation an
    - The current folder (if any) is highlighted and marked with a checkmark
 4. The Pipeline is moved to the selected folder.
 
-    <img src="../img/menus/folders/add-to-folder.png" alt="Add to folder" width="430" />
+    <img src="../img/menus/folders/add-to-folder.png" alt="Move to folder menu with the list of folders." width="430" />
 
 **View Folder Contents:**
 
-Click any folder in the Folders panel to filter the pipelines list to show only pipelines in that folder. The folder name appears in the header, and the pipelines count updates to reflect the filtered view. Click **X** to close the folder view and return to the full list.
+Select any folder in the **Folders** section of the filters panel to filter the pipelines list to show only pipelines in that folder. The folder name appears in the header, and the pipelines count updates to reflect the filtered view. Select **X** to close the folder view and return to the full list.
 
-    <img src="../img/menus/pipeline/folder-content.png" alt="Folder content" />
+    <img src="../img/menus/pipeline/folder-content.png" alt="Pipelines list filtered by a folder." />
 
 **Manage Folders:**
 
-Each folder card in the right panel has a three-dot menu (⋮) with the following options:
-    <img src="../img/menus/folders/folder-actions.png" alt="Folder actions" width="200" />
+Each folder in the filters panel has a three-dot menu (⋮) with the following options:
+
+<img src="../img/menus/folders/folder-actions.png" alt="Folder three-dot menu with its actions." width="200" />
+
 | Action | Description |
 | --- | --- |
-| **Pin on top** | Pin the folder to the top of the folders list |
+| **Pin on top** / **Unpin** | Pin the folder to the top of the folders list, or remove the pin |
 | **Rename** | Change the folder name |
 | **Manage permissions** *(Team projects only)* | Control which team members can view the folder |
 | **Delete** | Permanently remove the folder (pipelines inside are moved back to the main list, not deleted) |
 
 **Remove a Pipeline from a Folder:**
 
-1. Open the pipeline card's three-dot menu (⋮), or the folder picker on the card/row.
+1. Hover over the pipeline card and select the "Move to folder" icon.
 2. Select **Remove from folder**.
 3. The pipeline returns to the main pipelines list and the folder icon is removed from its card.
 
 <Note>
-Folders are available in team and personal projects. In team projects, folder access can be restricted to specific users. The Public project does not support folders.
+Folders are available in team and private projects. In team projects, folder access can be restricted to specific users. The Public project does not support folders.
 </Note>
 
 ### Folder Permission Management
@@ -121,23 +129,23 @@ In team projects, you can control which users can view and modify specific folde
 
 **Access Folder Permissions:**
 
-1. In the **Pipelines** dashboard right panel, locate the folder in the **Folders** list.
+1. On the **Pipelines** page, open the filters panel and locate the folder in the **Folders** section.
 2. Select the folder's three-dot menu (⋮).
 3. Select **Manage permissions**.
 4. The **Manage Permissions** dialog opens.
-    <img src="../img/menus/folders/folder-permissions-open.png" alt="Folder permissions open" width="500" />
+    <img src="../img/menus/folders/folder-permissions-open.png" alt="Manage Permissions dialog for a folder." width="500" />
 
 **Add Permission Exceptions:**
 
-1. In the Manage Permissions dialog, select **Add Exceptions**.
+1. In the Manage Permissions dialog, select **Add exception**. If the folder has no exceptions yet, select **Add Exceptions**.
 2. Search for and select one or more users from the project.
 3. Choose a permission level: **Read-only** or **No access**.
 4. Select **Save**. The selected users are added to the permissions table.
 
-    <img src="../img/menus/folders/folder-add-exceptions.png" alt="Folder add exceptions" width="500" />
+    <img src="../img/menus/folders/folder-add-exceptions.png" alt="Add exceptions dialog with users and permission level." width="500" />
 
 <Note>
-You can select multiple users with the row checkboxes and use **Edit selected** to change their permission level in bulk (up to 200 exceptions per folder). Use the search box above the table to filter exceptions by name or email.
+You can select multiple users with the row checkboxes and use **Edit selected** to change their permission level in bulk. You can select no more than 200 users at a time. Use the search box of the permissions table to filter exceptions by name or email.
 </Note>
 
 **Permission Levels:**
@@ -161,61 +169,102 @@ Permission exceptions apply only to the folder itself. Users with no access to a
 
 ## Creating a Pipeline
 
-Creating a pipeline opens the same editor used for editing one — you can fill in its settings, build the workflow, and attach tools right away.
+You can create a pipeline in the following ways. The first three are in the menu that opens when you select **Add pipeline** on the **Pipelines** page. You see only the options you have permission to use.
+
+- **New Pipeline**: build the pipeline yourself in the editor. See [Create from the Editor](#create-from-the-editor).
+- **Build with AI**: generate a draft from a description. See [Build Pipeline with AI](#build-pipeline-with-ai).
+- **Import from file**: import a pipeline exported from ELITEA. See [Pipeline Versions](#pipeline-versions).
+- **Chat**: ask the AI in a chat to create the pipeline. See [Create Pipeline from Chat](#create-pipeline-from-chat).
+
+On the Pipelines page, select Add pipeline to open the menu with the available options.
+     <img src="../img/menus/pipeline/pipeline-create.png" alt="Pipeline editor in creation mode." />
+
+### Create Pipeline from Chat
+
+You can create a pipeline directly from your chat conversation using the **Elitea Builder** module. When the module is on, describe the pipeline in the chat, and the AI creates it in your project.
+
+1. Turn on the **Elitea Builder** module for the chat: select `+` in the chat input toolbar, then select **Modules** > **Elitea Builder**.
+2. In the chat, describe the pipeline to create. Include its name and the YAML instructions, for example `Create a pipeline called "Test Case Generator" that reads acceptance criteria and creates test cases`.
+3. If required information is missing, answer the questions in the question card.
+4. Review the reply. A chip for the pipeline appears in the chat. Select the chip to open the pipeline in Canvas.
+
+The new pipeline appears on the **Pipelines** page. To change it later, describe the change in the chat, or open the pipeline and edit it in the editor.
+
+<Note>
+**Elitea Builder** is shown only if MCPs are available in your project, and you need permission to create pipelines. ELITEA does not add the created pipeline to the current chat automatically. For more information, see [Elitea Builder](../how-tos/modules/elitea-builder).
+</Note>
+
+### Build Pipeline with AI
+
+Instead of building the workflow manually, use **Build with AI** to generate a pipeline draft from a plain-language description.
+
+1. On the **Pipelines** page, select **Add pipeline** > **Build with AI**. You can also select **Build with AI** in the canvas toolbar of the pipeline editor.
+2. Describe what the pipeline should do, then select **Generate Draft**.
+3. Review the draft step by step: **Pipeline YAML**, **Run settings**, **Tools & Skills** and a final **Summary**. Select **Previous** and **Next** to move between the steps, or **Refine Prompt** to change your description and generate again.
+4. Select **Apply to Editor** to load the draft into the pipeline editor, then select **Save**.
+
+For a saved pipeline, the canvas toolbar button is **Edit with AI**. Describe the changes you want and select **Generate Draft**. Apply them with **Apply to Editor**, or select **Save as Version** to save them as a new version.
+
+<Info>
+For the full workflow, see the [**Build a Pipeline with AI guide**](../how-tos/pipelines/build-pipeline-with-ai).
+</Info>
+
+
+### Create from the Editor
+
+Creating a pipeline opens the same editor used for editing one—you can fill in its settings, build the workflow, and attach tools right away.
 
 **The Pipeline Editor Layout**
 
 The editor uses a **two-panel layout**: the **left panel** holds the configuration form with all settings sections, and the **center panel** holds the **Flow/YAML editor** for visually designing or coding your pipeline workflow.
 
-1. Click the **+ Pipeline** button to open the pipeline editor in creation mode.
+1. On the **Pipelines** page, select **Add pipeline**, then select **New Pipeline**.
 
-     <img src="../img/menus/pipeline/pipeline-create.png" alt="Pipeline_Create" />
 
-2. Fill out the configuration sections in the left panel:
+2. Complete the configuration sections in the left panel:
 
      | Field | Description |
      |-------|--------------|
-     | **Name** | A unique name for your pipeline (e.g., "Test Case Generator Pipeline"). |
-     | **Description** *(optional)* | A clear description of the pipeline's purpose. |
-     | **Tags** *(optional)* | Type a tag name or pick from pre-existing tags. |
-     | **MMODULES → Attachments** *(optional)* | Toggle on to let users upload files in chat. Adds the `input_attachments` state variable automatically — see [File Attachments](#file-attachments). |
-     | **WELCOME MESSAGE** *(optional)* | A message to guide users interacting with the pipeline (e.g., "Welcome! I can help you generate test cases based on your acceptance criteria."). |
-     | **CHAT STARTERS** *(optional)* | Predefined commands or prompts to initiate interactions (e.g., "Generate test cases for the login feature"). |
-     | **STEP LIMIT** *(optional)* | The maximum number of tool execution steps the pipeline can perform in a single turn (range: 0-999, default: 25), preventing infinite loops and managing resource usage. |
-     | **EDITOR NOTES** *(optional)* | Internal documentation for the current pipeline version — rollout reminders, implementation notes, review comments (up to 1000 characters). Not sent to the LLM or used during execution. |
+     | **Name** | Required. A unique name for your pipeline, up to 32 characters (e.g., "Test Case Generator Pipeline"). |
+     | **Description** | Optional. A clear description of the pipeline's purpose, up to 2304 characters. |
+     | **Tags** | Optional. Enter a tag name or pick from pre-existing tags. |
+     | **Tools** > **Modules** > **Attachments** | Optional. Turn on so that users can upload files in chat. Adds the `input_attachments` state variable automatically—see [File Attachments](#file-attachments). |
+     | **Welcome message** | Optional. A message to guide users interacting with the pipeline (e.g., "I can help you generate test cases based on your acceptance criteria."). |
+     | **Chat starters** | Optional. Predefined commands or prompts to initiate interactions (e.g., "Generate test cases for the login feature"). Each starter can have up to 768 characters. You can add up to four by default. Your platform administrator can change the limit. |
+     | **Advanced** > **Step limit** | Optional. The maximum number of tool execution steps the pipeline can perform in a single turn (range: 0-999, default: 25), preventing infinite loops and managing resource usage. |
+     | **Editor Notes** | Optional. Internal documentation for the current pipeline version—rollout reminders, implementation notes, review comments (up to 1000 characters). Not sent to the LLM or used during execution. |
 
-3. Design your workflow in the center panel — see [Designing Your Pipeline](#designing-your-pipeline) below.
-4. Click **Save** to create the pipeline. This action creates what's known as the "**base**" version of your pipeline, and unlocks the **Information** section, the **Schedules** features, and the **Test Pipeline** button.
+    <img src="../img/menus/pipeline/pipeline-configs.png" alt="Left panel with the pipeline configuration sections." />
 
+3. Design your workflow in the center panel—see [Designing Your Pipeline](#designing-your-pipeline).
+4. Select **Save** to create the pipeline. This action creates the "**base**" version of your pipeline and turns on the **Test Pipeline** button. The **Information** section appears on the pipeline details page. Select **Discard** to cancel.
 
-
-Your newly created pipeline will subsequently appear on the **Pipelines** page for your project.
-
+The new pipeline appears on the **Pipelines** page for your project. The **Tools** section lists the toolkits, MCPs, agents and pipelines that you select in nodes. The **Schedules** and **Webhooks** sections are in the same left panel—see [Automated Runs](#automated-runs).
 
 <Tip>
 **Adding a Custom Image**
 
-When configuring Pipelines, you can further personalize their profiles by adding a custom image along with the **Name** and **Description**. This feature allows you to create a unique, visually distinct identity for each Pipeline, making them easier to recognize and manage.
+When configuring pipelines, you can personalize their profiles by adding a custom image along with the **Name** and **Description**. This feature gives each pipeline a unique, visually distinct identity, making them easier to recognize and manage.
 
 To add an image:
 
-1. Click the **Pen Icon** next to the image placeholder. This opens the **"Choose the image from the list or upload"** dialog.
+1. Select the **Pen Icon** next to the image placeholder. This opens the **"Choose the image from the list or upload"** dialog.
 2. Pick an icon from the **Default** grid, or select a previously uploaded icon from the **Uploaded** grid.
-3. Click **Import** to upload a new custom image (bmp, ico, gif, jpeg, jpg, png, tiff, or webp — under 500 KB) from your local system. Uploaded icons can be removed individually from the **Uploaded** grid.
+3. Select **Import** to upload a custom image (bmp, ico, gif, jpeg, jpg, png, tiff or webp—under 500 KB) from your local system. You can remove uploaded icons individually from the **Uploaded** grid.
 
-    <img src="../img/menus/pipeline/pipeline-icon.png" alt="Agents_icon" />
+    <img src="../img/menus/pipeline/pipeline-icon.png" alt="Pipeline icon dialog with the default and uploaded icons." />
 </Tip>
 
-## Designing Your Pipeline
+### Designing Your Pipeline
 
-The **center panel** of the pipeline editor contains the canvas, available from the moment you open the editor — even before the first save. A toolbar at the top of the canvas has a **Flow** / **Yaml** toggle to switch between the visual and code views, plus a **Node** button to add nodes and a **Test Pipeline** button (once saved).
+The **center panel** of the pipeline editor contains the canvas, available from the moment you open the editor—even before the first save. A toolbar at the top of the canvas has a **Flow** / **Yaml** toggle to switch between the visual and code views, plus a **Node** button to add nodes and a **Test Pipeline** button (once saved).
 
-<img src="../img/menus/pipeline/pipeline-canvas.png" alt="Agents_icon" />
+<img src="../img/menus/pipeline/pipeline-canvas.png" alt="Pipeline canvas with the toolbar and nodes." />
 
 
-### State Management
+#### State Management
 
-**State** is your pipeline's memory — a set of key-value pairs that persist across the run and can be read or written by any node, letting you pass data between nodes, store intermediate results, and drive conditional logic.
+**State** is your pipeline's memory—a set of key-value pairs that persist across the run and can be read or written by any node, letting you pass data between nodes, store intermediate results, and drive conditional logic.
 
 <Note>
 **Default State Variables**
@@ -226,20 +275,20 @@ Every pipeline includes built-in default state variables that are automatically 
 * **`messages`** - The complete conversation history
 * **`tool_outcomes`** - The accumulated results of tool calls made during execution
 * **`last_tool_outcome`** - The result of the most recently executed tool call
-* **`input_attachments`** - Added automatically when File Attachments are enabled (see [File Attachments](#file-attachments))
+* **`input_attachments`** - Added automatically when File Attachments are turned on (see [File Attachments](#file-attachments))
 
 Reference any state variable in your workflow nodes using `{{state.variable_name}}`.
 </Note>
 
 **Managing State Variables:**
 
-1. Click the **State** button at the top-right of the canvas to open the **State** drawer.
-    <img src="../img/menus/pipeline/state-button.png" alt="Pipeline State" width="200" />
-2. The drawer lists the default variables plus any custom ones you've added.
-3. Click **+ Context** to add a custom variable: enter a **Variable Name** (e.g. `project_id`, `analysis_result`, `counter`), select its data type — **String**, **Number**, **List**, or **Json** — and set an optional default value.
+1. Select the **State** button at the top-right of the canvas to open the **State** drawer.
+    <img src="../img/menus/pipeline/state-button.png" alt="State button on the canvas toolbar." width="200" />
+2. The drawer lists the default variables plus any custom ones you have added.
+3. Select **+ Context** to add a custom variable: enter a **Variable Name** (e.g. `project_id`, `analysis_result`, `counter`), select its data type—**String**, **Number**, **List**, or **Json**—and set an optional default value.
 4. Use **State Modifier** nodes to read or write state during execution, and reference state in any node's fields with `{{state.variable_name}}`.
 
-     <img src="../img/menus/pipeline/pipeline-state.png" alt="Pipeline State" width="300" />
+     <img src="../img/menus/pipeline/pipeline-state.png" alt="State drawer with default and custom variables." width="300" />
 
 <Info>
 **Learn More About State Management**
@@ -248,18 +297,22 @@ For a full walkthrough of state, default variables, and advanced patterns, see t
 </Info>
 
 
-### Adding Nodes
+#### Adding Nodes
 
-1. Click the **Node** button in the canvas toolbar (or **Add Node** on an empty canvas) to open the node palette — a flat, searchable grid of every node type, such as **LLM**, **Agent**, **Toolkit**, **MCP**, **Code**, **Router**, **Decision**, **Human-in-the-Loop**, **State Modifier**, and **Printer**.
+1. Select the **Node** button in the canvas toolbar (or **Add Node** on an empty canvas) to open the node palette—a flat, searchable grid of every node type, such as **LLM**, **Agent**, **Toolkit**, **MCP**, **Code**, **Router**, **Decision**, **Human-in-the-Loop**, **State Modifier**, and **Printer**.
 
-     <img src="../img/menus/pipeline/pipeline-add-nodes.png" alt="Pipeline_Nodes" width= "550"/>
+     <img src="../img/menus/pipeline/pipeline-add-nodes.png" alt="Node palette with the available node types." width= "550"/>
 
 2. Pick a type to place it directly on the canvas; its configuration panel opens automatically so you can set it up right away.
 
-     <img src="../img/menus/pipeline/node-panel.png" alt="Pipeline_Nodes" width= "550"/>
+     <img src="../img/menus/pipeline/node-panel.png" alt="Configuration panel of a node." width= "550"/>
 
-3. A **Toolkit**, **MCP**, or **Agent** node is how you attach a specific resource: open the node's configuration panel and use its picker to select the toolkit, MCP server, agent, or pipeline (with inline search and a **"Create new"** option) — see **[Toolkits](./toolkits)**, **[MCPs](./mcps)**, and **[Agents](./agents)**. Everything attached this way is summarized read-only in the **Tools** section of the left panel.
-4. An **End** node is always present automatically to mark where a path terminates — it isn't added from the node palette, and stays hidden until you've placed your first node.
+3. A **Toolkit**, **MCP**, or **Agent** node is how you attach a specific resource: open the node's configuration panel and use its picker to select the toolkit, MCP server, agent, or pipeline (with inline search and a **"Create new"** option)—see **[Toolkits](./toolkits)**, **[MCPs](./mcps)**, and **[Agents](./agents)**. Everything attached this way is summarized read-only in the **Tools** section of the left panel.
+4. An **End** node is always present automatically to mark where a path terminates—it is not added from the node palette, and stays hidden until you have placed your first node.
+
+<Info>
+To configure a single node with AI, select the node and use **Build with AI** (or **Edit with AI** for a configured node) in the node panel footer. For more information, see [Build or Edit a Node with AI](../how-tos/pipelines/build-pipeline-with-ai#build-or-edit-a-node-with-ai).
+</Info>
 
 
 <Tip>
@@ -303,20 +356,20 @@ By following best practices and leveraging the available nodes, you can design e
 **Flow Designer**
 
 * Use **Flow** mode to visually design your pipeline on the canvas.
-* Connect nodes by dragging from one node's handle to another's, or click the **+** next to an output handle to create or pick the next node without dragging.
+* Connect nodes by dragging from one node's handle to another's, or select the **+** next to an output handle to create or pick the next node without dragging.
 * Use the canvas toolbar in the bottom-left corner to zoom in/out, fit the view, lock/unlock the canvas, auto-arrange nodes, and show/hide the minimap.
 
-### **YAML Editor**:
+#### **YAML Editor**:
 
-The Flow Designer has two YAML editing surfaces — one for the whole pipeline, and one scoped to a single node — both useful for a code-first approach, intricate logic the visual designer can't express, or replicating and tweaking an existing pipeline quickly.
+The Flow Designer has two YAML editing surfaces—one for the whole pipeline, and one scoped to a single node—both useful for a code-first approach, intricate logic the visual designer cannot express, or replicating and tweaking an existing pipeline quickly.
 
-* **Whole-pipeline YAML**: Switch the canvas-top toggle to **Yaml** mode to view and edit the entire pipeline's definition as code — nodes, transitions, and settings all in one place.
+* **Whole-pipeline YAML**: Switch the canvas-top toggle to **Yaml** mode to view and edit the entire pipeline's definition as code—nodes, transitions, and settings all in one place.
 
-     <img src="../img/menus/pipeline/pipeline-yaml-editor.png" alt="Pipeline_Yaml" />
+     <img src="../img/menus/pipeline/pipeline-yaml-editor.png" alt="Pipeline definition in the YAML editor." />
 
 * **Single-node YAML**: Inside any node's configuration panel, use its **Flow view** / **YAML view** toggle to edit just that node's settings as raw YAML, without leaving Flow mode or switching the whole canvas.
 
-     <img src="../img/menus/pipeline/node-yaml-view.png" alt="Pipeline_Yaml" />
+     <img src="../img/menus/pipeline/node-yaml-view.png" alt="Single node in YAML view." />
 
 In either view, the editor validates your YAML syntax as you type, so you can catch errors before they stop the pipeline from running.
 
@@ -326,13 +379,76 @@ In either view, the editor validates your YAML syntax as you type, so you can ca
 For detailed information about YAML syntax, configuration options, and advanced pipeline programming, see the **[YAML Editor Guide](../how-tos/pipelines/yaml)**.
 </Info>
 
+### Pipeline Details Page
+
+The pipeline details page is where you configure, test and manage a pipeline. It has a header with the version controls, a left panel with the configuration sections, the canvas, and a Test panel that opens only when you need it.
+
+**Header:**
+   <img src="../img/menus/pipeline/header-toolbar.png" alt="Pipeline header with the version selector and the Save buttons." />
+| Control | Description |
+| --- | --- |
+| **Pipeline name** | Shown as the page title in the breadcrumb. |
+| **Version selector** | Switches between the versions of the pipeline. See [Pipeline Versions](#pipeline-versions). |
+| **Save**, **Save As Version** and **Discard** | Save the changes to the current version, save them as a new version, or revert them. Shown only if you can edit the pipeline. |
+| **Actions menu (⋮)** | Opens the pipeline actions listed in the following table. |
+
+**Left panel:**
+
+The left panel contains the sections described in [Create from the Editor](#create-from-the-editor), in this order: name, description and tags, **Tools**, **Welcome message**, **Chat starters**, **Schedules**, **Webhooks**, **Advanced**, **Editor Notes** and **Information**. Select the double-arrow button to collapse or expand the panel. The panel collapses on its own when you work with the nodes on the canvas.
+
+**Canvas toolbar:**
+<img src="../img/menus/pipeline/canvas-toolbar.png" alt="Canvas toolbar with the Flow and Yaml switch." />
+
+The canvas toolbar contains the following controls:
+
+| Control | Description |
+| --- | --- |
+| **Flow** / **Yaml** | Switches the canvas between the visual designer and the YAML editor. See [Designing Your Pipeline](#designing-your-pipeline). |
+| **Edit with AI** | Proposes changes to a saved pipeline from a description. See the following **Edit with AI** steps. In a new pipeline, the button is **Build with AI**. |
+| **+ Node** | Opens the node palette. Shown in Flow mode only. See [Adding Nodes](#adding-nodes). |
+| **Test Pipeline** | Opens the Test panel. Unavailable until the pipeline is saved and runnable. See [Test Pipeline](#test-pipeline). |
+
+**Pipeline actions (⋮ menu):**
+
+The three-dot menu groups its actions under **VERSION** and **PIPELINE**. Actions act on the selected version or on the whole pipeline as the group name shows, and some appear only when they apply.
+<img src="../img/menus/pipeline/actions-menu.png" alt="Pipeline actions menu with the VERSION and PIPELINE groups." width="150" />
+
+| Group | Action | Description |
+| --- | --- | --- |
+| **VERSION** | **Set as a default** | Makes the selected version the default version. Not available in the Public project, or for a version that is already the default or published. |
+| | **Export** | Downloads the selected version. See [Pipeline Versions](#pipeline-versions). |
+| | **Share** | Copies the link to the selected version. |
+| | **Compare versions** | Compares two versions. Shown when the pipeline has at least two versions and you can edit it. |
+| | **Fork** | Copies the selected version to another project. See [Pipeline Versions](#pipeline-versions). |
+| | **Delete** | Deletes the selected version. Unavailable for the default version and the `latest` version. |
+| **PIPELINE** |  **Share** | Copies the link to the pipeline. |
+| | **Pin to top** / **Unpin from top** | Pins the pipeline to the top of the pipelines list, or removes the pin. |
+| | **Run History** | Opens the run history of the pipeline. See [Run History](#run-history). |
+| | **Delete pipeline** | Deletes the pipeline with all of its versions. |
+
+<Info>
+Pipelines cannot be published. The **Publish**, **Unpublish** and **Compare to public version** actions are not available for them. In the Public project, the header shows an **Authors** button instead of the editing controls.
+</Info>
+
+## Edit with AI
+
+After a pipeline is saved, use **Edit with AI** to propose targeted changes to it instead of editing the YAML and settings manually.
+
+1. Open a saved pipeline and select **Edit with AI** in the canvas toolbar.
+2. Describe the changes you want, for example `Add an approval step before creating the Jira issue`, then select **Generate Draft**.
+3. Review the draft step by step: **Pipeline YAML**, **Run settings**, **Tools & Skills** and a final **Summary**. The **Pipeline YAML** and **Run settings** steps compare your current pipeline with the proposal. On the **Tools & Skills** step, you can also remove tools attached to the pipeline.
+4. Select **Apply to Editor** to put the changes into the editor as an unsaved edit, then select **Save** to keep them or **Discard** to return to the saved version. To save the changes as a new version instead, select **Save as Version**, enter a **Version name** and select **Save Version**.
+
+For more information, see [Edit a Pipeline with AI](../how-tos/pipelines/build-pipeline-with-ai#edit-a-pipeline-with-ai).
+
+
 ## Test Pipeline
 
-Pipelines are run and tested through the embedded chat inside the pipeline editor — there is no separate standalone execution page. The **Test Pipeline** button that opens this chat stays disabled (with a tooltip explaining why) until the pipeline has been saved and the workflow is actually runnable: it needs at least one node connected to **End**, an entry point set, a path from that entry point to **End**, and every node fully configured — any missing required field blocks the button until it's filled in.
+Pipelines are run and tested through the embedded chat inside the pipeline editor—there is no separate standalone execution page. The **Test Pipeline** button that opens this chat stays unavailable (with a tooltip explaining why) until the pipeline has been saved and the workflow is actually runnable: it needs at least one node connected to **End**, an entry point set, a path from that entry point to **End**, and every node fully configured—any missing required field blocks the button until it is filled in.
 
-**Open the Test Chat**: Click **Test Pipeline** in the canvas toolbar to open the embedded chat panel.
+**Open the Test Chat**: Select **Test Pipeline** in the canvas toolbar to open the embedded chat panel.
 
-<img src="../img/menus/pipeline/test-pipeline-button.png" alt="Pipeline_Test" />
+<img src="../img/menus/pipeline/test-pipeline-button.png" alt="Test Pipeline button on the canvas toolbar." />
 
 ### Select & Configure the AI Model
 
@@ -342,7 +458,7 @@ Before sending a message, you can choose which AI model processes the pipeline a
 2. Choose the desired model from the list (for example, `gpt-4o`, `gpt-5.1`).
 3. Select the **Model Settings** icon (⚙️) next to the model button to adjust generation parameters.
 
-   <img src="../img/menus/pipeline/model-select.png" alt="Pipeline-Model-Settings" width="450"/>
+   <img src="../img/menus/pipeline/model-select.png" alt="Model selector and Model Settings icon in the chat panel." width="450"/>
 
 <Tabs>
   <Tab title="Reasoning Models (e.g. GPT-5.1)">
@@ -356,7 +472,7 @@ Before sending a message, you can choose which AI model processes the pipeline a
     | **Medium** | Balanced reasoning with clear explanations and moderate multi-step thinking *(default)* |
     | **High** | Deep, thorough reasoning with detailed step-by-step analysis (may be slower) |
 
-       <img src="../img/menus/pipeline/reasoning-settings.png" alt="Pipeline-Model-Settings" width="450"/>
+       <img src="../img/menus/pipeline/reasoning-settings.png" alt="Reasoning setting for a reasoning model." width="450"/>
 
     <Note>
     Some models expose additional levels such as **Minimal** or **Extra High**, or only a single fixed level.
@@ -375,47 +491,47 @@ Before sending a message, you can choose which AI model processes the pipeline a
     | **4** | More varied and creative responses |
     | **5** | Maximum creativity and diversity |
 
-     <img src="../img/menus/pipeline/creativity-settings.png" alt="Pipeline-Model-Settings" width="450"/>
+     <img src="../img/menus/pipeline/creativity-settings.png" alt="Creativity setting for a standard model." width="450"/>
 
   </Tab>
 </Tabs>
 
-**Max Completion Tokens** *(All Models)* — limits the maximum length of AI responses, measured in tokens (roughly 4 characters per token):
+**Max Completion Tokens** *(All Models)*—limits the maximum length of AI responses, measured in tokens (roughly 4 characters per token):
 
 | Option | Description |
 |--------|-------------|
-| **Auto** | No custom ELITEA limit is applied — the provider and model's own native output limit is used *(default)* |
+| **Auto** | No custom ELITEA limit is applied—the provider and model's own native output limit is used *(default)* |
 | **Custom** | Manually set a specific token limit for responses. The field is pre-filled with a starting value of 4096 tokens, which you can edit; the interface shows remaining tokens available, and setting too high a value shows an error if it exceeds the model's maximum output tokens. |
 
 ### Start the Conversation
 
 If a **Welcome Message** is configured, it appears first. Begin by either:
 
-- Clicking a **Conversation Starter** (if configured) — this fills the input with that prompt, so you can edit it before sending
-- Typing your own instruction into the chat input field and clicking **Send**
+- Selecting a **Conversation Starter** (if configured)—this fills the input with that prompt, so you can edit it before sending
+- Entering your own instruction in the chat input field and selecting **Send**
 
-<img src="../img/menus/pipeline/pipeline-execution.png" alt="Pipeline-Execution" />
+<img src="../img/menus/pipeline/pipeline-execution.png" alt="Pipeline test chat with a response." />
 
 **Chat Actions:**
 
 | Action | Icon / Location | Description |
 |--------|------------------|-------------|
 | **Send** | Send icon, chat input | Submits your message and continues the conversation |
-| **Read out** | Megaphone icon, below each response | Reads the response aloud using Text-to-Speech — see [Text-to-Speech](#text-to-speech) |
-| **Copy to clipboard** | Below each response | Copies the response text for use elsewhere |
-| **Regenerate** | Below each response | Produces a new response to replace the current one |
-| **Edit response** | Below each response | Edits the response text in place *(not currently enabled on this release)* |
-| **Delete** | Below each response | Removes that response from the chat |
+| **Read out** | Megaphone icon, in the actions of each response | Reads the response aloud using Text-to-Speech. See [Voice Capabilities](#voice-capabilities). |
+| **Copy to clipboard** | Actions of each response | Copies the response text for use elsewhere |
+| **Regenerate** | Actions of each response | Produces a new response to replace the current one |
+| **Edit response** | Actions of each response | Edits the response text in place *(not turned on)* |
+| **Delete** | Actions of each response | Removes that response from the chat |
 | **Clear the chat** | Chat panel toolbar | Erases the entire conversation history for a fresh start |
-| **Run History** | Clock icon, chat panel toolbar | Opens past runs — see [Pipeline Runs](#pipeline-runs) below |
+| **Run History** | Clock icon, chat panel toolbar | Opens past runs. See [Pipeline Runs](#pipeline-runs). |
 
 ### Managing Context Budget
 
-Context Budget management is **enabled by default** for every project (a project administrator can disable it by setting the `context_manager` secret to `false`). It keeps long conversations within the model's token limits through automatic message pruning and summarization, so the pipeline keeps working without hitting a token limit.
+Context Budget management is **turned on by default** for every project (a project administrator can turn it off by setting the `context_manager` secret to `false`). It keeps long conversations within the model's token limits through automatic message pruning and summarization, so the pipeline keeps working without hitting a token limit.
 
-Once enabled, the **Context Budget** widget appears above the chat during pipeline execution. Click it to expand and view detailed metrics and configuration options.
+Once turned on, the **Context Budget** widget appears at the top of the chat during pipeline execution. Select it to expand and view detailed metrics and configuration options.
 
-     <img src="../img/menus/pipeline/pipeline-context-management.png" alt="Context Management" />
+     <img src="../img/menus/pipeline/pipeline-context-management.png" alt="Context Budget widget above the chat." />
 
 <Info>
 **Learn More About Context Management**
@@ -425,11 +541,11 @@ For detailed information about context management configuration, strategies, and
 
 ### Pipeline Runs
 
-Each time you execute a pipeline, the system creates a **pipeline run** that captures the complete execution context — inputs, outputs, state changes, and performance metrics. While a run is executing (or just after), a run chip appears at the top of the Flow Designer canvas showing its status (**Completed**, **Error**, **Stopped**, or **In Progress**); if multiple runs exist, a clock icon lets you switch between them.
+Each time you execute a pipeline, the system creates a **pipeline run** that captures the complete execution context—inputs, outputs, state changes, and performance metrics. While a run is executing (or just after), a run chip appears at the top of the Flow Designer canvas showing its status (**Completed**, **Error**, **Stopped**, or **In Progress**); if multiple runs exist, use the clock icon to switch between them.
 
-Click the run chip to open the **Run Details** dialog: a step-by-step timeline of every node the run executed, with the state snapshot before and after each step, and any error details. From here you can **Stop** a run that's still in progress, or **Delete** one that's finished.
+Select the run chip to open the **Run Details** dialog: a step-by-step timeline of every node the run executed, with the state snapshot before and after each step, and any error details. From here you can **Stop** a run that is still in progress, or **Delete** one that is finished.
 
-     <img src="../img/menus/pipeline/run-details.png" alt="Run Details" />
+     <img src="../img/menus/pipeline/run-details.png" alt="Run Details dialog with the step timeline." />
 
 
 
@@ -441,92 +557,30 @@ For comprehensive information about managing and analyzing pipeline runs, includ
 
 ### Voice Capabilities
 
-The pipeline execution interface supports voice input and voice output, letting you dictate prompts and have pipeline responses read back to you.
+The pipeline chat supports voice input and voice output, so you can dictate prompts and have responses read back to you.
 
-<CardGroup cols={3}>
-  <Card title="Voice Input" icon="microphone">
-    Dictate prompts into the chat input field. Transcribed text is inserted at the cursor position in real time.
-  </Card>
-  <Card title="Text-to-Speech" icon="volume-high">
-    Have pipeline responses read aloud, with adjustable voice, speed, and volume, from a mini-player pill in the input area.
-  </Card>
-  <Card title="Speaking Mode" icon="waveform-lines">
-    Hands-free voice loop. ELITEA records, sends, speaks the pipeline's response, and listens again — automatically.
-  </Card>
-</CardGroup>
+| Feature | How to start | Description |
+| --- | --- | --- |
+| **Voice Input** | Select the **microphone** icon in the input toolbar. Select **Stop** (■) to finish. | Dictate a prompt. A live transcript appears in the input field and the final text is inserted at the cursor, so you can combine typed and spoken content. |
+| **Text-to-Speech** | Select **Read out** (megaphone icon) in the actions of a response. | Reads the response aloud and highlights the text as it plays. A playback pill in the input area has **Pause** and **Resume** controls. The button appears only when the response contains speakable text. |
+| **Speaking Mode** | With the input field empty, select the **voicewave** icon in place of **Send**. Select **✕** in the voicewave pill to exit. | A hands-free loop. ELITEA records your speech, sends it after three seconds of silence, reads the response aloud and then listens again. Starting manual voice input turns Speaking Mode off. |
 
----
+<Note>
+**Speech models**
 
-<Tabs>
-  <Tab title="Voice Input">
-    **Voice Input** lets you dictate prompts directly into the pipeline input field. The transcribed text is inserted at the cursor position, so you can combine typed and spoken content in the same message.
+Voice Input uses the speech recognition model configured in **Settings** > **AI Providers**, or falls back to the Web Speech API of the browser. If neither is available, the microphone icon is hidden. Text-to-Speech uses the configured Text-to-Speech (TTS) model, or falls back to the SpeechSynthesis API of the browser. Speaking Mode needs both input and output.
+</Note>
 
-    **How to use Voice Input:**
-
-    1. Click the **microphone** icon in the message input toolbar to start recording.
-    2. Speak your prompt. A live transcript appears in the input field as you talk — interim results update in real time.
-    3. Click the **Stop** (■) button to finish recording. The final transcript is committed and focus returns to the input field.
-
-        <img src="../img/menus/pipeline/voice-input.png" alt="Voice Input" />
-
-    <Note>
-    Voice Input uses a server-side ASR (automatic speech recognition) model if configured in **Settings → AI Configuration**, or falls back to the browser's built-in Web Speech API. If neither is available, the microphone icon is hidden. If a platform administrator has temporarily disabled voice features, the icon is shown disabled with a tooltip explaining why.
-    </Note>
-  </Tab>
-  <Tab title="Text-to-Speech">
-    **Text-to-Speech** reads pipeline responses aloud. A **Read out** button (megaphone icon) appears in the action bar below each pipeline response when the message contains speakable text.
-
-    **How to use Text-to-Speech:**
-
-    1. Click the **Read out** (megaphone) button below a pipeline response to start playback.
-    2. The text is highlighted word-by-word as it is read aloud, and a playback pill appears in the input area.
-    3. In the playback pill, click the **Play/Stop** toggle to stop playback (or start it again); click the **Voice settings** (gear) icon to open the **Voice settings** dialog.
-
-         <img src="../img/menus/pipeline/text-to-speech.png" alt="Text-to-Speech" width="400"/>
-
-    **Voice Settings:**
-
-    The **Voice settings** dialog lets you adjust playback before or between sessions:
-
-    - **Voice**: Choose from the TTS model's available voices (e.g. `alloy`), or a browser voice if no model is configured.
-    - **Speed**: Adjust playback rate from 0.5× to 2.0×.
-    - **Volume**: Adjust playback volume from 0% to 100%.
-
-         <img src="../img/menus/pipeline/voice-settings.png" alt="Voice Settings"  width="400" />
-
-    <Note>
-    When a TTS model is configured in **Settings → AI Configuration**, ELITEA uses that model for audio generation. If no TTS model is configured, playback falls back to the browser's built-in SpeechSynthesis API — the Voice selector then lists browser voices instead.
-    </Note>
-  </Tab>
-  <Tab title="Speaking Mode">
-    **Speaking Mode** is a continuous, hands-free voice loop. Once activated, ELITEA automatically records your speech, sends your prompt after a pause, plays back the pipeline's response, and then starts listening again — without any manual interaction between turns.
-
-    **How to activate Speaking Mode:**
-
-    1. Leave the message input field empty.
-    2. Click the **voicewave** icon (shown in place of the Send button when the input is empty) to enter Speaking Mode.
-    3. A voicewave pill with an **Exit** (✕) button replaces the send button, indicating Speaking Mode is active.
-    4. Speak your prompt. After **3 seconds of silence**, your message is automatically sent.
-    5. The pipeline response streams in and is read aloud via Text-to-Speech.
-    6. Once the response finishes playing, recording starts again for the next turn.
-    7. Click the **✕** button in the voicewave pill to exit Speaking Mode at any time.
-
-         <img src="../img/menus/pipeline/speaking-mode.png" alt="Speaking Mode" />
-
-    <Note>
-    Speaking Mode requires a voice recognition source (server ASR model or browser Web Speech API) for input and uses Text-to-Speech for output. If you start manual voice input while Speaking Mode is active, Speaking Mode is automatically deactivated.
-    </Note>
-  </Tab>
-</Tabs>
+For more information, see the [Voice Capabilities guide](../how-tos/chat/voice).
 
 ---
 
 ## File Attachments
 
-Enable users to upload and share files — documents, images, code files, and more — directly in pipeline conversations. Once enabled, files are uploaded from the pipeline's **Test Pipeline** panel using the paperclip icon, drag-and-drop, or clipboard paste in the chat input. When Attachments are enabled, ELITEA automatically injects a file-storage and retrieval toolkit into the pipeline at execution time, and adds an `input_attachments` state variable that any pipeline node can reference.
+Turn on attachments so that users can upload and share files—documents, images, code files, and more—directly in pipeline conversations. Once turned on, files are uploaded from the pipeline's **Test Pipeline** panel using the paperclip icon, drag-and-drop, or clipboard paste in the chat input. When Attachments are turned on, ELITEA automatically injects a file-storage and retrieval toolkit into the pipeline at execution time, and adds an `input_attachments` state variable that any pipeline node can reference.
 
 <CardGroup cols={3}>
-  <Card title="Enable Once" icon="toggle-on">
+  <Card title="Turn On Once" icon="toggle-on">
     Turn on the **Attachments** toggle in the pipeline configuration. The `input_attachments` state variable is added to the YAML automatically.
   </Card>
   <Card title="Three Ways to Attach" icon="paperclip">
@@ -539,47 +593,45 @@ Enable users to upload and share files — documents, images, code files, and mo
 
 ---
 
-**Enabling File Attachments**
+**Turn On File Attachments**
 
-File attachment support is **disabled by default** for pipelines. To enable it:
+File attachment support is **turned off by default** for pipelines. To turn it on:
 
 1. Open the pipeline and locate the **left configuration panel**.
-2. Scroll to **Modules**.
-3. Toggle **Attachments**.
+2. In the **Tools** section, find **Modules**.
+3. Turn on **Attachments**.
 4. Select **Save** to apply changes.
 
-    <img src="../img/menus/pipeline/file-attachments.png" width="400px" alt="Enable attachments"/>
+    <img src="../img/menus/pipeline/file-attachments.png" width="400px" alt="Attachments toggle in the Tools section of the left panel."/>
 
-<Note>
-When you enable Attachments, ELITEA automatically adds an `input_attachments` state variable (type: `list`, default: `[]`) to the pipeline's YAML `state` section. When you disable Attachments, the variable is automatically removed. No manual YAML editing is needed.
-</Note>
+When you turn on Attachments, ELITEA automatically adds an `input_attachments` state variable (type: `list`, default: `[]`) to the pipeline's YAML `state` section. When you turn off Attachments, the variable is automatically removed. No manual YAML editing is needed.
 
 <Warning>
-Attachments require a **default vector storage (pgvector)** and a **default embedding model** to be configured in your project settings. If these are not configured, an error will occur when users attempt to attach files. Contact your platform administrator to verify the project configuration before enabling attachments.
+Attachments require a **default vector storage (pgvector)** and a **default embedding model** to be configured in your project settings. If these are not configured, an error will occur when users attempt to attach files. Contact your platform administrator to verify the project configuration before you turn on attachments.
 </Warning>
 
 ---
 
 **Attaching Files in Chat**
 
-Once Attachments are enabled for the pipeline, three methods are available in the chat input:
+Once Attachments are turned on for the pipeline, three methods are available in the chat input:
 
-- **Paperclip icon** — Click the paperclip button in the message input toolbar to open the system file picker and select one or more files. The tooltip shows how many attachment slots remain (*"Attach files (N left)"*) and is disabled once the maximum is reached.
-- **Drag and drop** — Drag files from your operating system and drop them directly onto the chat input area.
-- **Clipboard paste** — Copy files to your clipboard and press **Ctrl+V** while the chat input is focused to attach them instantly.
+- **Paperclip icon**—Select the paperclip button in the message input toolbar to open the system file picker and select one or more files. The tooltip shows how many attachment slots remain (*"Attach files (N left)"*) and the button is unavailable once the maximum is reached.
+- **Drag and drop**—Drag files from your operating system and drop them directly onto the chat input area.
+- **Clipboard paste**—Copy files to your clipboard and use **Ctrl+V** while the chat input is focused to attach them instantly.
 
-Attached files appear above the message input before you send:
+Before you send, attached files appear with the message input:
 - **Images** are displayed as thumbnail previews in a grid layout.
 - **Other files** (documents, code, data, archives) are displayed as filename chips showing the file name and type icon.
 
-    ![Attach Files](../img/menus/pipeline/pipeline-attach-file.png)
+    <img src="../img/menus/pipeline/pipeline-attach-file.png" alt="Attached files above the message input." />
 
 
 ---
 
 **File Limits**
 
-The limits below are the platform defaults; a project administrator can reconfigure each one for the project.
+The limits in the following table are the platform defaults; a project administrator can reconfigure each one for the project.
 
 | Limit | Default Value |
 |-------|-------|
@@ -603,14 +655,14 @@ Supported file types are fetched dynamically from the platform's registered docu
 | **Text** | TXT, MD/MDX |
 
 <Note>
-Legacy binary **.doc** and **.ppt** files are not supported — convert them to **.docx** / **.pptx** first. Archive formats (ZIP, TAR, etc.) are not supported as pipeline attachments.
+Legacy binary **.doc** and **.ppt** files are not supported—convert them to **.docx** / **.pptx** first. Archive formats (ZIP, TAR, etc.) are not supported as pipeline attachments.
 </Note>
 
 ---
 
 **YAML Integration**
 
-When Attachments are enabled, the pipeline YAML is automatically updated to include:
+When Attachments are turned on, the pipeline YAML is automatically updated to include:
 
 ```yaml
 state:
@@ -619,210 +671,73 @@ state:
     default: []
 ```
 
-Pipeline nodes can reference uploaded files using `{{state.input_attachments}}`. Each item in the list represents one processed file — images are passed as image content, and all other files are indexed and passed as extracted text — ready for use in LLM, Code, or Toolkit nodes.
+Pipeline nodes can reference uploaded files using `{{state.input_attachments}}`. Each item in the list represents one processed file—images are passed as image content, and all other files are indexed and passed as extracted text—ready for use in LLM, Code, or Toolkit nodes.
 
 <Info>
-The `input_attachments` state variable is fully managed by the platform. It is added when Attachments are enabled and removed when they are disabled. The backend automatically injects the file-storage toolkit (using the project's default attachment bucket, vector storage, and embedding model) at predict time — no manual toolkit configuration is required.
+The `input_attachments` state variable is fully managed by the platform. It is added when Attachments are turned on and removed when they are turned off. The backend automatically injects the file-storage toolkit (using the project's default attachment bucket, vector storage, and embedding model) at predict time—no manual toolkit configuration is required.
 </Info>
 
 ---
 
-## Schedules
+## Automated Runs
 
-The **Schedules** section in the left configuration panel lets you configure one or more recurring, timed executions of the pipeline, independent of its chat/webhook entry-point trigger. This section only appears for users with permission to list schedules.
+The left configuration panel contains two sections that run the pipeline without a person starting a chat: **Schedules** and **Webhooks**.
 
-<img src="../img/menus/pipeline/pipeline-schedules.png" alt="Pipeline Schedules" />
+### Schedules
 
-<Info>
-For complete details on creating, editing, and testing schedules, approval rules, and the cross-project **Manage Schedules** page, see the **[Schedules guide](../how-tos/pipelines/entry-point#schedules)**.
-</Info>
+In the **Schedules** section, you can configure one or more recurring, timed executions of the pipeline, independent of its chat entry-point trigger. Select **Schedule** to add one, or select **Manage Schedules** to open the cross-project schedules page. This section only appears for users with permission to list schedules.
 
----
+<img src="../img/menus/pipeline/pipeline-schedules.png" alt="Pipeline Schedules section in the left panel." width="300"/>
 
-## Managing Pipeline Versions
+For complete details on creating, editing, and testing schedules and approval rules, see [Schedules](../how-tos/pipelines/entry-point#schedules).
 
-To optimally manage your pipeline, understanding how to save and create versions is crucial. Follow these guidelines to efficiently save your pipeline, create versions, and manage them.
+### Webhooks
 
-**How to Save a Pipeline:**
+The **Webhooks** section lets an external system start the pipeline through a URL. Select **Webhook** to add one, or select **Manage Webhooks** to open the cross-project webhooks page. This section appears under the same permission as **Schedules**. For more information, see [Webhooks](../how-tos/pipelines/entry-point#webhooks).
 
-* To save your work on a Pipeline for the first time, simply click the **Save** button. This action creates what's known as the "**base**" version of your pipeline.
-* You can continue to modify your pipeline and save the changes to the "**base**" version at any time by clicking the **Save** button again. If you wish to discard any changes made, you have the option to click the **Discard** button before saving.
-
-<Info>
-**Note**
-
-The "**base**" version represents the initial version you create. You can keep updating this version with your changes by saving them, without the need to create additional versions for your pipeline.
-</Info>
-
-### How to Create New Versions
-
-Pipelines support versioning, allowing you to maintain multiple iterations of a Pipeline without disrupting other pipelines or agents that reference it as a tool. Every Pipeline has a base version, and you can create additional named versions to test changes, iterate on improvements, or maintain different variants for different use cases.
-
-**Key Version Concepts:**
-
-- **base version**: The always-present initial version of every Pipeline, created the first time you click **Save**. Cannot be deleted.
-- **Named versions**: Additional versions you create with **Save As Version** (for example, "v2", "updated-for-api-v3"). Each must have a unique name within the Pipeline.
-- **Version selector**: The **Version** dropdown in the pipeline toolbar that lists all versions of the Pipeline so you can switch between them.
-
-**Common Version Operations:**
-
-| Operation | How to Access | Description |
-|-----------|---------------|-------------|
-| **Create version** | **Save As Version** button in toolbar | Save current changes as a new named version |
-| **Switch versions** | **Version** dropdown in toolbar | Navigate between existing versions to view or edit |
-| **Set as default / Export / Share / Compare versions / Fork / Publish / Unpublish** | Version's three-dot menu (⋮) | Additional per-version actions — a version is run by selecting it and using the test chat or Execute flow, not a separate menu action |
-| **Delete version** | **Delete** action on a version | Remove a version that is no longer needed |
-
-<img src="../img/menus/pipeline/version-selector.png" alt="Pipeline New Version" />
-
-<Tip>
-**Best Practices for Version Naming**
-
-- **Length**: Keep the version name concise. The quick **Save As Version** dialog allows up to 255 characters with no character restrictions; the **Publish** wizard's version-naming step limits names to 50 characters, allowing only letters, numbers, dots, hyphens, and underscores.
-- **Clarity**: Choose names that clearly describe the version's purpose or the changes it introduces, for easier tracking and management.
-</Tip>
-
-<Info>
-**Full Versioning Guide**
-
-For detailed information on version management, naming conventions, and best practices, see the **[Entity Versioning guide](../how-tos/agents-pipelines/entity-versioning)**.
-</Info>
-
-### Exporting and Importing Pipelines
-
-ELITEA allows you to export the **currently selected version** of a pipeline as a file and import it into another project. Export and import are always version-specific — there is no option to export the entire pipeline with all its versions at once.
-
-**Exporting a Pipeline Version:**
-
-1. Open the pipeline and select the **version** you want to export using the version selector.
-2. Click the **three-dot menu (⋮)** in the toolbar.
-3. Select **Export**. The file downloads automatically to your device.
-   - If the selected version has **no nested dependencies**, a single **`.md`** file is downloaded.
-   - If the selected version references **other agents or pipelines as tools**, the export is a **`.zip`** file containing all dependencies.
-
-**Importing a Pipeline:**
-
-1. In the **Pipelines** dashboard, click the **Import** button in the toolbar.
-2. Upload the `.md` or `.zip` file previously exported from ELITEA.
-3. The Import Wizard displays entity cards for the main pipeline and any nested dependencies. Review configuration before confirming.
-4. Click **Import** to complete. The pipeline will appear in the current project.
-
-<Info>
-After import, tools requiring authentication will need their credentials reconfigured manually.
-</Info>
-
-<Info>
-**Full Import/Export Guide**
-
-For complete details on file formats, nested dependencies, and advanced options, see the **[Import/Export Agents and Pipelines guide](../how-tos/agents-pipelines/import-export)**.
-</Info>
+<img src="../img/menus/pipeline/pipeline-webhook.png" alt="Pipeline Webhook section in the left panel." width="350" />
 
 ---
 
-### Forking Pipelines
+## Pipeline Versions
 
-Forking copies the **currently selected version** of a pipeline from one project to another within the same ELITEA environment — no file download required. Only one version is forked at a time; there is no option to fork the entire pipeline with all its versions.
+A pipeline starts with a **base** version. Create more versions to keep iterations of the pipeline, compare them or move one to another project. Version actions apply to the version selected in the version selector in the pipeline header.
 
-**How to Fork a Pipeline Version:**
+- **Save**: The first save creates the **base** version. Select **Save** again to update it, or **Discard** to drop unsaved changes.
+- **Save As Version**: Enter a version name of up to 255 characters and select **Save** to create a new version. The name must be unique within the pipeline.
 
-1. Open the pipeline and select the **version** you want to fork using the version selector.
-2. Click the **three-dot menu (⋮)** in the toolbar and select **Fork**.
-3. In the **Fork parameters** wizard, choose a **target project** from the dropdown. No project is pre-selected; you must pick one manually.
-4. Review the entity cards — the main pipeline card and any nested dependencies that will be forked automatically.
-5. Click **Fork**. When complete, click **Got it** to navigate directly to the forked pipeline in the target project.
+<img src="../img/menus/pipeline/version-selector.png" alt="Version selector in the pipeline header." />
 
-<Info>
-**What Gets Forked**
+The version actions are in the three-dot menu (⋮) under **VERSION**, as described in [Pipeline Details Page](#pipeline-details-page):
 
-- Only the **currently selected version** is forked.
-- Nested agent or pipeline dependencies are automatically included.
-- **Model settings** are preserved if the model is available in the target project; otherwise the first available model is used.
-- **Credentials** for tools must be reconfigured manually after forking.
-</Info>
-
-<Info>
-**Full Forking Guide**
-
-For complete details and agent forking, see the **[Fork Agents and Pipelines guide](../how-tos/agents-pipelines/forking)**.
-</Info>
-
----
-
-### Pipeline History
-
-The **Run History** panel is a persisted, complete audit trail of every past execution of your pipeline — useful for reviewing past conversations, comparing how different versions performed, debugging by replaying a run, and keeping records for compliance.
-
-**How to access Run History:**
-
-1. Open any saved pipeline and click **Test Pipeline** to open the embedded chat panel.
-2. In the chat panel's toolbar, click the **clock icon**. The tooltip reads *"Run History"*.
-   <img src="../img/menus/pipeline/run-history-button.png" alt="Pipeline" />
-
-3. The pipeline page navigates to the two-panel Run History view. Use the breadcrumb trail at the top of the page to return to the pipeline — there is no dedicated close button.
-
-**Run History layout:**
-
-The Run History panel uses a two-panel layout:
-
-- **Left panel** — sortable list of all past runs. Click any column header to sort:
-
-    | Column | Description |
-    |--------|-------------|
-    | **Date** | Timestamp of the run in `dd-MM-yyyy, hh:mm a` format |
-    | **Schedule** | Shows the schedule that triggered the run, linking to that schedule's settings. |
-    | **Version** | Pipeline version used for the run |
-    | **Duration** | Total execution time of the run |
-
-    Click a row to load the conversation replay in the right panel. Each row also has a **three-dot menu (⋮)** with: **Share link**, **Delete**, **Restore chat**, and **Analytics** (shown only for runs recent enough to carry usage-tracking data).
-
-- **Right panel** — full conversation replay of the selected run.
-
-     <img src="../img/menus/pipeline/pipeline-history.png" alt="History Tab" />
+| Action | Description | Guide |
+| --- | --- | --- |
+| **Set as a default** | Makes the selected version the default version. | [Entity Versioning](../how-tos/agents-pipelines/entity-versioning) |
+| **Compare versions** | Shows the differences between the selected version and another one. Shown when the pipeline has at least two versions. | [Entity Versioning](../how-tos/agents-pipelines/entity-versioning) |
+| **Export/Import** | Downloads the selected version as an `.md` file, or as a `.zip` file if the version uses other agents or pipelines. To import it, select **Add pipeline** > **Import from file** on the **Pipelines** page. | [Import/Export ](../how-tos/agents-pipelines/import-export) |
+| **Fork** | Copies the selected version to another project in the same ELITEA environment. Nested agents and pipelines are included. The model is kept if it is available in the target project. | [Forking Guide](../how-tos/agents-pipelines/forking) |
+| **Delete** | Deletes the selected version. Unavailable for the default version and the `latest` version. | [Entity Versioning](../how-tos/agents-pipelines/entity-versioning) |
 
 <Note>
-If the pipeline has at least one [Schedule](#schedules) configured, a **Schedule** dropdown also appears above the list (default: **All schedules**), letting you filter Run History down to runs triggered by a specific schedule.
+Export, import and fork work on one version at a time, and toolkit credentials must be reconfigured after an import or a fork. Pipelines cannot be published, so **Publish** and **Unpublish** are not available.
 </Note>
 
-**Run Analytics:**
+For naming conventions, sharing and best practices, see the [Entity Versioning guide](../how-tos/agents-pipelines/entity-versioning).
 
-Selecting **Analytics** from a run's three-dot menu opens a dedicated page scoped to that single run only—no other runs or ordinary chats are mixed in. The header shows the run date and the pipeline version used. Use **Refresh data** to reload the figures, or **Export to Excel** (one worksheet per tab) to download them.
+---
 
-<Tabs>
-  <Tab title="Costs">
-  Estimated cost cards (total, input, output, cache read/write) plus Cost by User and Cost by Model tables.
-  <img src="../img/menus/pipeline/analytics-costs-tab.png" alt="Run Analytics - Costs" />
-  </Tab>
-  <Tab title="Tokens">
-  Token count cards (total, input, output, cache read/write) plus Token Usage by User and Token Usage by Model tables.
-  <img src="../img/menus/pipeline/analytics-tokens-tab.png" alt="Run Analytics - Tokens" />
-  </Tab>
-  <Tab title="Tools">
-  A Tool Details table (calls, users, average latency, errors) with search and pagination. This tab is hidden if the run made no tool calls.
-  <img src="../img/menus/pipeline/analytics-tools-tab.png" alt="Run Analytics - Tools" />
-  </Tab>
-  <Tab title="Health">
-  A Health by Event Type table (total, errors, error rate, average latency).
-  <img src="../img/menus/pipeline/analytics-health-tab.png" alt="Run Analytics - Health" />
-  </Tab>
-</Tabs>
+## Run History
+
+**Run History** keeps a record of every past run of the pipeline. Use it to review a conversation, find out how a run was started, check how long it took, debug a failed run and compare the runs of different versions.
+
+To open it, select the **three-dot menu (⋮)** of a saved pipeline, then select **Run History** under **PIPELINE**. You can also select the clock icon in the chat panel toolbar of the Test panel.
+
+<img src="../img/menus/pipeline/run-history-button.png" alt="Run History button in the chat panel toolbar." width="150" />
 
 <Info>
-**Export to Excel**
-
-Downloads one worksheet per tab—Costs, Tokens, Tools, and Health—covering every row for this run, not just the rows visible on the current table page. Each worksheet also includes the project, pipeline, version, and run date for reference.
+For more information about the run list, filters, run analytics, restoring a chat and deleting a run, see the [Agents and Pipelines History Guide](../how-tos/agents-pipelines/agents-pipelines-history).
 </Info>
 
-<Note>
-**Availability**
-
-**Analytics** is only available for runs whose last-updated timestamp is on or after September 30, 2026 (UTC) — the date per-run usage-tracking data started being recorded. The menu item does not appear for runs older than that cutoff; restoring or re-running an old conversation updates its timestamp and can make Analytics available for it.
-</Note>
-
-<Info>
-**Learn More About Pipeline History**
-
-For detailed instructions on using the History panel, please refer to the **[Agents and Pipelines History Guide](../how-tos/agents-pipelines/agents-pipelines-history)**.
-</Info>
 
 ---
 
@@ -845,7 +760,7 @@ Use tags to categorize pipelines by function, department, or use case. This make
 </Accordion>
 
 <Accordion title="Version Your Pipelines">
-Create named versions for significant changes. This allows you to roll back if needed and compare different iterations.
+Create named versions for significant changes. You can then roll back if needed and compare different iterations.
 </Accordion>
 
 <Accordion title="Handle Errors Gracefully">
@@ -877,11 +792,11 @@ Verify you have edit permissions. Check for validation errors in node configurat
 </Accordion>
 
 <Accordion title="Version Not Creating">
-Ensure the version name meets requirements (max 48 characters, no special characters). Check that you have permission to create versions. Try refreshing the page.
+Ensure the version name is unique and has no more than 255 characters. Check that you have permission to create versions. Try refreshing the page.
 </Accordion>
 
 <Accordion title="Pipeline Not Appearing in List">
-Clear search filters and check tag filters. Verify you're in the correct project. Refresh the pipelines dashboard.
+Clear search filters and check tag filters. Verify you are in the correct project. Refresh the pipelines dashboard.
 </Accordion>
 
 For further assistance, contact your platform administrator or refer to the support documentation.
@@ -904,7 +819,7 @@ For more detailed information on related topics, please refer to the following d
 * **[Pipeline Overview](../how-tos/pipelines/overview)** - Advanced pipeline development guide
 * **[Nodes and Connectors](../how-tos/pipelines/nodes-connectors)** - Learn how to connect and manage nodes in your pipeline workflows
 * **[Entry Point Configuration](../how-tos/pipelines/entry-point)** - Configure pipeline entry points and initialization
-* **[AI Assistant in Nodes](../how-tos/pipelines/ai-assistant-in-nodes)** - Use AI assistance for node configuration and setup
+* **[Build a Pipeline with AI](../how-tos/pipelines/build-pipeline-with-ai)** - Use AI assistance for node configuration and setup
 * **[How to Create and Edit Pipelines from Canvas](../how-tos/chat-conversations/how-to-create-and-edit-pipelines-from-canvas)** - Design workflows from chat interface
 </Info>
 

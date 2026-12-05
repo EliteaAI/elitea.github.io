@@ -59,9 +59,10 @@ To integrate qTest with ELITEA, follow a three-step process: **Create Credential
 
 ### Step 1: Create qTest credentials
 
-1. **Go to Credentials:** Open the sidebar and select **[Credentials](../../menus/credentials)**.
-2. **Create new credential:** Select **`+ Create`**.
-3. **Select qTest:** Choose **qTest** as the credential type.
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../menus/credentials)**.
+2. **Create new credential:** Select the **`Add`** button. The **New Credential** page opens.
+3. **Select qTest:** On the **Choose the credentials type** page, select the **qTest** card. You can use the **Search credentials** field to find it.
+    <img src="../../img/integrations/toolkits/qtest/qtest-cred-access.png" alt="qTest Credential Access" />
 4. **Complete the fields:**
    - **Display name:** Enter a descriptive name (e.g., "qTest - Test Management")
    - **Base URL:** Enter your qTest instance URL (e.g., `https://your-subdomain.qtestnet.com`)
@@ -69,7 +70,7 @@ To integrate qTest with ELITEA, follow a three-step process: **Create Credential
 5. **Test connection:** Select **Test Connection** to verify that your credentials are valid and ELITEA can connect to qTest.
 6. **Save credential:** Select **Save** to create the credential. After saving, your qTest credential appears in the credentials dashboard and is ready to use in toolkit configurations. You can view, edit, or delete it from the **Credentials** menu at any time.
 
-![qTest credential creation](../../img/integrations/toolkits/qtest/qtest-credential-creation.gif)
+    <img src="../../img/integrations/toolkits/qtest/qtest-credential-creation.png" alt="qTest credential creation" width="500"/>
 
 <Tip title="Security recommendation">
 Use **[Secrets](../../menus/settings/secrets)** for API tokens instead of entering them directly. Create a secret first, then reference it in your credential configuration.
@@ -79,21 +80,21 @@ Use **[Secrets](../../menus/settings/secrets)** for API tokens instead of enteri
 
 ### Step 2: Create qTest toolkit
 
-1. **Go to Toolkits:** Open the sidebar and select **[Toolkits & Indexes](../../menus/toolkits)**.
-2. **Create new toolkit:** Select **`+ Toolkit`**.
-3. **Select qTest:** Choose **qTest** from the list of available toolkit types.
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../menus/toolkits)**.
+2. **Create new toolkit:** Select the **`Add`** button.
+3. **Select qTest:** On the **Choose the toolkit type** page, select the **qTest** card. You can use the **Search toolkits** field to find it.
     <img src="../../img/integrations/toolkits/qtest/qtest-toolkit-access.png" alt="qTest Toolkit Access" />
-4. **Complete the fields:**
-   - **Toolkit name:** Enter a descriptive name for your toolkit (required). Example: "qTest - Project Testing"
-   - **Description:** Provide an optional description to explain the toolkit purpose. Example: "Toolkit for managing test cases and test execution in qTest for Project Alpha"
-5. **Configure credentials:**
-   - In the **Configuration** section, select your previously created qTest credential from the **Credentials** dropdown.
-6. **Configure advanced options:**
-   - **PgVector configuration:** Select a PgVector connection for vector database integration.
-   - **Embedding model:** Select an embedding model for text processing and semantic search capabilities.
-7. **Configure qTest settings:**
-   - **qTest project ID:** Enter the numerical project ID of your qTest project.
-   - **No of tests shown in DQL search:** **[Required field]** Set the maximum number of test cases to retrieve in DQL queries (recommended: 100–200).
+4. **Complete the fields:** Enter the following values for the toolkit.
+
+   | Field | Required | Description |
+   |-------|----------|-------------|
+   | **Toolkit name** | Required | Descriptive name for your toolkit. Example: "qTest - Project Testing" |
+   | **Description** | Optional | Explains the toolkit purpose. Example: "Toolkit for managing test cases and test execution in qTest for Project Alpha" |
+   | **Credentials** | Required | Select your previously created qTest credential from the **Configuration** section |
+   | **PgVector configuration** | Optional | Select a PgVector connection for vector database integration |
+   | **Embedding model** | Optional | Select an embedding model for text processing and semantic search capabilities |
+   | **qTest project ID** | Optional | Numerical default project ID of your qTest project. Tools that accept a project ID argument can work on another project, so you can leave this empty |
+   | **No of tests shown in DQL search** | Required | Maximum number of test cases to retrieve in DQL queries (recommended: 100–200) |
 
     <Warning title="Required field">
     The **No of tests shown in DQL search** field is mandatory and must be filled in. This setting controls the maximum number of test cases returned from DQL queries to prevent context overflow and improve performance.
@@ -103,7 +104,7 @@ Use **[Secrets](../../menus/settings/secrets)** for API tokens instead of enteri
    - **[Make tools available by MCP](../mcp/make-tools-available-by-mcp)** — (optional) Turn on this option to make the selected tools accessible through external MCP clients.
 9. **Save toolkit:** Select **Save** to create the toolkit.
 
-![qTest toolkit configuration](../../img/integrations/toolkits/qtest/qtest-toolkit-creation.gif)
+    <img src="../../img/integrations/toolkits/qtest/qtest-toolkit-configs.png" alt="qTest toolkit configuration" width="500"/>
 
 #### DQL search limit configuration: "No of tests shown in DQL search"
 
@@ -232,14 +233,14 @@ You can add the configured qTest toolkit to your agents, pipelines, or use it di
 
 #### In Agents
 
-1. **Go to Agents:** Open the sidebar and select **[Agents](../../menus/agents)**.
+1. **Go to Agents:** In the sidebar, under **Explore**, select **[Agents](../../menus/agents)**.
 2. **Create or edit agent:** Create a new agent or select an existing agent to edit.
 3. **Add qTest toolkit:**
-   - In the **"TOOLS"** section of the agent configuration, select the **"+Toolkit"** icon.
-   - Select your configured qTest toolkit from the dropdown list.
+   - In the **Tools** section of the agent configuration, select the **Toolkit** button.
+   - In the dropdown, use the **Search toolkits...** field to find your qTest toolkit, then select it.
    - The toolkit will be added to your agent with the previously configured tools turned on.
 
-    ![Add qTest toolkit to an agent](../../img/integrations/toolkits/qtest/qtest-agent-add.png)
+     <img src="../../img/integrations/toolkits/qtest/qtest-agent-add.png" alt="Add qTest toolkit to an agent" width="500"/>
 
 Your agent can now interact with qTest using the configured toolkit and turned-on tools.
 
@@ -247,30 +248,28 @@ Your agent can now interact with qTest using the configured toolkit and turned-o
 
 #### In Pipelines
 
-1. **Go to Pipelines:** Open the sidebar and select **[Pipelines](../../menus/pipelines)**.
+1. **Go to Pipelines:** In the sidebar, under **Explore**, select **[Pipelines](../../menus/pipelines)**.
 2. **Create or edit pipeline:** Create a new pipeline or select an existing pipeline to edit.
 3. **Add qTest toolkit:**
-   - In the **"TOOLS"** section of the pipeline configuration, select the **"+Toolkit"** icon.
-   - Select your configured qTest toolkit from the dropdown list.
-   - The toolkit will be added to your pipeline with the previously configured tools turned on.
+   - On the flow canvas, add or select a node that uses a toolkit: a **Toolkit** node, or an **LLM** node to let the model choose tools.
+   - On a **Toolkit** node, select the **Toolkit** field and choose your qTest toolkit. On an **LLM** node, select the **Toolkits & MCPs** field and choose your qTest toolkit.
+   - The toolkit is attached to the pipeline with its configured tools turned on.
 
-    ![Add qTest toolkit to a pipeline](../../img/integrations/toolkits/qtest/qtest-pipeline-add.png)
+      <img src="../../img/integrations/toolkits/qtest/qtest-pipeline-add.png" alt="Add qTest toolkit to a pipeline" width="500"/>
 
 ---
 
 #### In Chat
 
-1. **Navigate to Chat:** Open the sidebar and select **[Chat](../../menus/chat)**.
-2. **Start New Conversation:** Click **+ Conversation** or open an existing conversation.
+1. **Go to Chat:** In the sidebar, under **Explore**, select **[Chat](../../menus/chat)**.
+2. **Start New Conversation:** Open a new conversation, or open an existing one.
 3. **Add qTest Toolkit to Conversation:**
-   - Click the **`+`** icon in the chat input toolbar (tooltip: *Add files, agents, toolkits and more…*)
-   - Hover over **Toolkits** in the popup menu.
-   - Search for your qTest toolkit by name.
-   - Enable the toolkit to add it to your conversation.
+   - Select the **`+`** icon in the chat input toolbar.
+   - Hover over **Toolkits** in the menu, then use the **Search toolkits** field to find your qTest toolkit and select it.
 4. **Verify Toolkit Added:** The qTest toolkit appears in the **PARTICIPANTS** panel on the right side under the **Toolkits** section.
 5. **Use Toolkit in Chat:** You can now directly interact with your qTest projects and test cases by asking questions or requesting actions that will trigger the qTest toolkit tools.
 
-    ![Add qTest toolkit to a chat conversation](../../img/integrations/toolkits/qtest/qtest-chat-add.png)
+    <img src="../../img/integrations/toolkits/qtest/qtest-chat-add.png" alt="Add qTest toolkit to a chat conversation" width="500"/>
 
 <Tip>
 You can also add the toolkit by typing **`#`** in the chat input box and searching for your qTest toolkit.
