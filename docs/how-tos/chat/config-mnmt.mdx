@@ -1,10 +1,6 @@
 ---
 title: "Chat Configuration & Management"
 sidebarTitle: "Configuration & Management"
-verified:
-  core: { date: "6-Nov-2026", branch: "release/2.0.8", sha: "6ec32b08" }
-  sdk: { date: "6-Nov-2026", branch: "release/2.0.8", sha: "e663f0d" }
-  ui: { date: "6-Nov-2026", branch: "release/2.0.8", sha: "86cdcafe" }
 ---
 
 ELITEA allows you to configure individual chats — visibility, models and response limits — and to manage them day to day.
@@ -14,14 +10,14 @@ ELITEA allows you to configure individual chats — visibility, models and respo
 You can configure how each chat behaves at creation or during the interaction with an LLM.
 
 <CardGroup cols={2}>
-  <Card icon="user-group" href="#make-chats-public">
-    Make private chats visible to all project members.
+  <Card icon="user-group" href="#give-access-to-a-chat">
+    Give specific people or the whole team access to a chat.
   </Card>
-  <Card icon="lock" href="#restrict-access-to-chats">
-    Restrict access to public chats or make them private.
+  <Card icon="lock" href="#remove-access-from-a-chat">
+    Remove people's access to a chat or make it private again.
   </Card>
   <Card icon="robot" href="#select-a-model">
-    Select a suitable LLM by the model selector.
+    Select a suitable LLM in the model selector.
   </Card>
   <Card icon="sliders" href="#set-the-model-up">
     Set up the selected LLM manually.
@@ -32,48 +28,71 @@ You can configure how each chat behaves at creation or during the interaction wi
 
 By default, a new chat is private — visible only to you.
 
-* In your private project, you cannot invite other users to them for team collaboration — you can only share them externally.
-* In team and public projects, you can invite other team members to collaborate in your chats or make chats public. Public chats are visible to all project members, and all project members can communicate with LLMs in them.
+* In your private project, you cannot give other users access to your chats for team collaboration — you can only share them externally.
+* In team projects, you can give other team members access to your chats or open a chat to the whole team. A chat open to the whole team is visible to all project members, and all project members can communicate with LLMs in it.
+* In the Public project, you can copy and share the chat link.
 
-You can make your chats public and restrict access to public chats in the CHATS sidebar.
+The CHATS sidebar marks private and public chats with different icons.
 
-<img src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_private-public.png" width="200" alt="Private and public chat icons shown in the CHATS sidebar." />
+<img src="../../img/menus/chat/chat_public-icon.png" width="250" alt="The green users icon that marks a public chat in the CHATS sidebar." />
 
-#### Make Chats Public
+You manage access to a chat in the **Share Chat** dialog.
 
-To make your chat public:
+<img src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_share-dialog.png" width="400" alt="The Share Chat dialog with the Team tab open, the search field and the owner as the only person with access." />
 
-1. Find the chat you want to make public in the CHATS sidebar.
-2. In its overflow menu, select **Make public**.
-3. Confirm your decision in the confirmation dialog:
+When you manage access to a chat, these rules apply:
 
-   <img src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_make-public.png" width="350" alt="The confirmation dialog for making a chat public." />
+* Only the chat owner, or a user with the `models.chat.conversations.manage_shared` permission, can change who has access.
+* The owner is marked **Owner** and always keeps access. You cannot remove the owner.
+* The **People with access** counter shows how many people can open the chat.
+* If you save **Whole team**, the chat becomes visible to all project members. If you save a list of specific people, only those people and the owner can open the chat.
+* ELITEA applies your changes only when you select **Save**. If you close the dialog with unsaved changes, ELITEA warns you before you leave.
+* If the person you want to add is not in the project and you have permission to create users, select **Invite to project** in the dropdown.
+* If you remove your own access to a chat that you do not own and select **Save**, the dialog closes.
+* In a chat that has no messages yet, you can set access in the **Team** tab and select **Done**. The **Externally** tab becomes available after the first message.
 
-<Note>
-**Make public** is available to any project member who can see the chat — not only its creator.
-</Note>
+#### Give Access to a Chat
 
-All public chats are labeled accordingly:
+You can give access to specific people or to the whole team.
 
-<img src="../../img/menus/chat/chat_public-icon.png" width="200" alt="The green users icon that marks a public chat in the CHATS sidebar." />
+**Give Access to Specific People**
 
-#### Restrict Access to Chats
-To restrict access to a public chat:
+1. Find the chat in the CHATS sidebar.
+2. In its overflow menu, select **Share**.
+3. In the **Team** tab, in the field *Add people from the team project*, search for and select the people to add.
 
-1. Find the chat you want to restrict access to in the CHATS sidebar.
-2. In its overflow menu, select **Restrict access**.
-3. In the dialog window, select which AI participants and project members (as users) should keep access. You can select both AI participants and users from dropdown lists or search for them by typing:
+   <img src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_ppl_add_person.png" width="400" alt="The Team tab dropdown with one person selected and the Add button." />
 
-   <img src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_restrict-access.png" width="400" alt="The Restrict access dialog with dropdown lists to select which AI participants and users keep access." />
+4. Select **Add**.
+5. Select **Save**.
+6. ELITEA shows "Access updated".
 
-4. Select **Restrict access** in the confirmation dialog.
+**Give Access to the Whole Team**
 
-When you restrict access to public chats, these rules apply:
+1. Find the chat in the CHATS sidebar.
+2. In its overflow menu, select **Share**.
+3. In the **Team** tab, in the field *Add people from the team project*, select **Whole team**.
 
-* Only its creator can restrict access to the chat.
-* You cannot deselect the chat's creator: the creator of the chat always keeps access to it.
-* To revert the chat to private, you must remove all users except for its creator.
-* You can leave the chat open for collaboration by selecting users and AI participants who will keep access to it.
+   <img src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_ppl_add_team.png" width="400" alt="The Team tab dropdown with Whole team selected and the Add button." />
+
+4. Select **Add**.
+5. Select **Save**.
+6. ELITEA shows "Access updated".
+
+#### Remove Access from a Chat
+
+To remove people's access to a chat:
+
+1. Find the chat in the CHATS sidebar.
+2. In its overflow menu, select **Share**.
+3. In the **Team** tab, select **Remove access** next to the necessary person
+
+   <img src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_ppl_remove-access.png" width="400" alt="The Remove access for all button highlighted in the Team tab above the list of people with access." />
+
+4. Select **Save**.
+5. ELITEA shows "Access updated".
+
+To make a chat private again, remove all people except the owner and select **Save**.
 
 ### Configure Models
 
@@ -185,6 +204,9 @@ Once a chat is created, you can organize it into folders, pin or rename it, dele
   <Card icon="plus" href="#create-a-new-chat">
     Create a new chat
   </Card>
+  <Card icon="copy" href="#work-with-chat-templates">
+    Work with chat templates
+  </Card>
   <Card icon="folder-plus" href="#create-folders">
     Create a folder
   </Card>
@@ -207,10 +229,10 @@ Once a chat is created, you can organize it into folders, pin or rename it, dele
     Import a chat
   </Card>
   <Card icon="share-nodes" href="#share-chats-with-team-members">
-    Share internally
+    Share chats with team members
   </Card>
   <Card icon="link" href="#share-chats-with-external-users">
-    Share externally
+    Share chats with external users
   </Card>
 </CardGroup>
 
@@ -505,45 +527,60 @@ If some attachments could not be imported, ELITEA shows a warning naming how man
 
 ### Share Chats
 
-In ELITEA, sharing options depend on the users with whom you want to share your chats and the type of your project.
+In ELITEA, sharing options depend on the users with whom you want to share your chats, the type of your project and your role in the chat.
+
+* In team projects, the chat owner, or a user with the `models.chat.conversations.manage_shared` permission, selects **Share** to open the **Share Chat** dialog with the **Team** and **Externally** tabs. Other users get a copy of the chat link.
+* In your private project, **Share** opens the **Share Chat** dialog with external links only.
+* In the Public project, **Share** copies the chat link.
 
 #### Share Chats with Team Members
 
-In team projects, you can share your chats with other team members who already have access to this chat — ELITEA will generate a direct link to the chat which you can send to the users you need:
+In team projects, you can share your chats with other team members who already have access to this chat — ELITEA generates a direct link to the chat which you can send to the users you need:
 
 1. Find the chat you want to share.
 2. In its overflow menu, select **Share**.
+3. In the **Team** tab, select **Copy link**.
 
-ELITEA copies the chat link to your clipboard and shows you a confirmation message.
+   <img src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_link_team.png" width="400" alt="The Copy link button highlighted at the bottom left of the Share Chat dialog, with its tooltip." />
+
+ELITEA copies the chat link to your clipboard and shows one of these confirmations:
+
+* "Link copied. Only you can access it for now."
+* "Link copied. Save changes to grant access to added people."
+* "Link copied. Only people with access can open it."
 
 <Note>
-Recipients must already have access to the chat — as its participants or because the chat is public — to open the link.
+Recipients must already have access to the chat — as people you added to it, or because it is open to the whole team — to open the link.
 </Note>
 
 #### Share Chats with External Users
 
 You can share a chat with people outside your project or outside ELITEA through a secure, read-only link. Recipients do not need an ELITEA account to view the shared content.
 
+The **Externally** tab is available to the chat owner and to users with the `models.chat.conversations.manage_shared` permission, unless your ELITEA administrator has turned off external chat sharing. It becomes available after the first message in the chat.
+
 **Create a Share Link**
 
 1. Find the chat you want to share.
-2. In its overflow menu, select **Share externally**.
-3. In the **Share chat** dialog, select what to share.
+2. In its overflow menu, select **Share**.
+3. Select the **Externally** tab. In your private project, the dialog opens with external links only.
+4. Select **Create Link**. If the chat has no links yet, the form opens immediately.
+5. Under **What to include**, select what to share:
 
-| Option | Description |
-|--------|-------------|
-| Entire chat | Shares all messages and attachments. |
-| Messages only | Shares only messages without attachments. |
-| Attachments only | Shares only the attached files and images. |
-| Select specific messages | Shares only the message groups you select from a checklist. You must select at least one message group to be able to share the chat. |
+   | Option | Description |
+   |--------|-------------|
+   | **Messages** | Includes the chat messages and shows their number. |
+   | **Attachments** | Includes the attached files and shows their number. Unavailable if the chat has no files. |
+   | **All messages** | Shares all messages, attachments or both, depending on your **Messages** and **Attachments** selection. |
+   | **Selected messages** | Shares only the messages you select from the list, with their attachments. Select at least one message. **Messages** and **Attachments** are selected automatically. |
 
-4. Select an expiration for the link: **1 hour**, **24 hours**, **7 days** (default), **30 days** or **Never expires**.
-5. (optional) Enter a password to restrict access to the link. Your password must be at least 8 characters long.
-6. Select **Generate link**.
+6. In **Link expiration**, select **1 hour**, **24 hours**, **7 days** (default), **30 days** or **Never expires**.
+7. (optional) In **Password (optional)**, enter a password to restrict access to the link. The password must be 8 to 64 characters long. ELITEA removes spaces at the beginning and end. Select **Show password** to see it or **Copy password** to copy it.
+8. Select **Generate Link**.
 
-ELITEA copies the link to your clipboard and displays it in the dialog.
+ELITEA shows "Link created" and adds the link to the list on the **Externally** tab.
 
-<video src="../../img/how-tos/chat-conversations/chats/config-mnmt/share-external.mp4" controls alt="Video demonstrating how to share a conversation externally."></video>
+<video src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_link_externally.mp4" controls />
 
 <Warning>
 Anyone with the link can view the shared content. Do not share links for chats that contain sensitive information.
@@ -552,33 +589,32 @@ Anyone with the link can view the shared content. Do not share links for chats t
 **Manage or Revoke a Share Link**
 
 1. Find the chat whose link you want to change or revoke.
-2. In its overflow menu, select **Manage links**.
-3. In the **Manage Links** dialog, review each link: its scope, expiration, password status and view count.
-4. Select **Copy** to copy a link again, or select **Revoke** to disable it immediately.
+2. In its overflow menu, select **Share**.
+3. Select the **Externally** tab. The list is headed **Active links – N · Expired – N**.
+4. Review each link: what it includes, its expiration, a lock icon if it has a password, how many times it was accessed and when it was created.
+5. Select **Copy link** to copy a link again, or select **Revoke** and confirm in the **Revoke this link?** dialog to disable the link immediately.
 
-<img src="../../img/how-tos/chat-conversations/chats/config-mnmt/share_manage-links.png" width="450" alt="The Manage Links dialog listing active share links with copy and revoke options." />
+   <img src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_link_revoke.png" width="400" alt="The Revoke button highlighted next to an active link in the Externally tab of the Share Chat dialog." />
 
-Only the chat's creator can create, manage or revoke share links. Revoking a link blocks access immediately and cannot be undone — create a new link if you need to share the chat again.
+Expired links are marked **Expired** and have **Delete link** instead of **Revoke**.
 
-<Note>
-[Restricting access](#restrict-access-to-chats) does not revoke external share links.
-</Note>
+Only the chat owner and users with the `models.chat.conversations.manage_shared` permission can create, manage or revoke share links. Revoking a link blocks access immediately and cannot be undone — create a new link if you need to share the chat again.
 
 **What Recipients See**
 
 Recipients open the link in a browser. If the link has a password, ELITEA prompts for it before showing the chat. The shared view is read-only: recipients can see the shared messages and attachments, but cannot reply, edit or add participants.
 
-<img src="../../img/how-tos/chat-conversations/chats/config-mnmt/share_open-link.png" width="300" alt="A shared chat opened in a browser by a recipient without an ELITEA account." />
+<img src="../../img/how-tos/chat-conversations/chats/config-mnmt/chat_link_result.png" width="400" alt="A shared chat opened in a browser, showing the chat name, a read-only label, the expiration date and the messages." />
 
-After 10 failed password attempts, ELITEA locks the link for 15 minutes before allowing another attempt.
+After a recipient enters the correct password, the shared view stays unlocked for 1 hour. After 10 failed password attempts, ELITEA locks the link for 15 minutes before allowing another attempt.
 
 After a link expires or is revoked, recipients see a message that the link is no longer available.
 
-<img src="../../img/how-tos/chat-conversations/chats/config-mnmt/share_no-link.png" width="400" alt="A message shown to a recipient when a share link has expired or been revoked." />
+<img src="../../img/how-tos/chat-conversations/chats/config-mnmt/share_no-link.png" width="250" alt="A message shown to a recipient when a share link has expired or been revoked." />
 
 ## Best Practices
 
-* Keep sensitive chats private, and restrict access again immediately if you do not need the chat to be public anymore.
+* Keep sensitive chats private, and remove access from people who do not need the chat.
 * Use **Auto** when you want ELITEA to pick the best available model per message; select a specific model when you need consistent behavior or a particular capability.
 * Organize related chats into folders, and pin the ones you use most often for quicker access.
 * Set an expiration and password on external share links for anything containing sensitive information, and revoke links you no longer need.
@@ -588,10 +624,10 @@ After a link expires or is revoked, recipients see a message that the link is no
 
 ## Troubleshooting
 
-<Accordion title="I do not see Make public or Restrict access in the overflow menu">
-**Cause:** These actions are unavailable in your project type, or — for **Restrict access** — you are not the chat's creator.
+<Accordion title="I do not see the Externally tab in the Share Chat dialog">
+**Cause:** You are not the chat owner and do not have the `models.chat.conversations.manage_shared` permission, your ELITEA administrator has turned off external chat sharing, or the chat has no messages yet.
 
-**Solution:** Confirm your project type, and ask the chat's creator to restrict access if you need it changed.
+**Solution:** Ask the chat owner to share the chat or to change who has access. Send the first message in a new chat. Contact your administrator about external chat sharing.
 </Accordion>
 
 <Accordion title="I do not see Pin on top available for a chat">
@@ -642,9 +678,7 @@ After a link expires or is revoked, recipients see a message that the link is no
 **Solution:** Export the chat again from ELITEA, and import that file. If the file is too large, ask your administrator about the project's upload size limit.
 </Accordion>
 
-<Info title="See Also">
-See also:
-
-* [Chat](../../menus/chat)
-* [Settings > General > Chat Configuration](../../menus/settings/general#chat-configuration)
-</Info>
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Chat](../../menus/chat)
+- [Settings > General > Chat Configuration](../../menus/settings/general#chat-configuration)
+</Callout>
