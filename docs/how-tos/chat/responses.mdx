@@ -110,17 +110,38 @@ For detailed information, see [Voice Capabilities](./voice).
 
 ### Copy a Message to the Clipboard
 
-You can copy the text of any message — yours or an AI response — to your clipboard:
+You can copy the text of any message (yours or an AI response) to your clipboard in one of two formats:
 
-1. Under the message, select **Copy to clipboard**.
-2. ELITEA copies the message and shows a confirmation.
+* **Copy markdown**: copies the message source, including Markdown syntax.
+* **Copy text**: copies readable text and keeps basic formatting, such as lists and tables, when you paste into a rich-text editor.
 
-<img src="../../img/how-tos/chat-conversations/chats/responses/response_copy.png" alt="The Copy to clipboard icon highlighted among the action icons below a user message, with its tooltip visible." />
+To copy a message:
 
-ELITEA copies the message's raw content, not its rendered formatting. For a message that includes canvas content, attachments, or an error, ELITEA copies the canvas text, an attachment name placeholder, or the error details instead of the surrounding message text.
+1. Under the message, select **Copy markdown** or **Copy text**.
+2. ELITEA copies the message and shows a confirmation, "Markdown copied to clipboard." or "Text copied to clipboard."
+
+<img src="../../img/how-tos/chat-conversations/chats/responses/response_copy.png" alt="The copy icons highlighted among the action icons below a user message, with a tooltip visible." />
+
+**Copy text** removes Markdown syntax, such as `#` and `**`, and converts the content as follows:
+
+* Lists keep their bullets or numbers.
+* Table rows become tab-separated lines.
+* Links become "text (URL)".
+* Code stays as written.
+
+If your browser does not allow rich-text copying, ELITEA copies plain text only.
+
+What ELITEA copies depends on the message content, as the following table shows:
+
+| Message content | What ELITEA copies |
+|---|---|
+| Canvas content | The message text and the canvas content, separated by a blank line. |
+| Attachments | Nothing. ELITEA does not copy attachments. |
+| Errors | The error details instead of the message text. |
+| Your messages | Only the text, including any text you added while the AI was running. **Copy text** copies it exactly as you typed it. |
 
 <Note>
-**Copy to clipboard** is available on every message. On an AI response, it is disabled until ELITEA finishes generating the response.
+The copy buttons appear on messages that have content. On an AI response, they are unavailable until ELITEA finishes generating the response. If copying fails, ELITEA shows "Failed to copy to the clipboard."
 </Note>
 
 ### Regenerate the Latest Output
