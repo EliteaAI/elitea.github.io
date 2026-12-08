@@ -1,0 +1,201 @@
+---
+title: "Evaluation"
+description: "Review the scheduled health check of all agents on the platform, tune its scope, datasets and thresholds, and start a run in ELITEA Admin Portal."
+---
+
+In **Evaluation**, you can review the results of the scheduled health check of agents across the whole platform, change how the check works and start a check on demand.
+
+To open **Evaluation**, in **Agent Evaluation**, select **Evaluation**. Requires **Admin** by default. The page title is **Agent Evaluation**.
+
+{/* SCREENSHOT: ../../img/admin-portal/agent-evaluation/evaluation/overview.png | alt: Agent Evaluation page with the Overview tab, the Run now button, the verdict counters and the mode counters. */}
+
+## How Scheduled Evaluation Works
+
+On a schedule, or when you select **Run now**, ELITEA Admin Portal checks every agent in scope. ELITEA runs the agent on a small dataset, or scores its stored chats, and judges the answers with evaluation dimensions. Each agent gets a verdict. Pipelines are not evaluated.
+
+ELITEA evaluates an agent again when its default version is new or changed, when the last result is older than the **Re-evaluate unchanged agents after (days)** value, or when the previous attempt must be retried. Agents with a recent result and no change keep that result.
+
+Each run acts as the owner of the agent, who is the author of the default version. The run counts toward the budget of the owner. For more information, see [Budgets](../cost-usage/budgets).
+
+An evaluation does not start while the platform is in maintenance mode or while another evaluation job is running.
+
+### Verdicts
+
+Each agent has one of these verdicts:
+
+| Verdict | Description |
+| --- | --- |
+| **Passed** | The score is at or above **Fail below score**, the coverage is at or above **Warn below coverage (%)**, and every dimension with a target reached it. |
+| **Warning** | The score is at or above **Fail below score**, but the coverage is below **Warn below coverage (%)** or a dimension with a target missed it. |
+| **Failed** | The score is below **Fail below score**. |
+| **Not Evaluated** | ELITEA could not score the agent. The reason shows why. |
+
+With the default settings, an agent fails below a score of 50 and gets a warning below 80% coverage. *Coverage* is the share of test cases that received at least one valid score.
+
+An agent gets **Not Evaluated** for one of these reasons:
+
+- **Needs human approval** — the agent has a step that waits for a person.
+- **Needs an OAuth sign-in** — the agent uses a personal sign-in or a delegated credential.
+- **Agent is broken** — a credential is missing, the version cannot be loaded or its test cases fail with an error.
+- **Timed out** — the run did not finish in time.
+- **Owner cannot run it** — the owner lost access to the agent.
+- **Budget exhausted** — the budget of the owner or of the project is used up.
+- **No dataset** — no dataset is available for the agent.
+- **Not enough chat history** — a history evaluation found too few chat turns.
+- **Other** — any other reason.
+
+### Datasets
+
+ELITEA looks for the data to test an agent in this order and uses the first match:
+
+1. The default dataset of the agent.
+2. A suite of the agent that is flagged for automatic evaluation, or the only suite of the agent.
+3. The default dataset of the project.
+4. The platform health check. ELITEA generates this suite from the probes in **Default dataset** and the first conversation starters of the agent.
+
+The **Dataset policy** setting limits this order.
+
+### Evaluation Modes
+
+The **Evaluation mode** setting defines what ELITEA evaluates:
+
+- **Live** — ELITEA runs the agent on its dataset.
+- **History** — ELITEA scores stored chat turns and never runs the agent.
+- **Hybrid** — ELITEA scores the history first and runs the agent live when the history has too few turns.
+
+History and hybrid modes score only projects whose admins turned on evaluation from chat history in the project settings. In history mode, the other projects are **Not Evaluated**. In hybrid mode, the other projects run live. Chat text stays visible only to the chat author and the project admins.
+
+## Overview Tab
+
+The **Overview** tab shows the state of the scheduled evaluation. It includes these elements:
+
+- **Scheduled evaluation** — the **On** or **Off** state of the schedule, the schedule in readable form and the time of the last tick. This information is visible only with permission to view schedules.
+- **Last job** — the latest job with its trigger, start and finish time. The counters show how many agents are queued, carried forward, deferred and blocked. *Carried forward* agents keep their recent result. *Deferred* agents wait for the next job because the job reached **Max agents per job**. *Blocked* agents wait for a changed version or until the result is as old as the **Re-evaluate unchanged agents after (days)** value, because they cannot be evaluated before then.
+- **Run now** — starts a job at once.
+- **Passed**, **Warning**, **Failed** and **Not Evaluated** — the number of agents with each verdict. To see the agents, select a counter. The **Agents** tab opens with this filter.
+- **By mode** — the number of results by **Live** and **History** mode.
+- **Projects that allow evaluation from chat history** — the projects that turned on history evaluation. To load the list, select **Show projects**. The **In scope** or **Out of scope** label shows whether the project is part of the evaluation.
+
+### Turn the Schedule On or Off
+
+You turn the scheduled evaluation on or off, and set its schedule, in **Features** > **Schedules** > **Agent Schedules**, with **Agent Evaluation Scheduling Enabled** and **Agent Evaluation Scheduling Cron**. The schedule is off by default. For more information, see [Schedules Features](../features/schedules).
+
+### Run an Evaluation on Demand
+
+**Run now** starts a job without waiting for the schedule. It ignores the launch window.
+
+To run an evaluation on demand:
+
+1. Select **Run now**.
+2. Wait for the message that shows the job number and the number of queued agents.
+
+The counters update as agents finish. Reload the page to see the updated numbers. If the platform is in maintenance mode or a job is still running, ELITEA does not start a new job and shows the reason.
+
+## Agents Tab
+
+The **Agents** tab shows the latest scheduled result of each agent. To narrow the list, use these filters:
+
+- **Search** — enter an agent name or ID.
+- **Status** — **Passed**, **Warning**, **Failed** or **Not Evaluated**.
+- **Reason** — one of the reasons for **Not Evaluated**.
+- **Mode** — **Live** or **History**.
+- **Project ID** — enter a project ID.
+
+The table includes these columns:
+
+- **Agent** — the agent name. Select it to open the history of the agent.
+- **Project** — the project of the agent.
+- **Version** — the evaluated version.
+- **Owner** — the user ID that the run acts as and charges.
+- **Status** — the verdict.
+- **Score** — the headline score.
+- **Coverage** — the share of test cases with a valid score.
+- **Dataset** — the data that ELITEA used: **Agent default dataset**, **Agent suite**, **Project default dataset** or **Platform health check**.
+- **Reason** — the reason for **Not Evaluated**. Hover over the text for details.
+- **Mode** — the mode of the run. For history results, it shows the number of turns and chats and the period.
+- **Trigger** — **Schedule** or **Run now**.
+- **Finished** — the finish time.
+- **Run** — a link to the run in ELITEA, in the **Evaluate** section of the agent.
+
+Narrow screens hide some columns. The table shows only scheduled results. Manual evaluations of a project do not appear here.
+
+## Review the History of an Agent
+
+To see earlier results of an agent:
+
+- In the **Agent** column, select the agent name.
+
+The history drawer lists the results of the agent, newest first. Each row shows the verdict, the score and coverage, the date, the job, the dataset, the mode and the reason. The drawer shows the latest 20 results.
+
+## Configuration Tab
+
+In the **Configuration** tab, you change how the scheduled evaluation works. Without permission to edit, you can view the settings but not change them.
+
+To change the settings:
+
+1. Open the **Configuration** tab.
+2. Change the settings.
+3. Select **Save**. To undo your changes, select **Discard**.
+
+ELITEA saves only the values that you changed. If a number is outside the allowed range, ELITEA saves the nearest allowed value and shows it in the form.
+
+{/* SCREENSHOT: ../../img/admin-portal/agent-evaluation/evaluation/configuration.png | alt: Configuration tab with the Scope, Datasets, Mode and Limits and thresholds sections. */}
+
+### Scope & Datasets
+
+- **Projects** — **All projects**, **Only the listed projects** or **All but the listed projects**. Default: **All projects**.
+- **Project IDs** — the project IDs for the last two options, separated by commas or spaces.
+- **Include personal projects** — turn on to evaluate private projects. Default: off.
+- **Dataset policy** — **Agent's own data first, then project, then platform**, **Agent's own data only** or **Platform health check only**. Default: the first option.
+
+### Mode & History Settings
+
+- **Evaluation mode** — **Live**, **History** or **Hybrid**. Default: **Live**.
+
+The history settings appear when **Evaluation mode** is **History** or **Hybrid**.
+
+- **Turns from** — **Default version only** or **Any version**. Default: **Default version only**.
+- **Sampling** — **Spread across conversations and users** or **Most recent first**. Default: **Spread across conversations and users**.
+- **Look back (days)** — 1 to 90. Default: 28.
+- **Max turns per agent** — 1 to 50. Default: 10.
+- **Min turns to score** — 1 to 50. Default: 3.
+- **Max turns per conversation** — 1 to 10. Default: 2.
+- **Max share of turns from one user** — 0.1 to 1. Default: 0.34.
+- **Concurrent history runs** — 1 to 20. Default: 4.
+- **Re-evaluate from history after (days)** — 1 to 90. Default: 7.
+
+### Limits & Thresholds
+
+- **Max agents per job** — 1 to 10000. Default: 200.
+- **Max cases per agent** — 1 to 1000. Default: 10.
+- **Concurrent runs** — 1 to 50. Default: 2.
+- **Case concurrency** — 1 to 8. Default: 1.
+- **Re-evaluate unchanged agents after (days)** — 0 to 365. Default: 28.
+- **Fail below score** — 0 to 100. Default: 50.
+- **Warn below coverage (%)** — 0 to 100. Default: 80.
+- **Not Evaluated when errored cases exceed (share)** — 0 to 1. Default: 0.5. If the share of cases that ended in a wait, timeout or error is at or above this value, the agent gets **Not Evaluated**.
+
+### Launch Window
+
+Use **From** and **To** to limit the time when scheduled jobs can start. The times are in UTC. The window can span midnight. Leave both fields empty to allow any time. If you set only one of the two fields, **Save** is unavailable. **Run now** ignores the launch window.
+
+### Default Dataset
+
+The **Default dataset** section holds the probes for the platform health check. ELITEA runs an agent on these probes and on its first conversation starters when the agent and its project have no dataset. Each agent gets its own copy of the probes at the first run.
+
+To change the probes:
+
+1. In **Default dataset**, edit a probe, or select **Add probe** to add one. To remove a probe, select its **Remove** icon.
+2. Select **Save probes**.
+3. To update the copies of agents that already ran, select **Resync agents**.
+
+A probe can have up to 2000 characters. You can keep up to 10 probes and must keep at least one. ELITEA removes blank and duplicate probes. After you save, agents keep their current copy until you select **Resync agents**. **Resync agents** is unavailable while you have unsaved changes.
+
+ELITEA includes starter probes. After you edit them, ELITEA no longer replaces them at startup.
+
+For more information about datasets, suites and dimensions in a project, see [Agent Evaluation](../../how-tos/agents-pipelines/agent-evaluation).
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Dimensions](./dimensions)
+- [Access & Roles](../access-roles)
+</Callout>

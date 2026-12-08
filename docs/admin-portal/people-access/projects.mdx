@@ -1,0 +1,206 @@
+---
+title: "Projects"
+description: "Create, rename, suspend and delete ELITEA projects, manage project members, review project activity, and back up and restore projects in ELITEA Admin Portal."
+---
+
+In **Projects**, you can review all projects on the platform, create, rename, suspend and delete team projects, add members to projects, review project activity, and back up and restore projects.
+
+To open **Projects**, in **People & Access**, select **Projects**. Requires **Admin** by default. Backup and restore require **Super Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/people-access/projects/projects.png | alt: Projects page with the Team Projects tab, the search field and the projects table. */}
+
+## Projects Tabs
+
+**Projects** has two tabs:
+
+- **Team Projects** — shared projects for teams.
+- **Personal Projects** — the private projects of users. ELITEA creates one private project for each user when the user opens ELITEA for the first time. The name of a private project is `project_user_<user_id>`.
+
+The number in each tab title is the total number of projects. The number does not depend on the search text.
+
+## Projects Table
+
+The projects table includes these columns:
+
+- **Name** — the project name. A project linked to a Microsoft Entra ID group shows the **Entra** label. ELITEA syncs the members of such a project from the group. For more information, see [SCIM Provisioning](../security/scim-provisioning).
+- **ID** — the project ID.
+- **Owner** — the user who created the project.
+- **Admins** — the members with the project **Admin** role, except the owner.
+- **Status** — the project status.
+- **Actions** — the actions available for the project.
+
+To find a project, enter a project name, project ID or owner in the **Search by Name, ID and Owner** field. You can sort the table by **Name**, **ID** and **Status**.
+
+A project can have one of these statuses:
+
+| Status | Description |
+| --- | --- |
+| **Active** | ELITEA created the project, and members can use it. |
+| **Pending** | ELITEA is creating the project. |
+| **Failed** | ELITEA could not create the project. |
+| **Suspended** | An administrator suspended the project. Members cannot open it. |
+
+## Create a Project
+
+When you create a project, you become its owner. ELITEA prepares the storage, database, secrets and permissions of the project.
+
+To create a project:
+
+1. Select **Create project**.
+2. In the **Create Project** dialog, in **Project Name**, enter the project name.
+3. Optional: In **Admin Email(s)**, enter the email address of each project admin, and then use the Enter key after each address.
+4. Select **Create**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/people-access/projects/create-project.png | alt: Create Project dialog with the Project Name and Admin Email(s) fields. */}
+
+ELITEA adds each admin to the project with the **Admin** role. If an email address has no ELITEA account, ELITEA creates the account.
+
+If ELITEA cannot create the project, ELITEA cancels all preparation steps and shows *Failed to create project*.
+
+## Rename a Project
+
+The new name does not change the project ID.
+
+To rename a project:
+
+1. In the **Actions** column of the project, select **Rename project**.
+2. In the **Rename Project** dialog, in **Project Name**, enter the new name.
+3. Select **Rename**.
+
+## Add a Member to a Project
+
+You can add a user to a project or change the role of a project member.
+
+To add a member to a project:
+
+1. In the **Actions** column of the project, select **Add admin**.
+2. In the **Manage Project User** dialog, in **User Email**, enter the email address of the user.
+3. In **Role**, select **Admin**, **Editor** or **Viewer**.
+4. Select **Add User**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/people-access/projects/manage-project-user.png | alt: Manage Project User dialog with the User Email and Role fields. */}
+
+If the user is already a member, the dialog shows *User already exists in this project — role will be updated.*, and the button changes to **Update Role**. The selected role replaces all project roles of the member.
+
+The dialog stays open, so you can add several users one after another. To close the dialog, select **Cancel**.
+
+The added user gets a notification in ELITEA. If the email address has no ELITEA account, ELITEA creates the account.
+
+You cannot remove a member from a project in ELITEA Admin Portal. A project admin can remove members in the project settings. For more information, see [Users](../../menus/settings/users).
+
+In a project linked to a Microsoft Entra ID group, manage the synced members in Microsoft Entra ID.
+
+## Suspend a Project
+
+When you suspend a project, its members cannot open it. ELITEA keeps all project data. You can unsuspend the project at any time.
+
+To suspend a project:
+
+- In the **Actions** column of the project, select **Suspend project**.
+
+The **Status** column shows **Suspended**. To unsuspend the project, select **Unsuspend project**.
+
+Suspension takes effect at once, without a confirmation dialog.
+
+## Delete Projects
+
+Deletion is permanent. ELITEA deletes the project with all its data: entities, conversations, storage, database, secrets and memberships.
+
+To delete projects:
+
+1. Do one of the following:
+   - To delete one project, in the **Actions** column of the project, select **Delete project**.
+   - To delete several projects, select the checkboxes of the projects, and then select **Delete (N)**, where N is the number of selected projects.
+2. In the **Delete Project** dialog, select **Delete**.
+
+ELITEA deletes several projects one after another. If one deletion fails, ELITEA does not delete the remaining projects.
+
+Before you delete a project, back it up.
+
+## Review Project Activity
+
+To review the activity in a project:
+
+- In the **Actions** column of the project, select **Project activity**.
+
+The **Project Activity** panel opens. It has the same elements as the **User Activity** panel in **Users**, filtered by the project. For more information, see [Users](./users#review-user-activity).
+
+The panel also has the **User Activity** section. Expand it to see which project members were active in the selected period. Hover over a member to see the number of events.
+
+{/* SCREENSHOT: ../../img/admin-portal/people-access/projects/project-activity.png | alt: Project Activity panel with the User Activity section, the Event Duration Heatmap and the Traces tab. */}
+
+## Back Up a Project
+
+A backup is a file with the data of a project, for example agents, pipelines, toolkits, MCP servers and skills. You can restore the backup into the same project or into another project.
+
+Project admins can also back up and restore their own projects in the project settings. For more information, see [Back Up & Restore Project Data](../../how-tos/entity-management/backup).
+
+ELITEA Admin Portal offers two backup modes:
+
+| Mode | Contents | Use |
+| --- | --- | --- |
+| Safe (default) | The project data. ELITEA skips tokens, traces and conversation context, and removes credentials. Secret references such as `{{secret.NAME}}` stay, but secret values are excluded. | Regular backups and moving data between projects. |
+| Full | A complete copy of the project database, with all stored values, including credentials in plain text. | Disaster recovery. Requires the `projects.projects.backup.full` permission. |
+
+To back up a project:
+
+1. In the **Actions** column of the project, select **Backup project**.
+2. Optional: In the **Backup Project** dialog, select **Full backup (raw pg_dump of the whole schema)**.
+3. Select **Download**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/people-access/projects/backup-project.png | alt: Backup Project dialog with the safe mode description and the Full backup checkbox. */}
+
+ELITEA Admin Portal downloads the backup file and shows its name and size.
+
+A full backup contains all credentials of the project in plain text. Store the file as a secret.
+
+## Restore a Project
+
+You can restore a backup into a project. By default, ELITEA does a dry run first: it applies the backup and then rolls back all changes, so you can check the result without changing the project.
+
+To restore a project:
+
+1. In the **Actions** column of the project, select **Restore project**.
+2. In the **Restore Project** dialog, select **Choose backup file**, and then select the backup file.
+3. Optional: Select the restore options.
+4. Select **Run dry run**.
+5. Check the result of the dry run.
+6. Clear **Dry run (apply in a transaction, then roll back)**.
+7. Select **Restore**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/people-access/projects/restore-project.png | alt: Restore Project dialog with the selected backup file, the restore options and the Run dry run button. */}
+
+The **Restore Project** dialog has these options:
+
+- **Full restore (raw pg_dump piped to psql)** — restores a full backup. Requires the `projects.projects.restore.full` permission. A full restore cannot be partial.
+- **Tables (optional)** — restores only the tables you enter, separated by commas. Leave the field empty to restore the whole backup. Available only for a safe backup.
+- **Also restore referenced parent tables** — also restores the tables that the selected tables refer to. Available when **Tables (optional)** is not empty.
+- **Dry run (apply in a transaction, then roll back)** — selected by default.
+- **Empty target tables first (TRUNCATE ... CASCADE)** — deletes the rows of the affected tables, and the rows that refer to them, before the restore. Without this option, ELITEA merges the backup with the existing rows and skips rows that already exist.
+
+ELITEA restores the backup in the background. If you close the dialog, the restore continues. You cannot start a second restore in the same project until the first one finishes.
+
+After the restore, the dialog shows how many statements, rows and tables ELITEA restored, and which columns ELITEA dropped or left empty. The user who restores the backup becomes the owner of the restored entities.
+
+ELITEA never restores secret values. After the restore, set the secrets and credentials of the project again.
+
+## Restore a Backup of Another Project
+
+If the backup is from another project, the dialog shows a warning: *This backup was taken from project X, not Y. Restoring it here mixes data between projects.*
+
+To restore the backup anyway, select **Restore it into project Y anyway**. To avoid mixing versions of agents and skills, restore the backup into a new project, or select **Empty target tables first (TRUNCATE ... CASCADE)**.
+
+## For DevOps
+
+The backup file is a *.sql* file, or a *.zip* file when the project has skill files. When the `SECRETS_MASTER_KEY` environment variable is set, ELITEA encrypts the backup, and the file name ends with *.enc*. You can restore an encrypted backup only on a platform with the same key.
+
+## Export Projects
+
+To export the project list, select **Export to Excel**.
+
+ELITEA Admin Portal downloads the file *Projects.xlsx* with two sheets: **Team Projects** and **Personal Projects**. The file includes all projects, regardless of the search text and the sort order.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Roles](./roles)
+- [Membership Audit](../monitoring-audit/membership-audit)
+</Callout>

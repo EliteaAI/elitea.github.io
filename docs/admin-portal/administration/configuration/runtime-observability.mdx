@@ -1,0 +1,78 @@
+---
+title: "Runtime & Observability"
+sidebarTitle: "Runtime & Observability"
+description: "Review and change the runtime settings of pylons and the tracing and audit trail settings in ELITEA Admin Portal."
+---
+
+In **Runtime** and **Observability**, you can change how pylons process tasks, tool results and sub-agents, and turn tracing and the audit trail on or off.
+
+To open these sections, in **Administration**, select **Configuration**, and then select **Runtime** or **Observability**. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../../img/admin-portal/administration/configuration/runtime-observability/runtime.png | alt: Runtime section with collapsed cards for Pylon Indexer and Pylon Main and the Save bar. */}
+
+## How the Sections Work
+
+Both sections show one card for each pylon. Select a card to open it. The card header shows the number of settings in the card. If two instances of the same pylon run, the card title includes the first characters of the instance ID, for example **Pylon Indexer (1a2b3c4d)**.
+
+A section is available only if a running pylon provides its settings. The cards and settings depend on the pylons that run.
+
+To change settings:
+
+1. Open a card and change the settings.
+2. Select **Save**. To cancel your changes, select **Discard**.
+3. If a changed setting has the **Reload required** label, select the plugin button in the **Reload required** bar that appears after you save.
+
+ELITEA applies most settings at once. A setting with the **Reload required** label takes effect after you reload its plugin. For more information, see [Settings That Need a Reload](../../settings-apply#settings-that-need-a-reload).
+
+## Runtime
+
+In **Runtime**, you can configure the runtime behavior of pylons, task processing and sandbox limits. The following tables list the settings by card.
+
+### Pylon Indexer
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **SDK Hot Reload** | Off | Reloads the SDK from disk on every agent run. Use it only during SDK development. Keep it off in production. |
+| **Task Queue Debug** | Off | Writes verbose logs for the processing of background tasks. Use it to diagnose stuck or failed tasks. |
+| **Bound Oversized Tool Results** | On | Truncates a tool result that is larger than the limit and adds a marker, before the result reaches the agent state, the event stream, the database and the model context. |
+| **Tool Result Limit (characters)** | `200000` | The maximum approximate size of a single tool result in characters. Applies only when bounding is on. Minimum: 1000. |
+| **Tool Result Limit Per Toolkit Type** | None | Limits in characters for specific toolkit types, such as toolkits with legitimately large output. Toolkit types that are not listed use the general limit. Minimum for each value: 1000. |
+| **Bound MCP Response Bodies (wire cap)** | Off | Stops reading a single MCP response body that is larger than the byte limit. This protects the worker memory from oversized responses of MCP servers. Independent of the tool result limit. |
+| **MCP Response Body Limit (bytes)** | `52428800` (50 MB) | The maximum size of a single MCP response body. Applies only when the wire cap is on. Minimum: 1048576. |
+| **Indexer Tasks** | On | Controls whether the worker processes background jobs, such as indexing, embedding generation and scheduled tasks. Turn it off to stop all background processing on this node temporarily. Shows the **Reload required** label. |
+| **Task Memory Warning (MB)** | `1024` | **Active Tasks** highlights a running task whose memory exceeds this value. ELITEA never stops the task. Enter `0` to turn off the check. |
+| **Task Runtime Warning (minutes)** | `60` | **Active Tasks** marks an indexer task that runs longer than this value. ELITEA never stops the task. Enter `0` to turn off the check. |
+| **Fast Sandbox Start (Pyodide snapshot)** | On | The worker builds a memory snapshot at the start, and Python sandboxes start from it, about 1.5&nbsp;seconds faster for each run. If the snapshot is missing, sandboxes start normally. |
+| **Credential-free Sandbox Client** | On | Python sandbox code gets a client without the token of the user. The worker makes every platform call through the sandbox bridge and audits secret reads. Applies to stateless local sandboxes. |
+| **Sandbox Allowed Hosts** | None | Additional hosts that local Python sandboxes can reach, besides the package hosts that are always allowed. Enter a host or host:port. Add only hosts that you trust, because sandbox code can send data to them. |
+
+### Pylon Main
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Public Project ID** | `1` | The database ID of the public project. ELITEA sets it during the initial setup. Shows the **Reload required** label. |
+| **Allowed Email Domains** | `centry.user` | Email domains, separated by commas, whose users ELITEA adds to the public project at the first login. Use `*` for all domains. |
+| **Sub-agent Prefetch Max Nodes** | `200` | The maximum number of sub-agents that the pylon expands before a prediction. The runtime fetches the remaining sub-agents. Allowed range: 1 to 1000. |
+| **Sub-agent Prefetch Max Bytes** | `15728640` (15 MB) | The maximum total size in bytes of the expanded sub-agents. The runtime fetches the remaining sub-agents. Minimum: 1. |
+| **Sub-agent Prefetch Time Budget** | `40` | The seconds that the pylon can spend to expand sub-agents. When the time ends, the runtime fetches the remaining sub-agents. Minimum: 1. |
+| **Replay Tool Calls in Chat History** | On | Replays the tool calls of the last assistant turns in the chat history as short records. This stops models from claiming that an action succeeded without calling the tool. When off, ELITEA replays only the final reply text. |
+| **Replayed Tool Calls: Last N Turns** | `3` | The number of the most recent assistant turns whose tool calls ELITEA replays. Allowed range: 1 to 20. |
+| **Cancel Task On Timeout** | On | Stops the worker task when a blocking prediction exceeds the wait time, and closes the chat response with a cancellation marker. When off, abandoned tasks keep running until the pod restarts. |
+| **Plugin Hot Reload** | Off | Reloads single plugins without a full service restart. Use it during development or when you apply plugin updates. Keep it off in production. |
+
+## Observability
+
+In **Observability**, you can configure tracing and the audit trail. The following table lists the settings.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Show Analytics** | On | Shows the **Analytics** tab in the project settings. When off, ELITEA hides **Analytics** for all users. Shown in **Pylon Main** only. Shows the **Reload required** label. |
+| **Tracing** | On | The master switch for all distributed tracing. Shown in the cards of **Pylon Auth**, **Pylon Indexer** and **Pylon Main**. Shows the **Reload required** label. |
+| **Audit Trail** | Off | Saves user actions and agent tool calls in the database. You can review them in **Audit Trail**. Shown in the same cards as **Tracing**. Shows the **Reload required** label. |
+
+When you change **Tracing** or **Audit Trail** in one card, ELITEA applies the same value to the **Pylon Indexer** card. For more information about the recorded events, see [Audit Trail](../../monitoring-audit/audit-trail).
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Pylons & Plugins](./pylons-plugins)
+- [Configuration Overview](./configuration-overview)
+</Callout>

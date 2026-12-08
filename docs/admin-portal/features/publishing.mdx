@@ -1,0 +1,44 @@
+---
+title: "Publishing Features"
+sidebarTitle: "Publishing"
+description: "Block or allow publishing of agents and skills, set validation rules, categories and the New badge period in ELITEA Admin Portal."
+---
+
+In **Publishing**, you can block or allow the publishing of agents and skills, set the AI validation rules for publishing, add catalog categories and set how long a new item shows the *New* badge.
+
+To open **Publishing**, go to **Features** and select **Publishing** in the list on the left. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/features/publishing/publishing.png | alt: Publishing page of Features with the Agent Publishing and Skill Publishing blocks. */}
+
+**Publishing** has two blocks with the same settings: **Agent Publishing** and **Skill Publishing**. Each block works independently. Select **Save** to save your changes. For more information about publishing for users, see [Agent Publishing](../../how-tos/agents-pipelines/agent-publishing) and [Skill Publishing](../../how-tos/agents-pipelines/skill-publishing).
+
+## Agent Publishing
+
+In **Agent Publishing**, you control the publishing of agents.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Block Agent Publishing** | Off | When you turn it on, ELITEA blocks agent publishing on the whole platform, except in the projects that you list. Publishing by an administrator from the public project is always allowed. |
+| **Publishing Allowed Projects** | None | The projects where publishing stays allowed while the block is on. If the list is empty, ELITEA blocks publishing in all projects. Appears only while **Block Agent Publishing** is on. |
+| **Publish Validation Rules** | None | The criteria that AI uses to validate an agent before publishing. If the field is empty, ELITEA uses the built-in rules, which the field shows in gray. Select the restore icon to load the built-in rules into the editor as a starting point. You can change only the evaluation rules. The system prompt preamble and the output format are fixed. |
+| **Agent Categories** | None | The categories that users can select in the publish dialog and in the filter bar of Agent Studio, in addition to the built-in categories. You cannot remove the built-in categories, including *Other*. New categories take effect at once. |
+| **Agent Catalog New Item Days** | 14 | The number of days after publishing during which the catalog marks an agent as *New*. Allowed values: 7 to 60. |
+
+To rename a category on agents that users already published, run the `rename_agent_category` admin task. For more information, see [System Tasks](../administration/system-tasks).
+
+## Skill Publishing
+
+In **Skill Publishing**, you control the publishing of skills.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Block Skill Publishing** | Off | When you turn it on, ELITEA blocks skill publishing on the whole platform, except in the projects that you list. Publishing by an administrator from the public project is always allowed. |
+| **Skill Publishing Allowed Projects** | None | The projects where skill publishing stays allowed while the block is on. If the list is empty, ELITEA blocks skill publishing in all projects. Appears only while **Block Skill Publishing** is on. |
+| **Skill Publish Validation Rules** | None | The criteria that AI uses to validate a skill before publishing. It works like **Publish Validation Rules**. |
+| **Skill Categories** | None | The categories that users can select in the skill publish dialog and in the filter bar of the catalog, in addition to the built-in categories. You manage them independently from **Agent Categories**. You cannot remove the built-in categories, including *Other*. New categories take effect at once. |
+| **Skill Catalog New Item Days** | 14 | The number of days after publishing during which the catalog marks a skill as *New*. You manage it independently from **Agent Catalog New Item Days**. Allowed values: 7 to 60. |
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Skills Features](./skills)
+- [Features Overview](./features-overview)
+</Callout>
