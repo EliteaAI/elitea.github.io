@@ -1,206 +1,153 @@
 ---
 title: "MCPs"
-description: "The MCPs menu in the ELITEA platform provides a centralized interface for managing and configuring Model Context Protocol (MCP) servers that extend your AI agen"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | rewritten 2026-12-08 | EliteaUI release/2.0.9@a40da9b | elitea-sdk release/2.0.9@63b5146 | elitea_core release/2.0.9@ac66da0*/}
 ---
 
-## Introduction to the MCPs Menu
-
----
-
-## What Are MCPs?
-
-**MCPs** (Model Context Protocol servers) are external tool providers that follow the MCP specification to expose specialized capabilities to ELITEA. Unlike native toolkits (built-in integrations), MCPs represent connections to external servers that can provide tools for browser automation, repository operations, API integrations, and other domain-specific tasks.
-
-ELITEA supports two types of MCPs:
-
-* **Local MCPs** - External MCP servers running locally and connected through the Elitea MCP Client (STDIO transport)
-* **Remote MCPs** - HTTP/HTTPS-based MCP servers accessible over the network
-
-Once configured, MCP tools become available to agents, pipelines, and conversations just like native toolkit tools, enabling powerful automation and orchestration capabilities.
+**MCPs** (Model Context Protocol servers) are external tool providers that follow the Model Context Protocol (MCP) specification to expose specialized capabilities to ELITEA. Unlike native toolkits (built-in integrations), MCPs connect ELITEA to external servers that provide tools for browser automation, repository operations, API integrations and other domain-specific tasks. Once configured, MCP tools become available to agents, pipelines and conversations like native toolkit tools.
 
 ---
 
-## Navigating the MCPs Menu
+## Navigate the MCPs Menu
 
-The MCPs menu is accessible from the main platform navigation. Upon entering the MCPs section, you'll see a dashboard listing all configured MCP servers for your project.
+In the main sidebar, select **Explore** > **MCPs** to open the **MCPs** page. The page shows the MCPs of the current project in a card or table view.
 
-<img src="../img/menus/mcps/mcp-menu-open.png" alt="MCPs Menu Interface" />
+<Note>
+The **MCPs** entry is hidden when MCP exposure is turned off in the platform settings or when you do not have the required permission.
+</Note>
 
-**Main Elements:**
+<img src="../img/menus/mcps/mcp-menu-open.png" alt="MCPs menu interface." width="300" />
 
-* **MCP Cards:** Each card displays the MCP name, type (Local/Remote), connection status, and available tools count.
-* **Search and Filter:** Quickly locate MCPs using the search bar or filter by type (Local/Remote).
-* **Create MCP Button:** Use the `+ Create` button to add a new MCP configuration.
+The toolbar contains the following controls:
 
-### MCPs Dashboard
+<img src="../img/menus/mcps/mcp-toolbar.png" alt="MCP toolbar." width="450" />
 
-The MCPs dashboard provides multiple ways to view and manage your MCP servers:
+| Control | Description |
+| --- | --- |
+| **Table view** / **Card list view** | Switch the list between a table and cards. The toggle is on the left of the search box. |
+| **Search MCPs** | Search the list by name or tag. |
+| **Filters** button | Opens or closes the filters panel. The button tooltip shows **Show filters**, **Hide filters** or the number of active filters, for example **Filters · 2 on**. |
+| **+ Add** | Opens the MCP type picker to create an MCP. The tooltip is **Add MCP**. |
 
-**View Options**
+Each MCP card shows the name, the tags and a connection status icon. In the table view, the columns are **Name & Description**, **Status**, **Authors**, **Created** and **Actions**.
 
-* **Card View** - Visual cards displaying MCP name, type, connection status, and key information. Ideal for browsing and quick identification.
-* **Table View** - Organized list format with columns for detailed MCP information. Better for managing large numbers of MCPs.
+If your project has no MCPs, the page shows *No MCPs yet*, and the first visit opens the MCP creation page.
 
-Switch between views using the view toggle button in the top-right corner of the dashboard.
+### Filters Panel
 
-![MCP](../img/menus/mcps/mcp-view.gif)
+Select the **Filters** button to open the filters panel next to the list. The panel contains the **Folders** section and the **Types** section. Select a type to show only MCPs of that type, or select a folder to show only its MCPs. The **Types** section has two types:
 
-**Search and Filter**
+* **Local**—MCPs connected through the Elitea MCP Client
+* **Remote**—MCP servers that use Hypertext Transfer Protocol (HTTP) or HTTPS
 
-* **Search Bar** - Quickly find MCPs by typing the MCP name or related keywords
-* **Filter by Type** - Filter MCPs by their type:
-    * **Local** - MCPs running locally via Elitea MCP Client
-    * **Remote** - HTTP/HTTPS-based MCP servers
+     <img src="../img/menus/mcps/filters-panel-mcp.png" alt="Filters panel for MCPs." width="300" />
 
-![MCP](../img/menus/mcps/mcp-filter.gif)
-
-**Pinning MCPs**
-
-Pin frequently used MCPs to keep them at the top of your list for quick access:
-
-1. Locate the MCP you want to pin
-2. Click the pin icon (📌) on the MCP card or in the table row
-3. Pinned MCPs will appear at the top of the list, separated from unpinned ones
-4. Click the pin icon again to unpin the MCP
-
-     <img src="../img/menus/mcps/mcp-pin.gif" alt="MCP Pin" />
+The Public project does not show the **Folders** section.
 
 
-**MCP Connection States**
+### MCP Connection States
 
-MCPs display their current connection status:
+Each MCP shows its connection status as an icon on the card and as text in the **Status** column of the table:
 
-* **Connected** (Grey) - Active connection; tools are available for use
+* **Connected**—The connection is active, and the tools are available for use.
 
-     <img src="../img/menus/mcps/connected.png" alt="Connected" width="250" />
+     <img src="../img/menus/mcps/connected.png" alt="Connected status." width="250" />
 
-* **Disconnected** (Orange) - MCP exists but cannot reach server; tools unavailable
+* **Disconnected**—The MCP exists but cannot reach the server, and the tools are unavailable.
 
-     <img src="../img/menus/mcps/disconnected.png" alt="Disconnected" width="250" />
----
-
-## MCP Types
-
-ELITEA supports two types of MCP servers, each designed for different deployment scenarios and use cases:
-
-### Local MCPs
-
-**Local MCPs** are external MCP servers running on your local machine and connected through the Elitea MCP Client using STDIO (Standard Input/Output) transport.
-
-**Key Features:**
-
-* Connected via Elitea MCP Client (STDIO transport)
-* Run as local processes on your machine
-* Automatically discovered when MCP Client is running
-* Ideal for development and local automation tasks
-
-For detailed setup instructions, see the **[MCP Client Integration Guide](../integrations/mcp/create-and-use-client-stdio)**.
-
-### Remote MCPs
-
-**Remote MCPs** are HTTP/HTTPS-based MCP servers accessible over the network, hosted anywhere accessible to your ELITEA instance.
-
-**Key Features:**
-
-* No local client installation required
-* Accessed via HTTP/HTTPS URLs
-* Support OAuth 2.0 authentication
-* Ideal for team environments and cloud deployments
-* Easier to share across teams and projects
-
-**Common Examples:** GitHub MCP, Atlassian MCPs (Jira, Confluence)
-
-For detailed setup instructions, see the **[Remote MCP Integration Guide](../integrations/mcp/create-and-use-remote-mcp)**.
+     <img src="../img/menus/mcps/disconnected.png" alt="Disconnected status." width="250" />
 
 ---
 
-## Organize MCPs with Folders
+### Organize MCPs with Folders
 
-Folders help you organize MCPs into logical groups for better navigation and management. You can create folders, move MCPs between folders, and control folder access within team projects.
+Folders help you organize MCPs into logical groups. You can create folders, move MCPs between folders and control folder access in team projects.
 
-![MCP folder section](../img/menus/folders/folder-section.png)
+<img src="../img/menus/folders/folder-section.png" alt="MCP folder section." />
 
-**Create a Folder:**
+**Create a Folder**:
 
-1. In the **MCPs** dashboard right panel, locate the **Folders** section.
-2. Select **+ Create Folder**.
-3. Enter a folder name (up to 128 characters).
+1. In the filters panel, locate the **Folders** section.
+2. Select the **Create folder** icon.
+3. In the **Create Folder** dialog, enter a name in the **Folder Name** field (up to 128 characters).
 4. Select **Save**.
 
-     <img src="../img/menus/folders/folder-create.png" alt="Create folder" width="430" />
+     <img src="../img/menus/folders/folder-create.png" alt="Create folder." width="430" />
 
-**Move an MCP to a Folder:**
+**Move an MCP to a Folder**:
 
-1. **Hover over an MCP card:** A "Move to folder" icon (folder with arrow) appears on the card.
-2. **Click the folder icon:** Opens a menu with folder options.
-3. **Select a folder from the list:** The menu displays:
-   - **+ Create Folder** option at the top
-   - A scrollable list of existing folders
-   - Pinned folders are marked with a pin icon
-   - The current folder (if any) is highlighted and marked with a checkmark
-4. The MCP is moved to the selected folder.
+1. Hover over an MCP card. The **Move to folder** icon appears on the card. In the table view, the row menu has a **Move to folder** submenu.
+2. Select the icon. A menu opens. It displays:
+   - The **Create Folder** option
+   - The list of existing folders
+   - A pin icon on pinned folders
+   - A checkmark on the current folder, if any
+3. In the menu, select a folder. The MCP moves to the selected folder.
 
-    <img src="../img/menus/folders/add-to-folder.png" alt="Add to folder" width="430" />
+    <img src="../img/menus/folders/add-to-folder.png" alt="Add to folder." width="430" />
 
-**View Folder Contents:**
+**View Folder Contents**:
 
-Click any folder in the Folders panel to filter the MCPs list to show only MCPs in that folder. The folder name appears in the header, and the MCPs count updates to reflect the filtered view. Click **X** to close the folder view and return to the full list.
+Select a folder in the **Folders** section to show only the MCPs in that folder. To return to the full list, select the **Close folder** icon in the header of the folder view. An empty folder shows *No items in this folder yet*.
 
-    <img src="../img/menus/mcps/folder-content-mcp.png" alt="Folder content" />
+<img src="../img/menus/mcps/folder-content-mcp.png" alt="Folder content." />
 
-**Manage Folders:**
+**Manage Folders**:
 
-Each folder card in the right panel has a three-dot menu (⋮) with the following options:
-    <img src="../img/menus/folders/folder-actions.png" alt="Folder actions" width="200" />
+Each folder has a three-dot menu (⋮) with the following options:
+
+<img src="../img/menus/folders/folder-actions.png" alt="Folder actions." width="200" />
+
+The following table describes the options.
+
 | Action | Description |
 | --- | --- |
 | **Rename** | Change the folder name |
-| **Pin to top** | Pin the folder to the top of the folders list |
+| **Pin on top** / **Unpin** | Pin the folder to the top of the folders list or unpin it |
 | **Delete** | Permanently remove the folder (MCPs inside are moved back to the main list, not deleted) |
-| **Manage Access** *(Team projects only)* | Control which team members can view the folder |
+| **Manage permissions** *(Team projects only)* | Control which team members can view the folder |
 
-**Remove an MCP from a Folder:**
+**Remove an MCP from a Folder**:
 
 1. Open the MCP card's three-dot menu (⋮).
-2. Select **Remove from Folder**.
+2. Select **Remove from folder**.
 3. The MCP returns to the main MCPs list and the folder icon is removed from its card.
 
 <Note>
-Folders are available in team and personal projects. In team projects, folder access can be restricted to specific users. The Public project does not support folders.
+Folders are available in team and private projects. In team projects, folder access can be restricted to specific users. The Public project does not support folders.
 </Note>
 
-### Folder Permission Management
+#### Folder Permission Management
 
 In team projects, you can control which users can view and modify specific folders by setting permission exceptions. By default, users retain the permissions granted by their project roles. Permission exceptions can only restrict access.
 
-**Access Folder Permissions:**
+**Access Folder Permissions**:
 
-1. In the **MCPs** dashboard right panel, locate the folder in the **Folders** list.
+1. In the **Folders** section, locate the folder.
 2. Select the folder's three-dot menu (⋮).
-3. Select **Manage Access**.
-4. The Manage Permissions dialog opens.
-    <img src="../img/menus/folders/folder-permissions-open.png" alt="Folder permissions open" width="500" />
+3. Select **Manage permissions**.
+4. The **Manage Permissions** dialog opens. It shows the default permissions and a table with the columns **Name**, **Email** and **Permissions**.
+    <img src="../img/menus/folders/folder-permissions-open.png" alt="Folder permissions open." width="500" />
 
-**Add Permission Exceptions:**
+**Add Permission Exceptions**:
 
-1. In the Manage Permissions dialog, select **+ Add Exception**.
-2. Search for and select one or more users from the project.
-3. Choose a permission level: **Read-only** or **No access**.
+1. In the **Manage Permissions** dialog, select **Add exception**.
+2. In the **Users** field, select one or more users from the project.
+3. In the **Permissions** field, select **Read-only** or **No access**.
 4. Select **Add**. The selected users are added to the permissions table.
 
-    <img src="../img/menus/folders/folder-add-exceptions.png" alt="Folder add exceptions" width="500" />
+    <img src="../img/menus/folders/folder-add-exceptions.png" alt="Folder add exceptions." width="500" />
 
-**Permission Levels:**
+**Permission Levels**:
 
-| Permission Level | Description |
+| Permission level | Description |
 | --- | --- |
 | **Read/write (default)** | User can view folder contents and modify folder settings |
 | **Read-only** | User can view folder contents but cannot modify folder settings or move MCPs |
 | **No access** | User cannot see the folder or its contents |
 
-**Edit Permission Exceptions:**
+**Edit Permission Exceptions**:
 
-- To modify an existing exception, locate the user in the permissions table and select the **Edit** (pencil) icon in the Actions column. Change the permission level to your desired setting and select **Save**. 
+- To modify an existing exception, locate the user in the permissions table and select the **Edit exception** icon. Change the permission level to your desired setting and select **Save**. 
 - To remove an exception and return the user to default permissions, change the permission level to **Read/write (default)**. When saved, the user is removed from the exceptions table and inherits permissions based on their project role.
 
 <Note>
@@ -209,233 +156,220 @@ Permission exceptions apply only to the folder itself. Users with no access to a
 
 ---
 
-## Creating a New MCP
+### MCP Types
 
-### Creating a Local MCP
+ELITEA supports two types of MCP servers. The following table compares them.
 
-<Warning title="Prerequisites">
-Before creating a Local MCP entry, ensure the Elitea MCP Client is installed and running with your target MCP server configured and connected. 
-
-If no local MCP servers are available, you'll see a message: **"Still no local MCP available. Follow creation guides in our [Documentation](../integrations/mcp/create-and-use-client-stdio)."** with a link redirecting you to the MCP Client Integration Guide for installation and setup instructions.
-</Warning>
-
-	<img src="../img/menus/mcps/mcp-run-notification.png" alt="MCP" width="450" />
-
-**How to Create a Local MCP:**
-
-1. **Open the MCPs menu** from the main navigation.
-2. **Click the `+ Create` button** in the dashboard.
-3. **Select the available Local MCP servers** that are running locally and connected to your project.
-4. **Enter basic details:**
-    * **Name (Required):** Descriptive label (e.g., "Playwright Browser Automation")
-    * **Description (Optional):** A brief description to clarify the MCP's purpose and usage
-5. **TOOLS** - Select which specific tools and actions to enable for this MCP
-    * Review available tools carefully and enable only those needed for your use case
-    * Enabling only necessary tools improves security (principle of least privilege) and optimizes performance
-    * **[Make Tools Available by MCP](../integrations/mcp/make-tools-available-by-mcp)** - (optional checkbox) Enable this option to make the selected tools accessible through the external MCP clients to use the toolkit's capabilities
-6. **Click `Create`** to finalize. The new MCP card appears in your dashboard with its current connection status.
-
-    <img src="../img/menus/mcps/local-mcp-create.gif" alt="Local MCP Configuration" />
-
-### Creating a Remote MCP
-
-Remote MCPs connect to external MCP servers over HTTP/HTTPS. They are ideal for cloud-based integrations like GitHub, Atlassian (Jira/Confluence), and other enterprise services.
-
-<Warning title="Prerequisites">
-Ensure you have the following ready before proceeding:
-
-* **Server URL**: HTTP/HTTPS endpoint of the remote MCP server
-* **Authentication Credentials**: Depending on the server:
-    * Bearer token (API key)
-    * OAuth 2.0 client credentials (Client ID, Client Secret)
-    * Custom authentication headers
-</Warning>
-
-**How to Create a Remote MCP:**
-
-1. Navigate to **MCPs** → Click **+ Create**
-2. Click **Remote MCP** 
-3. Enter name, description, and server URL
-4. Configure authentication (Headers, OAuth, or None)
-5. Click **Load tools** 
-6. Complete OAuth flow 
-7. Select tools and click **Create**
-
-![Remote MCP](../img/menus/mcps/remote-mcp-access.gif)
-
-<Info title="Detailed Configuration Guide">
-For comprehensive setup instructions, authentication methods, real-world examples (GitHub, Atlassian), and troubleshooting, see the **[Remote MCP Integration Guide](../integrations/mcp/create-and-use-remote-mcp)**.
-</Info>
+| Aspect | Local MCPs | Remote MCPs |
+| --- | --- | --- |
+| **Description** | External MCP servers that run on your local machine as local processes | HTTP/HTTPS-based MCP servers accessible over the network |
+| **Connection** | Through the Elitea MCP Client using STDIO (Standard Input/Output) transport | By URL, with no local client. Supports OAuth 2.0 authentication |
+| **Discovery** | Discovered when the MCP Client is running | Added by entering the server URL |
+| **Best for** | Development and local automation tasks | Sharing across teams and projects |
+| **Examples** | Playwright browser automation | GitHub MCP, Atlassian MCPs (Jira, Confluence) |
 
 ---
 
-## Managing MCP Configuration
+## Create an MCP
 
-After creating an MCP, you can view and edit its configuration by clicking on the MCP card in the dashboard. This opens the **MCP configuration page**.
+To create an MCP, select **Add** on the **MCPs** page. The **Choose the MCP type** picker opens with a **Local** group and a **Remote** group. Select a type to open the **New** *type* **MCP** page.
 
-### MCP Configuration Page
+On the page, complete the fields and select **Save**. After you save, ELITEA opens the new MCP.
 
-The MCP configuration page is where you configure connection settings, manage enabled tools, and test MCP functionality in real-time. It uses a **two-column layout**:
+<img src="../img/menus/mcps/create-mcp.png" alt="Create an MCP." width="600" />
 
-- **Left panel** — the configuration form (name, description, connection settings, tool selection)
-- **Right panel** — the **Test Settings** panel for running tools interactively, with a **View run history** (🕐 clock icon) in the top bar (see [Viewing MCP History](#viewing-mcp-history))
+### Create a Local MCP
 
-<img src="../img/menus/mcps/mcp-run-tab.png" alt="MCP Run Tab" />
+Before you create a Local MCP, make sure the Elitea MCP Client is installed and running with your target MCP server configured and connected.
 
-**What You Can Do on the MCP Configuration Page:**
+If no local MCP server is available, the **Local** group shows the message *Still no local MCP available. Follow creation guides in our Documentation.* The link opens the MCP integration guide. For more information, see the [MCP Client Integration Guide](../integrations/mcp/create-and-use-client-stdio).
 
-* **Edit MCP Details:** Update the name and description
-* **Manage Tool Selection:** Configure which specific tools are enabled for this MCP. In the "Tools" section, select only the tools your agents will use. Enabling only necessary tools improves security (principle of least privilege) and optimizes performance
-* **Update Connection Settings (Remote MCPs):** Modify server URL, authentication credentials, session ID, timeout, and custom headers
-* **Connection Badge (Remote MCPs):** Log in or log out using OAuth authentication. The connection badge shows your current authentication status
-* **Save Changes:** Click **Save** to apply your updates. Changes are applied immediately and reflected in the dashboard
-* **Remove MCP:** Click the **Remove** (trash) icon to delete the MCP. Confirm the removal in the dialog
-* **Copy Link:** Click the copy link icon to copy a direct link to the MCP's detailed page—useful for sharing with teammates who have access
+<img src="../img/menus/mcps/mcp-run-notification.png" alt="Message shown when no local MCP is available." width="450" />
 
-<Info title="Local MCP Configuration">
-If the Local MCP Client is not connected, the configuration will be shown in raw JSON format.
-</Info>
+To create a Local MCP:
 
-#### Tool Management
+1. On the **MCPs** page, select **Add**.
+2. In the **Local** group, select the local MCP server that runs on your machine and is connected to your project.
+3. Complete the **Name** and **Description** fields. Use a descriptive name, for example "Playwright Browser Automation".
+4. In the **Tools** section, select the tools to turn on for this MCP. Select only the tools you need, which follows the principle of least privilege and keeps performance high.
+5. Optional: To expose the selected tools to external MCP clients, turn on **Enable MCP access for selected tools**. The switch appears only when MCP exposure is turned on for the platform. For more information, see [Make Tools Available by MCP](../integrations/mcp/make-tools-available-by-mcp).
+6. Select **Save**. The new MCP card appears in the list with its connection status.
 
-When selecting tools for your MCP:
-    
-* **Review available tools** carefully and enable only those needed for your specific use case
-* **Test each enabled tool** using the Test Settings panel to ensure proper functionality
-* **Update tool selection** as your requirements change or new tools become available
+     <img src="../img/menus/mcps/local-mcp-config.png" alt="Local MCP configuration." width="400" />
 
-<Tip title="Least Privilege Principle">
-Enable only the tools you actually need. This reduces complexity, improves performance, and enhances security by limiting the scope of available actions.
-</Tip>
+### Create a Remote MCP
 
-#### Testing MCP Functionality
+Remote MCPs connect to external MCP servers over HTTP/HTTPS. They suit cloud-based integrations such as GitHub and Atlassian (Jira, Confluence).
 
-The **right panel** of the MCP configuration page contains the **Test Settings** area, which lets you test MCP functionality in real-time without leaving the page. The top bar of the Test Settings panel includes a **View run history** (🕐 clock icon) — click it to open the Run History panel. See [Viewing MCP History](#viewing-mcp-history) for details.
+Before you start, prepare the server URL (HTTP or HTTPS endpoint) and the authentication details the server needs: a bearer token or other custom headers, or OAuth 2.0 client credentials (client ID and client secret).
 
-For comprehensive testing instructions and best practices, see [How to Test Toolkit Tools](../how-tos/credentials-toolkits/how-to-test-toolkit-tools).
+To create a Remote MCP:
 
-**Steps to Test an MCP:**
+1. On the **MCPs** page, select **Add**.
+2. In the **Remote** group, select **Remote MCP**.
+3. Complete the **Name** and **Description** fields, and enter the server URL.
+4. If the server uses headers for authentication, add the required headers, such as an `Authorization` header with a bearer token.
+5. If the server uses OAuth, enter the **Client ID**, **Client Secret** and **Scope**.
+6. For OAuth, select **Login** and complete the authorization in the **MCP Authorization** dialog.
+7. In the **Tools** section, select **Load Tools**. ELITEA selects the loaded tools. The badge shows the number of enabled tools, for example *3 of 5 tools enabled*. Use *Search tools* to find a tool.
+8. Clear the tools you do not need.
+9. Select **Save**.
 
-1. **Select a Model:** Choose the LLM model from the model dropdown (e.g., `GPT-5.1`).
+     <img src="../img/menus/mcps/remote-mcp-config.png" alt="Remote MCP configuration." width="400" />
 
-     ![Select a Model](../img/menus/mcps/mcp-model-select.gif)
-
-2. **Adjust Model Settings** (Optional): Click the **Model Settings** icon (⚙️) next to the model selector to fine-tune the response generation. The settings vary depending on the selected model:
-
-    **For Reasoning Models** (e.g., GPT-5.1):
-
-    | Setting | Level | Description |
-    |---------|-------|-------------|
-    | **Reasoning** | Low | Fast, surface-level reasoning with concise answers and minimal steps |
-    | | Medium *(default)* | Balanced reasoning with clear explanations and moderate multi-step thinking |
-    | | High | Deep, thorough reasoning with detailed step-by-step analysis (may be slower) |
-
-    **For Standard Models** (e.g., GPT-4o):
-
-    | Setting | Level | Description |
-    |---------|-------|-------------|
-    | **Creativity** | 1 | Highly focused and deterministic outputs |
-    | | 2 | Mostly focused with slight variation |
-    | | 3 *(default)* | Balanced between focus and creativity |
-    | | 4 | More varied and creative responses |
-    | | 5 | Maximum creativity and diversity |
-
-    **All Models:**
-
-    | Setting | Option | Description |
-    |---------|--------|-------------|
-    | **Max Completion Tokens** | Auto *(default)* | System automatically sets the token limit to 4096 tokens |
-    | | Custom | Manually set a specific token limit; interface shows remaining tokens available. An error is shown if the value exceeds the model's maximum output tokens |
-
-     ![Settings](../img/menus/mcps/mcp-model-settings.gif)
-
-3. **Select Tool:** Use the **Tool** dropdown to choose which MCP tool you want to test.
-    * **Search functionality:** Type in the search box to filter available tools
-    * **Tool options:** Select from available tools
-    * **Provide Required Parameters (if prompted):** Fill in any inputs required by the selected tool
-
-4. **Execute the tool:** Click the **RUN TOOL** button and review the results in the output area. `(The RUN TOOL button appears after selecting a tool.)`
-
-     <img src="../img/menus/mcps/test-mcp-tools.gif" alt="MCP Test Tools" />
-
-### Viewing MCP History
-
-The **Run History** panel provides a complete audit trail of all past test executions performed in the MCP's Test Settings panel.
-
-**How to access Run History:**
-
-1. Open any saved MCP.
-2. In the **right panel** of the MCP configuration page (Test Settings area), click the **clock icon** (🕐) in the top bar. The tooltip reads *"View run history"*.
-3. The MCP page is replaced by the two-panel Run History display. Click the **✕ (Close)** button to return to the configuration page.
-
-**Run History layout:**
-
-The Run History panel uses a two-panel layout:
-
-- **Left panel** — sortable list of all past test runs. Click any column header to sort:
-
-    | Column | Description |
-    |--------|-------------|
-    | **Date** | Timestamp of the run in `dd-MM-yyyy, hh:mm a` format |
-    | **Duration** | Total execution time of the run |
-
-    Click a row to load the conversation replay in the right panel. Each row also has a **three-dot menu (⋮)** with: **Share link**, **Delete**.
-
-- **Right panel** — full conversation replay of the selected test run.
-
-     ![History](../img/menus/mcps/mcp-view-history.gif)
-
-<Info title="Learn More About History">
-For detailed instructions on using the History panel, see the **[Toolkit History Tab Guide](../how-tos/credentials-toolkits/toolkit_history_tab)**.
-</Info>
+The Remote MCP form also has fields for **Timeout**, SSL verification, caching and a saved login (used by chats, schedules and webhooks). For all fields, authentication methods, examples (GitHub, Atlassian) and troubleshooting, see the [Remote MCP Integration Guide](../integrations/mcp/create-and-use-remote-mcp).
 
 ---
 
-## Using MCPs in Workflows
+## MCP Configuration Page
 
-Once an MCP is configured and connected, you can use its tools in various ELITEA workflows:
+After you create an MCP, select its card on the **MCPs** page to open the MCP configuration page.
 
-**In Agents**
+The configuration page has the **Configuration** tab with the MCP form. The breadcrumb shows **MCPs** and the MCP name. The action bar contains the following controls:
 
-1. Navigate to the **[Agents](./agents)** menu.
-2. Select or create an agent.
-3. In the agent's configuration, add the desired MCP from the list of available MCPs.
-4. Save your agent.
+| Control | Description |
+| --- | --- |
+| **Save** / **Cancel** | Save or discard changes. **Save** is active after you change the form. |
+| **Test** | Opens the Test page. The tooltip is **Test MCP**. The button is unavailable until you save your changes. |
+| **Run History** | Opens the run history. The tooltip is **View run history**. |
+| Form/raw JSON toggle | Switches between the form and the raw JSON view of the configuration. |
+| Dropdown menu | Contains **Copy link**, **Pin to top** / **Unpin from top** and **Delete**. |
 
-**In Pipelines**
+<img src="../img/menus/mcps/mcp-detail-page.png" alt="MCP detail page." />
 
-1. Navigate to the **[Pipelines](./pipelines)** menu.
-2. Select or create a pipeline.
-3. In the pipeline configuration, add the desired MCP to enable automated workflow steps.
-4. Save your pipeline.
+On this page, you can:
 
-**In Chat**
+* Edit the name and description.
+* Select the tools to turn on in the **Tools** section.
+* For Remote MCPs, change the server URL, headers and timeout.
+* Select **Copy link** to copy a direct link to the MCP.
+* Select **Delete** and confirm to remove the MCP. You must have the delete permission for MCPs.
 
-1. Open a **[Chat](./chat)** session.
-2. Access the MCP selector within the chat interface.
-3. Select one or more MCPs to make their capabilities available during the conversation.
-4. Use natural language to interact with the MCP's features.
+**Local MCPs**: If the Elitea MCP Client is not started, the configuration page shows the configuration as JavaScript Object Notation (JSON).
 
-<Info title="Tip">
-You can use multiple MCPs simultaneously in agents, pipelines, and chat sessions to create powerful, integrated workflows that span multiple services and platforms.
-</Info>
+<img src="../img/menus/mcps/local-mcp-json.png" alt="Local MCP JSON." width="450" />
+
+**Remote MCPs**: The configuration page has a **Connection** bar. It shows **Connected!** or **Not Connected**. Select **Login** to log in with OAuth, and select **Logout** to log out.
+
+<img src="../img/menus/mcps/connection-bar.png" alt="Connection bar." width="600" />
+
+### Manage Tools
+
+When you select tools for your MCP:
+
+* Review the available tools and turn on only the ones your use case needs.
+* Test each turned-on tool on the Test page.
+* Update the tool selection as your requirements change. If a selected tool is no longer available, ELITEA shows a warning.
+
+<Callout icon="lightbulb" color="#a855f7" title="Least privilege principle">
+Turn on only the tools you need. This reduces complexity, improves performance and limits the scope of available actions.
+</Callout>
+
+### Test an MCP
+
+Test an MCP to check that its tools work before you use the MCP in an agent, a pipeline or a chat. On the Test page, you select a model and a tool, enter the tool parameters and run the tool. The result appears in **Results**.
+
+To test an MCP:
+
+1. Save any changes.
+2. In the action bar of the configuration page, select **Test**.
+
+     <img src="../img/menus/mcps/test-mcp.png" alt="Test MCP." width="300" />
+
+3. On the Test page, select a tool. Optionally, change the model and its settings.
+4. Enter the tool parameters.
+5. Select **Run Test**. The result appears in **Results**.
+
+For more information, including model settings, see [How to Test Toolkit Tools](../how-tos/credentials-toolkits/how-to-test-toolkit-tools).
+
+### Run History
+
+Run History keeps a record of the past test runs of the MCP.
+
+To view the run history:
+
+1. Open a saved MCP.
+2. In the action bar of the configuration page, select **Run History**.
+
+     <img src="../img/menus/mcps/run-history.png" alt="Run History button location." width="300" />
+
+3. Optional: Filter the list by **Event** and **Status**, or sort it by **Date** or **Duration**.
+4. Select a run to see its conversation.
+5. Optional: To share or remove a run, open its three-dot menu (⋮) and select **Share link** or **Delete**.
+
+For more information, see the [Toolkit History Tab Guide](../how-tos/credentials-toolkits/toolkit_history_tab).
+
+---
+
+## Use MCPs in Your Workflows
+
+After an MCP is configured and connected, you can use its tools in agents, pipelines and chats.
+
+The **MCP** buttons and the **MCPs** lists are shown only if MCPs are available in your project.
+
+### In Agents
+
+1. Save the agent. The **MCP** button is unavailable for an unsaved agent. The tooltip reads *Save the agent first, then add mcps*.
+2. On the agent details page, in the **Tools** section, select **MCP**.
+3. In the dropdown, use the *Search mcps* field to find the MCP, and select it. The dropdown shows *No mcps available* if the project has no MCPs.
+4. To create an MCP from here, select **Create new**. After you save the new MCP, ELITEA returns you to the agent and attaches it.
+
+     <img src="../img/menus/mcps/mcp-agent-add.png" alt="Add MCP to agent." width="400" />
+
+The attached MCP appears as a card under the buttons. For more information, see [Agents](./agents).
+
+### In Pipelines
+
+In a pipeline, you attach an MCP through a node on the canvas. The **Tools** section in the left panel only summarizes the attached MCPs.
+
+To call one MCP tool in a pipeline:
+
+1. Open or create a pipeline.
+2. Select **+ Node** in the canvas toolbar, or **Add Node** on an empty canvas.
+3. In the node palette, select **MCP**. The node configuration panel opens.
+4. In the **MCP** field, select the MCP. Use the search in the list, or select **Create new** to make an MCP.
+5. In the **Tool** field, select the tool to call.
+6. Complete the parameter fields of the tool.
+7. Connect the node to the other nodes of the pipeline.
+
+     <img src="../img/menus/mcps/mcp-pipeline-add.png" alt="Add MCP to pipeline." width="400" />
+
+An **MCP** node calls exactly one tool of one MCP. To call another tool, add another **MCP** node.
+
+To let the model choose the MCP tools, select the MCPs in the tool picker of an **LLM** node. The picker lists them in the **MCPs** group, next to the **Toolkits** group.
+
+For more information, see [MCP Node](../how-tos/pipelines/nodes/execution-nodes#mcp-node) and [Pipelines](./pipelines).
+
+### In Chat
+
+1. In the chat input, select **+** > **MCPs**.
+2. Use the *Search MCPs* field to find an MCP. The list shows *No MCPs available* if the project has no MCPs.
+3. Turn on the MCP to make its tools available in the conversation.
+
+     <img src="../img/menus/mcps/mcp-add-chat.png" alt="Add MCP in chat." width="400" />
+
+To create an MCP from the chat, select **Create MCP** in the same list. The editor opens next to the conversation.
+
+You can also mention an MCP in the chat input. The mention list is titled **Mention Toolkit or MCP**. The attached MCPs appear in the **MCPs** section of the **Participants** panel. For more information, see [Chat](./chat).
+
+You can use several MCPs at the same time in agents, pipelines and chats.
 
 ---
 
 ## Best Practices
 
-Following these best practices ensures optimal MCP performance, security, and maintainability:
+Following these best practices ensures optimal MCP performance, security and maintainability:
 
-<Accordion title="Enable Only Required Tools">
-**Least Privilege Principle:** Disable MCP tools that aren't needed for current workflows. This reduces complexity, improves performance, and enhances security by limiting the scope of available actions.
+<Accordion title="Turn On Only Required Tools">
+**Least Privilege Principle**: Turn off MCP tools that your workflows do not need. This reduces complexity, improves performance and enhances security by limiting the scope of available actions.
 
-**How to apply:**
+**How to apply**:
 
 * Review all enabled tools when creating or editing an MCP
-* Disable unused tools in the MCP configuration page → Tool Management section
-* Periodically audit agent/pipeline tool usage and remove unnecessary MCPs
+* Turn off unused tools in the **Tools** section of the MCP configuration page
+* Periodically audit agent or pipeline tool usage and remove unnecessary MCPs
 
-**Benefits:**
+**Benefits**:
 
 * Faster agent decision-making (fewer tools to evaluate)
 * Reduced risk of unintended tool invocations
@@ -443,52 +377,52 @@ Following these best practices ensures optimal MCP performance, security, and ma
 </Accordion>
 
 <Accordion title="Use Clear and Consistent Naming">
-**Naming Convention:** Use descriptive names that clearly identify the MCP's purpose, environment, or scope. Avoid generic names like "MCP 1" or "Test Server".
+**Naming Convention**: Use descriptive names that clearly identify the MCP's purpose, environment or scope. Avoid generic names like "MCP 1" or "Test Server".
 
-**Recommended formats:**
+**Recommended formats**:
 
-* **By Environment:** "GitHub Production", "GitHub Staging", "GitHub Development"
-* **By Purpose:** "Playwright Browser Automation", "Filesystem Local Documents"
-* **By Team:** "DevOps GitHub MCP", "QA Playwright MCP"
+* **By Environment**: "GitHub Production", "GitHub Staging", "GitHub Development"
+* **By Purpose**: "Playwright Browser Automation", "Filesystem Local Documents"
+* **By Team**: "DevOps GitHub MCP", "QA Playwright MCP"
 
-**Benefits:**
+**Benefits**:
 
-* Easier to identify correct MCP when assigning to agents/pipelines
+* Easier to identify the correct MCP when assigning to agents or pipelines
 * Reduces configuration errors in multi-environment setups
 * Improves team collaboration and handoff documentation
 </Accordion>
 
 <Accordion title="Monitor Connection Status Regularly">
-**Proactive Monitoring:** Check MCP connection states before starting critical operations, especially for time-sensitive workflows.
+**Proactive Monitoring**: Check MCP connection states before starting critical operations, especially for time-sensitive workflows.
 
-**What to monitor:**
+**What to monitor**:
 
-* **Local MCPs:** Verify Elitea MCP Client is running (system tray or CLI)
-* **Remote MCPs:** Check OAuth login state and token expiration
-* **Both Types:** Review connection status indicators in dashboard
+* **Local MCPs**: Verify Elitea MCP Client is running (system tray or command-line interface)
+* **Remote MCPs**: Check OAuth login state and token expiration
+* **Both Types**: Review connection status indicators in the dashboard
 
-**When to check:**
+**When to check**:
 
 * Before deploying agents or pipelines to production
 * After system restarts or network changes
-* When agents/pipelines report tool invocation failures
+* When agents or pipelines report tool invocation failures
 
-**Quick fix:** Keep MCP Client as a startup application (Local) or set up token refresh notifications (Remote)
+**Quick fix**: Keep the MCP Client as a startup application (Local) or configure token refresh notifications (Remote)
 </Accordion>
 
 <Accordion title="Test After Server Updates">
-**Version Compatibility:** When updating external MCP server packages or configurations, always re-test key tools before using them in production workflows.
+**Version Compatibility**: When updating external MCP server packages or configurations, re-test key tools before using them in production workflows.
 
-**Testing checklist:**
+**Testing checklist**:
 
 1. Update MCP server software or configuration
 2. Restart MCP server (Local) or verify remote endpoint
 3. Open MCP in ELITEA and check connection status
-4. Use Test Settings panel to validate critical tools
+4. Use the Test page to validate critical tools
 5. Review tool parameter schemas for changes
-6. Update agent/pipeline configurations if needed
+6. Update agent or pipeline configurations if needed
 
-**Common issues after updates:**
+**Common issues after updates**:
 
 * New tool parameters require additional inputs
 * Deprecated tools removed from server
@@ -499,85 +433,85 @@ Following these best practices ensures optimal MCP performance, security, and ma
 
 ## Troubleshooting
 
-Common MCP issues and their solutions:
+You can find answers to common questions or solutions to known issues in the broader ELITEA documentation.
 
 <Accordion title="MCP Shows Disconnected Status">
-**Symptoms:**
+**Symptoms**:
 
-* Orange connection indicator
-* Tools unavailable in agents/pipelines/chat
-* "Cannot reach server" error messages
+* **Disconnected** status on the card
+* Tools unavailable in agents, pipelines or chat
+* `Cannot reach server` error messages
 
-**Likely Causes:**
+**Cause**:
 
-* **Local MCPs:** Elitea MCP Client not running or server not configured
-* **Remote MCPs:** Network connectivity issue, server down, or incorrect URL
-* **Both:** Configuration mismatch between ELITEA and server
+* **Local MCPs**: Elitea MCP Client not running or server not configured
+* **Remote MCPs**: Network connectivity issue, server down or incorrect URL
+* **Both**: Configuration mismatch between ELITEA and server
 
-**Resolution Steps:**
+**Solution**:
 
-1. **Local MCPs:**
-    * Check if Elitea MCP Client is running (system tray or `ps aux | grep alita-mcp`)
+1. **Local MCPs**:
+    * Check if Elitea MCP Client is running (system tray or `ps aux | grep elitea-mcp`)
     * Verify server is listed in MCP Client configuration file
-    * Restart MCP Client: `alita-mcp run` or use tray app restart
-    * Check MCP Client logs for errors: `~/.alita-mcp/logs/`
+    * Restart MCP Client: `elitea-mcp run` or use tray app restart
+    * Check MCP Client logs for errors: `~/.local/var/log/elitea-mcp/` (Windows: `%TEMP%\elitea-mcp\`)
 
-2. **Remote MCPs:**
+2. **Remote MCPs**:
     * Verify server URL is correct and accessible (ping or curl test)
     * Check network connectivity and firewall rules
     * Confirm server is running and responding to HTTP requests
     * Review server-side logs for connection errors
 
-3. **Both Types:**
+3. **Both Types**:
     * Re-create MCP configuration with correct server details
-    * Test connection using Test Settings panel
+    * Test connection using the Test page
     * Contact server administrator if issue persists
 </Accordion>
 
 <Accordion title="Tools Not Appearing in List">
-**Symptoms:**
+**Symptoms**:
 
 * Empty tools list in MCP configuration
-* "No tools available" message
+* `No tools available` message
 * Tools missing after server update
 
-**Likely Causes:**
+**Likely Causes**:
 
 * MCP created while server was offline
-* Server hasn't registered tools yet
+* The server has not registered tools yet
 * Authentication required but not completed (Remote MCPs)
 * MCP server configuration error
 
-**Resolution Steps:**
+**Resolution Steps**:
 
-1. Verify MCP shows "Connected" status
-2. **Local MCPs:** Ensure MCP Client is running and server is started
-3. **Remote MCPs:** Complete OAuth authentication if required
-4. Click refresh button in MCP detail page
+1. Verify the MCP shows **Connected** status
+2. **Local MCPs**: Ensure MCP Client is running and server is started
+3. **Remote MCPs**: Complete OAuth authentication if required
+4. In the **Tools** section, select **Load Tools**
 5. Close and reopen the MCP configuration page
 6. Check MCP server logs for tool registration errors
 7. If still empty, delete and recreate the MCP entry
 
-**Prevention:** Always ensure server is running and connected before creating MCP configuration
+**Prevention**: Ensure the server is running and connected before creating MCP configuration
 </Accordion>
 
 <Accordion title="Tool Invocation Fails During Execution">
-**Symptoms:**
+**Symptoms**:
 
-* Error messages in agent/pipeline execution logs
-* "Tool execution failed" in chat responses
+* Error messages in agent or pipeline execution logs
+* `Tool execution failed` in chat responses
 * Timeout errors or parameter validation failures
 
-**Likely Causes:**
+**Likely Causes**:
 
-* Incorrect tool parameters provided by AI
+* Incorrect tool parameters provided by the model
 * MCP server bug or crash
 * Network timeout (Remote MCPs)
 * Permission or authentication issues
 
-**Resolution Steps:**
+**Resolution Steps**:
 
-1. Use Test Settings panel to isolate the issue:
+1. Use the Test page to isolate the issue:
     * Test the specific tool with known-good parameters
     * Review error output for clues (parameter names, types)
 2. Check MCP server logs for detailed error messages
@@ -585,27 +519,23 @@ Common MCP issues and their solutions:
 4. For Remote MCPs:
     * Check OAuth token validity
     * Verify custom headers are correct
-    * Test server endpoint directly with curl/Postman
+    * Test server endpoint directly with curl or Postman
 5. For Local MCPs:
     * Restart MCP server via Elitea MCP Client
     * Check for conflicting processes or resource limits
 6. If errors persist:
-    * Disable the problematic tool
-    * Report issue to MCP server maintainer
+    * Turn off the problematic tool
+    * Report the issue to the MCP server maintainer
     * Use alternative tools or workarounds
 </Accordion>
 
 ### Support Contact
 
-If you encounter issues not covered in this guide or need additional assistance with MCP management, please refer to **[Contact Support](../support/contact-support)** for detailed information on how to reach the ELITEA Support Team.
+If you encounter issues not covered in this guide or need additional assistance with MCP management, see [Contact Support](../support/contact-support) to reach the ELITEA Support Team.
 
 ---
 
-<Info title="Additional Resources">
-* **[MCP Server Integration Guide](../integrations/mcp/create-and-use-server-stdio)** – Create and configure MCP servers with STDIO transport
-* **[Toolkits](./toolkits)** – Native toolkit integrations and configurations
-* **[Testing Toolkit Functionality](../how-tos/credentials-toolkits/how-to-test-toolkit-tools)** – Comprehensive testing guide for tools and MCPs
-</Info>
-
----
-
+<Callout icon="book" color="#C9B896" title="See Also">
+- [MCP Server Integration Guide](../integrations/mcp/create-and-use-server-stdio)
+- [Toolkits & Indexes](./toolkits)
+</Callout>
