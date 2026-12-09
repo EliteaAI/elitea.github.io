@@ -1,5 +1,5 @@
 ---
-title: "Configure Webhooks"
+title: "Webhooks in GitHub & GitLab"
 ---
 
 A webhook lets GitHub, GitLab or another service start an ELITEA agent or pipeline when an event occurs. This guide covers the setup in GitHub and GitLab. For the ELITEA side, it refers to the pages for agents and pipelines.
@@ -15,8 +15,8 @@ A webhook lets GitHub, GitLab or another service start an ELITEA agent or pipeli
 
 Create the webhook before you set up the sender. ELITEA generates the URL and the secret that you enter in GitHub or GitLab.
 
-- For an agent, see [Webhooks](../../menus/agents#webhooks) in the agents guide.
-- For a pipeline, see [Webhooks](../pipelines/entry-point#webhooks) in the pipelines guide.
+- For an agent, see [Webhooks](../agents-pipelines/webhooks-setup) in the agents guide.
+- For a pipeline, see [Webhooks Setup in ELITEA](../agents-pipelines/webhooks-setup) in the pipelines guide.
 - To manage the webhooks of the whole project, see [Webhooks settings](../../menus/settings/webhooks).
 
 In the webhook form, select the **Type** that matches the sender: **GitHub**, **GitLab** or **Custom**. For **GitLab**, also select the **Authentication** method. After you select **Save**, the **Webhook is ready** dialog shows the **URL** and the **Secret**. Copy both, because ELITEA does not show the secret again after you close the dialog. If you lose it, rotate or regenerate the secret.
@@ -140,7 +140,7 @@ You can find answers to common questions or solutions to known issues in the bro
     The security relies on the secrecy of the secret and on HTTPS. With **GitHub** and with a GitLab **Signing token**, ELITEA verifies a signature of the body. With a GitLab **Secret token** and with **Custom**, the secret is sent as a header, and a copied request can be sent again. Treat the secret like a password.
   </Accordion>
   <Accordion title="What do I do if the secret is exposed?">
-    Regenerate the secret in ELITEA, and then paste the new secret into GitHub or GitLab. **Regenerate** stops the old secret immediately. **Rotate** keeps the old secret valid for 24 more hours, so you can update the sender without losing deliveries. For the steps, see [Rotate a Webhook Secret](../../menus/agents#rotate-a-webhook-secret). For a GitLab signing token, generate a token in GitLab and paste it into ELITEA.
+    Regenerate the secret in ELITEA, and then paste the new secret into GitHub or GitLab. **Regenerate** stops the old secret immediately. **Rotate** keeps the old secret valid for 24 more hours, so you can update the sender without losing deliveries. For the steps, see [Rotate a Webhook Secret](../agents-pipelines/webhooks-setup#rotate-a-webhook-secret). For a GitLab signing token, generate a token in GitLab and paste it into ELITEA.
   </Accordion>
   <Accordion title="Where do I see whether deliveries arrive?">
     In ELITEA, the webhook card shows the last delivery and its status, and the **Runs** panel lists each run. In GitHub, open **Settings** > **Webhooks**, select the webhook and open **Recent Deliveries**. In GitLab, open **Settings** > **Webhooks**, select **Edit** for the webhook and open **Recent events**.
@@ -148,7 +148,6 @@ You can find answers to common questions or solutions to known issues in the bro
 </AccordionGroup>
 
 <Callout icon="book" color="#C9B896" title="See Also">
-- [Webhooks in agents](../../menus/agents#webhooks)
-- [Webhooks in pipelines](../pipelines/entry-point#webhooks)
 - [Webhooks settings](../../menus/settings/webhooks)
+- [Webhooks in Elitea](../../how-tos/agents-pipelines/webhooks-setup)
 </Callout>

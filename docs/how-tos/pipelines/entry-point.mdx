@@ -1,15 +1,9 @@
 ---
-title: "Pipeline Trigger Types"
-accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-05 | EliteaUI release/2.0.9@39d83ef | elitea-sdk release/2.0.9@63b5146 | elitea_core release/2.0.9@ac66da0*/}
+title: "Entry Point"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-09 | EliteaUI release/2.0.9@a40da9b | elitea-sdk release/2.0.9@63b5146 | elitea_core release/2.0.9@ac66da0*/}
 ---
 
-The entry point defines which node executes first when your pipeline runs. A pipeline can start in three ways, and each way begins at the entry point. The three ways to start a pipeline are set up in different places:
-
-| Trigger | Where you set it up | Description |
-| --- | --- | --- |
-| **Chat Message** | **Trigger** selector of the entry point node | The pipeline runs each time a user sends a message in a chat session. **Chat Message** is the only option that the selector offers. |
-| **Webhook** | **Webhooks** section in the left panel | The pipeline runs when an external system sends a request to the URL of a webhook. A pipeline can have several webhooks. |
-| **Schedule** | **Schedules** section in the left panel | The pipeline runs at the times of a cron rule. A pipeline can have several schedules. |
+The entry point defines which node executes first when your pipeline runs. Every run begins at this node, whether a user sends a message in a chat, a webhook delivers a request or a schedule starts the run.
 
 **Key Rules**
 
@@ -18,13 +12,13 @@ The entry point defines which node executes first when your pipeline runs. A pip
     Exactly one node must be designated as the entry point. Pipeline execution always begins at this node. Setting a new entry point automatically removes the previous designation.
   </Card>
   <Card title="Auto-Assignment" icon="wand-magic-sparkles">
-    When the first node is added to an empty pipeline, it is automatically designated as the entry point. Only Condition and End nodes are excluded from auto-assignment.
+    When a node is added to a pipeline that has no entry point, the node is automatically designated as the entry point. Condition and End nodes are excluded from auto-assignment.
   </Card>
   <Card title="Can Be Entry Points" icon="circle-check">
-    Large language model (LLM), Agent, Toolkit, Model Context Protocol (MCP), Code, Printer, Router, State Modifier, Human-in-the-Loop (HITL), Custom
+    Large language model (LLM), Agent, Toolkit, Model Context Protocol (MCP), Code, Printer, Router, State Modifier, Human-in-the-Loop (HITL)
   </Card>
   <Card title="Cannot Be Entry Points" icon="circle-xmark">
-    Condition, Decision
+    Condition, Decision and the deprecated node types Function, Pipeline, Loop, Loop From Tool, Tool and Custom
   </Card>
 </CardGroup>
 
@@ -36,7 +30,7 @@ The entry point defines which node executes first when your pipeline runs. A pip
 
 1. Open your pipeline in the Flow Editor.
 2. Select a node on the canvas to open its configuration in the panel on the right.
-3. At the bottom of the panel, select **Make Entrypoint**. The button is hidden once the node is already the entry point, and for Condition and Decision nodes it never appears.
+3. At the bottom of the panel, select **Make Entrypoint**. The button is hidden when the node is already the entry point or when the editor is in read-only mode. For Condition, Decision and deprecated nodes, the button never appears.
 
     <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/make-entrypoint.png" alt="Make Entrypoint button in the node configuration panel." width="500"/>
 
@@ -58,375 +52,55 @@ nodes:
 
 The YAML key order is `state`, `entry_point`, `interrupt_after`, `interrupt_before`, `nodes`.
 
-<Note>
-Webhooks and schedules are stored server-side and are not part of the pipeline YAML. The YAML only contains the `entry_point` node ID.
-</Note>
-
 ---
 
 ## Chat Message
 
-**Chat Message** is the default trigger. The pipeline runs each time a user sends a message in a chat session. Pipeline execution begins at the entry point node, and the message of the user is the first input of the run. Use this trigger for interactive pipelines, where a person starts the run and follows it.
+**Chat Message** is the trigger that the entry point node offers by default. The pipeline runs each time a user sends a message in a chat session. Pipeline execution begins at the entry point node, and the message of the user is the first input of the run.
 
-When a node is the entry point, a **Trigger** selector appears at the top of its configuration panel. The selector offers only **Chat Message**. Under the selector, a banner reads "Run this pipeline automatically: use **Schedules** for timed runs or **Webhooks** for external triggers." Both names link to the matching sections of the editor.
+When a node is the entry point, a **Trigger** selector appears at the top of its configuration panel. The selector always offers **Chat Message**. **Webhook** appears only if the version still stores a legacy webhook, and **Schedule** appears as unavailable only if the version stores a legacy schedule. Under the selector, a banner reads "Run this pipeline automatically: use **Schedules** for timed runs or **Webhooks** for external triggers." Both names link to the matching sections of the editor.
 
 <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/chat-message-type.png" alt="Chat Message trigger selected in the Trigger selector." width="350" />
 
 The user message is available to the nodes of the pipeline in the `input` state variable. The conversation history is available in `messages`.
 
-<Note>
-Chat Message is the only trigger that supports a person in the loop. A pipeline that has HITL or Printer nodes, `interrupt_before` or `interrupt_after` settings, or a toolkit that needs an interactive per-user OAuth login can run only from the chat. A webhook or a schedule cannot run it without a person. The tooltip of **Trigger** explains why.
-</Note>
+---
+
+## Start Without a Chat Message
+
+A pipeline can also run without a person in the chat. Webhooks and schedules are set up in the **Webhooks** and **Schedules** sections of the left configuration panel, not in the entry point node. Each run starts at the entry point.
+
+- To set up webhooks, see [Webhooks Setup in ELITEA](../agents-pipelines/webhooks-setup).
+- To set up schedules, see [Schedules Setup in ELITEA](../agents-pipelines/schedules-setup).
 
 ---
 
-## Webhooks
+## Limitations
 
-The **Webhooks** section in the left configuration panel, after **Schedules**, lets an external service start the pipeline by sending a request to a URL that ELITEA generates. Use it to run the pipeline when something happens elsewhere, for example when a pull request opens in GitHub or GitLab. A pipeline can have any number of webhooks. Each webhook has its own secret and belongs to the person who created it, and its runs act as that person.
+The following table lists the restrictions that apply to the entry point and to the nodes around it:
 
-The section lists the webhooks of the selected version. It appears only for users who have permission to list schedules. If the version has no webhooks, the section shows "No webhooks run base version yet." or "No webhooks run version *name* yet.".
-
-<img src="../../img/menus/pipeline/pipeline-webhook.png" alt="Webhooks section in the left panel of the pipeline editor." />
-
-Each webhook card shows:
-
-| Field | Description |
+| Limitation | Description |
 | --- | --- |
-| **Name and type** | The webhook name followed by its sender type: **GitHub**, **GitLab**, **GitLab (signing token)** or **Custom**. |
-| **URL** | The webhook URL with a copy button. |
-| **Last delivery** | The date and time of the most recent delivery with a status chip, or "No deliveries yet". |
-| **Rotation note** | Shown only while an old secret still works after a rotation: "The previous secret stays valid until *time*." |
-| **Active** / **Paused** | The switch that turns the webhook on or off. |
-
-Select the card to open the webhook for editing. The three-dot menu (⋮) on the card contains the following actions. Some appear only if you have the matching permission:
-
-| Action | Description |
-| --- | --- |
-| **Run with sample** | Starts the pipeline with a request body that you paste. |
-| **Edit** | Opens the webhook for editing. |
-| **Run history** | Opens the runs of this webhook. |
-| **Rotate secret** | Opens the dialog to rotate or regenerate the secret. |
-| **Export** | Exports the webhook. Requires the export permission. |
-| **Delete** | Removes the webhook after you confirm by entering its name. |
-
-In the section header, select **Manage Webhooks** to open the project-wide **Webhooks** page under **Settings**. It lists every webhook of the project. For more information, see the [Webhooks settings guide](../../menus/settings/webhooks).
-
-<Note>
-**Change owner** is available only from the actions of the project-wide **Webhooks** page, not from the card.
-</Note>
-
-### Create a Webhook
-
-To create a webhook for this pipeline:
-
-1. In the **Webhooks** section, select **+ Webhook**. The **New Webhook** page opens. The breadcrumb shows the pipeline name, and the **Pipeline** field is locked to this pipeline.
-
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/pipeline-webhook-create.png" width="400" alt="New Webhook page with the Pipeline field locked." />
-
-2. Complete the form. The form has the sections **GENERAL**, **WHAT TO RUN**, **WEBHOOK SETTINGS** and **APPROVAL RULE**:
-
-    | Field | Required | Description |
-    | --- | --- | --- |
-    | **Name** | Yes | Identifies the webhook. |
-    | **Description** | No | Describes the webhook, up to 2304 characters. |
-    | **Pipeline** | Yes | The pipeline that the webhook runs. The field is locked. To start a different pipeline, create the webhook in **Settings** > **Webhooks**. |
-    | **Version** | Yes | The pipeline version that the webhook runs. |
-    | **Starting input** | Yes | **Entrypoint** starts the pipeline from its entry point. **Prompt** sends the text that you enter as the first message, and you can add variables. In **Prompt** mode, the text is required. |
-    | **Type** | Yes | **GitHub** (default), **GitLab** or **Custom**. See the type table in step 3. |
-    | **Authentication** | GitLab only | **Secret token** (default) or **Signing token** (recommended). See **GitLab Authentication Methods** under **Set Up the Sender**. |
-    | **Signing token** | Yes, for a GitLab signing token | The token that GitLab shows when you turn on the webhook in GitLab. It must start with `whsec_`. |
-    | **Approval rule** | Yes | **Pause and ask me** (default) or **Run without asking**. If the project does not allow it, **Run without asking** is unavailable, and the form shows "This project does not allow running without asking." |
-
-    Under **Version**, a **Connections** panel can appear. It lists the toolkits that the version uses. A webhook runs with no one signed in, so every connection must be OK before you can save. A row can show **Sign in**, and a toolkit that cannot run without a person is refused with the reason "Webhooks cannot wait for a sign-in; use a toolkit with a saved login."
-
-    <Note>
-    If the pipeline uses a toolkit that signs in only in a browser, such as a remote MCP toolkit or an OpenAPI toolkit with OAuth, ELITEA cannot save the webhook. The same applies to a toolkit that acts with the signed-in person's Microsoft account. The form shows the message "This pipeline needs a personal sign-in" with the names of these toolkits, and the **Connections** row of each toolkit shows **Not Connected**. To run the pipeline from a webhook, use a toolkit with a saved login. For an MCP toolkit, use a Team or Private MCP login instead of **Browser only**.
-        <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/webhook-personal-sign-in.png" width="450" alt="Webhook form with the message that the pipeline needs a personal sign-in and a Connections row that shows Not Connected." />
-    </Note>
-
-    If you add such a toolkit to a pipeline that already has an active webhook, or change a toolkit that the webhook uses, ELITEA turns the webhook off and sends a notice to its owner. The webhook shows the message "Paused: the agent now uses a toolkit that needs a person to sign in". You cannot turn it on again until every connection is **OK**.
-
-    The **Active** switch in the **Settings** bar is on by default.
-
-3. The type decides how ELITEA checks each incoming request:
-
-    | Type | Header | How ELITEA verifies the request |
-    | --- | --- | --- |
-    | **GitHub** | `X-Hub-Signature-256` | Hash-based Message Authentication Code (HMAC) SHA-256 signature in the form `sha256=<computed_hmac>`. |
-    | **GitLab** with **Secret token** | `X-Gitlab-Token` | ELITEA generates the token, and you paste it into GitLab as **Secret token**. |
-    | **GitLab** with **Signing token** | `webhook-signature`, with `webhook-id` and `webhook-timestamp` | GitLab signs every delivery. ELITEA rejects deliveries more than five minutes old. |
-    | **Custom** | `X-Webhook-Token` | The secret token that you send directly in the header. |
-
-4. Select **Save**. The **Webhook is ready** dialog shows the **URL** and the **Secret**, each with a copy button, and a hint for where to paste them in the sender. The **Secret** is not shown for a GitLab signing token.
-
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/webhook-ready-dialog.png" alt="Webhook is ready dialog with the URL, the secret and the setup hint." width="600" />
-
-<Note>
-**Copy the secret now**
-
-The secret is not shown again after you close the dialog. If you lose it, rotate or regenerate it. ELITEA never shows a GitLab signing token after you save it.
-</Note>
-
-### Set Up the Sender
-
-After you save the webhook, set up the sender, the system that calls the URL. The setup depends on the type of the webhook:
-
-| Type | Where to set it up | What to enter |
-| --- | --- | --- |
-| **GitHub** | In the repository, go to **Settings** > **Webhooks** > **Add webhook**. | Paste the URL as **Payload URL**, choose `application/json`, and paste the secret as **Secret**. |
-| **GitLab** | In the project, go to **Settings** > **Webhooks** > **Add new webhook**. | Paste the URL, and paste the secret as **Secret token**. With a signing token, GitLab signs each delivery with the token that you saved. |
-| **Custom** | In the system that sends the request. | Send a `POST` request to the URL with the header `X-Webhook-Token` set to the secret. |
-
-For the step-by-step setup in GitHub and GitLab, see [Webhooks for Agents & Pipelines](../credentials-toolkits/how-to-use-webhooks#setting-up-a-webhook-in-github).
-
-The following examples show a request for each type. Replace `<project_id>` and `<webhook_uuid>` with the values from the URL of your webhook:
-
-**GitHub example**:
-
-```bash
-curl -X POST "https://your-elitea-instance/api/v2/elitea_core/hooks/prompt_lib/<project_id>/<webhook_uuid>" \
-  -H "Content-Type: text/plain" \
-  -H "X-Hub-Signature-256: sha256=<computed_hmac>" \
-  -d 'Your message or data here'
-```
-
-**GitLab example (Secret token)**:
-
-```bash
-curl -X POST "https://your-elitea-instance/api/v2/elitea_core/hooks/prompt_lib/<project_id>/<webhook_uuid>" \
-  -H "Content-Type: text/plain" \
-  -H "X-Gitlab-Token: <your_secret>" \
-  -d 'Your message or data here'
-```
-
-**GitLab example (Signing token)**:
-
-```
-POST https://your-elitea-instance/api/v2/elitea_core/hooks/prompt_lib/<project_id>/<webhook_uuid>
-webhook-id: <delivery id>
-webhook-timestamp: <unix seconds>
-webhook-signature: v1,<base64 hmac-sha256>
-
-# GitLab sends these headers itself; the only thing you configure in GitLab is the URL above.
-```
-
-**Custom example**:
-
-```bash
-curl -X POST "https://your-elitea-instance/api/v2/elitea_core/hooks/prompt_lib/<project_id>/<webhook_uuid>" \
-  -H "Content-Type: text/plain" \
-  -H "X-Webhook-Token: <your_secret>" \
-  -d 'Your message or data here'
-```
-
-<Note>
-With **Run without asking**, anyone who holds the webhook secret can start runs that act without approval, so treat the secret like a password. **Run without asking** is available for every type, but only if a project administrator allows it for the project and the owner confirms the risk review. After the pipeline is edited, the webhook falls back to **Pause and ask me** until the owner confirms again. For a **Custom** webhook and a **GitLab** webhook with a **Secret token**, a copied request can also be sent again because the request is not signed.
-</Note>
-
-**GitLab Authentication Methods**
-
-Selecting **GitLab** as the type shows the **Authentication** choice with two methods:
-
-| Method | Who generates the token | Header checked |
-| --- | --- | --- |
-| **Secret token** (default) | ELITEA. You paste the generated value into GitLab as **Secret token**. | `X-Gitlab-Token` |
-| **Signing token** (recommended) | GitLab. You paste the value that GitLab shows into the **Signing token** field. | `webhook-signature`, with `webhook-id` and `webhook-timestamp` |
-
-With **Signing token**, paste the value that GitLab displays when you turn on the webhook. GitLab shows it only once. ELITEA checks that the value starts with `whsec_` and decodes to a key of at least 16 bytes. ELITEA cannot generate or regenerate this value, so the field has no copy button.
-
-ELITEA validates each delivery by checking the `webhook-signature` header (format `v1,<base64 HMAC-SHA256>`, computed over `"{webhook-id}.{webhook-timestamp}.{raw request body}"`), and it rejects any delivery whose `webhook-timestamp` is more than five minutes away from the current time. `X-Gitlab-Token` is not checked in **Signing token** mode.
-
-### Request Handling
-
-The URL of a webhook is public, so ELITEA checks each request before it starts a run. The request body can be up to 512 KB. ELITEA parses the body as JSON and passes it to the run as its input. If the body is not JSON, ELITEA passes it as `{"raw_payload": "<text>"}`. The body is not stored. The sender gets one of these answers:
-
-| Answer | Meaning |
-| --- | --- |
-| `202` with `run_id` | ELITEA accepted the delivery and started a run. |
-| `200` with `ping` | A GitHub ping request. ELITEA records it as the last delivery and starts no run. |
-| `200` with `duplicate` | ELITEA already received a delivery with the same ID in the last 24 hours, for example a manual redelivery from GitHub. The run does not start twice. |
-| `404` | The webhook is unknown, the type is wrong or the signature is bad. ELITEA gives the same answer for all three, so a sender learns nothing about the webhook. |
-| `409` with `webhook_disabled` | The webhook is turned off. The response includes the reason. |
-| `403` | The owner no longer has access, so the run cannot start. |
-| `413` | The body is larger than 512 KB. |
-| `429` with `Retry-After` | Too many runs are active. By default, a webhook can have three running runs and a project can have 10 running webhook runs. ELITEA records one skipped run per webhook for each minute with over-limit deliveries. |
-| `503` with `Retry-After` | No free run slot is available. Try again later. |
-
-The delivery IDs come from the `X-GitHub-Delivery`, `X-Gitlab-Event-UUID` or `webhook-id` header. A delivery without an ID is not checked for duplicates. Runs that wait for approval do not count against the limits.
-
-### Edit a Webhook
-
-Select a webhook card (or **Edit** from its three-dot menu) to open the same form. The **Type** and the authentication method cannot be changed after you create the webhook. The **WEBHOOK SETTINGS** section is read-only and shows the following information:
-
-- Type of the webhook
-- URL with a copy button
-- Last delivery, with its time and one of these outcomes: **Accepted**, **Duplicate**, **Ping received**, **Disabled**, **Refused**, **Too many runs** or **Start failed**
-- The text "The secret is hidden. Rotate it from the menu to get a new one."
-
-The **Active** switch turns the webhook on or off. The three-dot menu in the header contains **Run with sample**, **Rotate secret**, **Change owner**, **Export** (with the export permission) and **Delete**. A viewer without edit permission sees the settings with the secret hidden.
-
-### Run a Webhook
-
-Use **Run with sample** to test the webhook without waiting for the external service. You can start a sample run from the three-dot menu of the webhook card, or from the **Run with sample** button in the **Runs** card on the webhook page. Only the owner can run a webhook with a sample body.
-
-1. Select **Run with sample**. The **Run with a sample body** dialog opens.
-2. In **Sample body**, paste the body that the sender would deliver, for example `{"action": "opened"}`. The field is empty when the dialog opens.
-3. Select **Run**. A **Run started** message appears and the dialog closes.
-
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/run-simple-body.png" alt="Run with a sample body dialog." width="400" />
-
-The run starts the real pipeline with its tools, as you, so it can act on the connected services. If the body is not valid JSON, the dialog shows "Not valid JSON: the run gets it as plain text." and you can still run the test.
-
-A sample run goes through the same checks as a delivery, including the approval rule and the run limits.
-
-**View the Run History**:
-
-Every run of the webhook, a real delivery or a sample run, appears in the **Runs** card on the webhook page. When the webhook has no runs, the card shows "No runs yet". You can also select **Run history** in the three-dot menu of the webhook card to open the runs of this webhook.
-
-1. Open the webhook, and find the **Runs** card.
-2. Select a run to expand it. The run shows its state and its result.
-3. For a run that has ended, select **Run logs** to show the log of the run, and **Hide run logs** to close it.
-4. Select **Open in Run History** to open the full record of the run in [Run History](../../menus/pipelines#run-history), or select **Open Run History** in the card to open the history of the pipeline.
-
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/view-run.png" alt="Expanded run in the Runs card of the webhook." width="550" />
-
-What a run shows depends on its state:
-
-| Run state | What the run shows |
-| --- | --- |
-| Running | The live run log. |
-| Waiting for approval | The approval controls, if the pipeline reaches a sensitive action. A waiting run expires after 24 hours. |
-| Finished | The answer of the pipeline. If the pipeline returned no answer, the run shows "No response." |
-| Failed | The reason of the failure, or "The run did not finish. Open the run logs for details." if no reason is available. |
-
-### Rotate a Webhook Secret
-
-1. In the three-dot menu of the webhook card, select **Rotate secret**. The **Change the secret** dialog opens.
-2. Select the mode:
-    - **Rotate**: The old secret keeps working for 24 more hours, so you can update the sender without losing deliveries.
-    - **Regenerate**: The old secret stops working now, and deliveries signed with it are refused.
-3. For a GitLab webhook with a signing token, paste the new signing token.
-4. Select **Rotate** or **Regenerate**. The **Secret rotated** or **Secret regenerated** dialog shows the new secret once. Copy it and close the dialog.
-
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/rotate-secret.png" alt="Change the secret dialog." width="550" />
-
-While a rotation is open, the dialog shows "A rotation is in progress until *time*. Use Regenerate to replace the secret now."
-
----
-
-## Schedules
-
-You configure recurring, timed runs of a pipeline in the **Schedules** section of the pipeline editor, not through the **Trigger** selector of the entry point. A pipeline can have any number of schedules, and each runs independently of the **Chat Message** trigger, of webhooks and of the other schedules. The section appears only for users who have permission to list schedules.
-
-Select **Schedules** in the banner under the **Trigger** selector, or scroll to the **Schedules** accordion in the left configuration panel.
-
-Each schedule card shows:
-
-| Field | Description |
-|-------|-------------|
-| **Name** | A label you give the schedule to identify it. |
-| **Rule summary** | A plain-English summary of the cron rule (for example, "At 09:00, only on Monday through Friday"), followed by the timezone. |
-| **Last run** | The timestamp and status (for example, Success or Failed) of the most recent scheduled execution, or "Never run". |
-| **Next run** | The timestamp of the next scheduled execution, or "Not scheduled" if the schedule is paused. |
-
-<img src="../../img/menus/pipeline/pipeline-schedules.png" alt="Schedules section in the left panel of the pipeline editor." />
-
-**Schedule Actions**
-
-| Action | Description |
-|--------|-------------|
-| **Run now** | Triggers an immediate run outside the regular schedule. |
-| **Edit** | Same as the **Edit** icon on the card. |
-| **Run history** | Jumps to the runs of this schedule in Run History. |
-| **Delete** | Same as the **Delete** icon on the card, with its own name confirmation. |
-
-<Note>
-**Change owner** is available only from the three-dot menu on the cross-project **Manage Schedules** table, not on the in-editor card.
-</Note>
-
-### Create a Schedule
-
-<Note>
-**Build with AI**: A button in the **GENERAL** section header opens a dialog where you describe the schedule in plain language (what to run, when and until when). It drafts the fields in the following table from that description. ELITEA shows a full draft on an empty form, or a field-by-field diff against your current values if you have already filled some in, with any warnings about fields that it could not fill with confidence. Apply the draft to fill in the form, then review and adjust before saving.
-</Note>
-
-Select **+ Schedule** to create a new schedule from this pipeline. This opens a dedicated schedule page with the following fields. The page has the sections **General**, **What to Run**, **Schedule Settings** and **Approval Rule**:
-
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/add-schedule.png" alt="Create schedule page with the General, What to Run, Schedule Settings and Approval Rule sections." width="450" />
-
-| Field | Description |
-|-------|-------------|
-| **Name** | Required. Identifies the schedule. |
-| **Description** | Optional, up to 2304 characters. |
-| **Pipeline** | Required. Locked to this pipeline. To schedule a different pipeline, create the schedule in **Settings** > **Schedules**. |
-| **Version** | Required. The pipeline version that the schedule runs. |
-| **Connections** | Lists the toolkits that the version uses. |
-| **Starting input** | Required. **Entrypoint** (runs the pipeline's normal entry point, the one configured on this page) or **Prompt** (sends the text that you enter, and any variables, instead). In **Prompt** mode, the text is required. |
-| **Builder** / **Cron Expression** | In **Schedule settings**, set the rule in the plain-language **Builder** tab (for example, every week on Saturday at 00:00) or in the **Cron Expression** tab. A summary shows when the schedule runs and the next run time. |
-| **Stop on date** | Optional. Select the check box and a date to turn off the schedule automatically after that date. |
-| **Approval rule** | **Pause and ask me** (default, pauses the run for approval each time) or **Run without asking** (requires you to enter the schedule name to confirm, and reverts to **Pause and ask me** automatically if the pipeline later gains new sensitive tools). **Run without asking** is unavailable if the project does not allow it. Only relevant if the pipeline uses sensitive tools. |
-
-<Note>
-A scheduled run has no person in the browser. If the pipeline uses a toolkit that needs a personal sign-in, such as a remote MCP toolkit or an OpenAPI toolkit with OAuth, a schedule with **Run without asking** cannot be saved. With **Pause and ask me**, the schedule can be saved, but each run waits until the owner signs in or adds the credentials. The **Connections** panel then shows the message "With 'Pause and ask me', a run waits for you to sign in" and a **Login** button for each toolkit that shows **Not Connected**. To run without waiting, use a toolkit with a saved login. If you add such a toolkit to a pipeline that already has an active schedule, or the saved login of a toolkit expires or is removed, ELITEA turns off the schedules that use the toolkit. You can turn them on again after every connection is **OK**.
-
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/schedule-connections-sign-in.png" width="450" alt="Connections panel with the warning that a run waits for you to sign in and a toolkit that shows Not Connected." />
-</Note>
-
-### Edit a Schedule
-
-Select the **Edit** icon on a schedule card (or **Edit** from its three-dot menu) to open the same form pre-filled with its current values. The form adds the following fields, which the create form does not have:
-
-| Field / Area | Description |
-|---------------|-------------|
-| **Owner** | Read-only. The person that the schedule runs as. |
-| **Confirmed by** | Shown if this schedule has a prior **Run without asking** confirmation on record. It shows who confirmed it and when. |
-| **Runs** | A **Runs** card on the page. Select a run to see its log and result; **Open Run History** jumps to the full Run History. |
-| **⋮ More actions (header)** | **Export** (requires the schedules-export permission). |
-
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/edit-schedule.png" alt="Edit schedule page with the Runs card." />
-
-**How to Test a Schedule**:
-
-1. Open the schedule for editing. The **Runs** card appears on the page.
-2. For a saved schedule, select **Run Now**. ELITEA runs the saved schedule and records the run as Manual. For a new schedule that you have not saved, select **Test Run**. ELITEA runs the form as it is, without saving.
-3. Select the run to expand it. Select **Run logs** to show the log of the run, and **Hide run logs** to close it. Select **Show full result** to read the whole answer.
-4. If the run waits for approval, use the approval controls on the run to continue it.
-5. Select **Open in Run History** to open the full record of the run.
-
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/entry-point/test-schedules.png" alt="Runs card with a test run of the schedule." />
-
-<Note>
-**Run Now** and **Test Run** never change **Last run** or **Next run**.
-</Note>
-
-### Manage Schedules
-
-Select **Manage Schedules** to leave this pipeline and open the project-wide **Schedules** page under **Settings**. The page lists every schedule across all agents and pipelines in the project, not just this one. It opens pre-filtered to this pipeline, with the filter shown as a removable chip, so you can switch to browsing or managing every schedule in the project from the same place.
-
-For more information about the **Schedules** page, including filters, columns, bulk actions and import and export, see the [Schedules settings guide](../../menus/settings/schedules).
+| Required value | The YAML must define `entry_point` with the `id` of an existing node. Without it, **Test Pipeline** is unavailable (`Set an entry point to test the pipeline.`), and a run fails with the message `Entry point is not defined in the schema.` |
+| End as entry point | `END` cannot be the entry point. Pipeline validation reports `entry_point cannot be END.` |
+| Missing Make Entrypoint button | Condition, Decision and deprecated node types do not have the **Make Entrypoint** button. |
+| Router, Decision and HITL nodes | Pipeline validation accepts them as the entry point with a warning, because they route only on the initial input and the state. A Decision node has no **Make Entrypoint** button, but ELITEA can set it as the entry point automatically when you add it. |
+| Path to End | The entry point must have a path to End. Otherwise, **Test Pipeline** is unavailable (`Connect the entry point to End to test the pipeline.`), and pipeline validation reports `No path from entry_point reaches END, so the run can never finish.` |
+| Unreachable nodes | Pipeline validation warns about a node that no path from the entry point reaches. |
+| Deleting and renaming | Deleting the entry point node clears `entry_point`, so you must set a new one. Renaming the node updates `entry_point` to the new `id`. |
+| Chat-only pipelines | If a pipeline has HITL or Printer nodes, `interrupt_before` or `interrupt_after` settings or a toolkit that needs an interactive login, **Chat Message** is the only available trigger. A webhook or a schedule cannot run such a pipeline without a person. ELITEA checks the saved version of the pipeline, not unsaved changes. The tooltip of **Trigger** explains why. |
+| Not in the YAML | Webhooks and schedules are stored on the server and are not part of the pipeline YAML. The YAML contains only the `entry_point` node `id`. |
 
 ---
 
 ## <Icon icon="circle-check" size={26} /> Best Practices
 
 <AccordionGroup>
-  <Accordion title="Match trigger to workflow type">
-    Use the **Chat Message** trigger for interactive conversational pipelines and a webhook for event-driven integration with external systems. For time-based automation, use a schedule.
-  </Accordion>
   <Accordion title="Interactive pipelines require Chat Message">
     Any pipeline with HITL or Printer nodes, or a delegated-OAuth toolkit, must use the **Chat Message** trigger. A webhook or a schedule cannot run such a pipeline without a person.
   </Accordion>
   <Accordion title="Match entry_point value to a node id">
     In YAML configuration, ensure the `entry_point` value exactly matches a node `id` defined in the `nodes` list.
-  </Accordion>
-  <Accordion title="Protect webhook secrets">
-    Copy the secret from the **Webhook is ready** dialog immediately. It is not shown again. Use **Rotate** to keep the old secret valid for 24 hours while you update the sender, and **Regenerate** to replace it at once if it is exposed. For the GitLab **Signing token** method, ELITEA cannot generate the token. Generate a new signing token in GitLab and enter the new value.
-  </Accordion>
-  <Accordion title="Use Run without asking carefully">
-    Anyone who holds the secret of a webhook with **Run without asking** can start runs that act without approval. Rotate the secret when people leave, and never paste it into chats or screenshots. Prefer a GitHub webhook or a GitLab **Signing token**, because their requests are signed.
-  </Accordion>
-  <Accordion title="Prefer the GitLab Signing token method">
-    The GitLab **Secret token** method sends the token in a plain header on every delivery. With **Signing token**, GitLab signs each delivery with HMAC-SHA256, and ELITEA rejects deliveries that are more than five minutes old as replay protection. For new GitLab webhooks, use **Signing token** if your GitLab instance supports it.
   </Accordion>
 </AccordionGroup>
 

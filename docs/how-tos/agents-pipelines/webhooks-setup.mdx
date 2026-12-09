@@ -1,0 +1,295 @@
+---
+title: "Webhooks Setup in ELITEA"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | created 2026-12-09 | EliteaUI release/2.0.9@a40da9b | elitea-sdk release/2.0.9@63b5146 | elitea_core release/2.0.9@ac66da0*/}
+---
+
+A webhook lets an external service start an agent or a pipeline by sending a request to a URL that ELITEA generates. Use a webhook to run the agent or pipeline when something happens elsewhere, for example when a pull request opens in GitHub or GitLab. The setup is the same for agents and pipelines. A step that applies to only one of them names it.
+
+An agent or a pipeline can have any number of webhooks. Each webhook has its own secret and belongs to the person who created it, and its runs act as that person.
+
+## Find the Webhooks Section
+
+In the agent or pipeline editor, the **Webhooks** section is after **Schedules**. It lists the webhooks of the selected version and appears only for users who have permission to list schedules. If the version has no webhooks, the section shows "No webhooks run base version yet." or "No webhooks run version *name* yet.".
+
+<img src="../../img/how-tos/webhooks-schedules/webhooks/pipeline-webhook.png" alt="Webhooks section in the pipeline editor." />
+
+Each webhook card shows:
+
+| Field | Description |
+| --- | --- |
+| **Name and type** | The webhook name followed by its sender type: **GitHub**, **GitLab**, **GitLab (signing token)** or **Custom**. |
+| **URL** | The webhook URL with a copy button. |
+| **Last delivery** | The date and time of the most recent delivery with a status chip, or "No deliveries yet". |
+| **Rotation note** | Shown only while a previous secret still works after a rotation: "The previous secret stays valid until *time*." |
+| **Active** / **Paused** | The switch that turns the webhook on or off. |
+
+Select the card to open the webhook for editing. The three-dot menu (⋮) on the card contains the following actions. Some appear only if you have the matching permission:
+
+| Action | Description |
+| --- | --- |
+| **Run with sample** | Starts the agent or pipeline with a request body that you paste. |
+| **Edit** | Opens the webhook for editing. |
+| **Run history** | Opens the runs of this webhook. |
+| **Rotate secret** | Opens the dialog to rotate or regenerate the secret. |
+| **Export** | Exports the webhook. Requires the export permission. |
+| **Delete** | Removes the webhook after you confirm by entering its name. |
+
+In the section header, select **Manage Webhooks** to open the project-wide **Webhooks** page under **Settings**. It lists every webhook of the project.
+
+## Create a Webhook
+
+To create a webhook:
+
+1. In the **Webhooks** section, select **+ Webhook**. The **New Webhook** page opens. The field for the agent or pipeline is locked to the entity that you started from.
+
+    <img src="../../img/how-tos/webhooks-schedules/webhooks/pipeline-webhook-create.png" width="400" alt="New Webhook page with the Pipeline field locked." />
+
+2. Complete the form. The form has the sections **GENERAL**, **WHAT TO RUN**, **WEBHOOK SETTINGS** and **APPROVAL RULE**:
+
+    | Field | Required | Description |
+    | --- | --- | --- |
+    | **Name** | Yes | Identifies the webhook. |
+    | **Description** | No | Describes the webhook. |
+    | **Agent** or **Pipeline** | Yes | The entity that the webhook runs. The field is locked. To start a different agent or pipeline, create the webhook in **Settings** > **Webhooks**. |
+    | **Version** | Yes | The version that the webhook runs. |
+    | **Starting input** | Yes | The message that the agent or pipeline receives on each run. For an agent, use `{{name}}` to add a variable. For a pipeline, **Entrypoint** starts the pipeline from its entry point, and **Prompt** sends the text that you enter as the first message. In **Prompt** mode, the text is required. |
+    | **Type** | Yes | **GitHub** (default), **GitLab** or **Custom**. See the type table in step 3. |
+    | **Authentication** | GitLab only | **Secret token** (default) or **Signing token** (recommended). See [GitLab Authentication Methods](#gitlab-authentication-methods). |
+    | **Signing token** | Yes, for a GitLab signing token | The token that GitLab shows when you turn on the webhook in GitLab. It must start with `whsec_`. |
+    | **Approval rule** | Yes | **Pause and ask me** (default) or **Run without asking**. If the project does not allow it, **Run without asking** is unavailable, and the form shows "This project does not allow running without asking." |
+
+    Under **Version**, a **Connections** panel can appear. It lists the toolkits that the version uses. A webhook runs with no one signed in, so every connection must show **OK** before you can save. A row can show **Sign in**, and a toolkit that cannot run without a person is refused with the reason "Webhooks cannot wait for a sign-in; use a toolkit with a saved login."
+
+    <Note>
+    If the agent or pipeline uses a toolkit that signs in only in a browser, such as a remote Model Context Protocol (MCP) toolkit or an OpenAPI toolkit with Open Authorization (OAuth), ELITEA cannot save the webhook. The same applies to a toolkit that acts with the signed-in person's Microsoft account. The form shows the message "This pipeline needs a personal sign-in" with the names of these toolkits, and the **Connections** row of each toolkit shows **Not Connected**. To run the agent or pipeline from a webhook, use a toolkit with a saved login. For an MCP toolkit, use a Team or Private MCP login instead of **Browser only**.
+    </Note>
+
+    If you add such a toolkit to an agent or pipeline that already has an active webhook, or change a toolkit that the webhook uses, ELITEA turns the webhook off and sends a notice to its owner. You cannot turn the webhook on again until every connection is **OK**.
+
+    The **Active** switch in the **Settings** bar is on by default.
+
+3. The type decides how ELITEA checks each incoming request:
+
+    | Type | Header | How ELITEA verifies the request |
+    | --- | --- | --- |
+    | **GitHub** | `X-Hub-Signature-256` | Hash-based message authentication code (HMAC) SHA-256 signature in the form `sha256=<computed_hmac>`. |
+    | **GitLab** with **Secret token** | `X-Gitlab-Token` | ELITEA generates the token, and you paste it into GitLab as **Secret token**. |
+    | **GitLab** with **Signing token** | `webhook-signature`, with `webhook-id` and `webhook-timestamp` | GitLab signs every delivery. ELITEA rejects deliveries more than five minutes old. |
+    | **Custom** | `X-Webhook-Token` | The secret token that you send directly in the header. |
+
+4. Select **Save**. The **Webhook is ready** dialog shows the **URL** and the **Secret**, each with a copy button, and a hint for where to paste them in the sender. The **Secret** is not shown for a GitLab signing token.
+
+    <img src="../../img/how-tos/webhooks-schedules/webhooks/webhook-ready-dialog.png" alt="Webhook is ready dialog with the URL, the secret and the setup hint." width="600" />
+
+**Warning**: Copy the secret now. The secret is not shown again after you close the dialog. If you lose it, rotate or regenerate it. ELITEA never shows a GitLab signing token after you save it.
+
+With **Run without asking**, anyone who holds the webhook secret can start runs that act without approval, so treat the secret like a password. For a **Custom** webhook and a **GitLab** webhook with a **Secret token**, a copied request can also be sent again because the request is not signed.
+
+## GitLab Authentication Methods
+
+Selecting **GitLab** as the type shows the **Authentication** choice with two methods:
+
+| Method | Who generates the token | Header checked |
+| --- | --- | --- |
+| **Secret token** (default) | ELITEA. You paste the generated value into GitLab as **Secret token**. | `X-Gitlab-Token` |
+| **Signing token** (recommended) | GitLab. You paste the value that GitLab shows into the **Signing token** field. | `webhook-signature`, with `webhook-id` and `webhook-timestamp` |
+
+With **Signing token**, paste the value that GitLab displays when you turn on the webhook. GitLab shows it only once. ELITEA checks that the value starts with `whsec_` and decodes to a key of at least 16 bytes. ELITEA cannot generate or regenerate this value, so the field has no copy button.
+
+ELITEA checks the `webhook-signature` header of each delivery. The format is `v1,<base64 HMAC-SHA256>`, computed over `"{webhook-id}.{webhook-timestamp}.{raw request body}"`. ELITEA rejects any delivery whose `webhook-timestamp` is more than five minutes away from the current time. `X-Gitlab-Token` is not checked in **Signing token** mode.
+
+## Set Up the Sender
+
+After you save the webhook, set up the sender, the system that calls the URL. The setup depends on the type of the webhook:
+
+| Type | Where to set it up | What to enter |
+| --- | --- | --- |
+| **GitHub** | In the repository, go to **Settings** > **Webhooks** > **Add webhook**. | Paste the URL as **Payload URL**, choose `application/json`, and paste the secret as **Secret**. |
+| **GitLab** | In the project, go to **Settings** > **Webhooks** > **Add new webhook**. | Paste the URL, and paste the secret as **Secret token**. With a signing token, GitLab signs each delivery with the token that you saved. |
+| **Custom** | In the system that sends the request. | Send a `POST` request to the URL with the header `X-Webhook-Token` set to the secret. |
+
+For the step-by-step setup in GitHub and GitLab, see [Webhooks in GitHub & GitLab](../credentials-toolkits/how-to-use-webhooks#setting-up-a-webhook-in-github).
+
+The following examples show a request for each type. Replace `<project_id>` and `<webhook_uuid>` with the values from the URL of your webhook:
+
+**GitHub example**:
+
+```bash
+curl -X POST "https://your-elitea-instance/api/v2/elitea_core/hooks/prompt_lib/<project_id>/<webhook_uuid>" \
+  -H "Content-Type: text/plain" \
+  -H "X-Hub-Signature-256: sha256=<computed_hmac>" \
+  -d 'Your message or data here'
+```
+
+**GitLab example (Secret token)**:
+
+```bash
+curl -X POST "https://your-elitea-instance/api/v2/elitea_core/hooks/prompt_lib/<project_id>/<webhook_uuid>" \
+  -H "Content-Type: text/plain" \
+  -H "X-Gitlab-Token: <your_secret>" \
+  -d 'Your message or data here'
+```
+
+**GitLab example (Signing token)**:
+
+```
+POST https://your-elitea-instance/api/v2/elitea_core/hooks/prompt_lib/<project_id>/<webhook_uuid>
+webhook-id: <delivery id>
+webhook-timestamp: <unix seconds>
+webhook-signature: v1,<base64 hmac-sha256>
+
+# GitLab sends these headers itself; the only thing you configure in GitLab is the URL above.
+```
+
+**Custom example**:
+
+```bash
+curl -X POST "https://your-elitea-instance/api/v2/elitea_core/hooks/prompt_lib/<project_id>/<webhook_uuid>" \
+  -H "Content-Type: text/plain" \
+  -H "X-Webhook-Token: <your_secret>" \
+  -d 'Your message or data here'
+```
+
+## Webhook Responses
+
+The URL of a webhook is public, so ELITEA checks each request before it starts a run. The request body can be up to 512 KB. ELITEA parses the body as JSON and passes it to the run as its input. If the body is not JSON, ELITEA passes it as `{"raw_payload": "<text>"}`. The body is not stored. The sender gets one of these responses:
+
+| Response | Meaning |
+| --- | --- |
+| `202` with `run_id` | ELITEA accepted the delivery and started a run. |
+| `200` with `ping` | A GitHub ping request. ELITEA records it as the last delivery and starts no run. |
+| `200` with `duplicate` | ELITEA already received a delivery with the same ID in the last 24 hours, for example a manual redelivery from GitHub. The run does not start twice. |
+| `404` | The webhook is unknown, the type is wrong or the signature is bad. ELITEA gives the same response for all three, so a sender learns nothing about the webhook. |
+| `409` with `webhook_disabled` | The webhook is turned off. The response includes the reason. |
+| `403` | The owner no longer has access, so the run cannot start. |
+| `413` | The body is larger than 512 KB. |
+| `429` with `Retry-After` | Too many runs are active. By default, a webhook can have three active runs and a project can have 10 active webhook runs. ELITEA records one skipped run per webhook for each minute with over-limit deliveries. |
+| `503` with `Retry-After` | No free run slot is available. Try again later. |
+
+The delivery IDs come from the `X-GitHub-Delivery`, `X-Gitlab-Event-UUID` or `webhook-id` header. A delivery without an ID is not checked for duplicates. Runs that wait for approval do not count against the limits.
+
+## Edit a Webhook
+
+Select a webhook card (or **Edit** from its three-dot menu) to open the same form. The **Type** and the authentication method cannot be changed after you create the webhook. The **WEBHOOK SETTINGS** section is read-only and shows the following information:
+
+- Type of the webhook
+- URL with a copy button
+- Last delivery, with its time and one of these outcomes: **Accepted**, **Duplicate**, **Ping received**, **Disabled**, **Refused**, **Too many runs** or **Start failed**
+- The text "The secret is hidden. Rotate it from the menu to get a new one."
+
+The **Active** switch turns the webhook on or off. A viewer without edit permission sees the settings with the secret hidden.
+
+## Run a Webhook
+
+Use **Run with sample** to test the webhook without waiting for the external service. You can start a sample run from any of these places:
+
+- The **Run with sample** action in the three-dot menu of the webhook card
+- The **Run with sample** button in the **Runs** card on the webhook page
+- **Run again** on a failed run in the **Runs** card
+
+To run a webhook with a sample body:
+
+1. Select **Run with sample**. The **Run with a sample body** dialog opens.
+2. In **Sample body**, paste the body that the sender would deliver, for example `{"action": "opened"}`. The field is empty when the dialog opens. The body can be up to 512 KB.
+3. Select **Run**. A **Run started** message appears and the dialog closes.
+
+    <img src="../../img/how-tos/webhooks-schedules/webhooks/run-simple-body.png" alt="Run with a sample body dialog." width="400" />
+
+The run starts the real agent or pipeline with its tools under your account, so the agent or pipeline can act on the connected services. If the body is not valid JSON, the dialog shows "Not valid JSON: the run gets it as plain text." and you can still run the test. The dialog does not keep the body after you close it.
+
+A sample run goes through the same checks as a delivery, including the approval rule and the run limits. The dialog stops you in these cases:
+
+| Case | What happens |
+| --- | --- |
+| **Sample body** is empty | The dialog shows "Paste a sample body to run with." and does not send the request. |
+| The body is over 512 KB | The dialog shows "The body is over 512 KB." Shorten the body to run it. |
+| A sample run of the webhook is already active | The server refuses the new run. Wait until the active run ends. |
+| The project has too many runs at once | The server refuses the run. Try again later. |
+
+## View the Run History
+
+Every run of the webhook, a real delivery or a sample run, appears in the **Runs** card on the webhook page with the trigger **Webhook** or **Webhook (sample)**. When the webhook has no runs, the card shows "No runs yet". You can also select **Run history** in the three-dot menu of the webhook card to open the runs of this webhook.
+
+1. On the webhook page, find the **Runs** card.
+2. Select a run to expand it. The run shows its state and its result.
+3. For a run that has ended, select **Run logs** to show the log of the run, and **Hide run logs** to close it.
+4. Select **Open in Run History** to open the full record of the run.
+
+    <img src="../../img/how-tos/webhooks-schedules/webhooks/view-run.png" alt="Expanded run in the Runs card of the webhook." width="550" />
+
+5. To open the history of the agent or pipeline, select **Open Run History** in the card.
+
+What a run shows depends on its state:
+
+| Run state | What the run shows |
+| --- | --- |
+| Running | The live run log. **Run with sample** and **Run again** are unavailable until the run ends. |
+| Waiting for approval | The approval controls, if the agent or pipeline reaches a sensitive action. |
+| Finished | The answer from the agent or pipeline. If the agent or pipeline returned no answer, the run shows "No response." |
+| Failed | The reason for the failure, or "The run did not finish. Open the run logs for details." if no reason is available. **Run logs** opens by itself. |
+
+## Rotate a Webhook Secret
+
+1. In the three-dot menu of the webhook card, select **Rotate secret**. The **Change the secret** dialog opens.
+2. Select the mode:
+    - **Rotate**: The previous secret keeps working for 24 more hours, so you can update the sender without losing deliveries.
+    - **Regenerate**: The previous secret stops working immediately, and deliveries signed with it are refused.
+3. For a GitLab webhook with a signing token, paste the new signing token.
+4. Select **Rotate** or **Regenerate**. The **Secret rotated** or **Secret regenerated** dialog shows the new secret once. Copy it and close the dialog.
+
+    <img src="../../img/how-tos/webhooks-schedules/webhooks/rotate-secret.png" alt="Change the secret dialog." width="550" />
+
+While a rotation is open, the dialog shows "A rotation is in progress until *time*. Use Regenerate to replace the secret now."
+
+## Troubleshooting
+
+You can find answers to common questions or solutions to known issues in the broader ELITEA documentation. The following entries cover the most common webhook problems.
+
+<AccordionGroup>
+  <Accordion title="The sender receives 404">
+    **Cause:** ELITEA gives the same `404` answer when the URL is wrong, when the webhook is unknown, when the **Type** does not match the sender and when the secret or signature is wrong. This way, a sender learns nothing about the webhook.
+
+    **Solution:** Compare the URL with the one in the webhook in ELITEA. Check that the **Type** matches the sender. Check that the secret in GitHub or GitLab is identical to the secret from ELITEA, including capitalization and spaces. If you rotated the secret, update the sender.
+  </Accordion>
+  <Accordion title="The signature does not match, although the secrets are identical">
+    **Cause:** GitHub and GitLab sign the exact raw body of the request. A proxy or another service that changes the body before it reaches ELITEA breaks the signature.
+
+    **Solution:** Remove any service that modifies the request between the sender and ELITEA.
+  </Accordion>
+  <Accordion title="The sender receives 409 webhook_disabled">
+    **Cause:** The webhook is turned off. ELITEA also turns it off when the agent or pipeline starts to use a toolkit that needs a person to sign in.
+
+    **Solution:** Make sure that every connection of the toolkits shows **OK**, and then turn on the webhook with the **Active** switch.
+  </Accordion>
+  <Accordion title="The sender receives 413, 429 or 503">
+    **Cause:** The body is larger than 512 KB (`413`), too many runs are active (`429`) or no run slot is free (`503`).
+
+    **Solution:** Reduce the size of the payload, or try again later. The `429` and `503` responses include a `Retry-After` header.
+  </Accordion>
+  <Accordion title="The run does not start or the agent or pipeline does not act on the payload">
+    **Cause:** The webhook is accepted but the run fails or waits for approval. The **Approval rule** of the webhook can pause the run until you decide.
+
+    **Solution:** Open the run in the **Runs** card of the webhook and read the **Run logs**. Check that the instructions of the agent or pipeline handle the JSON payload of the event.
+  </Accordion>
+</AccordionGroup>
+
+## FAQ
+
+<AccordionGroup>
+  <Accordion title="What data does the run receive?">
+    The run receives the JSON body of the request. The structure depends on the event type, for example push, pull request or issue comment. To see a real payload, open the delivery in the webhook settings of GitHub or GitLab.
+  </Accordion>
+  <Accordion title="How secure is the integration?">
+    The security relies on keeping the secret private and on Hypertext Transfer Protocol Secure (HTTPS). With **GitHub** and with a GitLab **Signing token**, ELITEA verifies a signature of the body. With a GitLab **Secret token** and with **Custom**, the secret is sent as a header, and a copied request can be sent again. Treat the secret like a password.
+  </Accordion>
+  <Accordion title="What do I do if the secret is exposed?">
+    Regenerate the secret in ELITEA, and then paste the new secret into GitHub or GitLab. **Regenerate** stops the previous secret immediately. **Rotate** keeps the previous secret valid for 24 more hours, so you can update the sender without losing deliveries. For a GitLab signing token, generate a token in GitLab and paste it into ELITEA.
+  </Accordion>
+  <Accordion title="Where do I see whether deliveries arrive?">
+    In ELITEA, the webhook card shows the last delivery and its status, and the **Runs** card lists each run. In GitHub, open **Settings** > **Webhooks**, select the webhook and open **Recent Deliveries**. In GitLab, open **Settings** > **Webhooks**, select **Edit** for the webhook and open **Recent events**.
+  </Accordion>
+</AccordionGroup>
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Webhooks settings](../../menus/settings/webhooks)
+</Callout>

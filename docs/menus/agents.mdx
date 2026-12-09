@@ -309,7 +309,7 @@ If governance is enforced in your project, a card at the top of the left column 
 
 The three-dot menu groups its actions under **VERSION** and **AGENT**. Actions act on the selected version or on the whole agent as the group name shows, and some appear only when they apply.
 
-<img src="../../img/menus/agents/actions-menu.png" alt="Actions menu" width="130"/>
+<img src="../img/menus/agents/actions-menu.png" alt="Actions menu" width="130"/>
 
 
 | Group | Action | Description |
@@ -475,249 +475,28 @@ For full details on creating, versioning, and invoking Skills, see the [**Skills
 
 ## Automated Runs
 
-Schedules and webhooks start an agent run without a chat message. A schedule runs the agent on a recurring cron schedule, and a webhook runs it when an external service sends a request to a URL that ELITEA generates. Both are sections in the right column of the agent details page, below **Skills**.
+The agent details page contains two sections that run the agent without a person starting a chat: **Schedules** and **Webhooks**.
 
 ### Schedules
 
-The **Schedules** section, lets you run an agent automatically on a recurring cron schedule, independent of chat. An agent can have any number of schedules, each running on its own cadence. The section lists the schedules of the selected version and appears only for users with permission to list schedules. If the version has none, the section shows "No schedules run the base version yet." or the same text with the version name.
+In the **Schedules** section, you can configure one or more recurring, timed executions of the agent, independent of chat. Select **Schedule** to add one, or select **Manage Schedules** to open the cross-project schedules page. This section only appears for users with permission to list schedules.
 
-<img src="../img/menus/agents/agent-schedules.png" alt="Agent Schedules" width="600"/>
-
-
-Each schedule card shows:
-
-| Field | Description |
-|-------|-------------|
-| **Rule summary** | A plain-English summary of the cron rule (e.g. "At 09:00, only on Monday through Friday"), followed by the (browser) timezone used to display run times. |
-| **Name** | The label you gave the schedule to identify it. |
-| **Last run** | The date of the most recent scheduled execution with a status chip (e.g. Success, Failed), or "Never run". |
-| **Next run** | The date of the next scheduled execution, or "Not scheduled" if the schedule is currently paused. |
-
-The card's **Owner** is not shown on the card itself — it only appears once you open the schedule for editing (see **Edit a Schedule** below).
-
-Each card has an **Active**/**Paused** toggle switch, and a three-dot menu (⋮) with:
-
-**Schedule Actions**
-
-| Action | Description |
-|--------|-------------|
-| **Run now** | Triggers an immediate run outside the regular schedule. Disabled for an admin who is not the schedule's owner, with a tooltip naming who can run it. |
-| **Edit** | Opens the schedule for editing — same as selecting the card itself. |
-| **Run history** | Jumps to this schedule's runs in [Run History](#view-agent-history). |
-| **Export** | Downloads this schedule's configuration. Shown only if you have the schedules-export permission. |
-| **Delete** | Removes the schedule, with its own typed-name confirmation. |
-
-
-#### Create a Schedule
-
-Select **Schedule** (the **+** button at the end of the section) to create a new schedule from this agent. This opens a dedicated schedule page — already locked to this agent — with the following fields:
-
-| Field | Description |
-|-------|-------------|
-| **Name** | Required. Identifies the schedule. |
-| **Description** | Optional, up to 2304 characters. |
-| **Version** | Required. The agent version the schedule runs. |
-| **Starting input** | Required. The message the agent receives as its first input on each run. Use `{{name}}` to add a variable. |
-| **Cron rule** | Set via a plain-language **Builder** tab or a **Cron expression** tab, with a live preview, the next run time, and a link to crontab.guru. |
-| **Stop on date** | Optional. Automatically disables the schedule after the chosen date. |
-| **Approval rule** | **Pause and ask me** (default) or **Run without asking**. **Run without asking** is disabled unless a project admin has allowed it for the project — admins see a link to turn it on in **Settings > Project General**. |
-
-<img src="../img/menus/agents/schedule-create.png" alt="Create Schedule" width="600" />
-
-<Note title="Review risks before scheduling">
-If saving detects that the schedule can use a sensitive tool, a **Review risks before scheduling** dialog lists each one and asks you to confirm **Pause and ask me** (the run stops and waits for your approval in Run History; no answer in 24 hours ends the run as Expired) or **Run without asking** (requires typing the schedule's name to confirm, and only available if the project allows it). If the agent later gains a new sensitive tool, a schedule set to **Run without asking** automatically reverts to **Pause and ask me**.
-</Note>
-
-<Note>
-**Generate with AI**: A button next to the page title opens a dialog where you describe the schedule in plain language (what to run, when, and until when). It drafts the fields above from that description — reviewed as a full draft on an empty form, or as a field-by-field diff against your current values if you have already filled some in, with any warnings about fields it could not confidently fill. Apply the draft to fill in the form, then review and adjust before saving.
-</Note>
-
-<Note title="Try it before you save">
-A **Runs** panel beside the form lets you select **Test Run** to try the schedule with its current, unsaved settings — useful for checking the **Starting input** and **Approval rule** before committing to a cron schedule. See **[Run a Schedule](#run-a-schedule)** below.
-</Note>
-
-#### Edit a Schedule
-
-Select a schedule card (or **Edit** from its three-dot menu) to open the same form pre-filled with its current values. It adds the following, not present when creating:
-
-| Field / Area | Description |
-|---------------|-------------|
-| **Owner** | Read-only — who the schedule runs as. |
-| **Confirmed by** | Shown if this schedule has a prior "Run without asking" confirmation on record — who confirmed it and when. |
-| **Runs** | A sortable "Runs of this schedule" list below the Test panel. Select a run to open it in the panel above; **Open full history** jumps to the full Run History. |
-| **⋮ More actions (header)** | **Export** (requires the schedules-export permission). |
-
-#### Run a Schedule
-
-A **Runs** panel appears beside the form — to its right on wide screens, above the form on narrow ones.
-
-1. Open the schedule for editing, then select **Run Now** in the **Runs** panel header.
-2. The new run appears at the top of the list, already expanded, labeled with a **Manual** chip.
-3. Select **Run logs** to show the live log of server events as the run executes.
-4. If the run pauses — for example, a toolkit needs you to sign in or provide a credential, or it is waiting on your **Pause and ask me** approval — an **Action needed: this run is waiting for you** card appears with **Approve** and **Reject** buttons.
-5. Once the run ends, its answer appears under **RESPONSE**, above the run log toggle.
-
-    ![Schedule Run](../img/menus/agents/schedule-run.png)
-
-<Note>
-**Run Now** runs the saved schedule itself, using the same account, tools, and risk check as a real scheduled run. It updates the schedule's **Last run** but not its **Next run**. Each run row also shows an **Open in Run History** link to the full record.
-</Note>
-
-
-**Manage Schedules:**
-
-Select **Manage Schedules** to leave this agent and open the project-wide **Schedules** page under Settings, which lists every schedule across all agents and pipelines in the project — not just this one. It opens pre-filtered to this agent, with the filter shown as a removable chip, so you can switch to browsing or managing every schedule in the project from the same place.
+<img src="../img/menus/agents/agent-schedules.png" alt="Schedules section in the agent editor." width="600"/>
 
 <Info>
-For full details on the Schedules page — see the [**Schedules settings guide**](./settings/schedules).
+For complete details on creating, editing, and testing schedules and approval rules, see [Schedules Setup in ELITEA](../how-tos/agents-pipelines/schedules-setup).
 </Info>
 
 ### Webhooks
 
-The **Webhooks** section, in the right column below **Schedules**, lets an external service start an agent run by sending a request to a URL that ELITEA generates. Use it to run the agent when something happens elsewhere, for example when a pull request opens in GitHub or GitLab. Like **Schedules**, the section lists the webhooks of the selected version and appears only for users with permission to list schedules.
+The **Webhooks** section lets an external system start the agent through a URL. Select **Webhook** to add one, or select **Manage Webhooks** to open the cross-project webhooks page. This section appears under the same permission as **Schedules**.
 
-<img src="../img/menus/agents/agent-webhooks.png" alt="Agent Webhooks" width="600"/>
-
-Each webhook card shows:
-
-| Field | Description |
-| --- | --- |
-| **Name and type** | The webhook name followed by its sender type: **GitHub**, **GitLab** or **Custom**. |
-| **URL** | The webhook URL with a copy button. |
-| **Last delivery** | The date and time of the most recent delivery with a status chip, or "No deliveries yet". |
-| **Rotation note** | Shown only while an old secret still works after a rotation. It gives the end time. |
-| **Active** / **Paused** | The toggle that turns the webhook on or off. |
-
-Select the card to open the webhook for editing. The three-dot menu (⋮) on the card contains the following actions:
-
-| Action | Description |
-| --- | --- |
-| **Run with sample** | Opens the **Run with a sample body** dialog. Paste a sample request body in **Sample body** and select **Run** to start the agent as a delivery would. The run uses the real agent with its tools, as you. The body can be up to 512 KB. See [Run a Webhook](#run-a-webhook). |
-| **Edit** | Opens the webhook for editing. |
-| **Run history** | Opens the runs of this webhook. |
-| **Rotate secret** | Opens the dialog to rotate or regenerate the secret. See [Rotate a Webhook Secret](#rotate-a-webhook-secret). |
-| **Delete** | Removes the webhook after you confirm by entering its name. |
-
-Select **Manage Webhooks** in the section header to open the project-wide **Webhooks** page under **Settings**.
-
-#### Create a Webhook
-
-Select **Webhook** (the **+** button at the end of the section) to create a webhook for this agent. The page opens already locked to the agent and contains the following fields:
-
-     <img src="../img/menus/agents/webhook-create.png" alt="Create Webhook" width="600"/>
-
-| Field | Required | Description |
-| --- | --- | --- |
-| **Name** | Yes | Identifies the webhook. |
-| **Description** | No | Describes the webhook. |
-| **Version** | Yes | The agent version that the webhook runs. |
-| **Connections** | Not applicable | Lists the connections of the toolkits that the version uses. A webhook runs with no one signed in, so every connection must be OK before you can save. |
-| **Starting input** | Yes | The message the agent receives on each run. Use `{{name}}` to add a variable. |
-| **Type** | Yes | **GitHub**, **GitLab** or **Custom**. See the type table below. |
-| **Authentication** | Yes, for GitLab | **Secret token** or **Signing token** (recommended). |
-| **Approval rule** | Yes | **Pause and ask me** (default) or **Run without asking**. |
-
-The type decides how ELITEA checks each incoming request:
-
-| Type | How ELITEA verifies the request |
-| --- | --- |
-| **GitHub** | Uses the `x-hub-signature-256` header with an HMAC-SHA256 signature. |
-| **GitLab** with **Secret token** | Uses the `x-gitlab-token` header. ELITEA generates the token and you paste it into GitLab as **Secret token**. |
-| **GitLab** with **Signing token** | GitLab signs every delivery. ELITEA verifies the `webhook-signature` header and rejects deliveries more than 5 minutes old. GitLab generates the token and you paste it into the **Signing token** field. |
-| **Custom** | Uses the `X-Webhook-Token` header with a secret token. |
-
-Select **Save**. The **Webhook is ready** dialog shows the **URL** and the **Secret**, each with a copy button, and a hint for where to paste them in the sender:
-
-     <img src="../img/menus/agents/webhook-ready-dialog.png" alt="Webhook Ready Dialog" width="600"/>
-
-
-<Warning>
-**Copy the secret now**
-
-The secret is not shown again after you select **Done**. If you lose it, rotate or regenerate it. ELITEA never shows a GitLab signing token after you save it.
-</Warning>
-
-- **GitHub**: In the repository, go to **Settings** > **Webhooks** > **Add webhook**. Paste the URL as **Payload URL**, choose `application/json`, and paste the secret as **Secret**.
-- **GitLab**: In the project, go to **Settings** > **Webhooks** > **Add new webhook**. Paste the URL, and paste the secret as **Secret token**. With a signing token, GitLab signs each delivery with the token you saved.
-- **Custom**: Send a `POST` request to the URL with the header `X-Webhook-Token` set to the secret. The raw body becomes the run input.
+<img src="../img/menus/agents/agent-webhooks.png" alt="Webhooks section in the agent editor." width="600"/>
 
 <Info>
-For full details — see the [**Webhooks settings guide**](./settings/webhooks).
+ For more information, see [Webhooks Setup in ELITEA](../how-tos/agents-pipelines/webhooks-setup). To set up the sender, see [Webhooks in GitHub & GitLab](../how-tos/credentials-toolkits/how-to-use-webhooks).
 </Info>
-
-<Note>
-With **Run without asking**, anyone who holds the webhook secret can start runs that act without approval, so treat the secret like a password. For a **Custom** webhook and a **GitLab** webhook with a **Secret token**, a copied request can also be sent again because the request is not signed.
-</Note>
-
-#### Edit a Webhook
-
-Select a webhook card (or **Edit** from its three-dot menu) to open the same form. The **Type** is fixed, and the **Webhook settings** section shows the type, the URL with a copy button, the last delivery and a note that the secret is hidden. The last delivery shows one of these outcomes with its time: **Accepted**, **Duplicate**, **Ping received**, **Disabled**, **Refused**, **Too many runs** or **Start failed**.
-
-#### Run a Webhook
-
- **Run with sample** lets you test the webhook without waiting for the external service to send a request. You can start it from any of these places:
-
-- The **Run with sample** action in the three-dot menu of the webhook card.
-- The **Run with sample** button in the header of the **Runs** panel on the webhook page.
-- **Run again** on a failed run in the **Runs** panel.
-
-To run a webhook with a sample body:
-
-1. Select **Run with sample**. The **Run with a sample body** dialog opens and shows the name of the webhook.
-2. In **Sample body**, paste the body that the sender would deliver, for example `{"action": "opened"}`. The field is empty when the dialog opens.
-3. Select **Run**. A **Run started** message appears and the dialog closes.
-
-    <img src="../img/menus/agents/sample-run.png" alt="Sample Run" width="400"/>
-
-The run starts the real agent with its tools, as you, so it can act on the connected services. The agent receives your **Starting input** with its variables filled in, followed by the sample body. If the body is not valid JSON, the dialog shows "Not valid JSON: the run gets it as plain text." and you can still run it. The dialog does not keep the body after you close it.
-
-The dialog stops you in these cases:
-
-| Case | What happens |
-| --- | --- |
-| **Sample body** is empty | The dialog shows "Paste a sample body to run with." and does not send the request. |
-| The body is over 512 KB | The dialog shows "The body is over 512 KB." Shorten the body to run it. |
-| A sample run of the webhook is already active | The server refuses the new run. Wait until the active run ends. |
-| The project has too many runs at once | The server refuses the run. Try again later. |
-
-The sample run appears in the **Runs** panel and in **Run History** with the trigger **Webhook (sample)**. A real delivery shows **Webhook**. The **Run with sample** action and the button are available only to users who have the right to run the webhook.
-
-**View the Run Result:**
-
-In the **Runs** panel, select a run to expand it. What the run shows depends on its state:
-
-| Run state | What the run shows |
-| --- | --- |
-| Running | The live **Run logs**. **Run with sample** and **Run again** are unavailable until the run ends. |
-| Waiting for approval | An approval card that asks you to decide. See the note below. |
-| Finished | The agent answer under **RESPONSE**. If the agent returned no answer, **RESPONSE** shows "No response." |
-| Failed | A red message with the reason, or "The run did not finish. Open the run logs for details." if no reason is available. **Run logs** opens by itself and explains the error. |
-
-    <img src="../img/menus/agents/sample-run-result.png" alt="Sample Run Result" width="400"/>
-
-For a run that has ended, select **Run logs** to show the log of the run, and select **Hide run logs** to close it. If the run has a note, such as a reason, it appears above the response. Select **Open in Run History** to open the full record of the run. For a failed run, select **Run again** to open the **Run with a sample body** dialog and start a new run.
-
-<Note>
-**Approval rule**
-
-A sample run is not exempt from the approval rule of the webhook. If the agent reaches a sensitive action, the run can pause and wait for approval, as it does for a real delivery.
-</Note>
-
-#### Rotate a Webhook Secret
-
-1. In the three-dot menu of the webhook card, select **Rotate secret**. The **Change the secret** dialog opens.
-2. Select the mode:
-   - **Rotate**: The old secret keeps working for 24 more hours, so you can update the sender without losing deliveries.
-   - **Regenerate**: The old secret stops working now, and deliveries signed with it are refused.
-3. For a GitLab webhook with a signing token, paste the new signing token.
-4. Select **Rotate** or **Regenerate**. The **Secret rotated** or **Secret regenerated** dialog shows the new secret once. Copy it and select **Done**.
-
-    <img src="../img/menus/agents/change-secret.png" alt="Change Secret" />
-
-<Info>
-For the end-to-end setup in GitHub and GitLab, see the [**Webhooks for Agents & Pipelines guide**](../how-tos/credentials-toolkits/how-to-use-webhooks).
-</Info>
-
+---
 
 ## Test Agent
 
