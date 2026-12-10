@@ -11,7 +11,7 @@ An agent or a pipeline can have any number of webhooks. Each webhook has its own
 
 In the agent or pipeline editor, the **Webhooks** section is after **Schedules**. It lists the webhooks of the selected version and appears only for users who have permission to list schedules. If the version has no webhooks, the section shows "No webhooks run base version yet." or "No webhooks run version *name* yet.".
 
-<img src="../../img/how-tos/webhooks-schedules/webhooks/pipeline-webhook.png" alt="Webhooks section in the pipeline editor." />
+<img src="../img/asp/webhooks-setup/pipeline-webhook.png" alt="Webhooks section in the pipeline editor." />
 
 Each webhook card shows:
 
@@ -42,7 +42,7 @@ To create a webhook:
 
 1. In the **Webhooks** section, select **+ Webhook**. The **New Webhook** page opens. The field for the agent or pipeline is locked to the entity that you started from.
 
-    <img src="../../img/how-tos/webhooks-schedules/webhooks/pipeline-webhook-create.png" width="400" alt="New Webhook page with the Pipeline field locked." />
+    <img src="../img/asp/webhooks-setup/pipeline-webhook-create.png" width="400" alt="New Webhook page with the Pipeline field locked." />
 
 2. Complete the form. The form has the sections **GENERAL**, **WHAT TO RUN**, **WEBHOOK SETTINGS** and **APPROVAL RULE**:
 
@@ -79,7 +79,7 @@ To create a webhook:
 
 4. Select **Save**. The **Webhook is ready** dialog shows the **URL** and the **Secret**, each with a copy button, and a hint for where to paste them in the sender. The **Secret** is not shown for a GitLab signing token.
 
-    <img src="../../img/how-tos/webhooks-schedules/webhooks/webhook-ready-dialog.png" alt="Webhook is ready dialog with the URL, the secret and the setup hint." width="600" />
+    <img src="../img/asp/webhooks-setup/webhook-ready-dialog.png" alt="Webhook is ready dialog with the URL, the secret and the setup hint." width="600" />
 
 **Warning**: Copy the secret now. The secret is not shown again after you close the dialog. If you lose it, rotate or regenerate it. ELITEA never shows a GitLab signing token after you save it.
 
@@ -108,7 +108,7 @@ After you save the webhook, set up the sender, the system that calls the URL. Th
 | **GitLab** | In the project, go to **Settings** > **Webhooks** > **Add new webhook**. | Paste the URL, and paste the secret as **Secret token**. With a signing token, GitLab signs each delivery with the token that you saved. |
 | **Custom** | In the system that sends the request. | Send a `POST` request to the URL with the header `X-Webhook-Token` set to the secret. |
 
-For the step-by-step setup in GitHub and GitLab, see [Webhooks in GitHub & GitLab](../credentials-toolkits/how-to-use-webhooks#setting-up-a-webhook-in-github).
+For the step-by-step setup in GitHub and GitLab, see [Webhooks in GitHub & GitLab](./how-to-use-webhooks#setting-up-a-webhook-in-github).
 
 The following examples show a request for each type. Replace `<project_id>` and `<webhook_uuid>` with the values from the URL of your webhook:
 
@@ -193,7 +193,7 @@ To run a webhook with a sample body:
 2. In **Sample body**, paste the body that the sender would deliver, for example `{"action": "opened"}`. The field is empty when the dialog opens. The body can be up to 512 KB.
 3. Select **Run**. A **Run started** message appears and the dialog closes.
 
-    <img src="../../img/how-tos/webhooks-schedules/webhooks/run-simple-body.png" alt="Run with a sample body dialog." width="400" />
+    <img src="../img/asp/webhooks-setup/run-simple-body.png" alt="Run with a sample body dialog." width="400" />
 
 The run starts the real agent or pipeline with its tools under your account, so the agent or pipeline can act on the connected services. If the body is not valid JSON, the dialog shows "Not valid JSON: the run gets it as plain text." and you can still run the test. The dialog does not keep the body after you close it.
 
@@ -215,7 +215,7 @@ Every run of the webhook, a real delivery or a sample run, appears in the **Runs
 3. For a run that has ended, select **Run logs** to show the log of the run, and **Hide run logs** to close it.
 4. Select **Open in Run History** to open the full record of the run.
 
-    <img src="../../img/how-tos/webhooks-schedules/webhooks/view-run.png" alt="Expanded run in the Runs card of the webhook." width="550" />
+    <img src="../img/asp/webhooks-setup/view-run.png" alt="Expanded run in the Runs card of the webhook." width="550" />
 
 5. To open the history of the agent or pipeline, select **Open Run History** in the card.
 
@@ -237,7 +237,7 @@ What a run shows depends on its state:
 3. For a GitLab webhook with a signing token, paste the new signing token.
 4. Select **Rotate** or **Regenerate**. The **Secret rotated** or **Secret regenerated** dialog shows the new secret once. Copy it and close the dialog.
 
-    <img src="../../img/how-tos/webhooks-schedules/webhooks/rotate-secret.png" alt="Change the secret dialog." width="550" />
+    <img src="../img/asp/webhooks-setup/rotate-secret.png" alt="Change the secret dialog." width="550" />
 
 While a rotation is open, the dialog shows "A rotation is in progress until *time*. Use Regenerate to replace the secret now."
 
@@ -291,5 +291,5 @@ You can find answers to common questions or solutions to known issues in the bro
 </AccordionGroup>
 
 <Callout icon="book" color="#C9B896" title="See Also">
-- [Webhooks settings](../../settings/project/webhooks)
+- [Webhooks settings](../settings/project/webhooks)
 </Callout>

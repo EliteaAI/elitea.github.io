@@ -15,13 +15,13 @@ A webhook lets GitHub, GitLab or another service start an ELITEA agent or pipeli
 
 Create the webhook before you set up the sender. ELITEA generates the URL and the secret that you enter in GitHub or GitLab.
 
-- For an agent, see [Webhooks](../agents-pipelines/webhooks-setup) in the agents guide.
-- For a pipeline, see [Webhooks Setup in ELITEA](../agents-pipelines/webhooks-setup) in the pipelines guide.
-- To manage the webhooks of the whole project, see [Webhooks settings](../../settings/project/webhooks).
+- For an agent, see [Webhooks](./webhooks-setup) in the agents guide.
+- For a pipeline, see [Webhooks Setup in ELITEA](./webhooks-setup) in the pipelines guide.
+- To manage the webhooks of the whole project, see [Webhooks settings](../settings/project/webhooks).
 
 In the webhook form, select the **Type** that matches the sender: **GitHub**, **GitLab** or **Custom**. For **GitLab**, also select the **Authentication** method. After you select **Save**, the **Webhook is ready** dialog shows the **URL** and the **Secret**. Copy both, because ELITEA does not show the secret again after you close the dialog. If you lose it, rotate or regenerate the secret.
 
-<img src="../../img/how-tos/credentials-toolkits/webhook/webhook-ready-dialog.png" alt="Webhook is ready dialog with the URL and the secret." />
+<img src="../img/asp/how-to-use-webhooks/webhook-ready-dialog.png" alt="Webhook is ready dialog with the URL and the secret." />
 
 The webhook URL has the following form:
 
@@ -35,7 +35,7 @@ To set up the webhook in GitHub, you must be the owner of the repository or have
 
 1. In the repository, go to **Settings** > **Webhooks**.
 2. Select **Add webhook**.
-    <img src="../../img/how-tos/credentials-toolkits/webhook/github-webhook-add.png" alt="GitHub Add webhook page." />
+    <img src="../img/asp/how-to-use-webhooks/github-webhook-add.png" alt="GitHub Add webhook page." />
 3. In **Payload URL**, paste the URL from ELITEA.
 4. In **Content type**, select `application/json`.
 5. In **Secret**, paste the secret from ELITEA.
@@ -44,7 +44,7 @@ To set up the webhook in GitHub, you must be the owner of the repository or have
 8. Select **Active**.
 9. Select **Add webhook**.
 
-    <img src="../../img/how-tos/credentials-toolkits/webhook/github_webhook.png" alt="GitHub Add webhook page with the Payload URL, Content type, Secret and events fields." />
+    <img src="../img/asp/how-to-use-webhooks/github_webhook.png" alt="GitHub Add webhook page with the Payload URL, Content type, Secret and events fields." />
 
 GitHub sends a `ping` event after you add the webhook. ELITEA answers `200` and starts no run. To check the delivery, select the webhook, open **Recent Deliveries** and select a delivery. The details show the status code, the headers and the exact payload, which helps you write the instructions of the agent or pipeline. ELITEA verifies the `X-Hub-Signature-256` header, which is an HMAC-SHA256 signature of the request body.
 
@@ -54,7 +54,7 @@ To set up the webhook in GitLab, you must have the Maintainer or Owner role in t
 
 1. In the project, go to **Settings** > **Webhooks**.
 2. Select **Add new webhook**.
-    <img src="../../img/how-tos/credentials-toolkits/webhook/gitlab-webhook-add.png" alt="GitLab Add new webhook page." />
+    <img src="../img/asp/how-to-use-webhooks/gitlab-webhook-add.png" alt="GitLab Add new webhook page." />
 3. In **URL**, paste the URL from ELITEA.
 4. Optional: enter a **Name** and a **Description**.
 5. Set up the authentication:
@@ -64,7 +64,7 @@ To set up the webhook in GitLab, you must have the Maintainer or Owner role in t
 7. Keep **Enable SSL verification** selected.
 8. Select **Add webhook**.
 
-    <img src="../../img/how-tos/credentials-toolkits/webhook/gitlab_webhook.png" alt="GitLab Webhooks settings page with the Add new webhook button." />
+    <img src="../img/asp/how-to-use-webhooks/gitlab_webhook.png" alt="GitLab Webhooks settings page with the Add new webhook button." />
 
 ELITEA verifies the request in one of two ways:
 
@@ -79,10 +79,10 @@ With the **Signing token** method, GitLab generates the token and ELITEA stores 
 
 1. Select **Generate signing token**.
 2. Copy the token immediately, because GitLab shows it only once. The token starts with `whsec_`.
-     <img src="../../img/how-tos/credentials-toolkits/webhook/gitlab-signin-token.png" alt="GitLab generate signing token dialog." width="550" />
+     <img src="../img/asp/how-to-use-webhooks/gitlab-signin-token.png" alt="GitLab generate signing token dialog." width="550" />
 3. In ELITEA, create the webhook for the agent or pipeline. For **Type**, select **GitLab**, and for **Authentication**, select **Signing token**.
 4. In **Signing token**, paste the token from GitLab, and select **Save**.
-     <img src="../../img/how-tos/credentials-toolkits/webhook/gitlab-signin-elitea-add.png" alt="ELITEA add GitLab signing token dialog." width="400" />
+     <img src="../img/asp/how-to-use-webhooks/gitlab-signin-elitea-add.png" alt="ELITEA add GitLab signing token dialog." width="400" />
 5. In the **Webhook is ready** dialog, copy the **URL**. The dialog shows no secret, because GitLab holds the signing token.
 6. In GitLab, return to the **Add new webhook** page, and paste the URL in **URL**.
 7. In the **Trigger** section, select the events that start the run, and select **Add webhook**.
@@ -140,7 +140,7 @@ You can find answers to common questions or solutions to known issues in the bro
     The security relies on the secrecy of the secret and on HTTPS. With **GitHub** and with a GitLab **Signing token**, ELITEA verifies a signature of the body. With a GitLab **Secret token** and with **Custom**, the secret is sent as a header, and a copied request can be sent again. Treat the secret like a password.
   </Accordion>
   <Accordion title="What do I do if the secret is exposed?">
-    Regenerate the secret in ELITEA, and then paste the new secret into GitHub or GitLab. **Regenerate** stops the old secret immediately. **Rotate** keeps the old secret valid for 24 more hours, so you can update the sender without losing deliveries. For the steps, see [Rotate a Webhook Secret](../agents-pipelines/webhooks-setup#rotate-a-webhook-secret). For a GitLab signing token, generate a token in GitLab and paste it into ELITEA.
+    Regenerate the secret in ELITEA, and then paste the new secret into GitHub or GitLab. **Regenerate** stops the old secret immediately. **Rotate** keeps the old secret valid for 24 more hours, so you can update the sender without losing deliveries. For the steps, see [Rotate a Webhook Secret](./webhooks-setup#rotate-a-webhook-secret). For a GitLab signing token, generate a token in GitLab and paste it into ELITEA.
   </Accordion>
   <Accordion title="Where do I see whether deliveries arrive?">
     In ELITEA, the webhook card shows the last delivery and its status, and the **Runs** panel lists each run. In GitHub, open **Settings** > **Webhooks**, select the webhook and open **Recent Deliveries**. In GitLab, open **Settings** > **Webhooks**, select **Edit** for the webhook and open **Recent events**.
@@ -148,6 +148,6 @@ You can find answers to common questions or solutions to known issues in the bro
 </AccordionGroup>
 
 <Callout icon="book" color="#C9B896" title="See Also">
-- [Webhooks settings](../../settings/project/webhooks)
-- [Webhooks in Elitea](../../how-tos/agents-pipelines/webhooks-setup)
+- [Webhooks settings](../settings/project/webhooks)
+- [Webhooks in Elitea](./webhooks-setup)
 </Callout>
