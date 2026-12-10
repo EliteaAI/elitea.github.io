@@ -1,0 +1,120 @@
+---
+title: "Users"
+description: "Review all ELITEA accounts, assign admin roles, suspend and delete users, and review user activity in ELITEA Admin Portal."
+---
+
+In **Users**, you can review all accounts on the platform, assign admin roles, suspend and delete users, export the user list and review the activity of each user.
+
+To open **Users**, in **People & Access**, select **Users**. Requires **Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/people-access/users/users.png | alt: Users page with the Platform Users tab, the search field and the users table. */}
+
+**Users** does not create accounts. ELITEA creates an account when a person signs in for the first time, when an administrator adds the email address of the person to a project, or when your identity provider provisions the person through SCIM. For more information, see [SCIM Provisioning](../security/scim-provisioning).
+
+## Users Tabs
+
+**Users** has two tabs:
+
+- **Platform Users** — the accounts of people.
+- **System Users** — the technical accounts that ELITEA creates for each project. This tab is read-only.
+
+The number in each tab title is the total number of accounts. The number does not depend on the search text.
+
+## Users Table
+
+The **Platform Users** table includes these columns:
+
+- **Name** and **Email** — the account name and email address.
+- **Last login** — the date and time of the latest sign-in. *Never* means that the account exists but the user has never signed in, for example because an administrator added the user to a project.
+- **Status** — **Active** or **Suspended**.
+- **Admin Role** — the admin role of the user: **None**, **Viewer**, **Editor**, **Admin** or **Super Admin**.
+- **Actions** — suspend, user activity and delete.
+
+The **System Users** table shows only **Name**, **Email** and **Last login**.
+
+To find a user, enter a name or email address in the **Search by name or email** field. You can sort the table by **Name**, **Email** and **Last login**.
+
+A user provisioned from Microsoft Entra ID shows a sync icon instead of the delete icon. Manage such users in Microsoft Entra ID.
+
+## Change an Admin Role
+
+The admin role defines access to ELITEA Admin Portal. It does not change the roles of the user in projects. For more information about admin roles, see [Access & Roles](../access-roles).
+
+To change an admin role:
+
+1. On the **Platform Users** tab, find the user.
+2. In the **Admin Role** column, select the role.
+
+   {/* SCREENSHOT: ../../img/admin-portal/people-access/users/admin-role.png | alt: Admin Role list of a user with the None, Viewer, Editor, Admin and Super Admin roles. */}
+
+ELITEA Admin Portal applies the role at once and reloads the page. To remove all admin access, select **None**.
+
+Only a **Super Admin** can assign the **Super Admin** role, or change the role of a user who has it.
+
+<Note>
+ELITEA Admin Portal does not stop you from changing your own admin role. If you remove your own **Admin** or **Super Admin** role, you lose access to the pages of that role.
+</Note>
+
+## Suspend a User
+
+A suspended user cannot sign in to ELITEA or use personal access tokens. ELITEA keeps the account, its project memberships and its data. You can unsuspend the user at any time.
+
+To suspend a user:
+
+1. On the **Platform Users** tab, find the user.
+2. In the **Actions** column, select **Suspend user**.
+
+The **Status** column shows **Suspended**, and the row is highlighted. To unsuspend the user, select **Unsuspend user**.
+
+Suspension takes effect at once, without a confirmation dialog.
+
+## Delete Users
+
+Deletion is permanent. ELITEA removes the account, its tokens, its project memberships and its participation in conversations. Entities that the user created, such as agents, stay in their projects.
+
+If you want to keep the account and only block access, suspend the user instead.
+
+To delete users:
+
+1. On the **Platform Users** tab, do one of the following:
+   - To delete one user, in the **Actions** column of the user, select **Delete user**.
+   - To delete several users, select the checkboxes of the users, and then select **Delete (N)**, where N is the number of selected users.
+2. In the **Delete User** dialog, select **Delete**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/people-access/users/delete-user.png | alt: Delete User dialog with the confirmation message and the Delete button. */}
+
+The header checkbox selects all users on the current page of the table.
+
+## Review User Activity
+
+You can review the technical activity of a user, for example API calls, agent runs, tool calls and LLM calls.
+
+To review user activity:
+
+1. On the **Platform Users** tab, find the user.
+2. In the **Actions** column, select **User activity**.
+
+The **User Activity** panel opens. By default, it shows the activity of today.
+
+{/* SCREENSHOT: ../../img/admin-portal/people-access/users/user-activity.png | alt: User Activity panel with the time presets, the Event Duration Heatmap and the Traces tab. */}
+
+The **User Activity** panel includes these elements:
+
+- *Search actions, tools, projects* field — filters events by action, tool or project.
+- **Time presets** — **30m**, **1h**, **Today**, **Yesterday**, **7d** and **30d**. To set a custom period, select **From** and **To**, and then select **Apply**.
+- **Event Duration Heatmap** — shows how many events took how long. Select a cell to filter the table by that time and duration.
+- **Traces** and **Spans** tabs — a trace is one complete operation, for example one chat message with its tool calls. A span is one step of a trace.
+
+The **User Activity** panel shows the same data as **Audit Trail**, filtered by the user. For more information, see [Audit Trail](../monitoring-audit/audit-trail).
+
+## Export Users
+
+To export the user list, select **Export to Excel**.
+
+ELITEA Admin Portal downloads the file *Users.xlsx* with two sheets: **Platform Users** and **System Users**. The file includes all users, regardless of the search text and the sort order.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Projects](./projects)
+- [Roles](./roles)
+- [Membership Audit](../monitoring-audit/membership-audit)
+</Callout>

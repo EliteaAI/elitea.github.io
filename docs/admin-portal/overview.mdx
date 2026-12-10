@@ -1,0 +1,190 @@
+---
+title: "Admin Portal Overview"
+sidebarTitle: "Overview"
+description: "ELITEA Admin Portal is the platform-wide workspace where administrators manage users, projects, security, evaluation, costs, audit, features and system configuration."
+---
+
+In ELITEA Admin Portal, platform administrators manage the whole ELITEA platform: users and projects, access and security, agent evaluation, costs and usage, audit, platform features and system configuration.
+
+Settings in ELITEA Admin Portal apply to the whole platform. Settings in a project apply only to that project. For more information about project settings, see [Settings Overview](../menus/settings/settings-overview).
+
+{/* SCREENSHOT: ../img/admin-portal/get-started/overview/admin-portal.png | alt: ELITEA Admin Portal with the sidebar groups on the left and the Users page on the right. */}
+
+## Audience
+
+ELITEA Admin Portal is for these readers:
+
+- **Platform administrators** — manage users, projects, roles, access requests, budgets and platform features.
+- **Power users with an admin role** — review audit data, evaluation results, usage and survey reports.
+- **DevOps engineers** — maintain pylons and plugins, maintenance mode, authentication, SCIM provisioning, runtime settings and system tasks.
+
+Sections marked **For DevOps** describe steps that require access to the server configuration, for example to plugin configuration files or environment variables.
+
+## Admin Portal & Project Settings
+
+ELITEA has two levels of administration:
+
+| Level | Where | Who | Scope |
+| --- | --- | --- | --- |
+| Platform | ELITEA Admin Portal | Users with an admin role | All users, all projects and platform-wide features |
+| Project | **Settings** in ELITEA | Project admins | One project: its members, AI providers, secrets, schedules and other project settings |
+
+Some platform settings define what project members see. For example, cost budgets that you turn on in ELITEA Admin Portal make **Usage** available in the **Settings** of every project.
+
+## Open ELITEA Admin Portal
+
+ELITEA Admin Portal has its own address. The main ELITEA interface has no link to it.
+
+To open ELITEA Admin Portal:
+
+1. In your browser, go to `https://<your_elitea_host>/admin/app`.
+2. If ELITEA asks you to sign in, sign in with your ELITEA account.
+
+ELITEA Admin Portal opens the first page that your role can access. If your account has no admin role, ELITEA refuses access to the portal. To get access, contact a platform administrator who has the **Super Admin** role. For more information about admin roles, see [Access & Roles](./access-roles).
+
+## Interface
+
+ELITEA Admin Portal has a sidebar on the left and the selected page on the right.
+
+{/* SCREENSHOT: ../img/admin-portal/get-started/overview/sidebar.png | alt: ELITEA Admin Portal sidebar with the header, the menu groups and the user menu. */}
+
+The sidebar includes these elements:
+
+- **Header** — the ELITEA logo, the connection indicator, the title **Elitea Admin** and the theme switch.
+- **Menu groups** — **People & Access**, **Security**, **Agent Evaluation**, **Cost & Usage**, **Monitoring & Audit**, **Features** and **Administration**. Select a group heading to expand or collapse the group. The group of the open page stays expanded.
+- **User menu** — your name at the bottom of the sidebar. Select it, and then select **Logout** to sign out.
+
+To collapse or expand the sidebar, select the ELITEA logo or the arrow on the sidebar edge. A collapsed sidebar shows only icons.
+
+The connection indicator shows whether ELITEA Admin Portal is connected to the server: *Server is connected* or *Server is disconnected*. The indicator does not show the health of the platform.
+
+The theme switch changes between the dark and light themes of ELITEA Admin Portal. The switch does not change the theme of the main ELITEA interface.
+
+The sidebar shows only the pages that your role can access. A group with no available pages does not appear.
+
+If you open an address that does not exist, ELITEA Admin Portal shows *404 — Page not found*. If you open a page that your role cannot access, ELITEA Admin Portal opens the first page that you can access instead.
+
+## Common Page Elements
+
+Most pages in ELITEA Admin Portal use the same elements:
+
+- **Tables** — sortable column headers, a search field and pagination with a rows-per-page selector (10, 20, 50 or 100 on most pages). In a narrow browser window, some columns are hidden.
+- **Export to Excel** — on some pages, downloads all rows of all tabs as an Excel file. The export ignores the search text and the sort order.
+- **Settings forms** — on **Features** and some **Configuration** pages, each setting is a card with a title, a description and a control. A setting with the **Reload required** label takes effect after a plugin reload. For more information, see [How Admin Settings Apply](./settings-apply).
+- **Save** and **Discard** — appear at the bottom of settings forms and become available after you change a value. If you switch to another section of **Features** or **Configuration** with unsaved changes, ELITEA Admin Portal asks you to confirm.
+
+Many actions in ELITEA Admin Portal, such as a role change, take effect at once without a confirmation dialog. After an action, check that the table shows the expected result.
+
+## People & Access
+
+In **People & Access**, you can manage user accounts, projects, roles and access requests for applications.
+
+<CardGroup cols={2}>
+   <Card title="Users" icon="users" href="./people-access/users">
+      Review all accounts, assign admin roles, suspend and delete users.
+   </Card>
+   <Card title="Projects" icon="folder" href="./people-access/projects">
+      Create, rename, suspend and delete projects, manage project admins, back up and restore projects.
+   </Card>
+   <Card title="Roles" icon="user-gear" href="./people-access/roles">
+      Review and change the permissions of admin roles and project roles.
+   </Card>
+   <Card title="App Requests" icon="clipboard-list" href="./people-access/app-requests">
+      Approve or reject user requests for access to applications.
+   </Card>
+</CardGroup>
+
+## Security
+
+In **Security**, you can manage platform secrets, sign-in, user provisioning, guardrails and credential governance.
+
+<CardGroup cols={2}>
+   <Card title="Secrets" icon="key" href="./security/secrets">
+      Store platform-level secrets that configurations reference by name.
+   </Card>
+   <Card title="Authentication" icon="lock" href="./security/authentication">
+      Configure how users sign in to ELITEA.
+   </Card>
+   <Card title="SCIM Provisioning" icon="users-gear" href="./security/scim-provisioning">
+      Provision users and team projects from your identity provider.
+   </Card>
+   <Card title="Guardrails" icon="shield-halved" href="./security/guardrails">
+      Block toolkits and tools, protect sensitive actions and check chat input.
+   </Card>
+   <Card title="Governance" icon="scale-balanced" href="./security/governance">
+      Control which agents can use which credentials, and when.
+   </Card>
+</CardGroup>
+
+## Agent Evaluation
+
+In **Agent Evaluation**, you can check the health of agents across the platform and define the criteria for evaluation.
+
+<CardGroup cols={2}>
+   <Card title="Evaluation" icon="clipboard-check" href="./agent-evaluation/evaluation">
+      Review scheduled evaluation results for all agents and configure the evaluation.
+   </Card>
+   <Card title="Dimensions" icon="ruler" href="./agent-evaluation/dimensions">
+      Define platform-wide evaluation criteria and sync them to projects.
+   </Card>
+</CardGroup>
+
+## Cost & Usage
+
+In **Cost & Usage**, you can set budgets for shared models and paid tools, configure the LiteLLM proxy and manage model prices.
+
+<CardGroup cols={2}>
+   <Card title="Budgets" icon="wallet" href="./cost-usage/budgets">
+      Set monthly limits for projects and members, review spend and set limits for paid tools.
+   </Card>
+   <Card title="LiteLLM" icon="network-wired" href="./cost-usage/litellm">
+      Configure the LiteLLM proxy that connects ELITEA to model providers.
+   </Card>
+   <Card title="Model Prices" icon="tags" href="./cost-usage/model-prices">
+      Review and override the token prices that ELITEA uses to calculate cost.
+   </Card>
+</CardGroup>
+
+## Monitoring & Audit
+
+In **Monitoring & Audit**, you can review changes to users and projects, technical activity and survey answers.
+
+<CardGroup cols={2}>
+   <Card title="Membership Audit" icon="user-clock" href="./monitoring-audit/membership-audit">
+      Review the history of user, project, membership and role changes.
+   </Card>
+   <Card title="Audit Trail" icon="clock-rotate-left" href="./monitoring-audit/audit-trail">
+      Review API calls, agent runs, tool and LLM calls and other technical events.
+   </Card>
+   <Card title="Survey Reports" icon="square-poll-vertical" href="./monitoring-audit/survey-reports">
+      Generate and download reports of survey answers.
+   </Card>
+</CardGroup>
+
+## Features
+
+In **Features**, you can turn platform features on or off and set their defaults and limits for all projects.
+
+<CardGroup cols={2}>
+   <Card title="Features" icon="sliders" href="./features/features-overview">
+      Configure chat, skills, publishing, MCPs, cost and usage, schedules, webhooks, run history and notifications.
+   </Card>
+</CardGroup>
+
+## Administration
+
+In **Administration**, you can configure and maintain the platform and run system tasks.
+
+<CardGroup cols={2}>
+   <Card title="Configuration" icon="gear" href="./administration/configuration/configuration-overview">
+      Manage pylons and plugins, maintenance, banners, OAuth apps, runtime settings, Help Center, surveys and the custom theme.
+   </Card>
+   <Card title="System Tasks" icon="list-check" href="./administration/system-tasks">
+      Review and run schedules, admin tasks and active tasks.
+   </Card>
+</CardGroup>
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Admin Portal Glossary](./glossary)
+- [Glossary](../home/glossary)
+</Callout>

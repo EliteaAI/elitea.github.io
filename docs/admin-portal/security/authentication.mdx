@@ -1,0 +1,59 @@
+---
+title: "Authentication"
+description: "Choose how users sign in to ELITEA, and configure the form and OpenID Connect identity providers in ELITEA Admin Portal."
+---
+
+In **Authentication**, you can choose the sign-in method of the platform and set its connection values.
+
+To open **Authentication**, in **Security**, select **Authentication**. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/security/authentication/authentication.png | alt: Authentication page with the Authentication Provider setting and the settings of the selected provider. */}
+
+## Authentication Settings
+
+Each setting is a card with a title, a description and a control. After you change settings, select **Save**. To discard your changes, select **Discard**.
+
+The page shows these settings:
+
+- **Authentication Provider** — the method that users use to sign in. Select `form` or `oidc`.
+- **OAuth apps: allow http instance URLs** — lets OAuth apps for Data Center products use an `http://` instance URL. Turn it on for test instances only, because ELITEA sends the client secret without encryption. The platform checks this setting at each sign-in. When you turn it off, apps with an `http://` URL stop working. For more information about OAuth apps, see [OAuth Apps](../administration/configuration/oauth-apps).
+
+The other settings depend on the provider that you select.
+
+### Form Provider
+
+With the `form` provider, users sign in with a login and a password that you define on this page. Use this provider for evaluation and tests.
+
+The **Form Users** table lists the users who can sign in. To add a user, select **Add user**, and then enter **Login**, **Email** and **Password**. To remove a user, select the delete button in the row of the user. All three values are required for each user.
+
+For production, use the `oidc` provider.
+
+### OIDC Provider
+
+With the `oidc` provider, users sign in through an OpenID Connect (OIDC) identity provider, such as Microsoft Entra ID or Keycloak. These settings appear when you select `oidc`:
+
+- **OIDC Metadata Endpoint** — the discovery URL of the identity provider. The URL depends on your deployment and environment, for example `https://ai-auth.elitea.ai/auth/realms/<your_realm>/.well-known/openid-configuration`.
+- **OIDC Client ID** — the client identifier that you registered with the identity provider.
+- **OIDC Client Secret** — the client secret for the connection to the identity provider. The field hides the value.
+
+In the identity provider, register ELITEA as a client, and enter the redirect URL of ELITEA. The redirect URL depends on your deployment and environment.
+
+## Save & Reload
+
+Settings with the **Reload required** label take effect after the plugins reload. **OAuth apps: allow http instance URLs** takes effect without a reload.
+
+To apply your changes:
+
+1. Select **Save**.
+2. In the **Reload required** bar at the bottom of the page, select the button of each plugin or pylon.
+
+ELITEA shows *Reload signal sent for \<plugin\> on \<pylon\>*.
+
+Wrong values can prevent all users from signing in. Check the values before you reload.
+
+For more information about reloads, see [How Admin Settings Apply](../settings-apply#settings-that-need-a-reload).
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Users](../people-access/users)
+- [SCIM Provisioning](./scim-provisioning)
+</Callout>

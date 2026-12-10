@@ -1,0 +1,81 @@
+---
+title: "OAuth Apps"
+description: "Register OAuth apps for Microsoft Entra ID and Atlassian, choose their projects and scopes, and test the connection in ELITEA Admin Portal."
+---
+
+In **OAuth Apps**, you can register the OAuth apps that ELITEA credentials use to sign in to external services, so that users do not have to create their own apps.
+
+To open **OAuth Apps**, in **Administration**, select **Configuration**, and then select **OAuth Apps**. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../../img/admin-portal/administration/configuration/oauth-apps/oauth-apps.png | alt: OAuth Apps section with the table of apps and the New Configuration for App button. */}
+
+## How OAuth Apps Work
+
+An OAuth app belongs to one provider. ELITEA supports these providers:
+
+- **Microsoft Entra ID** — for Teams, Outlook and SharePoint credentials. Microsoft Graph credentials are optional.
+- **Atlassian Cloud** — for Jira and Confluence credentials.
+- **Atlassian Data Center** — for Jira and Confluence credentials on your own server.
+
+When a user creates a credential of such a type, ELITEA offers the apps that apply to the project of the user:
+
+- With a **Default** app, users get this app and enter nothing.
+- With enabled apps but no default app, users choose an app or use their own app (**Custom app**).
+- With no enabled app, users always enter their own app.
+
+Each provider can have only one default app. If you set a new default app, ELITEA removes the **Default** flag from the previous app of the same provider.
+
+For more information about credentials, see [Credentials](../../../menus/credentials).
+
+## OAuth Apps Table
+
+The table includes these columns:
+
+- **Name** — the name that users see when they choose an app.
+- **Provider** — the identity provider of the app.
+- **Client ID** — the client ID of the app.
+- **Credentials** — the credential types that use the app.
+- **Projects** — the number of projects where the app applies.
+- **Status** — **Enabled** or **Disabled**, with the **Default** label for a default app.
+
+In a narrow browser window, some columns are hidden. Use the edit and delete icons at the end of the row to change or delete an app.
+
+## Create an OAuth App
+
+To create an OAuth app:
+
+1. Select **New Configuration for App**.
+2. In the **New OAuth app** dialog, complete the fields:
+   - **Provider** — the identity provider. You cannot change it after you create the app.
+   - **Name** — up to 128 characters.
+   - **Enabled** — turn on to make the app available. The default is on.
+   - **Default app** — turn on so that users get this app and cannot choose a custom one. The default is off.
+   - **Projects** — one or more projects where the app applies. This field is required.
+   - **Client ID** — the client ID from your identity provider.
+   - **Client secret** — the client secret from your identity provider. ELITEA stores it encrypted and never shows it again.
+   - **Instance URL** — only for **Atlassian Data Center**. You cannot change it after you create the app.
+   - **OAuth discovery endpoint** — only for **Microsoft Entra ID**. The default is `https://login.microsoftonline.com/organizations`.
+3. Turn on each credential type that can use the app, and select its scopes. Select at least one scope for each type that you turn on.
+4. Optional: Turn off **Auto refresh token** if users must sign in again about every hour. When it is on, sign-in requests `offline_access`, users stay signed in and scheduled runs can use a saved login. The default is on.
+5. Optional: Select **Test connection** to check the app.
+6. Select **Save**.
+
+{/* SCREENSHOT: ../../../img/admin-portal/administration/configuration/oauth-apps/oauth-app-dialog.png | alt: New OAuth app dialog with the provider, name, projects, client ID, client secret and credential type scopes. */}
+
+**Test connection** is available only for **Microsoft Entra ID**. For **Atlassian Cloud** and **Atlassian Data Center**, a successful sign-in confirms the app.
+
+## Edit an OAuth App
+
+To edit an OAuth app, in the table, select the edit icon of the app, change the fields and select **Save**.
+
+On an edited app, the client secret shows as set. To change it, select **Replace** and enter the new secret. If you leave the field empty, ELITEA keeps the stored secret. If you change the **OAuth discovery endpoint**, you must enter the client secret again.
+
+## Delete an OAuth App
+
+To delete an OAuth app, in the table, select the delete icon of the app and confirm the deletion in the **Delete OAuth app** dialog. ELITEA deletes the app and its client secret. Credentials that use the app stop working, and their owners must choose another app or switch to **Custom app**.
+
+To pause an app instead of deleting it, turn off **Enabled**. ELITEA does not delete the default app that it creates during installation. You can only turn it off.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Configuration Overview](./configuration-overview)
+</Callout>

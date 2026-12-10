@@ -1,0 +1,81 @@
+---
+title: "Model Prices"
+description: "Review the per-token price catalog of LLM models, add custom prices and reset them to the imported defaults in ELITEA Admin Portal."
+---
+
+In **Model Prices**, you can review the prices of LLM models, set custom prices and reset them to the imported values.
+
+To open **Model Prices**, in **Cost & Usage**, select **Model Prices**. Requires **Viewer** to view the prices and **Editor** to change them by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/cost-usage/model-prices/model-prices.png | alt: Model Prices page with the search field, the Mode and Source filters and the table of model prices. */}
+
+## How Prices Work
+
+ELITEA calculates the cost of a call from the prices in this catalog. The cost is the sum of these parts:
+
+- The input tokens multiplied by the input price.
+- The output tokens multiplied by the output price.
+- The cache read tokens multiplied by the cache read price.
+- The cache write tokens multiplied by the cache write price.
+
+If a model has no cache price, ELITEA uses the input price for the cache tokens. A model with neither an input nor an output price is *unpriced*. ELITEA does not charge unpriced models to budgets. For more information, see [Budgets](./budgets).
+
+The catalog comes from an upstream source. ELITEA refreshes it once a day. The refresh adds new models and updates imported prices. It keeps your custom prices and never deletes custom rows. To choose the source or import the catalog again, see [Cost & Usage Features](../features/cost-usage).
+
+## Prices Table
+
+To find a model, enter its name in the **Search by model name** field. Use the **Mode** filter to show models by mode, such as `chat` or `embedding`. Use the **Source** filter to show **All prices** or **Custom only**.
+
+The table includes these columns:
+
+- **Model** — the model name.
+- **Provider** — the provider of the model.
+- **Mode** — the type of the model.
+- **Input** and **Output** — the price per 1M tokens in USD.
+- **Source** — **Custom** or the name of the import source.
+- **Actions** — **Edit price** and **Reset to imported default**.
+
+The default page size is 50.
+
+## Add a Custom Price
+
+To add a price for a model that is not in the catalog:
+
+1. Select the add button. Its tooltip is **Add custom price**.
+2. In the **Add custom price** dialog, in **Model name**, enter the model name, for example `gpt-4o`.
+3. Complete the other fields.
+4. Select **Save**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/cost-usage/model-prices/add-custom-price.png | alt: Add custom price dialog with the model name, provider, mode and price per 1M tokens fields. */}
+
+The dialog includes these fields:
+
+- **Provider** and **Mode** — optional.
+- **Input ($ / 1M tokens)**, **Output ($ / 1M tokens)**, **Cache read ($ / 1M tokens)** and **Cache write ($ / 1M tokens)** — prices of zero or more. You enter the price per 1M tokens.
+- **Max input tokens** and **Max output tokens** — whole numbers of zero or more.
+
+After you add a price, restart the pylons to apply the change to the cost estimation.
+
+## Edit a Price
+
+To override the price of an imported model:
+
+1. In the **Actions** column of the model, select **Edit price**.
+2. In the **Edit price** dialog, turn on **Custom price**.
+3. Change the fields. You cannot change the model name.
+4. Select **Save**.
+
+The row gets the **Custom** source. The daily refresh keeps the price that you set. To apply the change to the cost estimation, restart the pylons.
+
+## Reset a Price
+
+To reset a custom price:
+
+1. In the **Actions** column of the model, select **Reset to imported default**.
+2. In the **Reset price** dialog, select **Reset**.
+
+ELITEA restores the imported price. If the model was never imported, ELITEA removes the row. The reset action is available only for custom prices. To apply the change to the cost estimation, restart the pylons.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [LiteLLM](./litellm)
+</Callout>

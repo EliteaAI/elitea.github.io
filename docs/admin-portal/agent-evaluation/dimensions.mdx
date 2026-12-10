@@ -1,0 +1,92 @@
+---
+title: "Dimensions"
+description: "Create and manage the platform-wide evaluation criteria that every project can attach to its evaluation suites in ELITEA Admin Portal."
+---
+
+In **Dimensions**, you can create, edit, deactivate and sync the platform dimensions, which are the evaluation criteria that all projects can use.
+
+To open **Dimensions**, in **Agent Evaluation**, select **Dimensions**. The page title is **Platform Dimensions**. Requires **Viewer** to view the dimensions and **Editor** to create or change them by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/agent-evaluation/dimensions/dimensions.png | alt: Platform Dimensions page with the search field and the table of dimensions with their scale, polarity and status. */}
+
+## How Platform Dimensions Work
+
+A *dimension* is one quality criterion, such as the relevance of an answer. A dimension has a scale, a target and an importance. Projects attach dimensions to their evaluation suites and use them to score agents. The same dimensions also serve the scheduled evaluation. For more information, see [Evaluation](./evaluation).
+
+A platform dimension is available to all projects in the environment. A project receives its own copy of a dimension when the project attaches it. Changes that you make here reach a project only after you sync them.
+
+ELITEA includes dimensions for the platform health check of the scheduled evaluation. They appear in the table like the dimensions that you create.
+
+## Dimensions Table
+
+To find a dimension, enter a name in the **Search by name** field. To refresh the table, select **Reload**. The table includes these columns:
+
+- **Name** — the name of the dimension. Hover over it to see the instructions.
+- **Scale** — **Pass/Fail**, **Rating (1-5)**, **Score (1-100)** or **Custom** with its range.
+- **Evaluator** — **AI**, **Human** or **Code**. Narrow screens hide this column.
+- **Polarity** — **Higher is better** or **Lower is better**.
+- **Importance** — **Low**, **Medium**, **High** or **Critical**.
+- **Status** — **Active** or **Inactive**.
+- **Actions** — **Edit dimension**, **Sync to projects** and **Deactivate** or **Activate**.
+
+## Dimension Fields
+
+The **New Dimension** and **Edit Platform Dimension** dialogs include these fields:
+
+- **Name** — the unique name, up to 128 characters.
+- **Evaluator** — **AI** or **Human**. *AI* uses the judge model of the evaluation suite. *Human* requires a manual review. You cannot change the evaluator of an existing dimension.
+- **Evaluation Instructions** — for **AI**, the description of what leads to higher or lower scores. This field is required.
+- **Evaluation Guidance (optional)** — for **Human**, guidance for reviewers.
+- **Scale Type** — **Score (1-100)**, **Rating (1-5)**, **Pass/Fail** or **Custom**. Default: **Score (1-100)**.
+- **Min** and **Max** — the range of a **Custom** scale. The minimum must be less than the maximum.
+- **Polarity** — **Higher is better** or **Lower is better**. Default: **Higher is better**. The **Pass/Fail** scale always uses **Higher is better**.
+- **Success Criteria** — **At least (≥)**, **At most (≤)** or **Exactly (=)**. A score reaches the target when it meets this condition. Default: **At least (≥)**.
+- **Target Value** — the value that the score must reach. This field is required except for **Pass/Fail**.
+- **Importance** — the weight of the dimension in the weighted result: **Low**, **Medium**, **High** or **Critical**. Default: **Medium**.
+
+## Create a Dimension
+
+To create a dimension:
+
+1. Select the add button. Its tooltip is **New platform dimension**.
+2. In the **New Dimension** dialog, complete the fields.
+3. Select **Save**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/agent-evaluation/dimensions/new-dimension.png | alt: New Dimension dialog with the name, evaluator, instructions, scale, polarity, target and importance fields. */}
+
+The new dimension is active. Projects can attach it at once.
+
+## Edit a Dimension
+
+To edit a dimension:
+
+1. In the **Actions** column of the dimension, select **Edit dimension**.
+2. In the **Edit Platform Dimension** dialog, change the fields.
+3. Select **Save**.
+4. To apply the change in projects that already use the dimension, sync the dimension.
+
+## Sync a Dimension to Projects
+
+Syncing pushes the current definition of a dimension into every project that already uses it. It does not add the dimension to projects that did not attach it.
+
+To sync a dimension:
+
+- In the **Actions** column of the dimension, select **Sync to projects**.
+
+ELITEA shows the number of synced projects. If a project fails, the message lists the project IDs. If no project uses the dimension, there is nothing to sync.
+
+## Deactivate or Activate a Dimension
+
+You cannot delete a dimension, because projects keep their bindings and run history. You can deactivate it instead.
+
+To deactivate a dimension:
+
+- In the **Actions** column of the dimension, select **Deactivate**.
+
+A deactivated dimension no longer appears in the pickers of projects. Existing bindings and run history stay. A project cannot attach a deactivated dimension. The scheduled evaluation uses only active dimensions for the platform health check.
+
+To make a dimension available again, select **Activate** in the **Actions** column.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Access & Roles](../access-roles)
+</Callout>

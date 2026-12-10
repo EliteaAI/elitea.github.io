@@ -1,0 +1,141 @@
+---
+title: "Admin Portal Glossary"
+sidebarTitle: "Glossary"
+description: "Definitions of the terms used in ELITEA Admin Portal and its documentation."
+---
+
+The following terms are specific to ELITEA Admin Portal. For general ELITEA terms, see [Glossary](../home/glossary).
+
+## A
+
+**admin role**
+: A platform-wide role that defines access to ELITEA Admin Portal: **None**, **Viewer**, **Editor**, **Admin** or **Super Admin**. An admin role is independent of the roles of a user in projects. See [Access & Roles](./access-roles).
+
+**agent identity**
+: In credential governance, a record that binds an agent version to a project, so that ELITEA can check which credentials the agent can use. See [Identities, Credentials, Grants & Mandates](./security/governance-records).
+
+**app request**
+: A request of a user for access to an application, such as Wikis, Inventory or Questionnaire, in a project. An administrator approves or rejects it in [App Requests](./people-access/app-requests).
+
+**Apply to Projects**
+: The action on the **Standard Roles** tab of **Roles** that copies the standard project roles to all team projects and overwrites their project-specific permissions. See [Roles](./people-access/roles).
+
+**Audit Trail**
+: The technical activity log of the platform: API calls, agent runs, tool and LLM calls, guardrail detections, schedule runs and admin task runs. Not the same as **Membership Audit**. See [Audit Trail](./monitoring-audit/audit-trail).
+
+## B
+
+**budget**
+: A monthly limit, in US dollars, for the use of platform-shared models by a project or a project member. See [Budgets](./cost-usage/budgets).
+
+## C
+
+**credential governance**
+: A set of checks that controls which agents can use which credentials, and when. It has three modes: **Off**, **Audit only** and **Enforce**. See [Governance](./security/governance).
+
+**credential reference**
+: In credential governance, a record of a credential that ELITEA stores, checks and approves before agents can use it.
+
+## D
+
+**dimension**
+: A criterion that ELITEA uses to score agents in agent evaluation, for example accuracy of the output. See [Dimensions](./agent-evaluation/dimensions).
+
+**dry run**
+: A restore that ELITEA applies and then rolls back, so that you can check the result without changes to the project. See [Projects](./people-access/projects#restore-a-project).
+
+## F
+
+**four-eyes approval**
+: A rule of credential governance: the person who creates or changes a record cannot approve it. Another operator must approve it.
+
+**full backup**
+: A complete copy of the project database, including all credentials in plain text. See also **safe backup**.
+
+## G
+
+**grant**
+: In credential governance, a permission for an agent identity to use a credential reference for a user.
+
+**guardrail**
+: A platform-wide rule that blocks or checks actions and chat input, for example blocked toolkits or the detection of credentials in user messages. See [Guardrails](./security/guardrails).
+
+## L
+
+**LiteLLM**
+: The proxy that connects ELITEA to model providers. ELITEA itself, not LiteLLM, meters usage and checks budgets. See [LiteLLM](./cost-usage/litellm).
+
+## M
+
+**maintenance mode**
+: A platform state in which all users except users with the **Admin** or **Super Admin** role see a maintenance page instead of ELITEA. See [Maintenance](./administration/configuration/maintenance).
+
+**mandate**
+: In credential governance, a permission that allows an agent to use a grant in runs without a user in the chat, for example in scheduled or webhook runs.
+
+**Membership Audit**
+: The history of changes to users, projects, memberships and roles. Not the same as **Audit Trail**. See [Membership Audit](./monitoring-audit/membership-audit).
+
+## P
+
+**permission**
+: The right to use one area or action, named with dot-separated words, for example `projects.projects.projects.view`. A role is a set of permissions.
+
+**plugin**
+: A module of the ELITEA server that provides one part of the platform, for example authentication or usage tracking. See [How Admin Settings Apply](./settings-apply).
+
+**private project**
+: The project that ELITEA creates for each user. In ELITEA Admin Portal, private projects are on the **Personal Projects** tab of **Projects**.
+
+**project role**
+: A role inside one project, for example **Admin**, **Editor** or **Viewer**. The standard project roles are defined on the **Standard Roles** tab of **Roles**.
+
+**public project**
+: A community-shared workspace where users publish content to a shared area of ELITEA. Its roles are on the **Public Project** tab of **Roles**.
+
+**pylon**
+: A server process of ELITEA that runs a set of plugins. A deployment has several pylons, for example a main pylon and an indexer pylon. See [Pylons & Plugins](./administration/configuration/pylons-plugins).
+
+## R
+
+**Reload required**
+: The label of a setting that takes effect only after its plugin reloads.
+
+## S
+
+**safe backup**
+: A project backup without tokens, traces, conversation context and credentials. It is the default backup mode. See also **full backup**.
+
+**SCIM**
+: System for Cross-domain Identity Management, a standard that your identity provider uses to create users and groups in ELITEA. See [SCIM Provisioning](./security/scim-provisioning).
+
+**service descriptor**
+: A record of a platform service that pylons register. See [Service Descriptors](./administration/configuration/service-descriptors).
+
+**span**
+: One step of a trace, for example one tool call. See also **trace**.
+
+**Super Admin**
+: The highest admin role. Only a **Super Admin** can use **Features**, **Configuration**, **Authentication**, **SCIM Provisioning** and **Guardrails**, back up and restore projects, and assign the **Super Admin** role.
+
+**support project**
+: The project that runs the support assistant of the platform. Its roles are on the **Support Project** tab of **Roles**.
+
+**system user**
+: A technical account that ELITEA creates for each project. System users are on the **System Users** tab of **Users**.
+
+## T
+
+**team project**
+: A shared project for a team. In ELITEA Admin Portal, team projects are on the **Team Projects** tab of **Projects**.
+
+**tool spend limit**
+: A monthly limit, in US dollars, for a paid tool, for example web search. See [Budgets](./cost-usage/budgets#tool-spend-limits).
+
+**trace**
+: One complete operation in **Audit Trail**, for example one chat message with all its tool and LLM calls. See also **span**.
+
+## V
+
+**verdict**
+: The result of the scheduled evaluation of an agent: **Passed**, **Warning**, **Failed** or **Not Evaluated**. See [Evaluation](./agent-evaluation/evaluation).

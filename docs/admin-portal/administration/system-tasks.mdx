@@ -1,0 +1,221 @@
+---
+title: "System Tasks"
+description: "Manage scheduled jobs, run one-off admin tasks and monitor running tasks on every task node in ELITEA Admin Portal."
+---
+
+In **System Tasks**, you can manage the background work of the platform: edit scheduled jobs, run one-off admin tasks, watch running tasks, stop stuck tasks and pause the start of new tasks.
+
+To open **System Tasks**, in **Administration**, select **System Tasks**. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/administration/system-tasks/system-tasks.png | alt: System Tasks page with the Active Tasks, Tasks and Schedules tabs. */}
+
+**System Tasks** has three tabs:
+
+- **Active Tasks** — the default tab. It shows the running tasks.
+- **Tasks** — one-off admin tasks that you start yourself.
+- **Schedules** — jobs that run automatically on a cron timer.
+
+Each tab has a search field in the page header.
+
+## Active Tasks
+
+The **Active Tasks** tab shows one card for each task node. A task node is a server process that runs background tasks. The card shows the health of the node and a table of its running tasks with these columns: **Project ID**, **User ID**, **Time**, **Status**, **Memory**, **User input**, **Task ID**, **Meta** and **Runner**. To show or hide columns, use **Columns**. ELITEA highlights tasks that use much memory or run for a long time.
+
+The tab reloads the data automatically. To reload it at once, select **Refresh**. The page shows the time of the last refresh in UTC.
+
+For each task, you can:
+
+- **View logs** — open the log of the task.
+- **Dump stack** — show where the task is stuck. The **Task Stack Dump** drawer shows a verdict, such as **Stuck**, **Waiting on I/O** or **Spinning**. To sample again, select **Dump again**.
+- **Stop task** — send a stop signal to the task.
+
+## Pause New Tasks
+
+To pause new tasks:
+
+1. Select **Pause new tasks**.
+2. In the confirmation dialog, select **Pause**.
+
+ELITEA rejects new tasks. Running tasks continue. The tab shows the **New tasks paused** chip. To start tasks again, select **Resume new tasks** and confirm.
+
+## Tasks
+
+An admin task is a one-off operation, such as a database migration or a cleanup. The **Available Tasks** list groups the tasks. To find a task, enter its name or part of its description in the search field.
+
+To run an admin task:
+
+1. In the list, select the task.
+2. Optional: In **Parameters (string | json)**, enter the parameters of the task. ELITEA passes the text to the task as it is. The description of the task explains its format.
+3. Select **Start**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/administration/system-tasks/task-detail.png | alt: Task detail with the Parameters field, the Start button and the table of runs. */}
+
+ELITEA starts the task at once, without a confirmation dialog. Many tasks that change data run as a dry run by default. They only report what they would change. To apply the changes, follow the description of the task, for example by entering `dry_run=false`.
+
+The table under the **Start** button shows the runs of the task with **Status**, **Task ID**, **User** and **Started**. For each run, you can select **View logs** and, while the task runs, **Stop task**. The **Task Logs** drawer streams the log live. You can filter by level, and download the log as a *.log* or *.txt* file.
+
+## Admin Task Groups
+
+The **Available Tasks** list groups admin tasks by purpose. The following sections describe the general task groups and then the release groups for one-time tasks.
+
+### Models & AI Runtime
+
+The **General - Models & AI Runtime** group keeps ELITEA and the LiteLLM proxy consistent with the model configurations. For more information about LiteLLM, see [LiteLLM](../cost-usage/litellm).
+
+| Task | Purpose |
+|---|---|
+| `import_llm_models` | Finds models in LiteLLM that ELITEA does not manage and creates configuration records for all projects. |
+| `sync_llm_entities` | Syncs LiteLLM teams, keys and models for all projects. The task runs for a long time. |
+| `cleanup_llm_orphans` | Removes LiteLLM models and credentials whose ELITEA configuration no longer exists. |
+| `delete_llm_entities` | Deletes LiteLLM teams, keys, models and credentials. The task is destructive. |
+| `delete_llm_venv` | Deletes the Python virtual environment of the LiteLLM proxy. Restart the service afterwards. |
+| `migrate_llm_model` | Replaces outdated LLM model names in agent versions and chat participants. |
+| `migrate_embedding_model` | Replaces outdated embedding model references in toolkit settings. |
+| `migrate_service_prompt_generate_eval_dimensions` | Upgrades the service prompt that generates evaluation dimensions to the current default. The task skips a prompt that an admin edited. |
+
+The tasks `sync_llm_entities`, `delete_llm_entities` and `delete_llm_venv` appear only when LiteLLM runs in the built-in mode.
+
+### Integrations & Toolkits
+
+The **General - Integrations & Toolkits** group repairs toolkit settings and related data.
+
+| Task | Purpose |
+|---|---|
+| `migrate_toolkit_selected_tools` | Migrates the selected tools in toolkits. |
+| `migrate_toolkit_settings_fields` | Fills in or renames keys in the settings of a toolkit type. |
+| `migrate_confluence_api_version` | Rewrites the legacy Confluence API version 3 to version 2 in toolkit settings. |
+| `mesh_get_plugin_frozen_requirements` | Shows the frozen pip requirements of a plugin. Enter the parameter as `pylon_id:plugin_name`. |
+| `set_index_schedule_expiration` | Sets index schedules to expire after the number of minutes that you enter, to test the expiry warnings. |
+
+### Categories
+
+The **General - Categories** group manages the categories of published agents and skills.
+
+| Task | Purpose |
+|---|---|
+| `rename_agent_category` | Renames an agent category in all published versions. |
+| `reassign_agent_category` | Assigns or changes the category of a published agent version. |
+| `rename_skill_category` | Renames a skill category in all published versions. |
+| `reassign_skill_category` | Moves all published skills of one category to another. |
+
+### Users & Projects
+
+The **General - Users & Projects** group repairs and cleans up accounts and projects. Run the tasks that delete or suspend data with care, and review the dry-run result first.
+
+| Task | Purpose |
+|---|---|
+| `list_failed_projects` | Lists the projects that ELITEA did not create successfully. The result is in the log. |
+| `delete_failed_projects` | Deletes the projects that ELITEA did not create successfully, with their data. The task is destructive. |
+| `fix_personal_projects` | Creates the missing private projects of users. The task runs for a long time. |
+| `delete_ghost_users` | Removes users who never signed in, with their roles, private projects and records. The task is destructive. |
+| `suspend_projects_and_users` | Suspends private projects with their owners, or team projects. The task is a dry run by default. |
+| `delete_users_with_private_projects_cascade` | Deletes selected users with their private projects. The task is a dry run by default. |
+
+ELITEA records the changes of these tasks in **Membership Audit**.
+
+### Secrets & Credentials
+
+The **General - Secrets & Credentials** group manages tokens, keys and stored secrets.
+
+| Task | Purpose |
+|---|---|
+| `recreate_project_tokens` | Rotates the auth tokens of the administration and of all projects. By default, ELITEA keeps the previous token. |
+| `prune_system_tokens` | Removes rotated system tokens, and keeps the latest. The task is a dry run by default. |
+| `sync_pgvector_credentials` | Syncs the pgvector credentials of all projects. |
+| `seed_llm_keys` | Creates the missing LiteLLM teams and keys for projects, and stores the keys in the vault. |
+| `migrate_mcp_client_secrets` | Moves plain-text client secrets of MCP toolkits to the vault. |
+| `migrate_provider_hub_secrets` | Moves plain-text secrets of provider hub toolkits to the vault. |
+| `danger_sanitize_secrets_with_value` | Replaces secrets and credentials with a placeholder value. Use it only to prepare a copy of a production database for a staging environment. |
+
+### Database & Schema
+
+The **General - Database & Schema** group creates and updates the database structure.
+
+| Task | Purpose |
+|---|---|
+| `create_tables` | Previews or applies schema migrations for one project or all projects. The task is a dry run by default. |
+| `create_tables_for_failed` | Applies schema migrations only to projects that ELITEA did not create successfully. |
+| `propose_migrations` | Compares the database schema with the models and outputs the SQL statements. |
+| `create_database` | Creates a PostgreSQL database. Enter the database name as the parameter. |
+| `usage_ensure_partitions_now_task` | Creates the partitions of the usage tables at once. |
+
+### Platform Maintenance
+
+The **General - Platform Maintenance** group removes leftovers and keeps shared data in sync.
+
+| Task | Purpose |
+|---|---|
+| `cleanup_orphaned_schedules` | Removes schedules whose function no longer exists. |
+| `cleanup_oversized_message_meta` | Finds and prunes oversized metadata of chat messages. |
+| `resync_platform_dimensions` | Pushes the definitions of platform evaluation dimensions to the projects that use them. |
+
+### Release Groups
+
+The groups named **R-** and a version, such as **R-2.0.9**, contain one-time migration tasks for upgrading to that release. Most of them add database columns and tables, or move data to another format. The list shows the groups with the latest release first.
+
+Run the tasks of a release group once, when you upgrade to that release from an earlier one. The tasks are safe to run again, unless the description says otherwise. Many tasks run as a dry run by default.
+
+The **R-2.0.9** group includes these tasks:
+
+- `lifecycle_audit_provision` — creates the tables of **Membership Audit**. Run this task once, or **Membership Audit** has no data. For more information, see [Membership Audit](../monitoring-audit/membership-audit#for-devops).
+- Tasks that prepare data for schedules, webhooks and evaluation, such as `ensure_webhook_trigger_columns`, `migrate_legacy_index_schedules`, `migrate_legacy_pipeline_webhooks` and `migrate_eval_dataset_columns`.
+- Tasks that prepare skills and Elitea Builder, such as `create_skill_file_tables`, `migrate_elitea_builder_keys` and `enable_builder_default_modules`.
+- Repair tasks, such as `close_stuck_chat_runs`, `sweep_skill_files` and `backfill_published_fork_metadata`.
+- Data tasks for prompts, SharePoint toolkits and usage, such as `migrate_service_prompt_pipeline_authoring`, `migrate_sharepoint_site_url_to_toolkit` and `usage_complexity_backfill_task`.
+
+The groups **R-2.0.1** to **R-2.0.8** have the same purpose for earlier releases. The **R-2.0.8** group also includes `cleanup_dead_permissions`, which removes permission strings that no code checks. Run it after every upgrade, including fresh installations.
+
+The **Older** group holds migration tasks from releases before **R-2.0.1**, such as `eliminate_prompts`, `chat_cleanup_dup_msgs` and `download_static_icons`.
+
+## Schedules
+
+A schedule is a background job that ELITEA runs on a cron timer. The scheduler checks the schedules every minute.
+
+The **Schedules** tab shows these columns: **Name**, **Cron**, **Active**, **Function** and **Last Run**. **Last Run** shows *Never* when the schedule has not run yet.
+
+To change a schedule:
+
+- **Active** — use the switch to turn the schedule on or off.
+- **Cron** — select the cron expression, enter a new one and use the Enter key to save. To cancel, use the Esc key. A sentence under the expression explains the timing in words. ELITEA rejects an invalid expression.
+- **Run now** — select the play button to run the schedule at once, regardless of its timing. ELITEA waits up to 30 seconds for the result.
+
+To see the runs of a schedule, select its name. The **Execution History** drawer shows the executions for **Today**, **7d** or **30d**. The history comes from **Audit Trail**, so it is empty when **Audit Trail** is off. For more information, see [Audit Trail](../monitoring-audit/audit-trail).
+
+A lock icon marks a managed schedule. Its cron and **Active** controls are unavailable, and a tooltip shows where to change it. The schedules for indexing, pipelines and evaluation are managed in **Features** > **Schedules**. For more information, see [Schedules Features](../features/schedules). **Run now** still works for managed schedules.
+
+## Built-in Schedules
+
+ELITEA creates these schedules. The cron expressions are the defaults at the time of installation.
+
+| Name | Default cron | Purpose |
+|---|---|---|
+| `lifecycle_audit_ensure_partitions` | `17 3 * * *` | Prepares the storage of **Membership Audit** for the coming months. |
+| `lifecycle_audit_apply_retention` | `43 3 1 * *` | Removes old **Membership Audit** months, only when a retention period is set. |
+| `rotate_auth_tokens` | `0 2 * * 0` | Rotates the auth tokens every week. |
+| `project_restore_jobs_reap` | `*/5 * * * *` | Cleans up project restore jobs. |
+| `scim_sync` | `*/15 * * * *` | Syncs users with SCIM, only when SCIM is on. |
+| `pat_expiration_check` | `0 * * * *` | Checks the expiration of personal access tokens. |
+| `costs_refresh_model_prices` | `0 8 * * *` | Refreshes the model price catalog. |
+| `usage_ensure_partitions` | `0 3 * * *` | Prepares the usage tables. |
+| `usage_reconcile_counters` | `17 * * * *` | Reconciles the usage counters. |
+| `usage_complexity_score_runs` | `23 * * * *` | Scores the complexity of runs. |
+| `usage_complexity_nightly` | `41 2 * * *` | Calibrates the complexity scores every night. |
+| `save_canvas_versions` | `* * * * *` | Saves versions of chat canvases. |
+| `mcp_servers_handler` | `*/1 * * * *` | Checks MCP servers and reports the servers that stopped answering. |
+| `Storage Retention Cleanup` | `0 12 * * 0` | Applies the retention of shared storage. Created only when the storage engine is not S3. |
+| `Storage Bucket Sizes` | `17 2 * * *` | Calculates the sizes of storage buckets. Created only when the storage engine is not S3. |
+| `empty_agent_state` | `0 0 * * *` | Clears the agent state of the previous day. |
+| `cleanup_stale_chunks` | `0 */12 * * *` | Removes stale chunks of indexing. |
+| `pgvector_engine_reap` | `*/5 * * * *` | Closes idle pgvector connections. |
+| `eval_run_reap` | `*/10 * * * *` | Closes stuck evaluation runs. |
+| `eval_auto_drain` | `* * * * *` | Processes the queue of evaluation runs. |
+| `skill_files_sweep` | `0 3 * * *` | Removes unused skill files. |
+| `skill_scratch_sweep` | `0 4 * * *` | Removes skill scratch data that is idle for 30 days. |
+| `index_scheduling` | `* * * * *` | Runs index schedules. Managed in **Features** > **Schedules**. |
+| `pipeline_scheduling` | `* * * * *` | Runs pipeline schedules. Managed in **Features** > **Schedules**. |
+| `eval_auto_run` | `17 2 * * 0` | Runs automatic evaluation. Off by default. Managed in **Features** > **Schedules**. |
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Maintenance](./configuration/maintenance)
+- [Access & Roles](../access-roles)
+</Callout>

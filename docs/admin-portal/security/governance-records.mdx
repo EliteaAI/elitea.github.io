@@ -1,0 +1,214 @@
+---
+title: "Identities, Credentials, Grants & Mandates"
+sidebarTitle: "Governance Records"
+description: "Create and approve agent identities, credential references, grants and mandates for each project, and manage their lifecycle, in ELITEA Admin Portal."
+---
+
+In the tabs **Agent identities**, **Credentials**, **Grants** and **Mandates** of **Governance**, you can prepare and manage the items that credential governance checks for each agent run.
+
+To open these tabs, in **Security**, select **Governance**, and then select the tab. Requires **Admin** by default. For the concepts and the governance modes, see [Governance](./governance).
+
+{/* SCREENSHOT: ../../img/admin-portal/security/governance-records/agent-identities.png | alt: Agent identities tab with the project picker, the filters and the table of identities. */}
+
+## Common Tab Features
+
+Each tab shows the items of one project. Select the project in the **Project** field. ELITEA remembers the project when you switch tabs. ELITEA hides a tab if you do not have the permission for it.
+
+The tabs share these features:
+
+- **Needs a platform operator** — shows only the items that no administrator of the project can approve.
+- **Row menu** — the three-dot button of a row. **Details** opens a drawer with all data of the item. The other entries are the actions that are valid for the state of the item. For an unavailable action, hover over the entry to see the reason.
+- **State** — each item has a state. Items in a final state are dimmed.
+- **Pagination** — 10, 20 or 50 rows per page. The default is 20. The newest changes are first.
+
+An action that needs approval asks for an **Approval reference** and a **Policy revision**. The reference is a ticket or change number of up to 128 characters. Use letters, digits and the characters `. _ : / @ -`. ELITEA fills in the current policy revision. The person who created or last changed an item cannot approve it. Another operator must approve it.
+
+If someone else changes an item while you work, ELITEA closes the dialog and states that the item changed. Check the list and try again.
+
+## Agent Identities
+
+An agent identity is the approved identity of one agent version. ELITEA also calls it a binding. It stores a fingerprint of the agent: the agent type, model, instructions, LLM settings, toolkits and selected tools. If the agent changes after the approval, the **Definition** column shows **Changed**, and the identity must be approved again.
+
+### Agent Identities Table
+
+The table includes these columns:
+
+- **Agent** and **Version** — the agent and its version.
+- **Identity mode** — **Elitea native**, **Dedicated agent** or **Runtime domain binding**. **Runtime domain binding** is available only if the governance settings allow it. An agent version has one identity for each mode.
+- **Definition** — **Match** (the agent is as approved), **Changed** (the agent changed after the identity was created or approved) or **Unknown** (ELITEA could not read the agent).
+- **State** — see the lifecycle in the next section.
+- **Created by** and **Updated** — who created the identity and when it last changed.
+
+To filter the table, use **Agent**, **State** and **Identity mode**.
+
+### Agent Identity Lifecycle
+
+To create an identity:
+
+1. Select **Create identity**.
+2. In the **Create agent identity** dialog, select the **Agent**, the **Version** and the **Identity mode**.
+3. Select **Create**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/security/governance-records/create-identity.png | alt: Create agent identity dialog with the Agent, Version and Identity mode fields. */}
+
+The identity starts as **Draft**. An identity can have these states:
+
+- **Draft** — created, not yet submitted.
+- **Provisioning** — being prepared.
+- **Pending approval** — submitted. Another operator must approve it.
+- **Active** — approved and in use.
+- **Suspended** — stopped for a while.
+- **Retiring** and **Retired** — stopped for good.
+
+The row actions depend on the state:
+
+| State | Actions |
+| --- | --- |
+| **Draft** | **Submit for approval**, **Retire** |
+| **Provisioning** | **Retire** |
+| **Pending approval** | **Approve & activate**, **Rebind**, **Retire** |
+| **Active** | **Suspend**, **Rebind**, **Retire** |
+| **Suspended** | **Resume**, **Rebind**, **Retire** |
+| **Retiring** | **Retire** |
+| **Retired** | None |
+
+The actions do this:
+
+- **Submit for approval** — moves the identity to **Pending approval**.
+- **Approve & activate** — activates the identity. If the agent changed, ELITEA refuses the activation until you rebind the identity. If the identity proposes platform operations, select the ones that you approve: `read` (read data), `build` (create, change and delete platform entities), `credentials` (create, change or return secrets) and `run` (start agents, skills, toolkit tools and models). All operations that the identity proposes are selected by default. Clear the ones that you do not approve. An identity without a list of operations allows only `read`.
+- **Suspend** — stops the runs that ELITEA admitted earlier with the identity at their next check. You can resume the identity later.
+- **Resume** — puts the identity back in use. ELITEA refuses it if the agent changed since the approval.
+- **Rebind** — approves the current definition of the agent. The identity goes back to **Pending approval**, the earlier approval is cleared, and another operator must activate it again.
+- **Retire** — ends the identity for good. ELITEA also revokes its grants and mandates, and stops the runs that it admitted earlier at their next check. A new request for the agent starts again as a draft.
+
+## Credentials
+
+A credential reference registers a credential configuration of a project for governance. ELITEA never shows credential values in **Governance**.
+
+### Credentials Table
+
+The table includes these columns:
+
+- **Configuration** — the credential configuration. Select it to open the details. The label **Configuration changed** means that the configuration changed after ELITEA imported the credential. Import it again to use the new values.
+- **Provider** — the provider of the credential.
+- **Class** — **Project shared**, **Service**, **Technical**, **Personal** or **Scheduled**. For **Personal**, the column shows the owner.
+- **Store** — **Database**, **Managed Vault** or **Corporate Vault**.
+- **State** — the state of the reference.
+- **Gen.** — the generation of the value. Each import or new personal value creates a new generation.
+- **Probe** — **OK** if the probe of the current generation succeeded.
+- **Approved by** and **Updated** — who approved the reference and when it last changed.
+
+To filter the table, use **Credential**, **State**, **Class**, **Store** and **Owner**.
+
+### Credential Lifecycle
+
+To register a credential:
+
+1. Select **Register credential**.
+2. In the **Register credential** dialog, select the **Configuration**. A configuration without secret fields is unavailable.
+3. Select the **Class**. You cannot create **Scheduled** references manually. For **Personal**, select the **Owner**, a member of the project.
+4. Select the **Store**: **Database**, or **Corporate Vault** if the deployment has one.
+5. Select **Register**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/security/governance-records/register-credential.png | alt: Register credential dialog with the Configuration, Class, Owner and Store fields. */}
+
+A reference moves through these states: **Pending**, **Validated**, **Active**, **Suspended** and **Retired**. The usual path is:
+
+1. **Import from configuration** — copies the credential of the configuration into the store as a new generation. For a personal credential, the owner uses **Set personal value** instead. The reference stays **Pending**.
+2. **Probe** — checks that the stored credential is complete and readable. A successful probe moves the reference to **Validated**. For a personal credential, you can also select **Also test the stored credential against its provider (check connection)**.
+3. **Approve** — another operator approves the reference with an approval reference and a policy revision. You cannot approve a reference that you created or whose value you wrote.
+4. **Activate** — makes the credential usable. Grants can then let agents use it.
+
+Other actions:
+
+- **Import again** — imports the credential again after a change. The reference goes back to **Pending**.
+- **Suspend** and **Resume** — stop and restore an active credential.
+- **Retire** — ends the reference for good.
+
+Only the owner of a personal credential can set its value, in the **Set personal value** dialog. This works only from the account of the owner, and administrators cannot do it. The value is write-only, and the reference goes back to **Pending** after each new value. While a personal credential is not active, runs of its owner on agents that use the configuration are refused. When it is active, those runs use it instead of the shared credential.
+
+## Grants
+
+A grant lets one agent identity use one credential reference through one toolkit for one user.
+
+### Grants Table
+
+The table includes these columns:
+
+- **Agent** — the agent and its version.
+- **Toolkit** and **Credential** — the toolkit and the credential reference.
+- **User** — the user. **Not a member** means that the user is not a member of the project.
+- **State** — **Pending approval**, **Active**, **Suspended** or **Revoked**.
+- **Valid until** — the end date, or **No end date**.
+- **Approved by** — who approved the grant.
+
+To filter the table, use **User** and **State**.
+
+### Grant Lifecycle
+
+To create a grant:
+
+1. Select **Create grant**.
+2. In the **Create grant** dialog, select the **Agent identity**, the **Toolkit**, the **Credential** and the **User**. For a personal credential, the user is the owner.
+3. Optional: in **Valid until (optional)**, enter an end date. The date must be later than today and at most 365 days ahead.
+4. Select **Create**.
+
+The grant starts as **Pending approval**. The row actions depend on the state:
+
+| State | Actions |
+| --- | --- |
+| **Pending approval** | **Approve**, **Revoke** |
+| **Active** | **Suspend**, **Revoke** |
+| **Suspended** | **Resume**, **Revoke** |
+
+In the approval dialog, you can also grant the credential to another **Member** or to a **Project role** (**Every editor**, **Every viewer** or **Every admin**). This is not available for personal credentials. **Revoke** is permanent. Suspending or revoking a grant stops the runs that ELITEA admitted earlier at their next check.
+
+## Mandates
+
+A mandate lets the scheduled runs, webhook runs or index schedules of an owner act without the owner present, within limits. A mandate is created against the active identity of the agent version.
+
+### Mandates Table
+
+The table includes these columns:
+
+- **Agent** — the agent, or the toolkit for index schedules.
+- **Version** and **Owner**.
+- **State** — **Draft**, **Pending approval**, **Active**, **Suspended**, **Expired** or **Revoked**.
+- **Acts with** — **Owner's Microsoft sign-in**, **Application credentials** or **None**.
+- **Consent** — **Consented**, **Consent needed** or a dash.
+- **Valid until**.
+
+To filter the table, use **State**.
+
+### Mandate Lifecycle
+
+To create a mandate:
+
+1. Select **Create mandate**.
+2. In the **Create mandate** dialog, in **Covers**, select **Agent version** or **Toolkit index schedules**.
+3. For an agent version, select the **Agent** and the **Version**, and select **Schedules**, **Webhooks** or both. For toolkit index schedules, select the **Toolkit**.
+4. Select the **Owner**. The owner needs a linked identity.
+5. In **Longest run (minutes)**, enter a value from 1 to 1440. The default is 60.
+6. In **Valid until**, enter a date up to 180 days ahead. The default is 30 days. The mandate ends at 23:59 UTC of that day.
+7. In **Acts with**, select the identity of the runs.
+8. Select **Create**.
+
+   {/* SCREENSHOT: ../../img/admin-portal/security/governance-records/create-mandate.png | alt: Create mandate dialog with the Covers, Owner, Longest run, Valid until and Acts with fields. */}
+
+The mandate starts as **Draft**. The row actions depend on the state:
+
+| State | Actions |
+| --- | --- |
+| **Draft** | **Submit for approval** |
+| **Pending approval** | **Approve**, **Reject** (back to **Draft**) |
+| **Active** | **Suspend** |
+| **Suspended** | **Resume** |
+
+**Revoke** ends a mandate in any live state, and running runs stop. The creator and the owner of a mandate cannot approve it. The owner cannot resume it.
+
+For a mandate that acts with the **Owner's Microsoft sign-in**, the owner must give consent. The owner selects **Give consent** in their own session. The owner can later select **Consent again**. The owner or an administrator with the manage permission can select **Withdraw consent**, and then the runs of the mandate are refused until the owner consents again.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Users](../people-access/users)
+- [Projects](../people-access/projects)
+</Callout>

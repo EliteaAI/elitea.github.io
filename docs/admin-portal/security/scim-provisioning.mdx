@@ -1,0 +1,122 @@
+---
+title: "SCIM Provisioning"
+description: "Connect an identity provider to ELITEA with SCIM, manage SCIM tokens, and review the users and groups that the identity provider provisions, in ELITEA Admin Portal."
+---
+
+In **SCIM Provisioning**, you can connect an identity provider to ELITEA, manage the tokens of the connection, and review the users and groups that the identity provider provisions.
+
+To open **SCIM Provisioning**, in **Security**, select **SCIM Provisioning**. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/security/scim-provisioning/scim-provisioning.png | alt: SCIM Provisioning page with the Tenant URL field and the Tokens, Nested groups, Users audit and Groups sections. */}
+
+## How SCIM Provisioning Works
+
+System for Cross-domain Identity Management (SCIM) is a standard that lets an identity provider create and update users and groups in another application. ELITEA supports SCIM 2.0. The page describes the setup in Microsoft Entra ID: an enterprise application with the provisioning mode **Automatic**.
+
+After you connect the identity provider:
+
+- Each group that you assign to the enterprise application becomes a team project with the name of the group. ELITEA protects this project, and you can change it only through the identity provider.
+- The members of the group become members of the project with the **Viewer** role. When a user leaves the group, the user leaves the project.
+- Users that the identity provider deactivates or deletes are suspended in ELITEA. ELITEA activates them again if it suspended them. ELITEA never suspends administrators.
+
+You cannot remove synced members from the project. You can change their roles, for example in [Projects](../people-access/projects).
+
+If the group name matches the name of an active team project, ELITEA links the group to this project. If several projects have the same name, the group shows the **Error** status until you rename all projects but one.
+
+ELITEA applies changes a few seconds after the identity provider sends them. ELITEA also checks all users and groups every 15 minutes and when the platform starts.
+
+If SCIM is not enabled, the page shows only the message *SCIM provisioning is not enabled on this deployment. Set scim.enabled in the admin plugin config.* To turn on SCIM, follow the steps in the **For DevOps** section.
+
+## Connect an Identity Provider
+
+To connect an identity provider:
+
+1. Open the **Tokens** section.
+2. In **Token name**, enter a name, for example the name of the environment.
+3. Select **Issue token**.
+4. In the **SCIM token issued** dialog, copy the **Tenant URL** and the **Secret token**.
+5. Select **Done**.
+6. In the identity provider, enter the tenant URL and paste the secret token as the **Secret Token** of the provisioning settings.
+7. Assign the users and groups to the enterprise application.
+
+{/* SCREENSHOT: ../../img/admin-portal/security/scim-provisioning/token-issued.png | alt: SCIM token issued dialog with the Tenant URL and Secret token fields and the copy buttons. */}
+
+ELITEA shows the secret token only once. If you lose it, rotate the token. The **Tenant URL** field at the top of the page always shows the URL.
+
+## Tokens
+
+The **Tokens** section lists the tokens with these columns:
+
+- **Name** — the name of the token.
+- **Token** — the last four characters of the token.
+- **Last used** — the time of the last request with the token.
+- **Status** — **Active** or **Revoked**.
+
+For an active token, select an icon in the row:
+
+- **Rotate** — revokes the token and issues a replacement. ELITEA asks for no confirmation, and the old token stops working at once. Update the token in the identity provider immediately.
+- **Revoke** — ends the token. ELITEA asks for no confirmation, and the identity provider cannot connect until you enter a new token.
+
+## Nested Groups
+
+Microsoft Entra ID sends only the direct members of a group. To add the users of nested groups to the projects of the parent groups, use the **Nested groups** section:
+
+1. Make sure that a Microsoft Entra OAuth app with the `GroupMember.Read.All` application permission and administrator consent exists in [OAuth Apps](../administration/configuration/oauth-apps).
+2. Assign the nested groups to the enterprise application in Microsoft Entra ID.
+3. In **Entra app**, select the OAuth app. The default value is **Off (no nesting)**.
+4. To read the nesting immediately, select **Read nesting now**.
+
+The section shows the time of the last read. If a read fails, ELITEA keeps the last known nesting and removes nobody because of the failure.
+
+## Users Audit
+
+The **Users audit** section lists the users that the identity provider provisioned. The table includes these columns:
+
+- **User** — the name of the user.
+- **Email** — the email address of the user.
+- **ELITEA account** — the ID of the ELITEA account, or **Not linked**.
+- **Status** — **Active**, **Inactive** or **Deleted**. For a user that ELITEA suspended, hover over the status to see the reason.
+- **Groups** — the groups of the user.
+- **Last change** — the time of the last change.
+
+## Groups
+
+The **Groups** section lists the groups that the identity provider provisioned. The table includes these columns:
+
+- **Group** — the name of the group.
+- **Project** — the linked project with its ID, or a dash.
+- **Status** — **Pending**, **Active**, **Removed** or **Error**. For **Error**, hover over the status to see the reason.
+- **Members** — the number of direct members, and the number with nested groups when nesting is on.
+- **Nesting** — the parent and child groups.
+- **Last activity** — the time of the last change.
+
+For a group that is not removed, you can select these actions:
+
+- **Unlink** — removes the synced members from the project and maps the group again by name. Available only if the group has a project.
+- **Sync now** — links the group to a project or creates the project, and updates the members.
+
+When you select **Unlink**, the **Unlink group** dialog asks for confirmation. The project, its manual members and its data stay. On the next sync, ELITEA links the group to the active project with the name of the group, or creates a new project. To move the group to another project, rename that project to the group name first.
+
+When the identity provider removes a group, ELITEA removes the synced members, suspends the project and unlinks it.
+
+## For DevOps
+
+SCIM is off by default. To turn it on:
+
+1. In the configuration of the `admin` plugin, set `scim.enabled` to `true`.
+2. Set `scim.public_url` to the public URL of your deployment that the identity provider calls.
+3. Restart the pylon.
+
+```yaml
+scim:
+  enabled: true
+  public_url: "https://elitea.example.com"
+```
+
+The tenant URL that ELITEA Admin Portal shows is the public URL with the path `/api/v2/admin/scim/administration`.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Users](../people-access/users)
+- [Membership Audit](../monitoring-audit/membership-audit)
+- [Authentication](./authentication)
+</Callout>

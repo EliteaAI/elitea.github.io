@@ -1,0 +1,110 @@
+---
+title: "Pylons & Plugins"
+description: "Review pylons and plugins, check for updates, download plugin files, edit plugin configuration, restart pylons and view pylon logs in ELITEA Admin Portal."
+---
+
+In **Pylons & Plugins**, you can review the pylons and plugins of the platform, check for updates, download plugin files, edit the configuration of a plugin or a pylon, restart a pylon and view the logs of a pylon.
+
+To open **Pylons & Plugins**, in **Administration**, select **Configuration**, and then select **Pylons & Plugins**. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../../img/admin-portal/administration/configuration/pylons-plugins/pylons-plugins.png | alt: Pylons & Plugins section with a pylon group, its action buttons and the table of plugins. */}
+
+For more information about pylons and plugins, see [How Admin Settings Apply](../../settings-apply#pylons--plugins).
+
+## Pylons & Plugins Table
+
+**Pylons & Plugins** groups the plugins by pylon. Each pylon group has a header with the pylon name, the number of plugins and the pylon actions. Select the arrow in the header to collapse or expand the group. A pylon that is not running does not appear.
+
+The plugin table of each pylon includes these columns:
+
+- **Name** — the plugin name.
+- **Version** — the installed version of the plugin.
+- **Repo Version** — the version that is available in the plugin repository. The column shows a hyphen until you select **Check Updates**.
+- **Active** — a status dot that shows whether the plugin is active.
+- **Actions** — **View**, the update status of the plugin and a more-actions menu with **Reload**.
+
+To clear the update states that the browser remembers, select **Reset local state**.
+
+## Check for Updates
+
+To check which plugin versions are available in the repository:
+
+1. In the header of the pylon, select **Check Updates**.
+2. Wait for the check to finish. ELITEA Admin Portal shows the number of available updates.
+
+The **Repo Version** column shows the available version of each plugin. A plugin with a different version shows **Update**. A plugin with the same version shows **Latest**.
+
+## Update a Plugin
+
+**Update** downloads the plugin files from the plugin repository to the server. It does not restart the pylon, and the running plugin keeps its current code until the pylon restarts.
+
+To update a plugin:
+
+1. In the header of the pylon, select **Check Updates**.
+2. In the row of the plugin, select **Update**.
+3. Wait for the download to finish. The row shows **Restart needed**.
+4. Restart the pylon.
+
+If the update fails, the pylon keeps the current version of the plugin. If the files in the repository have not changed, ELITEA skips the download.
+
+## View & Edit a Plugin Configuration
+
+To view the configuration of a plugin, in the row of the plugin, select **View**. A drawer opens with two tabs:
+
+- **Raw Config** — the YAML text of the plugin configuration file. You can edit the text.
+- **Merged Config** — the effective configuration that the plugin uses. This tab is read-only.
+
+To edit a plugin configuration:
+
+1. In the drawer, in the **Raw Config** tab, change the YAML text.
+2. Select **Save**. **Save** is available when you change the text and the YAML is valid.
+3. To apply the change, select **Reload Plugin**.
+
+ELITEA Admin Portal checks only the YAML syntax. It does not check the values. Review a change carefully before you save it.
+
+If you close the drawer with unsaved changes, ELITEA Admin Portal asks you to confirm that you want to discard them.
+
+## Edit a Pylon Configuration
+
+The pylon configuration contains settings that apply to the whole pylon.
+
+To edit a pylon configuration:
+
+1. In the header of the pylon, select **Pylon Config**.
+2. In the drawer, in the **Raw Config** tab, change the YAML text.
+3. Select **Save**.
+4. To apply the change, select **Restart Pylon**.
+
+Settings that you save in ELITEA Admin Portal stay after a pylon restart.
+
+## Restart a Pylon
+
+To restart a pylon:
+
+1. In the header of the pylon, select **Restart**.
+2. Wait for the pylon to start again.
+
+ELITEA Admin Portal restarts the pylon at once and does not ask for confirmation. Before the restart, the pylon waits for its running tasks to finish, up to 15&nbsp;minutes by default. During that time and during the restart, the features of that pylon are unavailable. If you restart the pylon that serves ELITEA Admin Portal, the portal and the platform API are unavailable until the pylon starts again.
+
+Plan a restart for a time when few users work on the platform, and inform users in advance. For more information, see [Maintenance](./maintenance).
+
+## View Pylon Logs
+
+To view the logs of a pylon:
+
+1. In the header of the pylon, select **Pylon Logs**.
+2. In the drawer, select **Fetch**.
+
+The log viewer includes these tools:
+
+- **Level filters** — after you fetch logs, show only the selected log levels: DEBUG, INFO, WARNING, ERROR and CRITICAL.
+- Use Ctrl+F (Cmd+F on macOS) in the log text to find text.
+- **Fullscreen** — expand the viewer to the full screen.
+- **Download** — save the log as a *.log* or *.txt* file.
+
+The viewer shows the most recent log lines that the pylon reported. If the pylon does not keep a log buffer, the viewer is empty.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Configuration Overview](./configuration-overview)
+- [System Tasks](../system-tasks)
+</Callout>

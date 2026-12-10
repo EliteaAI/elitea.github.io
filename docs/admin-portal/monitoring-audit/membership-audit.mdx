@@ -1,0 +1,102 @@
+---
+title: "Membership Audit"
+description: "Review the history of project and user changes, such as creation, renaming, suspension, deletion and role changes, in ELITEA Admin Portal."
+---
+
+In **Membership Audit**, you can review who created, renamed, suspended or deleted projects and users, and who added members to projects, removed them or changed their roles.
+
+To open **Membership Audit**, in **Monitoring & Audit**, select **Membership Audit**. Requires **Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/monitoring-audit/membership-audit/membership-audit.png | alt: Membership Audit page with the Projects tab, the filters and the table of audit events. */}
+
+The history is append-only. Nobody can edit or delete an event in ELITEA Admin Portal. ELITEA records an event in the same step as the change itself.
+
+## Membership Audit vs Audit Trail
+
+**Membership Audit** and **Audit Trail** are different logs:
+
+- **Membership Audit** — a business history of projects, users, memberships and roles. It shows who changed access and when.
+- **Audit Trail** — a technical log of API calls, agent runs, tool calls and other activity. For more information, see [Audit Trail](./audit-trail).
+
+The **Lifecycle** event type in **Audit Trail** means the start of a pylon. It has no relation to **Membership Audit**.
+
+## Recorded Events
+
+**Membership Audit** records these events:
+
+- **Projects** — a project is created, renamed, suspended, unsuspended or deleted.
+- **Memberships** — a user is added to a project, removed from a project or gets a different project role. ELITEA records one event for each user and project. When ELITEA deletes a project, it also records the removal of each member.
+- **Users** — an account is created, signs in for the first time, changes its name or email address, is suspended, unsuspended or deleted, or gets a different admin role.
+
+ELITEA does not store fields that look like secrets, such as passwords and tokens.
+
+## Sources of Events
+
+The **Source** of an event shows how the change happened:
+
+- **UI** — a signed-in user made the change in ELITEA.
+- **API** — a user made the change with a token, or ran an admin task.
+- **Provisioning** — SCIM provisioning made the change. For more information, see [SCIM Provisioning](../security/scim-provisioning).
+- **System** — ELITEA made the change without a user, for example in a scheduled job.
+
+## Projects & Users Tabs
+
+**Membership Audit** has two tabs:
+
+- **Projects** — the default tab. It shows events that belong to a project, including membership events.
+- **Users** — the tab with events that belong to a user, including first sign-in, name and email changes, and admin role changes.
+
+A membership event appears on both tabs.
+
+## Events Table
+
+The table shows the latest events first. The columns depend on the tab.
+
+The **Projects** tab includes these columns:
+
+- **Time** — the time of the event in your time zone. The column title shows the time zone.
+- **Event** — the type of the event. A chip shows **Admin granted** or **Admin revoked** when the event gives or removes administrator access.
+- **Project name** and **ID** — the project.
+- **Affected user** — the user whose membership changed.
+- **Performed by** — the person who made the change, or *System* or *SCIM provisioning*. ELITEA shows the technical account of a project as **System user · project** and the project ID.
+- **Changes** — the roles before and after the change, or the old and new value of a field.
+- **Result** — whether the change succeeded or failed.
+
+The **Users** tab has **User name** and **ID** instead of the project columns, and no **Affected user** column. It adds **Project / Scope**, which shows the project name or *Platform*.
+
+To see all details of an event, select its row. The details include the event ID, the exact time, the source, the actor and the data before and after the change.
+
+## Find Events
+
+To find events:
+
+1. Select a period: **Today**, **Yesterday**, **7d** or **30d**. The default is **30d**. To enter a custom range, use the **From** and **To** fields.
+2. Optional: Enter text in the search field to find names, IDs and email addresses.
+3. Optional: Narrow the result with the **Event**, **Project type**, **Source**, **Result** and **Administrator access only** filters, or with the text fields, such as **Project name**, **Project ID**, **User email**, **Actor** and **Role**. The **Users** tab has **User name** and **User ID** instead of **Project name**, and **Project ID** is also available there.
+4. Select **Apply**.
+
+The search field applies as you type. Other filters take effect only after you select **Apply** or use the Enter key. To reset all filters, select **Clear filters**. To reload the table, select **Refresh**.
+
+On the **Projects** tab, **Project type** shows **Team** or **Private** projects. The **Actor** filter finds the person by name, email address or ID. The **Role** filter finds events where the role was before or after the change.
+
+The footer of the page shows **Coverage since** and a date. ELITEA has no events from before that date.
+
+## Export Events
+
+To export events:
+
+1. Set the filters that you need.
+2. Select **Export to Excel**.
+
+ELITEA exports all rows that match the filters, not only the current page, in the current sort order. The file has one sheet, **Projects** or **Users**, with the time in UTC and in your time zone, and all detail fields of each event.
+
+## For DevOps
+
+ELITEA does not create the audit tables automatically. A Super Admin must run the admin task `lifecycle_audit_provision` once. Until the task runs, **Membership Audit** has no data. The task is safe to run again. For more information, see [System Tasks](../administration/system-tasks#release-groups).
+
+ELITEA keeps all events unless you limit them. To limit the storage, set `lifecycle_audit.retention_months` in the configuration of the `admin` plugin to the number of months to keep. A monthly schedule then removes whole months that end before the retention period. ELITEA Admin Portal does not show this setting.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Users](../people-access/users)
+- [Projects](../people-access/projects)
+</Callout>

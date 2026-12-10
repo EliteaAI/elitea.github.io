@@ -1,0 +1,122 @@
+---
+title: "Cost & Usage Features"
+sidebarTitle: "Cost & Usage"
+description: "Set the budget mode and default limits, tool spend, model price source, usage metering and complexity scoring for all projects in ELITEA Admin Portal."
+---
+
+In **Cost & Usage**, you can choose how ELITEA tracks and limits spend and set default budget limits. You can also turn on spend limits for paid tools, choose the source of model prices and set up complexity scoring.
+
+To open **Cost & Usage**, go to **Features** and select **Cost & Usage** in the list on the left. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/features/cost-usage/cost-usage.png | alt: Cost & Usage page of Features with the blocks Budget Settings, Tool Settings, Model Prices Source, Usage Settings and Complexity Settings. */}
+
+**Cost & Usage** has five blocks. Select **Save** to save your changes, except for **Import** in **Model Prices Source**. If a value is not valid, the block opens and **Save** is unavailable until you correct it. The **Usage Settings** block appears only while the usage plugin is running.
+
+## Budget Settings
+
+In **Budget Settings**, you set how ELITEA limits the monthly spend on shared models for each project and each user. Individual limits are set in **Budgets**. The values here apply only where no individual limit exists. For more information, see [Budgets](../cost-usage/budgets).
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Cost Budgets Mode** | Off | Sets what ELITEA does with spend. The options are described after this table. |
+| **Apply Default Limits** | Off | Applies the default limits to projects and users that have no individual limit. If it is off, anything without an individual limit stays unlimited. Appears only in **Enforce (track and block)** mode. |
+| **Default Team Project Limit** | None | The monthly limit in USD for team projects without an individual limit. If empty, the limit is unlimited. Appears only while **Apply Default Limits** is on. |
+| **Default User Limit** | None | The monthly limit in USD for the own budget of each user. ELITEA bills API and token calls that users make without a project to this budget. If empty, the limit is unlimited. Appears only while **Apply Default Limits** is on. |
+| **Default Per-Member Limit Inside A Project** | None | The monthly limit in USD for the spend of one member in a project, so that one member cannot use the whole project budget. If empty, the limit is unlimited. Appears only while **Apply Default Limits** is on. |
+| **Team Project Budget Warning Threshold** | 80 | The percentage of the budget limit of a team project at which ELITEA shows a usage alert. Allowed values: whole numbers from 1 to 100. |
+| **Personal Project Budget Warning Threshold** | 80 | The percentage of the budget limit of the own project of a user at which ELITEA shows a usage alert. Allowed values: whole numbers from 1 to 100. |
+| **Default Per-Member Budget Warning Threshold** | 80 | The percentage of the limit of a member in a team project at which ELITEA shows a usage alert. Allowed values: whole numbers from 1 to 100. |
+| **Allow Users To Dismiss Budget Warnings** | On | Shows a close button on the budget warning banner. A dismissed warning returns when the spend reaches the next level: 90% or 95%. |
+
+The last four settings appear only while **Cost Budgets Mode** is not **Off**.
+
+**Cost Budgets Mode** has these options:
+
+- **Off** — ELITEA does not track or block anything. ELITEA leaves requests untouched.
+- **Observe (track only)** — ELITEA tracks the spend of each project and user but never blocks a call. Use this mode to measure real usage before you choose limits.
+- **Enforce (track and block)** — ELITEA tracks the spend and rejects calls after a limit is exceeded.
+
+Tracking also feeds the complexity scoring. If you select **Off** while complexity scoring is on, ELITEA asks *Turn Cost Budgets off?* because complexity scores stop updating. Scores that ELITEA already calculated stay. Select **Turn off** to confirm.
+
+## Tool Settings
+
+In **Tool Settings**, you set the spend rules for paid tools, such as web search, that ELITEA bills per call on the platform key. ELITEA tracks the spend of such tools apart from the spend on models. Tool spend never counts toward model budgets. Credentials that users add themselves are never limited. Settings are grouped by tool. The group is **Web search**.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Tavily: USD per credit** | 0.008 | The price of one credit of the web search provider. ELITEA calculates the spend of a call as credits multiplied by this price. The value must be greater than 0. |
+| **Enabled** | Off | The platform switch for web search on the shared credential. |
+| **On for team projects** | On | Turns web search on for team projects without an individual setting. |
+| **On for personal projects** | On | Turns web search on for private projects without an individual setting. |
+| **Default team project limit (USD / month)** | None | The monthly limit for team projects without an individual limit. If empty, the limit is unlimited. Minimum: 0. |
+| **Default personal project limit (USD / month)** | None | The monthly limit for private projects without an individual limit. If empty, the limit is unlimited. Minimum: 0. |
+| **Default member limit (USD / month)** | None | The monthly limit for each member of a team project. If empty, the limit is unlimited. Minimum: 0. |
+| **Warning threshold (%)** | None | The percentage of the limit at which ELITEA shows a warning. Allowed values: 1 to 100. If empty, ELITEA uses the warning thresholds of **Budget Settings**. |
+
+**On for team projects**, **On for personal projects** and the three default limits appear only while **Enabled** is on.
+
+You set the limits of individual projects and members in the entry of the tool after **Budgets** in the sidebar. For more information, see the Tool Spend Limits section of **Budgets**.
+
+## Model Prices Source
+
+In **Model Prices Source**, you choose the catalog from which ELITEA imports model prices. The block shows the active source. ELITEA also refreshes prices from the active source on a daily schedule, unless the source is **Custom**.
+
+The options of **Import From** are **LiteLLM**, **Azure AI Foundry**, **AWS Bedrock** and **Custom**.
+
+To import prices:
+
+1. In **Import From**, select a source.
+2. Select **Import**.
+3. In the **Re-import model prices** dialog, review the warning, and then select **Delete & re-import**.
+
+ELITEA deletes all current prices, including custom prices, and replaces them with prices from the source. You cannot undo this action. If the source returns no prices, ELITEA keeps the current prices. After an import, restart the pylons to apply the change to the cost estimation.
+
+{/* SCREENSHOT: ../../img/admin-portal/features/cost-usage/reimport-prices.png | alt: Re-import model prices dialog with the warning that all current prices will be deleted. */}
+
+If you select **Custom**, the dialog is titled **Switch to custom prices**. Select **Clear & switch to Custom** to confirm. ELITEA clears the price table and stops the daily refresh. You then add prices by hand. For more information, see [Model Prices](../cost-usage/model-prices).
+
+This block saves at once and does not use **Save**.
+
+## Usage Settings
+
+In **Usage Settings**, you tune how ELITEA meters model calls and checks limits. The default values suit most platforms. Change them only for a reason, for example on the advice of ELITEA support.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Partitions created ahead (months)** | 1 | The number of monthly partitions of the usage table that ELITEA creates in advance. Allowed values: 0 to 12. |
+| **Write-path health cache (seconds)** | 60 | How long ELITEA remembers the result of its partition health check before it checks again. Allowed values: 1 to 3600. |
+| **Max reserved cost per call (USD)** | 2.0 | The ceiling for the cost that ELITEA reserves before a call. It limits how far the spend can pass a limit. Allowed values: 0.01 to 1000. |
+| **Assumed output tokens** | 4096 | The output length that ELITEA assumes when a request does not set a maximum. Allowed values: 1 to 1000000. |
+| **Reservation lifetime (seconds)** | 900 | The time after which ELITEA releases an unused reservation. The value must be longer than the timeout of the model proxy. Allowed values: 30 to 86400. |
+| **Queue flush batch size** | 500 | The number of usage events that ELITEA writes to the database in one step. Allowed values: 1 to 10000. |
+| **Queue flush interval (seconds)** | 5 | How often ELITEA writes queued usage events. It is also the maximum delay of the counters. Allowed values: 1 to 3600. |
+| **Queue flush batches per tick** | 4 | The number of batches that ELITEA writes in one step, so that a delayed writer can catch up. Allowed values: 1 to 8. |
+| **Reservation reaper interval (seconds)** | 30 | How often ELITEA releases expired reservations. Allowed values: 5 to 3600. |
+| **Worker lease (seconds)** | 20 | How long one replica keeps the right to write events and release reservations before another replica can take over. Allowed values: 5 to 600. |
+| **Limit cache TTL (seconds)** | 30 | How long each pylon keeps the effective budget limits before it reads them again. A lower value applies changed limits sooner. Allowed values: 1 to 3600. |
+| **Reconcile repair batch size** | 500 | The number of counter rows that the hourly reconciliation repairs in one transaction. Allowed values: 1 to 10000. |
+
+## Complexity Settings
+
+In **Complexity Settings**, you set up the scoring of agent and pipeline runs in Complexity Units (CU). ELITEA labels each run **Low**, **Medium**, **High** or **Extreme**.
+
+Thresholds calibrate automatically each night from the runs of your platform, after the platform has at least 200 scored runs of 10 agents or pipelines. Until then, ELITEA uses the starting thresholds. A fixed threshold overrides both.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Agent & Pipeline Complexity** | Off | Scores each finished agent and pipeline run in the background. It needs **Cost Budgets Mode** set to **Observe (track only)** or **Enforce (track and block)**. The switch is unavailable while the mode is **Off**. |
+| **Starting Thresholds** > **Medium** | 10 | Runs with at least this value get **Medium** until calibration. Allowed values: 0.1 to 100000. |
+| **Starting Thresholds** > **High** | 30 | Runs with at least this value get **High** until calibration. Allowed values: 0.1 to 100000. |
+| **Starting Thresholds** > **Extreme** | 100 | Runs with at least this value get **Extreme** until calibration. Allowed values: 0.1 to 100000. |
+| **Fixed Thresholds** > **Medium**, **High**, **Extreme** | None | A fixed cutoff that overrides the starting and the calibrated value. If empty, calibration decides. Allowed values: 0.1 to 100000. |
+| **Complexity: run finished after (minutes)** | 30 | ELITEA scores a run after it has no new usage for this time. Allowed values: 5 to 1440. |
+| **Complexity: per-run score retention (days)** | 90 | ELITEA deletes per-run scores in whole months after they exceed this age. Allowed values: 31 to 730. |
+| **Complexity: daily rollup retention (months)** | 13 | ELITEA deletes the daily rollups of each agent after they exceed this age. Allowed values: 1 to 120. |
+
+The starting and fixed thresholds appear in the groups **Starting Thresholds (until calibrated)** and **Fixed Thresholds (override calibration)**, and they appear only while complexity scoring is on.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [LiteLLM](../cost-usage/litellm)
+- [Usage](../../menus/settings/usage)
+- [Features Overview](./features-overview)
+</Callout>

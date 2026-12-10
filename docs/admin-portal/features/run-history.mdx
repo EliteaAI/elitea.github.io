@@ -1,0 +1,30 @@
+---
+title: "Run History Features"
+sidebarTitle: "Run History"
+description: "Choose whether ELITEA records the agent and pipeline runs that start through the REST API and MCP in Run History."
+---
+
+In **Run History**, you can choose whether ELITEA records the agent and pipeline runs that start through the REST API and MCP.
+
+To open **Run History**, go to **Features** and select **Run History** in the list on the left. Requires **Super Admin** by default. For more information about the run history for users, see [Agents and Pipelines History](../../how-tos/agents-pipelines/agents-pipelines-history).
+
+{/* SCREENSHOT: ../../img/admin-portal/features/run-history/run-history.png | alt: Run History page of Features with the expanded API & MCP Runs block. */}
+
+The **API & MCP Runs** block has one setting. Select **Save** to save your changes.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Record API and MCP Runs** | Off | Adds a row to **Run History** for every agent and pipeline run that starts through the REST predict API or MCP. The setting applies to the whole platform. |
+
+When you turn on **Record API and MCP Runs**:
+
+- ELITEA lists each run for the caller and for project admins. Only the caller can open the run.
+- Each row stores the input of the run and its answer as a private chat. ELITEA redacts the input with the input guardrail and keeps the first 4000 characters.
+- ELITEA keeps the rows until a user deletes them. Busy integrations, such as CI jobs or MCP clients that poll often, add many rows.
+
+When you turn the setting off, ELITEA stops recording these runs. The **API** and **MCP** filters of **Trigger Type** show only the runs recorded earlier.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Webhooks Features](./webhooks)
+- [Guardrails](../security/guardrails)
+</Callout>
