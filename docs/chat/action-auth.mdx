@@ -79,7 +79,7 @@ Contact your ELITEA administrator. They can update the list of protected tools a
 
 When a sensitive tool is triggered, the conversation pauses and displays an authorization card.
 
-![Authorization Card](../../img/how-tos/chat-conversations/sensitive-action/authorization-card.png)
+![Authorization Card](../img/chat/action-auth/authorization-card.png)
 
 **Dialog elements**
 
@@ -94,15 +94,15 @@ When a sensitive tool is triggered, the conversation pauses and displays an auth
 
 * **Authorize**: Approves the action and resumes execution.
 
-  ![Authorize](../../img/how-tos/chat-conversations/sensitive-action/authorize-button.png)
+  ![Authorize](../img/chat/action-auth/authorize-button.png)
 
 * **Block**: Rejects the action and skips the tool call entirely.
 
-  ![Block](../../img/how-tos/chat-conversations/sensitive-action/block-button.png)
+  ![Block](../img/chat/action-auth/block-button.png)
 
 * **Block with Comment**: Expands an inline comment box on the authorization card so you can explain why the action is blocked and what the agent should do instead.
 
-  ![Block with Comment](../../img/how-tos/chat-conversations/sensitive-action/block-with-comment-button.png)
+  ![Block with Comment](../img/chat/action-auth/block-with-comment-button.png)
 
 
 <Info title="What happens when you block an action">
@@ -129,15 +129,15 @@ Start a conversation with any agent or model that has access to toolkits. When t
 
 * **Authorize**
 
-     ![Modal](../../img/how-tos/chat-conversations/sensitive-action/authorization-chat-approve.gif)
+     ![Modal](../img/chat/action-auth/authorization-chat-approve.gif)
 
 * **Block**
 
-     ![Modal](../../img/how-tos/chat-conversations/sensitive-action/authorization-chat-block.gif)
+     ![Modal](../img/chat/action-auth/authorization-chat-block.gif)
 
 * **Block with Comment**
 
-     ![Modal](../../img/how-tos/chat-conversations/sensitive-action/authorization-chat-block-comment.gif)
+     ![Modal](../img/chat/action-auth/authorization-chat-block-comment.gif)
 
   The inline comment box opens on the same authorization card. Type your note, then submit it with **Block with Comment**. You can also press **Ctrl+Enter** / **⌘+Enter** to submit, or **Escape** to cancel the comment box.
 
@@ -149,13 +149,13 @@ Each sensitive tool invocation is reviewed independently. Authorizing one call d
 
 * When an agent is configured with toolkits that include sensitive tools, the guardrail activates mid-execution. The agent's task pauses at the sensitive tool call, the user authorizes or blocks, and the agent continues from that point.
 
-     ![Agents](../../img/how-tos/chat-conversations/sensitive-action/authorization-agent.gif)
+     ![Agents](../img/chat/action-auth/authorization-agent.gif)
 
 **In Pipelines**
 
 * In pipeline graphs, the guardrail wraps tools used in `toolkit`, `function`, `mcp`, `code`, and `llm` node types. When a pipeline node calls a sensitive tool, execution halts at that node, the authorization dialog appears, and the pipeline resumes from that checkpoint after the user's decision.
 
-     ![Agents](../../img/how-tos/chat-conversations/sensitive-action/authorization-pipeline.gif)
+     ![Agents](../img/chat/action-auth/authorization-pipeline.gif)
 
 <Info title="Code nodes in pipelines">
 For `code` node types (Python Sandbox), the guardrail is applied when the sandbox tool is configured as sensitive (e.g., `"sandbox": ["pyodide_sandbox"]`). The pipeline pauses before any code execution, showing the code parameters for review.
