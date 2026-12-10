@@ -33,11 +33,11 @@ Manage state in the **State** sidebar in Flow mode or under `state:` in YAML. Bo
 
 1. Click the **State** button in the top-right corner of the canvas to open the sidebar.
 
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/states/state-button.png" alt="State Button" />
+    <img src="../img/pipelines/states/state-button.png" alt="State Button" />
 
 2. The sidebar lists every state variable in the pipeline. `input` and `messages` appear first, each with an enable or disable toggle. `tool_outcomes` and `last_tool_outcome` appear next. Any custom states that you add appear after them.
 
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/states/state-sidebar.png" alt="Default States" width="300"/>
+    <img src="../img/pipelines/states/state-sidebar.png" alt="Default States" width="300"/>
 
 3. Click **+ Context** to add a custom variable.
 4. Type a **name** for the variable.
@@ -46,7 +46,7 @@ Manage state in the **State** sidebar in Flow mode or under `state:` in YAML. Bo
 
   
 
-    <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/states/add-custom-state.png" alt="Adding Custom State" />
+    <img src="../img/pipelines/states/add-custom-state.png" alt="Adding Custom State" />
 
 <Note>
 There is no separate save step for state changes. When you add, rename, change the type of, or delete a variable, the pipeline YAML updates immediately.
@@ -105,7 +105,7 @@ Older pipelines may use the short form `variable_name: type` with no `value`, or
 
 A state's default `value` can reference a project secret instead of holding a literal value. Set it to `{{secret.secret_name}}`, where `secret_name` is the **Name** of an existing secret under **Settings → Secrets** in the same project:
 
- <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/states/state-default-secret.png" alt="State default to secret" width="450"/>
+ <img src="../img/pipelines/states/state-default-secret.png" alt="State default to secret" width="450"/>
 
 ```yaml
 state:
@@ -117,7 +117,7 @@ state:
     value: "https://{{secret.jira_host}}.example.com"
 ```
 
-The platform resolves `{{secret.*}}` references against the project's secret store right before the pipeline run starts, replacing the placeholder with the secret's actual value — the reference can be the whole value or embedded inside a longer string. This saves you from hardcoding a credential in the pipeline's YAML or re-entering it in every pipeline that needs it; see **[Secrets](../../settings/project/secrets)** for how to create and manage project secrets.
+The platform resolves `{{secret.*}}` references against the project's secret store right before the pipeline run starts, replacing the placeholder with the secret's actual value — the reference can be the whole value or embedded inside a longer string. This saves you from hardcoding a credential in the pipeline's YAML or re-entering it in every pipeline that needs it; see **[Secrets](../settings/project/secrets)** for how to create and manage project secrets.
 
 <Warning>
 This only moves *where* the credential is typed in, not how it's handled once the pipeline runs. The resolved value is ordinary state data from that point on: it is sent to any node that reads it, and, if you open the **Run Details** dialog on a test run, it appears in plain text in that variable's Before/After value — see [Using State in Nodes](#using-state-in-nodes) below. Treat a state holding a resolved secret the same as any other sensitive value in your pipeline.
@@ -129,7 +129,7 @@ This only moves *where* the credential is typed in, not how it's handled once th
 
 Most node types have **Input** and **Output** fields in their configuration panel. These multi-select dropdowns list every state variable that is currently defined in the pipeline. In **Input**, select the variables that a node should read. In **Output**, select the variables that a node should write.
 
-   <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/states/add-state-to-node.png" alt="Output parameter" width="330"/>
+   <img src="../img/pipelines/states/add-state-to-node.png" alt="Output parameter" width="330"/>
 
 Every node that uses state does so through the same two fields:
 
@@ -168,7 +168,7 @@ While you test a pipeline, open the **Run Details** dialog to see the actual sta
 * Each accordion shows the **Before** and **After** value of that variable for the selected step in the timeline.
 * The full-screen view button opens a longer value, such as a list, JSON object, or long string, for closer inspection.
 
-   <img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/states/states-run-details.png" alt="States Run Details" width="650"/>
+   <img src="../img/pipelines/states/states-run-details.png" alt="States Run Details" width="650"/>
 
 This is the fastest way to confirm what a node read and wrote without adding an `interrupt_before` or `interrupt_after` pause.
 
@@ -241,4 +241,4 @@ For more information, see [Pipeline Runs](./pipeline-runs).
 
 For more information, see [YAML Configuration](./yaml#state-configuration).
 
-For more information, see [Secrets](../../settings/project/secrets).
+For more information, see [Secrets](../settings/project/secrets).

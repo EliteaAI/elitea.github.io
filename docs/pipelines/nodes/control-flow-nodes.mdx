@@ -25,7 +25,7 @@ There are three control flow nodes. Unlike most other node types, none of them u
 
 The Router node evaluates a Jinja2 condition against state and routes execution to whichever named path the condition resolves to, falling back to a default when nothing matches.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/control-flow-nodes/router-node-add.png" alt="Router Node Interface" />
+<img src="../../img/pipelines/nodes/control-flow-nodes/router-node-add.png" alt="Router Node Interface" />
 
 Use the Router node in these cases:
 
@@ -35,7 +35,7 @@ Use the Router node in these cases:
 
 ### Configuration
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/control-flow-nodes/router-node-interface.png" alt="Router Node Interface" />
+<img src="../../img/pipelines/nodes/control-flow-nodes/router-node-interface.png" alt="Router Node Interface" />
 
 The following table describes the Router node fields.
 
@@ -57,7 +57,7 @@ The condition's rendered output must **exactly match** a node ID in Routes. Case
 
 ### YAML View for Router Nodes
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/control-flow-nodes/router-yaml.png" alt="Router YAML" width="300" />
+<img src="../../img/pipelines/nodes/control-flow-nodes/router-yaml.png" alt="Router YAML" width="300" />
 
 Every node configuration panel has **Flow view** and **YAML view** tabs at the top. In YAML view, the panel shows only this node, not the whole pipeline, as plain YAML. Changes stay synchronized in both directions. If you edit the `id` here, the editor renames the node everywhere it is referenced. You cannot change `type` in this view.
 
@@ -152,7 +152,7 @@ Every route name the condition can render to must also be listed in Routes — a
 
 The Decision node uses an LLM to pick the next node from a list, based on a natural-language description of the routing criteria — for logic too nuanced to express as a Jinja2 condition.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/control-flow-nodes/decision-node-add.png" alt="Decision Node Interface" />
+<img src="../../img/pipelines/nodes/control-flow-nodes/decision-node-add.png" alt="Decision Node Interface" />
 
 Use the Decision node in these cases:
 
@@ -169,7 +169,7 @@ A Decision node is slower than a Router, since it calls an LLM. Use it for routi
 
 ### Configuration
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/control-flow-nodes/decision-node-interface.png" alt="Decision Node Interface" />
+<img src="../../img/pipelines/nodes/control-flow-nodes/decision-node-interface.png" alt="Decision Node Interface" />
 
 The following table describes the Decision node fields.
 
@@ -187,7 +187,7 @@ A Decision node has no `output` or Structured Output field — it only routes; i
 
 ### YAML View for Decision Nodes
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/control-flow-nodes/decision-yaml.png" alt="Decision YAML" width="300" />
+<img src="../../img/pipelines/nodes/control-flow-nodes/decision-yaml.png" alt="Decision YAML" width="300" />
 
 Every node configuration panel has **Flow view** and **YAML view** tabs at the top. In YAML view, the panel shows only this node, not the whole pipeline, as plain YAML. Changes stay synchronized in both directions. If you edit the `id` here, the editor renames the node everywhere it is referenced. You cannot change `type` in this view.
 
@@ -251,7 +251,7 @@ Decision adds LLM latency and cost. If the routing rule is really a value compar
 
 The HITL node pauses the pipeline and waits for a person to choose **Approve**, **Edit**, or **Reject**, then routes based on that choice.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/control-flow-nodes/hitl-node-add.png" alt="HITL Node Interface" />
+<img src="../../img/pipelines/nodes/control-flow-nodes/hitl-node-add.png" alt="HITL Node Interface" />
 
 Use the HITL node in these cases:
 
@@ -261,7 +261,7 @@ Use the HITL node in these cases:
 
 ### Configuration
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/control-flow-nodes/hitl-node-interface.png" alt="HITL Node Interface" width="300" />
+<img src="../../img/pipelines/nodes/control-flow-nodes/hitl-node-interface.png" alt="HITL Node Interface" width="300" />
 
 The following table describes the HITL node fields.
 
@@ -298,7 +298,7 @@ The **Edit** button only appears once both are true: **Edit State Key** is set t
 
 5. Execution continues from the target node.
 
-    <img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/control-flow-nodes/hitl-pause.png" alt="HITL Pause" />
+    <img src="../../img/pipelines/nodes/control-flow-nodes/hitl-pause.png" alt="HITL Pause" />
 
 <Info title="Route Handling">
 HITL resumes via LangGraph's `Command(goto=target_node)` (Approve/Reject) or `Command(goto=target_node, update={edit_state_key: value})` (Edit) — there's no `transition` field or conditional edge involved. Every route's target node must exist in the pipeline.
@@ -313,7 +313,7 @@ HITL resumes via LangGraph's `Command(goto=target_node)` (Approve/Reject) or `Co
 
 ### YAML View for HITL Nodes
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/control-flow-nodes/hitl-yaml.png" alt="HITL Node YAML View" width="300" />
+<img src="../../img/pipelines/nodes/control-flow-nodes/hitl-yaml.png" alt="HITL Node YAML View" width="300" />
 
 Every node configuration panel has **Flow view** and **YAML view** tabs at the top. In YAML view, the panel shows only this node, not the whole pipeline, as plain YAML. Changes stay synchronized in both directions. If you edit the `id` here, the editor renames the node everywhere it is referenced. You cannot change `type` in this view.
 
@@ -370,7 +370,7 @@ Only configured routes show a button. If Approve, Edit, or Reject doesn't appear
 
 The HITL node's **User Message** field lets you pick how its value is produced. All three value types read only from the variables listed in that node's **Input**.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/interaction-nodes/value-type.png" alt="Value Types" />
+<img src="../../img/pipelines/nodes/interaction-nodes/value-type.png" alt="Value Types" />
 
 The following table describes the available value types.
 
@@ -398,7 +398,7 @@ Router's **Condition** and Decision's **Decision Criteria** are not Fixed/F-Stri
 
 Every node configuration panel footer has the same row of actions. This includes Router nodes, Decision nodes, HITL nodes, and all other node types.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/node-buttons.png" alt="Node Panel Buttons" />
+<img src="../../img/pipelines/nodes/node-buttons.png" alt="Node Panel Buttons" />
 
 The following table describes the node panel buttons.
 
@@ -414,7 +414,7 @@ The following table describes the node panel buttons.
 
 After a node becomes the pipeline entry point, a **Trigger** field appears at the top of its configuration panel. The **Chat Message** and **Webhook** options control how the pipeline starts. For more information, see [Entry Point](../entry-point).
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/node-trigger.png" alt="Node Trigger" width="300"/>
+<img src="../../img/pipelines/nodes/node-trigger.png" alt="Node Trigger" width="300"/>
 
 <Warning>
 Decision nodes and legacy Condition nodes cannot be made the entry point — **Make Entrypoint** doesn't appear for them.
@@ -460,7 +460,7 @@ The following control flow node is deprecated and hidden from the node picker. E
 <Accordion title="Condition Node">
 Superseded by **Router** (for expression-based routing) or **Decision** (for AI-powered routing).
 
-**Migration Guide:** [Condition Node Migration](../../../migration/v2.0.1/condition-node-migration)
+**Migration Guide:** [Condition Node Migration](../../migration/v2.0.1/condition-node-migration)
 </Accordion>
 
 ---

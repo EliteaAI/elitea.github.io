@@ -22,11 +22,11 @@ Every pipeline needs:
 
 In Flow mode, connect two nodes by dragging from a node's **output handle** (bottom of the card) to another node's **input handle** (top of the card).
 
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes-connectors/drag-from-node.gif" alt="Dragging connector between nodes" />
+<img src="../img/pipelines/nodes-connectors/drag-from-node.gif" alt="Dragging connector between nodes" />
 
 Releasing the drag on empty canvas — or clicking the **+** beside an output handle — opens a dropdown instead, where you can pick an existing node to connect to, create a new node, or choose **END**.
 
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes-connectors/drag-connector.gif" alt="Dragging connector to open the dropdown" />
+<img src="../img/pipelines/nodes-connectors/drag-connector.gif" alt="Dragging connector to open the dropdown" />
 
 <Note>
 The dropdown only lists nodes the connection is actually allowed to reach — it hides nodes already connected from that output, and (per the rules below) Router/Decision/HITL outputs can't target each other or a Condition/Decision node directly.
@@ -50,7 +50,7 @@ Deleting a node automatically cleans up any dangling reference to it elsewhere i
 
 ### Single Output
 
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes-connectors/single-output.png" alt="Single-output node" />
+<img src="../img/pipelines/nodes-connectors/single-output.png" alt="Single-output node" />
 
 LLM, Agent, Toolkit, MCP, Code, State Modifier, Printer, and Custom nodes each lead to exactly **one** next node (or `END`). Once such a node has an outgoing connection to anything other than `END`, its output handle stops accepting new connections — reconnect or delete the existing edge first to change it.
 
@@ -64,7 +64,7 @@ LLM, Agent, Toolkit, MCP, Code, State Modifier, Printer, and Custom nodes each l
 
 Three node types can lead to more than one destination, each choosing a different one at runtime:
 
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes-connectors/multi-output.png" alt="Multi-output nodes" />
+<img src="../img/pipelines/nodes-connectors/multi-output.png" alt="Multi-output nodes" />
 
 | Node | Chooses by | Destinations configured in |
 |------|------------|------------------------------|
@@ -149,7 +149,7 @@ HITL's **Edit** route can never target `END` — the Flow Editor blocks that con
 transition: END
 ```
 
-<img src="../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes-connectors/end-node.png" alt="Multiple paths converging to END" />
+<img src="../img/pipelines/nodes-connectors/end-node.png" alt="Multiple paths converging to END" />
 
 ---
 

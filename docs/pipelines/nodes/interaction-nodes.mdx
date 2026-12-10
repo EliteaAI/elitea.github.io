@@ -22,7 +22,7 @@ There are two interaction nodes. Both read from and write to pipeline state thro
 
 The LLM node calls a model directly for text generation, analysis, extraction, or tool calling. It gives you full control over the system prompt, task, and bound tools.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/interaction-nodes/add-llm-node.png" alt="Add LLM" />
+<img src="../../img/pipelines/nodes/interaction-nodes/add-llm-node.png" alt="Add LLM" />
 
 Use the LLM node in these cases:
 
@@ -32,7 +32,7 @@ Use the LLM node in these cases:
 
 ### Configuration
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/interaction-nodes/llm-node-interface.png" alt="LLM Node Interface" />
+<img src="../../img/pipelines/nodes/interaction-nodes/llm-node-interface.png" alt="LLM Node Interface" />
 
 The following table describes the LLM node fields.
 
@@ -50,7 +50,7 @@ The following table describes the LLM node fields.
 <Info title="Toolkit Selection">
 When you select a toolkit or MCP, the editor opens a tool picker for that toolkit. Choose the tools that the model can call. Repeat this step for any other toolkit. Each attached toolkit has its own tool list.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/interaction-nodes/toolkit-tools.png" alt="Toolkit tool selection" />
+<img src="../../img/pipelines/nodes/interaction-nodes/toolkit-tools.png" alt="Toolkit tool selection" />
 </Info>
 
 <Note>
@@ -63,7 +63,7 @@ When **System** or **Task** is set to **Fixed** or **F-String**, the sparkle ico
 
 ### YAML View for LLM Nodes
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/interaction-nodes/llm-yaml.png" alt="LLM node YAML view" width="280"/>
+<img src="../../img/pipelines/nodes/interaction-nodes/llm-yaml.png" alt="LLM node YAML view" width="280"/>
 
 Every node configuration panel has **Flow view** and **YAML view** tabs at the top. In YAML view, the panel shows only this node, not the whole pipeline, as plain YAML. Changes stay synchronized in both directions. If you edit the `id` here, the editor renames the node everywhere it is referenced. You cannot change `type` in this view.
 
@@ -133,7 +133,7 @@ Both fields are required. The node will not run without them. Give **System** an
 
 The Agent node delegates a step to an agent or another pipeline that already exists in the project. It reuses the prompt, toolkits, and behavior instead of rebuilding them in an LLM node.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/interaction-nodes/agent-node-add.png" alt="Add Agent" />
+<img src="../../img/pipelines/nodes/interaction-nodes/agent-node-add.png" alt="Add Agent" />
 
 Use the Agent node in these cases:
 
@@ -144,7 +144,7 @@ Use the Agent node in these cases:
 
 ### Configuration
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/interaction-nodes/agent-node-interface.png" alt="Agent Node Interface" />
+<img src="../../img/pipelines/nodes/interaction-nodes/agent-node-interface.png" alt="Agent Node Interface" />
 
 The following table describes the Agent node fields.
 
@@ -175,7 +175,7 @@ Each agent custom variable renders a control that matches its declared data type
 
 Every node configuration panel has **Flow view** and **YAML view** tabs at the top. In YAML view, the panel shows only this node, not the whole pipeline, as plain YAML. Changes stay synchronized in both directions. If you edit the `id` here, the editor renames the node everywhere it is referenced. You cannot change `type` in this view.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/interaction-nodes/agent-yaml.png" alt="Agent YAML View" width="280" />
+<img src="../../img/pipelines/nodes/interaction-nodes/agent-yaml.png" alt="Agent YAML View" width="280" />
 
 <Warning title="Don't retype tool by hand">
 The delegated agent is stored in the `tool` field. If you type a different agent name here, the editor does not attach it. You must pick it from **Agents & Pipelines** in Flow view. If you edit `tool` to a name that is not already attached to the pipeline, the node becomes unresolved and shows the same "Agent not found" state as a removed agent.
@@ -244,7 +244,7 @@ Confirm that the key you mapped matches a key that the attached agent actually d
 
 Most text fields on these two nodes let you pick how their value is produced. These fields include **System**, **Task**, **Chat History**, and the Agent custom variables. All three value types read only from the variables listed in that node's **Input**.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/interaction-nodes/value-type.png" alt="Value Types" />
+<img src="../../img/pipelines/nodes/interaction-nodes/value-type.png" alt="Value Types" />
 
 The following table describes the available value types.
 
@@ -268,7 +268,7 @@ Switching between **Fixed** and **F-String** keeps the text that you typed. This
 
 Every node configuration panel footer has the same row of actions. This includes LLM nodes, Agent nodes, and all other node types.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/node-buttons.png" alt="Node Panel Buttons" />
+<img src="../../img/pipelines/nodes/node-buttons.png" alt="Node Panel Buttons" />
 
 The following table describes the node panel buttons.
 
@@ -284,7 +284,7 @@ The following table describes the node panel buttons.
 
 After a node becomes the pipeline entry point, a **Trigger** field appears at the top of its configuration panel. The **Chat Message** and **Webhook** options control how the pipeline starts. For more information, see [Entry Point](../entry-point).
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/node-trigger.png" alt="Node Trigger" width="300"/>
+<img src="../../img/pipelines/nodes/node-trigger.png" alt="Node Trigger" width="300"/>
 
 </Note>
 

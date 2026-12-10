@@ -25,7 +25,7 @@ There are three execution nodes. None of them involve an LLM — the tool, param
 
 The Toolkit node calls one tool from one ELITEA toolkit, with its parameters mapped explicitly. It executes deterministically and without LLM overhead — useful when you already know exactly which tool to call and what to pass it.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/toolkit-node-add.png" alt="Toolkit Node Interface" />
+<img src="../../img/pipelines/nodes/execution-nodes/toolkit-node-add.png" alt="Toolkit Node Interface" />
 
 Use the Toolkit node in these cases:
 
@@ -39,7 +39,7 @@ A Toolkit node can only call an ELITEA toolkit's tools, not an MCP server's — 
 
 ### Configuration
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/toolkit-node-interface.png" alt="Toolkit node" width="300" />
+<img src="../../img/pipelines/nodes/execution-nodes/toolkit-node-interface.png" alt="Toolkit node" width="300" />
 
 The following table describes the Toolkit node fields.
 
@@ -60,7 +60,7 @@ Each Toolkit node calls exactly one tool from one toolkit. To call a second tool
 
 ### YAML View for Toolkit Nodes
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/toolkit-yaml.png" alt="Toolkit YAML View" width="280" />
+<img src="../../img/pipelines/nodes/execution-nodes/toolkit-yaml.png" alt="Toolkit YAML View" width="280" />
 
 Every node configuration panel has **Flow view** and **YAML view** tabs at the top. In YAML view, the panel shows only this node, not the whole pipeline, as plain YAML. Changes stay synchronized in both directions. If you edit the `id` here, the editor renames the node everywhere it is referenced. You cannot change `type` in this view.
 
@@ -111,7 +111,7 @@ Capture a toolkit's result in a specific state variable (`jira_ticket_id`) rathe
 
 The MCP node calls one tool from one Model Context Protocol server, with its parameters mapped explicitly — the same deterministic, no-LLM execution as the Toolkit node, scoped to MCP servers instead of ELITEA toolkits.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/mcp-node-add.png" alt="MCP Node Interface" />
+<img src="../../img/pipelines/nodes/execution-nodes/mcp-node-add.png" alt="MCP Node Interface" />
 
 Use the MCP node in these cases:
 
@@ -121,7 +121,7 @@ Use the MCP node in these cases:
 
 ### Configuration
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/mcp-node-interface.png" alt="MCP node" width="300" />
+<img src="../../img/pipelines/nodes/execution-nodes/mcp-node-interface.png" alt="MCP node" width="300" />
 
 The following table describes the MCP node fields.
 
@@ -142,7 +142,7 @@ Each MCP node calls exactly one tool from one MCP server. To call a second tool,
 
 ### YAML View for MCP Nodes
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/mcp-yaml.png" alt="MCP YAML View" width="280" />
+<img src="../../img/pipelines/nodes/execution-nodes/mcp-yaml.png" alt="MCP YAML View" width="280" />
 
 Every node configuration panel has **Flow view** and **YAML view** tabs at the top. In YAML view, the panel shows only this node, not the whole pipeline, as plain YAML. Changes stay synchronized in both directions. If you edit the `id` here, the editor renames the node everywhere it is referenced. You cannot change `type` in this view.
 
@@ -195,7 +195,7 @@ Capture an MCP tool's result in a specific state variable rather than leaving `o
 ## Tool Outcome
 
 Every Toolkit and MCP node writes a typed outcome into pipeline state beside its normal output, so a pipeline can branch on a structured status instead of parsing message text.
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/tool-outcome-state.png" alt="Tool Outcome State" />
+<img src="../../img/pipelines/nodes/execution-nodes/tool-outcome-state.png" alt="Tool Outcome State" />
 
 ### New Pipeline State Keys
 
@@ -275,7 +275,7 @@ Use `last_tool_outcome.status` and `last_tool_outcome.error_class` to route pipe
 
 The Code node runs custom Python in a sandbox (Pyodide, Python compiled to WebAssembly), for logic no toolkit or MCP tool covers — data transformation, calculations, or calling an API directly.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/code-node-add.png" alt="Code Node Interface" />
+<img src="../../img/pipelines/nodes/execution-nodes/code-node-add.png" alt="Code Node Interface" />
 
 Use the Code node in these cases:
 
@@ -285,7 +285,7 @@ Use the Code node in these cases:
 
 ### Configuration
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/code-node-interface.png" alt="Code Node Interface" />
+<img src="../../img/pipelines/nodes/execution-nodes/code-node-interface.png" alt="Code Node Interface" />
 
 The following table describes the Code node fields.
 
@@ -394,12 +394,12 @@ When `debug: true` is set on a Code node, ELITEA saves a timestamped standalone 
 
 1. Add `debug: true` to the Code node's YAML — there is no Flow-view toggle for it.
    
-   <img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/debug-yaml.png" alt="Debug YAML" />
+   <img src="../../img/pipelines/nodes/execution-nodes/debug-yaml.png" alt="Debug YAML" />
 
 2. Run the pipeline normally.
 3. Open the `code-debug` artifact bucket and download the generated `.py` file.
 
-    <img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/code-debug-artifact.png" alt="Code Debug Artifact" />
+    <img src="../../img/pipelines/nodes/execution-nodes/code-debug-artifact.png" alt="Code Debug Artifact" />
 
 4. Replace the auth token placeholder if your code uses `elitea_client`.
 5. Run the file locally to reproduce the exact execution context.
@@ -518,9 +518,9 @@ In a shared (team) project, `elitea_client.unsecret(secret_name)` always reads t
 <Note>
 **The secret owner must opt in**
 
-There is deliberately no fallback to a same-named secret in the shared project. For `get_private_project_secret` to succeed, the secret must exist in the executing user's own Private project secrets, and that user must turn on the per-secret **Share with other projects** toggle (**[Secrets](../../../settings/project/secrets)**, visible only while viewing your own Private project's Secrets table). The toggle is unavailable for platform-managed (default) secrets.
+There is deliberately no fallback to a same-named secret in the shared project. For `get_private_project_secret` to succeed, the secret must exist in the executing user's own Private project secrets, and that user must turn on the per-secret **Share with other projects** toggle (**[Secrets](../../settings/project/secrets)**, visible only while viewing your own Private project's Secrets table). The toggle is unavailable for platform-managed (default) secrets.
 
-   ![Shared Secret](../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/shared-secret.png)
+   ![Shared Secret](../../img/pipelines/nodes/execution-nodes/shared-secret.png)
 
 </Note>
 
@@ -819,7 +819,7 @@ import numpy as np
 
 **Solution:**
 1. **`NoPersonalProject`** — the run has no resolvable user (triggered by a schedule or webhook, not a signed-in user). Use `elitea_client.unsecret()` with a shared-project secret instead, or pass a `default`.
-2. **`PrivateSecretNotShared`** — the secret isn't marked shared, or doesn't exist for that user. Have the user create it in their own **[Secrets](../../../settings/project/secrets)** (Private project) and turn on **Share with other projects**.
+2. **`PrivateSecretNotShared`** — the secret isn't marked shared, or doesn't exist for that user. Have the user create it in their own **[Secrets](../../settings/project/secrets)** (Private project) and turn on **Share with other projects**.
 3. **`PrivateSecretNotFound`** — no secret with that name exists in the user's Private project; check the spelling.
 4. To avoid raising, call with an explicit `default`, e.g. `elitea_client.get_private_project_secret(secret_name, default=None)`.
 </Accordion>
@@ -843,7 +843,7 @@ async with httpx.AsyncClient() as client:
 
 Most text fields on these three nodes let you pick how their value is produced. These fields include each tool's input-mapping parameters on Toolkit and MCP nodes, and the **Code** field on Code nodes. All three value types read only from the variables listed in that node's **Input**.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/interaction-nodes/value-type.png" alt="Value Types" />
+<img src="../../img/pipelines/nodes/interaction-nodes/value-type.png" alt="Value Types" />
 
 The following table describes the available value types.
 
@@ -867,7 +867,7 @@ Switching between **Fixed** and **F-String** keeps the text that you typed. This
 
 Every node configuration panel footer has the same row of actions. This includes Toolkit nodes, MCP nodes, Code nodes, and all other node types.
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/node-buttons.png" alt="Node Panel Buttons" />
+<img src="../../img/pipelines/nodes/node-buttons.png" alt="Node Panel Buttons" />
 
 The following table describes the node panel buttons.
 
@@ -883,7 +883,7 @@ The following table describes the node panel buttons.
 
 After a node becomes the pipeline entry point, a **Trigger** field appears at the top of its configuration panel. The **Chat Message** and **Webhook** options control how the pipeline starts. For more information, see [Entry Point](../entry-point).
 
-<img src="../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/node-trigger.png" alt="Node Trigger" width="300"/>
+<img src="../../img/pipelines/nodes/node-trigger.png" alt="Node Trigger" width="300"/>
 
 </Note>
 
@@ -911,13 +911,13 @@ The following execution nodes are deprecated and hidden from the node picker. Ex
 <Accordion title="Function Node">
 Superseded by **Toolkit** (for ELITEA toolkits) or **MCP** (for Model Context Protocol servers) — both execute the call directly instead of an LLM choosing the tool and arguments.
 
-**Migration Guide:** [Function Node Migration](../../../migration/v2.0.1/function-node-migration)
+**Migration Guide:** [Function Node Migration](../../migration/v2.0.1/function-node-migration)
 </Accordion>
 
 <Accordion title="Tool Node">
 Superseded by **Toolkit**, which executes the same call directly with explicit parameter mapping instead of an LLM selecting the tool and generating its parameters from a natural-language task.
 
-**Migration Guide:** [Tool Node Migration](../../../migration/v2.0.1/tool-node-migration)
+**Migration Guide:** [Tool Node Migration](../../migration/v2.0.1/tool-node-migration)
 </Accordion>
 
 <Accordion title="Custom Node">
