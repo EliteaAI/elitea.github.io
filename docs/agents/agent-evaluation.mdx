@@ -29,7 +29,7 @@ Per-case, per-dimension scores for every run, plus a full history you can revisi
 
 ## Prerequisites
 
-* You need an existing agent to evaluate. See [Agents](../../menus/agents) if you have not created one yet.
+* You need an existing agent to evaluate. See [Agents](./agents) if you have not created one yet.
 * Your project role determines what you can do in Agent Evaluation:
 
 | Role | Access |
@@ -50,7 +50,7 @@ Platform-scope dimensions are managed in a separate, platform-wide admin console
 2. Click the **three-dot menu** (⋮) on the agent.
 3. Select **Evaluate**.
 
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/evaluation-access.png" alt="Evaluation Access" width="250" />
+<img src="../img/agents/agent-evaluation/evaluation-access.png" alt="Evaluation Access" width="250" />
 
 This opens the **Evaluation** workspace for that agent, where you manage Suites, Dimensions, Datasets and the Results History.
 
@@ -58,7 +58,7 @@ This opens the **Evaluation** workspace for that agent, where you manage Suites,
 **Navigation Shortcuts**
 
 On every evaluation page, the **Evaluation** breadcrumb opens a **Navigate to...** dropdown of the agent's suites instead of navigating away—pick one to jump straight to it, no back button needed. The suite you came from (if any) is pinned to the top of the list with a **Previous** badge.
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/eval-breadcrumb.png" alt="Evaluation breadcrumb with the Navigate to dropdown of suites." width="450" />
+<img src="../img/agents/agent-evaluation/eval-breadcrumb.png" alt="Evaluation breadcrumb with the Navigate to dropdown of suites." width="450" />
 
 To get quick answers to common questions, select the documentation icon on any page's header. It opens the [Agent Evaluation FAQ](./agent-evaluation-faq) in a new tab.
 </Info>
@@ -76,11 +76,11 @@ A dimension **binding** carries suite-specific settings—such as weight, target
 The first time you open **Evaluate** for an agent, no suites exist yet—the **Suites** panel shows an empty state prompting you to create one, because you need a suite before you can run an evaluation.
 
 1. In the Evaluation workspace, select **New Suite**.
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/new-suite-button.png" alt="New Suite Button" width="350" />
+     <img src="../img/agents/agent-evaluation/new-suite-button.png" alt="New Suite Button" width="350" />
 2. In the **Create Suite** dialog, complete the fields. **Suite Name** is required and **Description** is optional.
 3. Select **Save**.
 
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/create-suite.png" alt="Create Suite dialog with the Suite Name and Description fields." width="450" />
+     <img src="../img/agents/agent-evaluation/create-suite.png" alt="Create Suite dialog with the Suite Name and Description fields." width="450" />
 
 4. Saving creates the suite and opens it for configuration. Under **General**, set the remaining fields:
 
@@ -89,7 +89,7 @@ The first time you open **Evaluate** for an agent, no suites exist yet—the **S
      | **Judge Model** | The large language model (LLM) used to score any AI-evaluated dimensions in this suite. Defaults to **Auto**, which uses the project's default model (shown in the Auto option's label when one is configured) and falls back to it any time the field is left unset. |
      | **Version** | The agent version this suite evaluates. Locked while an evaluation run for this suite is in progress, since a run is scoped to one version—otherwise you can change it at any time. |
 
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/suite-configs.png" alt="Suite General" width="350" />
+     <img src="../img/agents/agent-evaluation/suite-configs.png" alt="Suite General" width="350" />
 
 <Note>
 A new suite starts with no dataset and no dimensions attached. Attach them from the **Dataset** and **Dimensions** sections of the same page (see below)—the **Evaluate** button stays disabled until a version, a dataset with at least one active case, and at least one dimension are all set.
@@ -113,7 +113,7 @@ The **Run Limits** section of a suite (collapsed by default) controls how much a
 | **Store tool outputs** | On by default. Turn off to exclude tool outputs from the stored trajectory when they might hold sensitive data—tool names and inputs are always kept, and secrets are masked either way. |
 | **Include in auto-evaluation** | Off by default. Select it to let the scheduled evaluation run this suite for the agent. The suite must have a dataset. When several suites are selected, the oldest one is used. Saved with **Save**. Not available for pipelines. |
 
-      <img src="../../img/how-tos/agents-pipelines/agent-evaluation/run-limit.png" alt="Run Limit" title="Run Limit" width="400" />
+      <img src="../img/agents/agent-evaluation/run-limit.png" alt="Run Limit" title="Run Limit" width="400" />
 
 <Note>
 **Run Limit Behavior**
@@ -127,7 +127,7 @@ A case that hits its time limit is not treated as a platform error. Every dimens
 
 Once a suite has a dataset with at least one case and a version selected, the **Evaluate** button is preceded by an estimate of what the run is about to cost:
 
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/run-estimate.png" alt="Run Estimate" title="Run Estimate" />
+<img src="../img/agents/agent-evaluation/run-estimate.png" alt="Run Estimate" title="Run Estimate" />
 
 * **Estimated $X.XX · Range $X.XX–$Y.YY** (or a token range, if the historical run wasn't priced)—based on the suite's last finished run on the selected version, scaled to today's case count. If the selected version has no finished run yet, the suite's last finished run on any other version is borrowed instead, and the estimate notes it came from another version.
 * **No estimate (first run)**—shown when the suite has never finished any run yet.
@@ -149,13 +149,13 @@ Only the owning agent can edit a dataset's cases, rename it, delete it, or promo
 3. Enter a **Dataset Name** (required) and an optional **Description**.
 4. If you want other agents' suites to use this dataset, check **Available across the project**.
 5. Click **Save**.
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/dataset-create.png" alt="Create Dataset" width="400"/>
+     <img src="../img/agents/agent-evaluation/dataset-create.png" alt="Create Dataset" width="400"/>
 
 ### View the Dataset Page
 
 Selecting a dataset from **Manage Datasets** opens its case list.
 
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/dataset-page.png" alt="Dataset Case List" />
+<img src="../img/agents/agent-evaluation/dataset-page.png" alt="Dataset Case List" />
 
 The page has the following elements:
 
@@ -197,7 +197,7 @@ A dataset can hold at most **10 cases**. Adding a case (manually, via import or 
 
 With the dataset selected, click **+ Case** to open the add-case menu. Then choose one of the three methods below.
 
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/create-case.png" alt="Create Case" width="200"/>
+<img src="../img/agents/agent-evaluation/create-case.png" alt="Create Case" width="200"/>
 
 **From Chats and Runs**
 
@@ -206,7 +206,7 @@ Turns a real conversation or a past evaluation run into one or more repeatable t
 1. From the add-case menu, select **From chats and runs**.
 2. Switch between the **Chats** and **History Runs** tabs to find the conversation or run you want to reuse. Both support selecting multiple entries at once.
 3. Select the entries to turn into repeatable test cases in the dataset.
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/case-from-chat.png" alt="Case from Chat" width="400"/>
+     <img src="../img/agents/agent-evaluation/case-from-chat.png" alt="Case from Chat" width="400"/>
 
 Each case in the dataset shows its Input, Expected Output, Source (marked **Chats** when pulled from a conversation or run) and Variables.
 
@@ -222,7 +222,7 @@ Adds many test cases at once from a file, useful when you already maintain test 
 2. Choose a `.csv` or `.json` file containing your cases.
 3. Upload the file. A result banner shows how many cases were imported and how many were rejected.
 
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/case-import.png" alt="Case Import" width="400"/>
+     <img src="../img/agents/agent-evaluation/case-import.png" alt="Case Import" width="400"/>
 
 <Note>
 **Import Validation**
@@ -242,7 +242,7 @@ Builds a single test case field-by-field, giving you full control over the exact
 6. Optionally set a **Time limit, seconds**, to override the suite's per-case time limit for this one case.
 7. Click **Save** to add the case to the dataset.
 
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/case-manual.png" alt="Case Manual" width="400"/>
+     <img src="../img/agents/agent-evaluation/case-manual.png" alt="Case Manual" width="400"/>
 
 #### Expected Trajectory
 
@@ -257,7 +257,7 @@ An **Expected Trajectory** lets a case check not just what the agent answered, b
 | **Allowed repeats** | Tools exempt from being flagged as a redundant call when called more than once with identical arguments. |
 | **Max tool calls** | An optional cap on the total number of tool calls for this case. |
 
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/expected-trajectory.png" alt="Expected Trajectory" width="500"/>
+<img src="../img/agents/agent-evaluation/expected-trajectory.png" alt="Expected Trajectory" width="500"/>
 
 This is scored by the built-in **Tool call match** dimension—see [Dimensions](#dimensions) below.
 
@@ -309,7 +309,7 @@ An Admin (or the owner of a personal project) can move a dimension between the *
      | **Success Criteria** | **At least (`>=`)**, **At most (`<=`)** or **Exactly (`=`)**—plus the **Target Value** the score must meet to pass. Shown in place of this, a **Pass/Fail** scale instead offers a **Target** of **No target**, **Must pass** or **Must fail**. |
      | **Importance** | **Low**, **Medium**, **High**, **Critical** or **Custom** (with a custom weight value). Controls how much this dimension contributes to the overall score of the suite; a weight of 0 makes a dimension informational-only. |
 
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/new-demension.png" alt="New Dimension" />
+     <img src="../img/agents/agent-evaluation/new-demension.png" alt="New Dimension" />
 
 
 **Example of Evaluation Instructions**
@@ -354,11 +354,11 @@ Attaching a Platform dimension copies its current definition into your project; 
 If you would rather describe what you want in plain language than complete every field yourself, you can generate a dimension draft:
 
 1. From the dimension creation menu, choose **Build with AI**.
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/dim-build-with-ai.png" alt="Build with AI" width="400" />
+     <img src="../img/agents/agent-evaluation/dim-build-with-ai.png" alt="Build with AI" width="400" />
 2. Describe the quality you want to measure—for example, a description of a polite and professional tone, or a requirement that output be valid JSON.
 3. Click **Generate Draft**.
 4. Review the generated candidate dimensions and click one to select it.
-     <img src="../../img/how-tos/agents-pipelines/agent-evaluation/build-ai-list.png" alt="Build with AI List" width="400" />
+     <img src="../img/agents/agent-evaluation/build-ai-list.png" alt="Build with AI List" width="400" />
 5. The full dimension form opens pre-filled with the generated content. Adjust any field as needed, then click **Create Dimension**.
 
 You can return to the prompt step or the candidate list at any point before creating the dimension.
@@ -380,7 +380,7 @@ Use a completed suite to measure agent performance and review its results.
 6. When the run finishes, the **Results** panel updates automatically with the new scores.
 
  <video controls>
-   <source src="../../img/how-tos/agents-pipelines/agent-evaluation/run-evaluation.mp4" type="video/mp4"/>
+   <source src="../img/agents/agent-evaluation/run-evaluation.mp4" type="video/mp4"/>
  </video>
 
 <Note>
@@ -395,7 +395,7 @@ A run that makes no progress for an extended period, for example because the pro
 
 The **Results** panel shows the outcome of the most recent run for the selected suite:
 
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/eval-result.png" alt="Evaluation Result"/>
+<img src="../img/agents/agent-evaluation/eval-result.png" alt="Evaluation Result"/>
 
 The summary cards show the following information:
 
@@ -431,7 +431,7 @@ Below the summary cards, a set of rollup cards gives a run-level view before you
 
 From the Results panel toolbar you can:
 
-<img src="../../img/how-tos/agents-pipelines/agent-evaluation/result-actions.png" alt="Result Actions"/>
+<img src="../img/agents/agent-evaluation/result-actions.png" alt="Result Actions"/>
 
 * **Enhance with AI**—analyze this run and generate suggested fixes to the agent's instructions, scoring dimensions and dataset cases.
 * **Export to Excel**—download the full results as a spreadsheet, with a summary sheet plus one sheet per dimension and one sheet per case.
@@ -451,10 +451,10 @@ Enhance with AI requires permission to update agent versions.
 1. In the Results panel toolbar, click **Enhance with AI**
 2. The platform analyzes the run and walks you through a few steps. **Analysis** always appears; the rest only appear if that run's proposal actually has something to suggest there, so a run with only instruction fixes shows just **Analysis** and **Agent Instructions**:
      * **Analysis**—up to four coverage stats (cases evaluated, targets missed, dimensions with gaps, cases below target), a written diagnosis of why the run missed its targets, and a note on what the following steps contain. If nothing needs changing, this step says so instead ("No changes suggested—the agent and the evaluation look consistent for this run.") and the wizard ends here.
-           <img src="../../img/how-tos/agents-pipelines/agent-evaluation/enhance-ai-analysis.png" alt="Result Actions"/>
+           <img src="../img/agents/agent-evaluation/enhance-ai-analysis.png" alt="Result Actions"/>
      * **Agent Instructions**—shown only when the proposal includes instruction edits. A side-by-side diff of the agent's current instructions against the proposed rewrite, with each individual suggested edit listed below—labeled "Instructions update N" or "Full instructions rewrite"—as a checkbox you can accept or reject one at a time, along with the rationale behind it.
            
-           <img src="../../img/how-tos/agents-pipelines/agent-evaluation/enhance-ai-instr.png" alt="Result Actions"/>
+           <img src="../img/agents/agent-evaluation/enhance-ai-instr.png" alt="Result Actions"/>
 
      * **Dimensions**—shown only when the proposal includes dimension fixes. Suggested rubric or target changes for dimensions this run scored, each shown as current vs. suggested value with a rationale and an accept/reject checkbox.
      * **Dataset Cases**—shown only when the proposal includes dataset fixes. Suggested Expected Output corrections for cases in the attached dataset, or a suggestion to add a new case covering a gap the dataset doesn't test yet (new-case suggestions are informational only—add the case yourself in the dataset editor, since they can't be applied automatically).
@@ -482,7 +482,7 @@ Each case in the **Case list** has a **View details** button, separate from expa
   | **Expected Output** | The case's reference answer. When the case does not define one, the column shows "No expected output provided." For a case taken from a stored chat turn, it shows "Taken from a stored chat turn, so there is no expected output." |
   | **Agent Instructions** | The agent's structure/instructions—shown only when the case's structure was in scope for scoring and the run captured it. |
 
-      <img src="../../img/how-tos/agents-pipelines/agent-evaluation/case-details-content.png" alt="Case details content" />
+      <img src="../img/agents/agent-evaluation/case-details-content.png" alt="Case details content" />
 
   </Tab>
   <Tab title="Trajectory">
@@ -506,7 +506,7 @@ Each case in the **Case list** has a **View details** button, separate from expa
   | **Step limit hit** | Whether the run ended because the agent reached its step limit. |
   | **Latency** | How long the case took. |
 
-  <img src="../../img/how-tos/agents-pipelines/agent-evaluation/case-details-trajectory.png" alt="Case details trajectory" />
+  <img src="../img/agents/agent-evaluation/case-details-trajectory.png" alt="Case details trajectory" />
 
   Only the counters that apply to the case are shown.
 
@@ -530,14 +530,14 @@ Human-scored dimensions let a run continue without waiting. The cases appear as 
 
 1. In the case results, find a dimension card for a Human-evaluated dimension and select **Evaluate** to open it.
 
-      <img src="../../img/how-tos/agents-pipelines/agent-evaluation/human-eval-open.png" alt="Human Evaluation Open"/>
+      <img src="../img/agents/agent-evaluation/human-eval-open.png" alt="Human Evaluation Open"/>
 
 2. Review the case's input, actual output and expected output (as applicable) shown alongside the control, plus any **Evaluation Guidance** written on the dimension.
 3. Enter a score using the control shown for the dimension's scale: a **Pass** / **Fail** toggle for a Pass/Fail scale, or a numeric field plus a slider for a Rating or Score scale.
 4. Optionally add a **Comment** (up to 2000 characters).
 5. Click **Save**, or **Cancel** to close without saving.
 
-      <img src="../../img/how-tos/agents-pipelines/agent-evaluation/human-eval.png" alt="Human Evaluation"/>
+      <img src="../img/agents/agent-evaluation/human-eval.png" alt="Human Evaluation"/>
 
 ## Review Run History
 
@@ -546,7 +546,7 @@ Human-scored dimensions let a run continue without waiting. The cases appear as 
 3. Select a run to view its full results in the panel beside the table.
 4. Use the row actions menu to **Share** (copies a link to the run), **Export to Excel**, open **Analytics** (only shown for runs with analytics data available) or **Delete** a run (deleting requires the appropriate permission).
 
-      <img src="../../img/how-tos/agents-pipelines/agent-evaluation/result-history.png" alt="Result History"/>
+      <img src="../img/agents/agent-evaluation/result-history.png" alt="Result History"/>
 
 Runs started by the scheduled evaluation carry a badge in the run row:
 
@@ -572,19 +572,19 @@ Deleting a dimension from the library removes it everywhere it is used going for
 <Tabs>
   <Tab title="Costs">
   Estimated cost cards (total, input, output, cache read/write) plus Cost by User and Cost by Model tables.
-  <img src="../../img/how-tos/agents-pipelines/agent-evaluation/eval-analytics-costs.png" alt="Run Analytics - Costs" />
+  <img src="../img/agents/agent-evaluation/eval-analytics-costs.png" alt="Run Analytics - Costs" />
   </Tab>
   <Tab title="Tokens">
   Token count cards (total, input, output, cache read/write) plus Token Usage by User and Token Usage by Model tables.
-  <img src="../../img/how-tos/agents-pipelines/agent-evaluation/eval-analytics-tokens.png" alt="Run Analytics - Tokens" />
+  <img src="../img/agents/agent-evaluation/eval-analytics-tokens.png" alt="Run Analytics - Tokens" />
   </Tab>
   <Tab title="Tools">
   A Tool Details table (calls, users, average latency, errors) with search and pagination.
-  <img src="../../img/how-tos/agents-pipelines/agent-evaluation/eval-analytics-tools.png" alt="Run Analytics - Tools" />
+  <img src="../img/agents/agent-evaluation/eval-analytics-tools.png" alt="Run Analytics - Tools" />
   </Tab>
   <Tab title="Health">
   A Health by Event Type table (total, errors, error rate, average latency).
-  <img src="../../img/how-tos/agents-pipelines/agent-evaluation/eval-analytics-health.png" alt="Run Analytics - Health" />
+  <img src="../img/agents/agent-evaluation/eval-analytics-health.png" alt="Run Analytics - Health" />
   </Tab>
 </Tabs>
 
@@ -694,5 +694,5 @@ A drop in score, especially on cases that previously passed, flags a regression 
 
 <Info title="Additional Resources">
 * [Agent Evaluation FAQ](./agent-evaluation-faq) answers common questions about dimensions, datasets, suites and scoring behavior.
-* [Agents](../../menus/agents) provides a complete guide to creating and configuring agents.
+* [Agents](./agents) provides a complete guide to creating and configuring agents.
 </Info>
