@@ -71,7 +71,7 @@ If the **Inventory** application is not yet enabled for your project, the App Ca
 7. **Await approval:** Once approved, the card updates and the **Configure** button becomes available.
 8. **Proceed with configuration:** Follow the steps in [Create Inventory Application](#create-inventory-application) to set up the application.
 
-     ![Inventory Request Access](../../img/integrations/apps/inventory/inventory-request-access.gif)
+     ![Inventory Request Access](../img/apps/inventory/inventory-request-access.gif)
 
 ---
 
@@ -82,7 +82,7 @@ If the **Inventory** application is not yet enabled for your project, the App Ca
 3. **Locate the Inventory card:** Find the **Inventory** card in the catalog.
 4. **Start configuration:** Click the **Configure** button on the Inventory card. This opens the application configuration form.
 
-     ![Inventory Application Navigation](../../img/integrations/apps/inventory/inventory-app-navigate.gif)
+     ![Inventory Application Navigation](../img/apps/inventory/inventory-app-navigate.gif)
 
 5. **Configure Application Settings:**
 
@@ -102,7 +102,7 @@ When you select source toolkits during app creation, ELITEA validates each sourc
 
 6. **Save Application:** Click **Save** to create the application.
 
-    ![Inventory Create Application](../../img/integrations/apps/inventory/inventory-app-create.gif)
+    ![Inventory Create Application](../img/apps/inventory/inventory-app-create.gif)
 
 <Info title="Application Interface">
 The Inventory application includes an integrated user interface accessible through the application detail page. This interface provides:
@@ -163,14 +163,14 @@ All created Inventory applications are listed in the **Applications** tab of the
 2. Click on your Inventory application card.
 3. The Inventory interface opens. Here you can manage data sources, monitor ingestion status, explore the knowledge graph, and access the AI chat.
 
-     ![Applications Tab](../../img/integrations/apps/inventory/applications-tab.gif)
+     ![Applications Tab](../img/apps/inventory/applications-tab.gif)
 
 Use the action menu on any card to edit application settings or delete the application.
 
 <Note>
 If no applications have been configured yet, the **Applications** tab shows an empty state with the message **"No applications yet"**. Click **+ Create** to open the App Catalog, or click **Start Guided Tour** to take an interactive walkthrough.
 
-![Applications Empty State](../../img/integrations/apps/inventory/applications-empty-state.png)
+![Applications Empty State](../img/apps/inventory/applications-empty-state.png)
 </Note>
 
 ---
@@ -183,7 +183,7 @@ The Inventory interface is organized into several areas:
 - **Graph Explorer:** Browse entities, view relationships, and inspect source citations
 - **Chat Interface:** AI-powered chat for natural language knowledge graph queries
 
-     ![Inventory Interface](../../img/integrations/apps/inventory/inventory-interface.png)
+     ![Inventory Interface](../img/apps/inventory/inventory-interface.png)
 
 ### Adding Sources
 
@@ -196,7 +196,7 @@ Before running ingestion, add one or more source toolkits to the Inventory appli
 3. Select a source toolkit from the dropdown (GitHub, GitLab, Bitbucket, or ADO Repos).
 4. Click **Save** to add the source.
 
-     ![Add Source](../../img/integrations/apps/inventory/add-source.gif)
+     ![Add Source](../img/apps/inventory/add-source.gif)
 
 <Note title="Multi-Source Knowledge Graph">
 You can add multiple logically related sources — for example, a backend service repo, a shared library repo, and a frontend repo — to a single Inventory application. All sources are ingested into the **same unified knowledge graph**, meaning the chat and search tools query across all of them simultaneously. Cross-source relations (e.g., a service calling a function defined in a different repository) are tracked automatically. Use the **Sources** filter in the **Filters** tab to narrow search results to specific repositories when needed.
@@ -210,7 +210,7 @@ You can add multiple logically related sources — for example, a backend servic
   - **Exclude Patterns** — Comma-separated patterns to exclude (e.g., `**/test/**,**/vendor/**`).
   - **Preset** — Language preset to apply (e.g., `python`, `typescript`, `java`) — automatically sets sensible include/exclude patterns.
 
-  ![Per-Source Settings](../../img/integrations/apps/inventory/source-settings.gif)
+  ![Per-Source Settings](../img/apps/inventory/source-settings.gif)
 
   <Info title="Language Presets">
   Language presets provide sensible file include/exclude patterns for common languages. Use `list_presets` to see available presets and `get_preset_info` to inspect the patterns for a specific preset before applying it.
@@ -235,7 +235,7 @@ The ingestion pipeline connects to each source toolkit, fetches documents using 
 3. Click the **Run Ingestion** button next to the source.
 4. Ingestion runs asynchronously in the background. Monitor progress in the status indicator.
 
-     ![Run Ingestion](../../img/integrations/apps/inventory/run-ingestion.gif)
+     ![Run Ingestion](../img/apps/inventory/run-ingestion.gif)
 
 <Info title="Ingestion Time">
 Ingestion time depends on repository size and complexity: small repositories (< 100 files) take 1–3 minutes; medium repositories (100–1,000 files) take 3–10 minutes; large repositories (> 1,000 files) may take 10–30+ minutes. Use file patterns or a language preset to reduce the scope if ingestion takes too long.
@@ -278,7 +278,7 @@ The Inventory application includes a built-in AI chat interface that lets you ex
 2. Click the vertical **Chat** tab on the right edge of the graph canvas.
 3. The chat panel slides open. It is resizable — drag the left edge to adjust the width.
 
-     ![Chat Interface](../../img/integrations/apps/inventory/inventory-chat.gif)
+     ![Chat Interface](../img/apps/inventory/inventory-chat.gif)
 
 <Info title="Graph Features Require Ingestion">
 The chat works without ingestion, but only via direct source toolkit search — it has no knowledge graph to query. Graph-based features (entity search, impact analysis, dependency traversal, structured queries) are only available after at least one source has been successfully ingested. **Ingest your sources first to unlock the full capabilities of the chat.**
@@ -292,13 +292,13 @@ The chat works without ingestion, but only via direct source toolkit search — 
   <Step title="Select the LLM Model">
     In the chat header, click the model selector dropdown next to **Inventory Chat**. Choose a model from the list or keep **Default (from toolkit)** to use the model configured in the Inventory application settings. The selected model is used for all messages in the current session.
 
-    ![Chat Model Selection](../../img/integrations/apps/inventory/chat-model-selection.gif)
+    ![Chat Model Selection](../img/apps/inventory/chat-model-selection.gif)
   </Step>
 
   <Step title="Type Your Query and Send">
     Type your question in the input field at the bottom of the chat panel. Press **Enter** or click the send button to submit. You can ask in plain language — no special syntax required.
 
-    ![Chat Query Send](../../img/integrations/apps/inventory/chat-query-send.gif)
+    ![Chat Query Send](../img/apps/inventory/chat-query-send.gif)
 
     Examples:
     - *"What does `ConfigurationModelHandler` do and what classes extend it?"*
@@ -316,7 +316,7 @@ The chat works without ingestion, but only via direct source toolkit search — 
 
     Each tool call is visible as a collapsible step before the final answer.
 
-        ![Chat Query Send](../../img/integrations/apps/inventory/add-source.gif)
+        ![Chat Query Send](../img/apps/inventory/add-source.gif)
 
   </Step>
 
@@ -325,7 +325,7 @@ The chat works without ingestion, but only via direct source toolkit search — 
 
     Use the stop button (■) to cancel a response mid-stream if needed. As you chat, entities accessed during the conversation are automatically merged into the graph canvas.
 
-    ![Chat Response](../../img/integrations/apps/inventory/chat-response.gif)
+    ![Chat Response](../img/apps/inventory/chat-response.gif)
   </Step>
 </Steps>
 
@@ -339,7 +339,7 @@ The graph canvas is an interactive visualization of the knowledge graph that run
 
 Nodes on the canvas may be **connected** — linked to other nodes by visible edges representing relations — or **unconnected** — entities returned by the chat that have no direct relation to other currently visible nodes. Unconnected nodes may gain edges as the conversation continues and more related entities are added to the canvas.
 
-    ![Chat Response](../../img/integrations/apps/inventory/graph-canvas.gif)
+    ![Chat Response](../img/apps/inventory/graph-canvas.gif)
 
 
 **What you can do with it:**
@@ -366,7 +366,7 @@ Nodes on the canvas may be **connected** — linked to other nodes by visible ed
     | **Relations** | Linked entities with their relation types (`CALLS`, `IMPORTS`, `EXTENDS`, `IMPLEMENTS`, `CONTAINS`, etc.) |
 
     Click any relation entry to navigate directly to that entity. Close the panel to deselect.
-    ![Details Tab](../../img/integrations/apps/inventory/details-tab.png)
+    ![Details Tab](../img/apps/inventory/details-tab.png)
   </Tab>
   <Tab title="Filters">
     Controls what is rendered in the graph canvas and scopes both graph search and chat context to the selected subset.
@@ -392,7 +392,7 @@ Nodes on the canvas may be **connected** — linked to other nodes by visible ed
     - Checkbox list of all relation types present (e.g., `CALLS`, `IMPORTS`, `EXTENDS`)
     - Unchecking a type hides those edges from the canvas
 
-    ![Filters Tab](../../img/integrations/apps/inventory/filters-tab.gif)
+    ![Filters Tab](../img/apps/inventory/filters-tab.gif)
   </Tab>
   <Tab title="Stats">
     Provides a live summary of the knowledge graph and local cache. Content is loaded on the first visit to the tab.
@@ -419,7 +419,7 @@ Nodes on the canvas may be **connected** — linked to other nodes by visible ed
     **Cache** — local graph cache usage: total size, graph count, and per-graph details.
 
     Click **Refresh** (↺ icon in the top-right of the app bar) to reload stats after ingestion completes.
-    ![Stats Tab](../../img/integrations/apps/inventory/stats-tab.png)
+    ![Stats Tab](../img/apps/inventory/stats-tab.png)
 
   </Tab>
 </Tabs>
@@ -444,7 +444,7 @@ The **Inventory application** (created in Apps) manages data sources, ingestion,
 An Inventory application must already exist and have at least one source fully ingested before creating the search toolkit. Complete [Create Inventory Application](#create-inventory-application) and [Running Ingestion](#running-ingestion) first.
 </Note>
 
-      ![Create Inventory Search Toolkit](../../img/integrations/apps/inventory/inventory-toolkit-create.gif)
+      ![Create Inventory Search Toolkit](../img/apps/inventory/inventory-toolkit-create.gif)
 
 <Steps>
   <Step title="Navigate to Toolkits">
@@ -493,7 +493,7 @@ An Inventory application must already exist and have at least one source fully i
 
 <Steps>
   <Step title="Navigate to the Target Menu">
-    Open the sidebar and select **[Agents](../../agents/agents)**, **Chats**, or **Pipelines** — depending on where you want to use the Inventory Search toolkit.
+    Open the sidebar and select **[Agents](../agents/agents)**, **Chats**, or **Pipelines** — depending on where you want to use the Inventory Search toolkit.
   </Step>
 
   <Step title="Create or Open an Item">
@@ -506,7 +506,7 @@ An Inventory application must already exist and have at least one source fully i
     3. In the dropdown, select the Inventory Search toolkit you just created.
     4. The toolkit is added with all its tools enabled.
 
-    ![Add Inventory Search Toolkit to Agent](../../img/integrations/apps/inventory/agent-add-toolkit.gif)
+    ![Add Inventory Search Toolkit to Agent](../img/apps/inventory/agent-add-toolkit.gif)
   </Step>
 
   <Step title="Write Instructions (Agents only)">
@@ -787,9 +787,9 @@ Before writing a pattern query, ask the chat to `get_pattern_vocabulary` — thi
 <Info title="Additional Resources">
 For more information about Inventory and related features:
 
-* **[Artifacts Menu](../../menus/artifacts)** — Managing storage buckets used by Inventory
-* **[Agents Menu](../../agents/agents)** — Using Inventory tools in agents
-* **[GitHub Toolkit](../../toolkits/code/github_toolkit)** — Setting up GitHub source access
-* **[GitLab Toolkit](../../toolkits/code/gitlab_toolkit)** — Setting up GitLab source access
+* **[Artifacts Menu](../menus/artifacts)** — Managing storage buckets used by Inventory
+* **[Agents Menu](../agents/agents)** — Using Inventory tools in agents
+* **[GitHub Toolkit](../toolkits/code/github_toolkit)** — Setting up GitHub source access
+* **[GitLab Toolkit](../toolkits/code/gitlab_toolkit)** — Setting up GitLab source access
 * **[Wikis Application](./wikis)** — AI-powered documentation generation from code repositories
 </Info>
