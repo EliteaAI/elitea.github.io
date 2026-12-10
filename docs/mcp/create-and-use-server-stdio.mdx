@@ -19,10 +19,10 @@ Before you begin, make sure you have:
     Version 3.11 or newer on your computer. [Download Python](https://www.python.org/downloads/)
   </Card>
   <Card title="Your Elitea Project ID" icon="folder-open">
-    Find this in Elitea **Settings** > **General** > [AI Configurations](../../settings/project/general#ai-configurations).
+    Find this in Elitea **Settings** > **General** > [AI Configurations](../settings/project/general#ai-configurations).
   </Card>
   <Card title="Your Elitea Authentication Token" icon="key">
-    Create one in Elitea **Settings** > [Personal Tokens](../../settings/personal/personal-tokens).
+    Create one in Elitea **Settings** > [Personal Tokens](../settings/personal/personal-tokens).
   </Card>
   <Card title="Your Elitea Deployment URL" icon="globe">
     Example: `https://next.elitea.ai`
@@ -58,7 +58,7 @@ The client is a small program that handles communication between VS Code and Eli
        ```
      - Wait for it to finish
 
-     <img src="../../img/integrations/mcp/mcp-setup/install-pipx.png" alt="PowerShell window after the command that installs pipx."  />
+     <img src="../img/mcp/create-and-use-client-stdio/install-pipx.png" alt="PowerShell window after the command that installs pipx."  />
 
 3. **Set up the pipx path**
      - This makes sure your computer can find pipx. Copy and run:
@@ -66,7 +66,7 @@ The client is a small program that handles communication between VS Code and Eli
        python -m pipx ensurepath
        ```
 
-     <img src="../../img/integrations/mcp/mcp-setup/pipx-ensurepath.png" alt="PowerShell window after the command that adds pipx to the path."  />
+     <img src="../img/mcp/create-and-use-client-stdio/pipx-ensurepath.png" alt="PowerShell window after the command that adds pipx to the path."  />
 
 4. **Install elitea-mcp**
      - This is the client program. Copy and run:
@@ -75,7 +75,7 @@ The client is a small program that handles communication between VS Code and Eli
        ```
      - Wait for the installation to complete
 
-      <img src="../../img/integrations/mcp/mcp-setup/install-elitea-mcp.png" alt="alt text"  />
+      <img src="../img/mcp/create-and-use-client-stdio/install-elitea-mcp.png" alt="alt text"  />
 
 5. **Close and reopen PowerShell**
      - This refreshes your environment so the new program is recognized
@@ -103,12 +103,12 @@ In this part, you tell the client how to connect to your Elitea account. The cli
 3. **Check the result**
      - If the wizard shows an error, check your Deployment URL and token
 
-      <img src="../../img/integrations/mcp/mcp-setup/mcp-config-bootstrap.png" alt="mcp"  />
+      <img src="../img/mcp/create-and-use-client-stdio/mcp-config-bootstrap.png" alt="mcp"  />
 
 <Info>
 **Set the Connection in a Window**
 
-To enter the Deployment URL and token in a window and not in the terminal, run `elitea-mcp settings`. The window also asks for a Project ID. For all commands, see the [Command Reference](../../integrations/mcp/create-and-use-client-stdio#command-reference).
+To enter the Deployment URL and token in a window and not in the terminal, run `elitea-mcp settings`. The window also asks for a Project ID. For all commands, see the [Command Reference](./create-and-use-client-stdio#command-reference).
 </Info>
 
 ---
@@ -121,37 +121,37 @@ In this part, you add the MCP server to VS Code so it can talk to Elitea. You en
      - In VS Code, open GitHub Copilot Chat (select the chat icon in the sidebar, or press `Ctrl+Alt+I`)
      - In the agent picker, select **Agent**. Agent mode lets the chat use tools, such as your Elitea agents.
 
-       <img src="../../img/integrations/mcp/server-stdio/open-copilot-chat.png" alt="GitHub Copilot Chat panel in VS Code."  />
+       <img src="../img/mcp/create-and-use-server-stdio/open-copilot-chat.png" alt="GitHub Copilot Chat panel in VS Code."  />
 
 2. **Add the MCP server**
      - Press `Ctrl+Shift+P` to open the Command Palette, and run **MCP: Add Server**
-            <img src="../../img/integrations/mcp/server-stdio/mcp-add-server.png" alt="Add Server"  />
+            <img src="../img/mcp/create-and-use-server-stdio/mcp-add-server.png" alt="Add Server"  />
      - Select **Command (stdio)**
-             <img src="../../img/integrations/mcp/server-stdio/command-stdio-select.png" alt="Add Server"  />
+             <img src="../img/mcp/create-and-use-server-stdio/command-stdio-select.png" alt="Add Server"  />
      - Enter the launch command and press Enter. Replace `YOUR_PROJECT_ID` with your number (example: `25`):
        ```text
        elitea-mcp run --project_id YOUR_PROJECT_ID
 
        ```
-       <img src="../../img/integrations/mcp/server-stdio/add-command.png" alt="Add Command"  />
+       <img src="../img/mcp/create-and-use-server-stdio/add-command.png" alt="Add Command"  />
        
 
      - For **Server ID**, enter a name for the server. The name is yours to choose, for example `elitea-mcp`. VS Code shows this name in its server list and tools list, and you select it in later steps.
 
-       <img src="../../img/integrations/mcp/server-stdio/add-server-id.png" alt="Add Server ID"  />
+       <img src="../img/mcp/create-and-use-server-stdio/add-server-id.png" alt="Add Server ID"  />
 
      - In the **Select the configuration target** list, choose where to add the server:
        - **Add to Current Agent Session:** adds the server to the current agent session only. Use it to try the server first.
        - **Global:** available in all workspaces, runs locally. It saves a personal configuration that you can use in all your projects.
        - **Workspace:** available in this workspace, runs locally. It saves the file in the workspace, for example `.vscode/mcp.json`, so you can share it with your team.
 
-       <img src="../../img/integrations/mcp/server-stdio/select-config-target.png" alt="Select Config Target"  />
+       <img src="../img/mcp/create-and-use-server-stdio/select-config-target.png" alt="Select Config Target"  />
 
      - If you chose **Global**, VS Code asks one more question, **Select the global configuration**. Choose the file where VS Code saves the server:
        - **Copilot Global:** saves the server in `mcp-config.json` in the `.copilot` folder of your user folder, for example `C:\Users\<YourUsername>\.copilot\mcp-config.json`. Choose this option.
        - **User Configuration (deprecated):** saves the server in the `mcp.json` file of your VS Code user profile, for example `C:\Users\<YourUsername>\AppData\Roaming\Code\User\mcp.json`. VS Code marks this option as deprecated.
 
-       <img src="../../img/integrations/mcp/server-stdio/select-global-configuration.png" alt="List of global configuration files with Copilot Global and User Configuration (deprecated)."  />
+       <img src="../img/mcp/create-and-use-server-stdio/select-global-configuration.png" alt="List of global configuration files with Copilot Global and User Configuration (deprecated)."  />
 
 
 ---
@@ -167,7 +167,7 @@ VS Code keeps the server in the configuration target you chose. You do not need 
 - **Copilot Global:** `C:\Users\<YourUsername>\.copilot\mcp-config.json`
 - **User Configuration (deprecated):** `C:\Users\<YourUsername>\AppData\Roaming\Code\User\mcp.json`
 
-<img src="../../img/integrations/mcp/server-stdio/select-global-configuration.png" alt="List of global configuration files with Copilot Global and User Configuration (deprecated)."  />
+<img src="../img/mcp/create-and-use-server-stdio/select-global-configuration.png" alt="List of global configuration files with Copilot Global and User Configuration (deprecated)."  />
 
 **How to open it:** open the folder of the file you chose in File Explorer, and open the file in a text editor. In VS Code, you can also use **File** > **Open File** and select the file.
 </Tab>
@@ -204,7 +204,7 @@ In **Chat: Open Customizations** > **MCP Servers**, open the ellipsis (**...**) 
 <Info>
 **Example of correct configuration**
 
-<img src="../../img/integrations/mcp/server-stdio/config-example.png" alt="Example of correct configuration" />
+<img src="../img/mcp/create-and-use-server-stdio/config-example.png" alt="Example of correct configuration" />
 
 The Deployment URL and the token come from the configuration you saved with `elitea-mcp bootstrap`, so they are not in this file.
 </Info>
@@ -217,7 +217,7 @@ For an agent to be available as a tool, it must have the `mcp` tag in your Elite
 
 In Elitea, open the agent or pipeline you want to use, add the tag `mcp` (all lowercase) in the **Tags** field, and save your changes.
 
-<img src="../../img/integrations/mcp/server-stdio/tag-agent.png" alt="Adding the mcp tag to an agent in Elitea."  />
+<img src="../img/mcp/create-and-use-server-stdio/tag-agent.png" alt="Adding the mcp tag to an agent in Elitea."  />
 
 <Warning>
 **Agent Tool Visibility**
@@ -231,9 +231,9 @@ Only agents with the `mcp` tag appear in VS Code. If no agent in the project has
 
 1. **Start the server**
      - Press `Ctrl+Shift+P` to open the Command Palette, and run **MCP: List Servers**
-     <img src="../../img/integrations/mcp/server-stdio/server-list.png" alt="List of MCP servers in VS Code." />
+     <img src="../img/mcp/create-and-use-server-stdio/server-list.png" alt="List of MCP servers in VS Code." />
      - Select **elitea-mcp**, and select **Start Server**
-     <img src="../../img/integrations/mcp/server-stdio/start-server.png" alt="Starting the MCP server in VS Code." />
+     <img src="../img/mcp/create-and-use-server-stdio/start-server.png" alt="Starting the MCP server in VS Code." />
 
      You can also run **Chat: Open Customizations**, select **MCP Servers**, open the ellipsis (**...**) menu of the server, and select **Start Server**.
 
@@ -265,7 +265,7 @@ You can now use your Elitea agents and pipelines from VS Code. The `elitea-mcp` 
      - Select the arrow next to the server name to expand it. Each agent with the `mcp` tag is listed under it as a tool.
      - If an agent is missing, check that it has the `mcp` tag in Elitea. Then run **MCP: List Servers**, select **elitea-mcp**, and select **Restart Server**.
 
-     <img src="../../img/integrations/mcp/server-stdio/check-agents.png" alt="Checking that the agents are listed under the MCP server."  />
+     <img src="../img/mcp/create-and-use-server-stdio/check-agents.png" alt="Checking that the agents are listed under the MCP server."  />
 
 3. **Select the tools you want to use**
      - Turn on the switch of **elitea-mcp** to make its agents available to chat. Turn off the switch of any server you do not need. VS Code does not advertise a disabled tool to the agent.
@@ -276,13 +276,13 @@ You can now use your Elitea agents and pipelines from VS Code. The `elitea-mcp` 
 
      - VS Code asks you to approve the call to the tool. Approve only a call you understand. Select **Allow Once** or **Allow** (**Continue** in older versions of VS Code) to run the tool, or **Skip** (**Cancel** in older versions) to decline it.
 
-       <img src="../../img/integrations/mcp/server-stdio/run--mcp-tool.png" alt="Approval request for the MCP tool call with the Continue and Cancel buttons."  />
+       <img src="../img/mcp/create-and-use-server-stdio/run--mcp-tool.png" alt="Approval request for the MCP tool call with the Continue and Cancel buttons."  />
 
 5. **Review the results**
      - Your agent runs and returns the result directly in the chat
      - To confirm that the answer came from your Elitea agent, expand the tool call in the conversation and check the input and the result
 
-       <img src="../../img/integrations/mcp/server-stdio/review-result.png" alt="Reviewing the result of the MCP tool call in the chat."  />
+       <img src="../img/mcp/create-and-use-server-stdio/review-result.png" alt="Reviewing the result of the MCP tool call in the chat."  />
 
 <Tip>
 **Tool Inputs**
@@ -337,7 +337,7 @@ The output shows `No agents tagged "mcp" in project <ID>. Add the "mcp" tag to t
 
 3. Match the message in the output to the cause:
 
-   <img src="../../img/integrations/mcp/mcp-server-error-output.png" alt="Output of the MCP server with an error message."  />
+   <img src="../img/mcp/create-and-use-server-stdio/mcp-server-error-output.png" alt="Output of the MCP server with an error message."  />
 
    - `Configuration missing. Please provide --deployment_url and --auth_token arguments or run bootstrap first.` - Run `elitea-mcp bootstrap`.
    - `Project ID is required` - Add `"--project_id", "<ID>"` to the `args` line in `mcp.json`.
@@ -412,8 +412,8 @@ The pipx installation is the recommended method, because it keeps the tool in it
 
 Elitea documentation:
 
-- [MCPs Menu](../../menus/mcps)
-- [Agents Menu](../../agents/agents)
+- [MCPs Menu](../menus/mcps)
+- [Agents Menu](../agents/agents)
 
 External documentation:
 

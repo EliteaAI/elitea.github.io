@@ -20,11 +20,11 @@ Before you begin, make sure you have the following items.
     ```
     https://your-elitea-server.com/app/PROJECT_ID/mcp
     ```
-    Find your endpoint in Elitea **Settings** > [AI Configurations](../../settings/project/general#ai-configurations).
+    Find your endpoint in Elitea **Settings** > [AI Configurations](../settings/project/general#ai-configurations).
   </Card>
 
   <Card title="Authentication Token" icon="key">
-    Create one in Elitea **Settings** > [Personal Tokens](../../settings/personal/personal-tokens). Copy and store it securely, because it is shown only once.
+    Create one in Elitea **Settings** > [Personal Tokens](../settings/personal/personal-tokens). Copy and store it securely, because it is shown only once.
   </Card>
 
   <Card title="VS Code Requirements" icon="code">
@@ -48,24 +48,24 @@ In this part, you add the Elitea MCP server to VS Code over SSE, and then add yo
      - In VS Code, open GitHub Copilot Chat (select the chat icon in the sidebar, or press `Ctrl+Alt+I`)
      - In the agent picker, select **Agent**. Agent mode lets the chat use tools, such as your Elitea agents.
     
-          <img src="../../img/integrations/mcp/server-stdio/open-copilot-chat.png" alt="GitHub Copilot Chat panel in VS Code."  />
+          <img src="../img/mcp/create-and-use-server-stdio/open-copilot-chat.png" alt="GitHub Copilot Chat panel in VS Code."  />
 
 2. **Add the MCP server**
      - Press `Ctrl+Shift+P` to open the Command Palette, and run **MCP: Add Server**
      - You can also run **Chat: Open Customizations**, select **MCP Servers**, and select **Add Server** (**+**) in the **User** group
 
-         <img src="../../img/integrations/mcp/server-stdio/mcp-add-server.png" alt="Add Server"  />
+         <img src="../img/mcp/create-and-use-server-stdio/mcp-add-server.png" alt="Add Server"  />
 
      - Select **HTTP (HTTP or Server-Sent Events)**
-         <img src="../../img/integrations/mcp/server-stdio/command-sse-select.png" alt="Select HTTP (HTTP or Server-Sent Events)"  />
+         <img src="../img/mcp/mcp-server-sse/command-sse-select.png" alt="Select HTTP (HTTP or Server-Sent Events)"  />
 
 3. **Enter the server details**
      - For the URL, enter your project endpoint, for example `https://next.elitea.ai/app/PROJECT_ID/mcp`. Replace `PROJECT_ID` with your Elitea project ID, which is a number. For example, if your project ID is `25`, the URL is `https://next.elitea.ai/app/25/mcp`.
-         <img src="../../img/integrations/mcp/server-stdio/sse-url-add.png" alt="Add SSE URL"  />
+         <img src="../img/mcp/mcp-server-sse/sse-url-add.png" alt="Add SSE URL"  />
 
      - For **Server ID**, enter a name, such as `Elitea-mcp-server`, or keep the default
      
-         <img src="../../img/integrations/mcp/server-stdio/sse-id-add.png" alt="Add SSE Server ID"  />
+         <img src="../img/mcp/mcp-server-sse/sse-id-add.png" alt="Add SSE Server ID"  />
 
 4. **Choose where to save the configuration**
      - In the **Select the configuration target** list, choose where to add the server:
@@ -73,7 +73,7 @@ In this part, you add the Elitea MCP server to VS Code over SSE, and then add yo
        - **Global:** available in all workspaces, runs locally. It saves a personal configuration that you can use in all your projects.
        - **Workspace:** available in this workspace, runs locally. It saves the file `.mcp.json` in the root folder of the workspace, so you can share it with your team.
 
-     <img src="../../img/integrations/mcp/server-stdio/select-config-target.png" alt="Select Config Target"  />
+     <img src="../img/mcp/create-and-use-server-stdio/select-config-target.png" alt="Select Config Target"  />
 
      - For **Workspace** or **Global**, the configuration file opens in the editor. You add the token to it in the next section.
 
@@ -82,7 +82,7 @@ In this part, you add the Elitea MCP server to VS Code over SSE, and then add yo
 
 If you choose **Global**, VS Code asks **Select the global configuration**. Choose **Copilot Global**, which saves the server in `mcp-config.json` in the `.copilot` folder of your user folder, for example `C:\Users\<YourUsername>\.copilot\mcp-config.json`.
 
-<img src="../../img/integrations/mcp/server-stdio/select-global-configuration.png" alt="Select Global Configuration"  />
+<img src="../img/mcp/create-and-use-server-stdio/select-global-configuration.png" alt="Select Global Configuration"  />
 </Info>
 
 ### Add Your Token
@@ -95,7 +95,7 @@ The token goes in the `"headers"` section of the server entry. The token is not 
      - Press `Ctrl+Shift+P` to open the Command Palette, and run **Chat: Open Customizations**. Select **MCP Servers**.
      - Find your server under the **Workspace** group, open the ellipsis (**...**) menu of the server, and open its configuration. The file is `.mcp.json` in the root folder of your workspace.
 
-     <img src="../../img/integrations/mcp/server-stdio/open-server-configs.png" alt="Open server configuration" />
+     <img src="../img/mcp/mcp-server-sse/open-server-configs.png" alt="Open server configuration" />
 
 2. **Add your token**
      - The file does not have a `"headers"` section. Add it manually to the server entry:
@@ -120,7 +120,7 @@ The token goes in the `"headers"` section of the server entry. The token is not 
              }
          }
          ```
-<img src="../../img/integrations/mcp/server-stdio/workspace-config.png" alt="Workspace configuration" />
+<img src="../img/mcp/mcp-server-sse/workspace-config.png" alt="Workspace configuration" />
        
 </Tab>
 <Tab title="Global">
@@ -128,7 +128,7 @@ The token goes in the `"headers"` section of the server entry. The token is not 
      - Press `Ctrl+Shift+P` to open the Command Palette, and run **Chat: Open Customizations**. Select **MCP Servers**.
      - Find your server under the **User** group, open the ellipsis (**...**) menu of the server, and open its configuration.
 
-     <img src="../../img/integrations/mcp/server-stdio/open-server-configs.png" alt="Open server configuration" />
+     <img src="../img/mcp/mcp-server-sse/open-server-configs.png" alt="Open server configuration" />
 
 2. **Add your token**
      - The file does not have a `"headers"` section. Add it manually to the server entry in `mcp-config.json`:
@@ -157,7 +157,7 @@ The token goes in the `"headers"` section of the server entry. The token is not 
          }
          ```
 
-<img src="../../img/integrations/mcp/server-stdio/global-config.png" alt="Global configuration" />
+<img src="../img/mcp/mcp-server-sse/global-config.png" alt="Global configuration" />
 
 </Tab>
 </Tabs>
@@ -197,7 +197,7 @@ If you add or update agents/pipelines with the `mcp` tag, or enable toolkit tool
 
 1. In the Elitea web interface, tag your agents or pipelines with `mcp`.    Only tagged agents and pipelines will be synced and available as tools in VS Code.
 
-   <img src="../../img/integrations/mcp/server-stdio/tag-agent.png" alt="Tag agent as mcp" />
+   <img src="../img/mcp/create-and-use-server-stdio/tag-agent.png" alt="Tag agent as mcp" />
 
 
 <Info title="Important Notes">
@@ -212,7 +212,7 @@ Besides agents and pipelines, you can also expose selected toolkit tools through
 1. When creating or editing a toolkit in Elitea, go to the **TOOLS** section.
 2. Select the **Make tools available by MCP** checkbox to enable MCP access for the selected tools.
   
-       <img src="../../img/integrations/mcp/server-stdio/make-tools-available.png" alt="Make tools available by MCP" />
+       <img src="../img/mcp/mcp-server-sse/make-tools-available.png" alt="Make tools available by MCP" />
 
 Only the tools you select in your toolkit configuration are exposed via MCP and made available in VS Code; they appear alongside your tagged agents and pipelines in the MCP client's tool list.
 
@@ -238,7 +238,7 @@ Once your MCP server is connected and your agents, pipelines, and toolkit tools 
      - Find your Elitea server in the list. You can also enter its name in the **Type to search...** field.
      - Select the arrow next to the server name to expand it. The agents and pipelines with the `mcp` tag and the toolkit tools made available by MCP are listed under it as tools.
 
-     <img src="../../img/integrations/mcp/server-stdio/mcp-tools-sse.png" alt="MCP tools list" />
+     <img src="../img/mcp/mcp-server-sse/mcp-tools-sse.png" alt="MCP tools list" />
 
 3. **Enter your request and approve the tool call**
      - In the chat input, enter `#` and select the tool from the list, then enter your request. If the list does not show the tool, enter the agent name as plain text. The chat finds the matching MCP tool and runs it.
@@ -246,13 +246,13 @@ Once your MCP server is connected and your agents, pipelines, and toolkit tools 
 
      - VS Code asks you to approve the call to the tool. Approve only a call you understand. Select **Allow Once** or **Allow** (**Continue** in older versions of VS Code) to run the tool, or **Skip** (**Cancel** in older versions) to decline it.
 
-       <img src="../../img/integrations/mcp/server-stdio/run--mcp-tool.png" alt="Approval request for the MCP tool call with the Continue and Cancel buttons."  />
+       <img src="../img/mcp/create-and-use-server-stdio/run--mcp-tool.png" alt="Approval request for the MCP tool call with the Continue and Cancel buttons."  />
 
 4. **Review the results**
      - The tool runs and returns the result directly in the chat
      - To confirm that the answer came from Elitea, expand the tool call in the conversation and check the input and the result
 
-       <img src="../../img/integrations/mcp/server-stdio/sse-review-results.png" alt="Review Results" />
+       <img src="../img/mcp/mcp-server-sse/sse-review-results.png" alt="Review Results" />
 
 <Tip>
 **Auto-Confirm**
@@ -363,7 +363,7 @@ Here are practical examples demonstrating how to use Elitea MCP tools in your da
 **Solution:**
 
 1. **Correct Token:** Double-check that you have copied and pasted the correct authentication token into your configuration. Tokens are case-sensitive and should not have extra spaces.
-2. **Token Expiry:** Ensure your token has not expired. Check the token's expiration date in Elitea Settings under [Personal Tokens](../../settings/personal/personal-tokens).
+2. **Token Expiry:** Ensure your token has not expired. Check the token's expiration date in Elitea Settings under [Personal Tokens](../settings/personal/personal-tokens).
 3. **Token Placement:** Verify the token is added under the `"headers"` section in your MCP server configuration with the exact format:
     ```json
     "headers": {
@@ -380,12 +380,12 @@ Here are practical examples demonstrating how to use Elitea MCP tools in your da
 **Solution:**
 
 1. **Check Error Indicator:** If VS Code encounters an issue with an MCP server, an error indicator will appear in the Chat view.
-   ![MCP Server Error](../../img/integrations/mcp/mcp-server-error.png)
+   ![MCP Server Error](../img/mcp/mcp-server-sse/mcp-server-error.png)
 
 2. **View Server Logs:** 
     - Run **Chat: Open Customizations**, select **MCP Servers**, open the ellipsis (**...**) menu of your Elitea server, and select **Show Output**
     - Look for specific error messages that indicate the root cause
-   ![MCP Server Error Output](../../img/integrations/mcp/mcp-server-error-output.png)
+   ![MCP Server Error Output](../img/mcp/create-and-use-server-stdio/mcp-server-error-output.png)
 
 3. **Command Palette Access:** Alternatively, run **MCP: List Servers**, select your Elitea server, and select **Show Output** for troubleshooting details.
 
@@ -471,7 +471,7 @@ Here are practical examples demonstrating how to use Elitea MCP tools in your da
 
 ### Support Contact
 
-If you encounter issues not covered in this guide or need additional assistance with MCP Server integration, please refer to **[Contact Support](../../support/contact-support)** for detailed information on how to reach the ELITEA Support Team.
+If you encounter issues not covered in this guide or need additional assistance with MCP Server integration, please refer to **[Contact Support](../support/contact-support)** for detailed information on how to reach the ELITEA Support Team.
 
 **Email:** SupportAlita@epam.com
 
@@ -491,7 +491,7 @@ If you encounter issues not covered in this guide or need additional assistance 
 
 <Accordion title="Can I use the same Elitea token for both Workspace and Global configurations?">
 Yes, you can use the same Elitea personal token in both configurations. However, for security reasons, it is recommended to:
-- Store the token in **[Secrets](../../settings/project/secrets)** in Elitea
+- Store the token in **[Secrets](../settings/project/secrets)** in Elitea
 - Use different tokens for different environments (development vs. production)
 - Regularly rotate tokens and update configurations accordingly
 </Accordion>
@@ -551,7 +551,7 @@ For more details, see [Make Tools Available by MCP](./make-tools-available-by-mc
 <Accordion title="What should I do if my token expires?">
 When your Elitea personal token expires:
 
-1. Go to Elitea → [Settings → Personal Tokens](../../settings/personal/personal-tokens)
+1. Go to Elitea → [Settings → Personal Tokens](../settings/personal/personal-tokens)
 2. Generate a new token with an appropriate expiration date
 3. Update your configuration file (`.vscode/mcp.json` or `mcp-config.json`) with the new token in the `"Authorization": "Bearer NEW_TOKEN"` field
 4. Save the file
@@ -577,8 +577,8 @@ The Allow button dropdown provides flexibility in how you want to handle tool ex
 
 Elitea documentation:
 
-- [MCPs Menu](../../menus/mcps)
-- [Agents Menu](../../agents/agents)
+- [MCPs Menu](../menus/mcps)
+- [Agents Menu](../agents/agents)
 
 External documentation:
 

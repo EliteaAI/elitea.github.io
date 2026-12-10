@@ -16,10 +16,10 @@ Before you begin, make sure you have:
     Required for most MCP servers like Playwright, GitHub, Figma. [Download Node.js](https://nodejs.org/)
   </Card>
   <Card title="Your Elitea Project ID" icon="folder-open">
-    Find this in Elitea **Settings** > **General** > [AI Configurations](../../settings/project/general#ai-configurations).
+    Find this in Elitea **Settings** > **General** > [AI Configurations](../settings/project/general#ai-configurations).
   </Card>
   <Card title="Your Elitea Authentication Token" icon="key">
-    Create one in Elitea Settings → [Personal Tokens](../../settings/personal/personal-tokens).
+    Create one in Elitea Settings → [Personal Tokens](../settings/personal/personal-tokens).
   </Card>
   <Card title="Your Elitea Deployment URL" icon="globe">
     Example: `https://next.elitea.ai`
@@ -63,14 +63,14 @@ The client is a program that connects Elitea to external MCP tools.
        ```
      - Wait for it to finish
 
-     <img src="../../img/integrations/mcp/mcp-setup/install-pipx.png" alt="alt text"  />
+     <img src="../img/mcp/create-and-use-client-stdio/install-pipx.png" alt="alt text"  />
 
 3. **Set up pipx's path**
      - This makes sure your computer can find pipx. Copy and run:
        ```powershell
        python -m pipx ensurepath
        ```
-     <img src="../../img/integrations/mcp/mcp-setup/pipx-ensurepath.png" alt="alt text"  />
+     <img src="../img/mcp/create-and-use-client-stdio/pipx-ensurepath.png" alt="alt text"  />
 
 4. **Install elitea-mcp**
      - This is the actual client program. Copy and run:
@@ -79,7 +79,7 @@ The client is a program that connects Elitea to external MCP tools.
        ```
      - Wait for installation to complete
 
-     <img src="../../img/integrations/mcp/mcp-setup/install-elitea-mcp.png" alt="alt text"  />
+     <img src="../img/mcp/create-and-use-client-stdio/install-elitea-mcp.png" alt="alt text"  />
 
 5. **Close and reopen PowerShell**
      - This refreshes your environment so the new program is recognized
@@ -108,7 +108,7 @@ The setup wizard asks for the connection and then for your MCP servers, so you c
      - **Authentication token:** Paste your token (the one you copied earlier) and press Enter
      - **Host:** Press Enter to accept the default (`0.0.0.0`)
      - **Port:** Press Enter to accept the default (`8000`)
-      <img src="../../img/integrations/mcp/mcp-setup/mcp-config-bootstrap.png" alt="mcp"  />
+      <img src="../img/mcp/create-and-use-client-stdio/mcp-config-bootstrap.png" alt="mcp"  />
 
 3. **Add an MCP server**
      - **Project ID:** When prompted to enter a Project ID to add MCP servers, enter your Project ID number (find it in Elitea **Settings** > **General** > **AI Configurations**). Press Enter without a value to skip adding servers.
@@ -118,7 +118,7 @@ The setup wizard asks for the connection and then for your MCP servers, so you c
      - **Args:** Enter `@playwright/mcp@latest` and press Enter. To pass several arguments, enter them on one line separated by spaces.
      - **Keep connection alive between tool calls:** Enter `y` (recommended for browser automation). The default is `n`.
 
-     <img src="../../img/integrations/mcp/mcp-client/add-server-bootstrap.png" alt="alt text"  />
+     <img src="../img/mcp/create-and-use-client-stdio/add-server-bootstrap.png" alt="alt text"  />
 
 4. **Add more servers** (optional)
      - You can add GitHub, Figma, or other MCP servers by repeating the process at the **Server Name** prompt
@@ -154,7 +154,7 @@ The **Settings** window sets the connection in a form, so you do not answer ques
 
     Select the Elitea icon in the system tray, then select **Configuration** > **Settings…**
 
-        <img src="../../img/integrations/mcp/mcp-client/settings-window.png" alt="mcp" width="350" />
+        <img src="../img/mcp/create-and-use-client-stdio/settings-window.png" alt="mcp" width="350" />
    </Tip>
 
 2. **Enter the connection details, test and save**
@@ -169,7 +169,7 @@ The **Settings** window sets the connection in a form, so you do not answer ques
      | **Test connection** | No | Button that checks the values you entered. The window lists the result of each check with `✓` (passed) or `✗` (failed): **Deployment URL**, **Project ID**, **Platform reachable**, **Token** and **Project access**. A failed check shows what to fix. |
      | **Restart the MCP servers if they are running** | No | Checkbox, selected by default. Keep it selected to apply the change at once when the servers are running. |
 
-     <img src="../../img/integrations/mcp/mcp-client/mcp-client-settings.png" alt="mcp" width="350" />
+     <img src="../img/mcp/create-and-use-client-stdio/mcp-client-settings.png" alt="mcp" width="350" />
 
      After you enter the values and test the connection, select **Save**.
 
@@ -226,13 +226,13 @@ After you configure the client, start the tray, start the MCP servers from it an
      - Press Enter
      - The Elitea icon appears in your system tray. If you do not see it, select the small arrow (^) in the system tray to show hidden icons.
 
-     <img src="../../img/integrations/mcp/mcp-client/mcp-tray.png" alt="Elitea icon in the Windows system tray."  />
+     <img src="../img/mcp/create-and-use-client-stdio/mcp-tray.png" alt="Elitea icon in the Windows system tray."  />
 
 2. **Start the MCP server from the tray**
      - Select the Elitea icon in the system tray, in the bottom-right corner of your screen
      - Select **Start MCP Server**
 
-     <img src="../../img/integrations/mcp/mcp-client/mcp-tray-start.png" alt="Starting the MCP server from the tray menu on Windows."  />
+     <img src="../img/mcp/create-and-use-client-stdio/mcp-tray-start.png" alt="Starting the MCP server from the tray menu on Windows."  />
 
 3. **Verify the client is running**
      
@@ -295,7 +295,7 @@ To start the tray automatically, press `Win+R`, enter `shell:startup`, and copy 
 
 Select the Elitea icon in the system tray to open the menu. The menu changes with the state of the client. For example, **Start MCP Server** shows only while the client is stopped, and **Servers** shows after the first start. The table lists every menu item, and the sections below describe each one in the order the menu shows them.
 
-<img src="../../img/integrations/mcp/mcp-client/mcp-tray-menu.png" alt="Tray menu of the Elitea MCP client while the client is stopped."  />
+<img src="../img/mcp/create-and-use-client-stdio/mcp-tray-menu.png" alt="Tray menu of the Elitea MCP client while the client is stopped."  />
 
 | Main menu | When it shows | What it does |
 |---|---|---|
@@ -322,7 +322,7 @@ The tray checks for a later version of the client at startup and then every 24 h
 
 The **Configuration** submenu has these items:
 
-<img src="../../img/integrations/mcp/mcp-client/configuration-menu.png" alt="Tray menu of the Elitea MCP client while the client is stopped."  />
+<img src="../img/mcp/create-and-use-client-stdio/configuration-menu.png" alt="Tray menu of the Elitea MCP client while the client is stopped."  />
 
 | Item | What it does |
 |---|---|
@@ -337,7 +337,7 @@ The **Configuration** submenu has these items:
 
 The **Logs** submenu has these items:
 
-<img src="../../img/integrations/mcp/mcp-client/logs-menu.png" alt="Tray menu "  />
+<img src="../img/mcp/create-and-use-client-stdio/logs-menu.png" alt="Tray menu "  />
 
 | Item | What it does |
 |---|---|
@@ -351,7 +351,7 @@ The logs replace your token and the `env` and `headers` values of your servers w
 
 The **Help** submenu has these items:
 
-<img src="../../img/integrations/mcp/mcp-client/help-menu.png" alt="Tray menu "  />
+<img src="../img/mcp/create-and-use-client-stdio/help-menu.png" alt="Tray menu "  />
 
 
 | Item | What it does |
@@ -376,7 +376,7 @@ Now you make the tools from your local client available to your Elitea agents. E
      - Select **Add MCP**
      - In the **Local** group of the type picker, select the local MCP server that the client registered, such as "Playwright"
 
-       <img src="../../img/integrations/mcp/mcp-client/mcp-menu-elitea.png" alt="MCP menu in Elitea."  />
+       <img src="../img/mcp/create-and-use-client-stdio/mcp-menu-elitea.png" alt="MCP menu in Elitea."  />
 
 2. **Enter the details**
      - **Name:** Enter a clear name, such as "Playwright Browser Automation"
@@ -384,27 +384,27 @@ Now you make the tools from your local client available to your Elitea agents. E
      - **Tools:** Review the list of tools and clear the ones you do not need. Enable only the tools your use case requires.
      - Select **Save** to finish. The new MCP card appears on the **MCPs** page with its connection status.
 
-       <img src="../../img/integrations/mcp/mcp-client/elitea-mcp-configs.png" alt="Elitea MCP configs."  width="400" />
+       <img src="../img/mcp/create-and-use-client-stdio/elitea-mcp-configs.png" alt="Elitea MCP configs."  width="400" />
 
 Check the connection status on the MCP card on the **MCPs** page:
 
 * **Connected** (grey): the MCP is connected, and its tools are available for use.
 * **Disconnected** (orange): the MCP cannot reach the server, so its tools are unavailable. Check the tray for the cause.
 
-      <img src="../../img/integrations/mcp/mcp-client/mcp-card.png" alt="Adding an MCP to an agent."  />
+      <img src="../img/mcp/create-and-use-client-stdio/mcp-card.png" alt="Adding an MCP to an agent."  />
 
 Now you can add the MCP to your agents, pipelines, or use it directly in chat.
 
 ### In Agents:
 
-1. **Go to Agents:** In the sidebar, select **Explore** > **[Agents](../../agents/agents)**.
+1. **Go to Agents:** In the sidebar, select **Explore** > **[Agents](../agents/agents)**.
 2. **Create or Edit Agent:** Either create a new agent or select an existing agent to edit.
 3. **Add MCP:**
      * In the **Tools** section of the agent configuration, select the **MCP** button
      * Select your MCP, such as "Playwright", from the dropdown list
      * Select **Save** to save the agent
 
-      <img src="../../img/integrations/mcp/mcp-client/mcp-add-agent.png" alt="Adding an MCP to an agent."  />
+      <img src="../img/mcp/create-and-use-client-stdio/mcp-add-agent.png" alt="Adding an MCP to an agent."  />
 
 
 Your agent can now use the tools of the MCP.
@@ -414,19 +414,19 @@ Your agent can now use the tools of the MCP.
 
 Pipelines have a dedicated **MCP** node on the flow canvas, separate from the **Toolkit** node.
 
-1. **Go to Pipelines:** In the sidebar, select **Explore** > **[Pipelines](../../pipelines/pipelines)**.
+1. **Go to Pipelines:** In the sidebar, select **Explore** > **[Pipelines](../pipelines/pipelines)**.
 2. **Create or Edit Pipeline:** Either create a new pipeline or select an existing pipeline to edit.
 3. **Add an MCP Node:** On the flow canvas, add an **MCP** node from the node picker.
 4. **Pick the MCP:**
      * In the **MCP** field, select your MCP, such as "Playwright", from the list. You may need to log in first.
      * In the **Tool** field, select the MCP tool this node runs.
 
-      <img src="../../img/integrations/mcp/mcp-client/mcp-add-pipeline.png" alt="Adding an MCP" width="450"  />
+      <img src="../img/mcp/create-and-use-client-stdio/mcp-add-pipeline.png" alt="Adding an MCP" width="450"  />
 
 ---
 ### In Chat:
 
-1. **Navigate to Chat:** Open the sidebar and select **[Chat](../../chat/chat)**.
+1. **Navigate to Chat:** Open the sidebar and select **[Chat](../chat/chat)**.
 2. **Start New Chat:** Select **+ Chat** or open an existing conversation.
 3. **Add MCP to Chat:**
    - Select the **`+`** icon in the chat input toolbar 
@@ -436,7 +436,7 @@ Pipelines have a dedicated **MCP** node on the flow canvas, separate from the **
 4. **Verify MCP Added:** The MCP appears in the **PARTICIPANTS** panel on the right side under the **MCPs** section.
 5. **Use MCP in Chat:** Ask a question or request an action that triggers the MCP tools.
 
-      <img src="../../img/integrations/mcp/mcp-client/mcp-add-chat.png" alt="Adding an MCP"   />
+      <img src="../img/mcp/create-and-use-client-stdio/mcp-add-chat.png" alt="Adding an MCP"   />
 
 <Tip>
 You can also add an MCP by typing **`#`** in the chat input box and searching for it by name.
@@ -656,7 +656,7 @@ To run an extra copy on purpose, start it with `--allow-multiple`. The extra cop
 <Info>
 **Helpful Resources**
 
-- [MCPs Menu](../../menus/mcps)
+- [MCPs Menu](../menus/mcps)
 - [MCP Protocol Official Docs](https://modelcontextprotocol.io/)
 - [Playwright MCP Server](https://github.com/microsoft/playwright-mcp)
 - [GitHub MCP Server](https://github.com/github/github-mcp-server)
