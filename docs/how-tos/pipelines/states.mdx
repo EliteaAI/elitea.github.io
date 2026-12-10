@@ -117,7 +117,7 @@ state:
     value: "https://{{secret.jira_host}}.example.com"
 ```
 
-The platform resolves `{{secret.*}}` references against the project's secret store right before the pipeline run starts, replacing the placeholder with the secret's actual value — the reference can be the whole value or embedded inside a longer string. This saves you from hardcoding a credential in the pipeline's YAML or re-entering it in every pipeline that needs it; see **[Secrets](../../menus/settings/secrets)** for how to create and manage project secrets.
+The platform resolves `{{secret.*}}` references against the project's secret store right before the pipeline run starts, replacing the placeholder with the secret's actual value — the reference can be the whole value or embedded inside a longer string. This saves you from hardcoding a credential in the pipeline's YAML or re-entering it in every pipeline that needs it; see **[Secrets](../../settings/project/secrets)** for how to create and manage project secrets.
 
 <Warning>
 This only moves *where* the credential is typed in, not how it's handled once the pipeline runs. The resolved value is ordinary state data from that point on: it is sent to any node that reads it, and, if you open the **Run Details** dialog on a test run, it appears in plain text in that variable's Before/After value — see [Using State in Nodes](#using-state-in-nodes) below. Treat a state holding a resolved secret the same as any other sensitive value in your pipeline.
@@ -241,4 +241,4 @@ For more information, see [Pipeline Runs](./pipeline-runs).
 
 For more information, see [YAML Configuration](./yaml#state-configuration).
 
-For more information, see [Secrets](../../menus/settings/secrets).
+For more information, see [Secrets](../../settings/project/secrets).

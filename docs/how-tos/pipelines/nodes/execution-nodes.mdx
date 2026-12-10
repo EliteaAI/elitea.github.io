@@ -518,7 +518,7 @@ In a shared (team) project, `elitea_client.unsecret(secret_name)` always reads t
 <Note>
 **The secret owner must opt in**
 
-There is deliberately no fallback to a same-named secret in the shared project. For `get_private_project_secret` to succeed, the secret must exist in the executing user's own Private project secrets, and that user must turn on the per-secret **Share with other projects** toggle (**[Secrets](../../../menus/settings/secrets)**, visible only while viewing your own Private project's Secrets table). The toggle is unavailable for platform-managed (default) secrets.
+There is deliberately no fallback to a same-named secret in the shared project. For `get_private_project_secret` to succeed, the secret must exist in the executing user's own Private project secrets, and that user must turn on the per-secret **Share with other projects** toggle (**[Secrets](../../../settings/project/secrets)**, visible only while viewing your own Private project's Secrets table). The toggle is unavailable for platform-managed (default) secrets.
 
    ![Shared Secret](../../../img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/execution-nodes/shared-secret.png)
 
@@ -819,7 +819,7 @@ import numpy as np
 
 **Solution:**
 1. **`NoPersonalProject`** — the run has no resolvable user (triggered by a schedule or webhook, not a signed-in user). Use `elitea_client.unsecret()` with a shared-project secret instead, or pass a `default`.
-2. **`PrivateSecretNotShared`** — the secret isn't marked shared, or doesn't exist for that user. Have the user create it in their own **[Secrets](../../../menus/settings/secrets)** (Private project) and turn on **Share with other projects**.
+2. **`PrivateSecretNotShared`** — the secret isn't marked shared, or doesn't exist for that user. Have the user create it in their own **[Secrets](../../../settings/project/secrets)** (Private project) and turn on **Share with other projects**.
 3. **`PrivateSecretNotFound`** — no secret with that name exists in the user's Private project; check the spelling.
 4. To avoid raising, call with an explicit `default`, e.g. `elitea_client.get_private_project_secret(secret_name, default=None)`.
 </Accordion>
