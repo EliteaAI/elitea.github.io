@@ -30,7 +30,7 @@ Before configuring scheduled indexing, ensure the following requirements are met
             Scheduling is available only when the index is in a usable state. Indexes in **cancelled** or **failed** state must be reindexed successfully before a schedule can be turned on.
       </Card>
       <Card title="Personal Access Token" icon="key">
-            At least one valid, non-expired ELITEA personal access token is required for scheduled indexing operations. The token must still be valid at the time of scheduled execution. If all your tokens are expired, scheduled reindexing operations will fail. To manage your tokens, go to **User Settings** > **[Personal Access Tokens](../../getting-started/create-personal-access-token)**.
+            At least one valid, non-expired ELITEA personal access token is required for scheduled indexing operations. The token must still be valid at the time of scheduled execution. If all your tokens are expired, scheduled reindexing operations will fail. To manage your tokens, go to **User Settings** > **[Personal Access Tokens](../getting-started/create-personal-access-token)**.
       </Card>
       <Card title="Credentials Configuration" icon="id-card">
             If the toolkit requires credentials, you must select or create a valid credential configuration before turning on the schedule. Only credentials matching the project type are available: private project credentials for private projects, and team project credentials for team projects.
@@ -45,14 +45,14 @@ Before configuring scheduled indexing, ensure the following requirements are met
 
 1. Open the toolkit detail page to view the **Indexes** section in the right panel. A clock icon next to an index's name indicates it already has a schedule configured.
 2. Select an existing index card to open its dedicated index page.
-       <img src="../../img/how-tos/indexing/indexes/index-section.png" alt="Indexes section in the toolkit configuration page." />
+       <img src="../img/indexing/using-indexes-tab-interface/index-section.png" alt="Indexes section in the toolkit configuration page." />
 
 ### Configure Cron Expression
 
 1. **Open Schedule Settings**:
       - If no schedule exists yet, select **+ Schedule**.
       - If a schedule already exists, select the **edit** icon on the schedule card.
-       <img src="../../img/how-tos/indexing/schedule-indexing/schedule-open.png" alt="Schedule Settings panel with the edit icon highlighted." />
+       <img src="../img/indexing/schedule-indexing/schedule-open.png" alt="Schedule Settings panel with the edit icon highlighted." />
 2. **Choose Schedule Type**:
       - **Builder**: Visual cron builder with interactive controls.
       - **Cron Expression**: Manual text input for a cron expression.
@@ -68,7 +68,7 @@ When first configured, the schedule defaults to `0 0 * * 6` (Every Saturday at m
       - Use the visual builder to configure the schedule.
       - The cron expression is generated automatically as you make selections.
       - The preview updates in real time.
-             <img src="../../img/how-tos/indexing/schedule-indexing/schedule-modal-builder.png" alt="Schedule Settings modal open in Builder mode." width="500" />
+             <img src="../img/indexing/schedule-indexing/schedule-modal-builder.png" alt="Schedule Settings modal open in Builder mode." width="500" />
 
       **Cron Expression mode**:
 
@@ -76,7 +76,7 @@ When first configured, the schedule defaults to `0 0 * * 6` (Every Saturday at m
       - Format guide shown below: `minute – hour – day (month) – month – day (week)`.
       - Select the **info icon** to open [crontab.guru](https://crontab.guru) for help.
       - The preview and validation update as you type.
-             <img src="../../img/how-tos/indexing/schedule-indexing/schedule-modal-cron.png" alt="Schedule Settings modal open in Cron Expression mode." width="500" />
+             <img src="../img/indexing/schedule-indexing/schedule-modal-cron.png" alt="Schedule Settings modal open in Cron Expression mode." width="500" />
 
 3. **Configure Credentials** (if required):
       - Some toolkits require credentials for scheduled indexing.
@@ -85,7 +85,7 @@ When first configured, the schedule defaults to `0 0 * * 6` (Every Saturday at m
       - **Available credentials are filtered by project type**:
           - If you are in a **Private Project**, only private project credentials are shown.
           - If you are in a **Team Project**, only team project credentials are shown.
-      <img src="../../img/how-tos/indexing/schedule-indexing/schedule-creds.png" alt="Credentials dropdown in the Schedule Settings modal." width="500" />
+      <img src="../img/indexing/schedule-indexing/schedule-creds.png" alt="Credentials dropdown in the Schedule Settings modal." width="500" />
 
 <Info>
 **Toolkit Uses a Personal Credential in a Team Project**
@@ -94,13 +94,13 @@ If the toolkit's configured credential is a private (personal) credential but yo
 </Info>
 4. **Save Changes**: Select **Save** to store the cron expression and credentials.
 
-       <video src="../../img/how-tos/indexing/indexes/scheduling-index.mp4" controls></video>
+       <video src="../img/indexing/using-indexes-tab-interface/scheduling-index.mp4" controls></video>
 
 <Info>
 **Review History**
 
 Scheduled reindexing operations appear in the History page with the label "Reindexed."
-<img src="../../img/how-tos/indexing/schedule-indexing/schedule-history.png" alt="History page showing a scheduled reindexing entry labelled Reindexed." width="500" />
+<img src="../img/indexing/schedule-indexing/schedule-history.png" alt="History page showing a scheduled reindexing entry labelled Reindexed." width="500" />
 </Info>
 
 ### Schedule Card
@@ -122,13 +122,13 @@ When a schedule exists, the schedule card displays the following information and
 - Delete the schedule.
 - Turn the schedule on or off.
 
-<img src="../../img/how-tos/indexing/indexes/indexes-schedule-section.png" alt="Schedule card on the index page showing schedule summary, next run date, and available actions." width="500" />
+<img src="../img/indexing/schedule-indexing/indexes-schedule-section.png" alt="Schedule card on the index page showing schedule summary, next run date, and available actions." width="500" />
 
 
 <Note>
 A clock icon next to the index's name in the **Indexes** section of the toolkit detail page indicates a schedule is configured, so you can spot scheduled indexes without opening each one.
 
-<img src="../../img/how-tos/indexing/schedule-indexing/schedule-icon.png" alt="Clock icon next to an index name in the Indexes section indicating a configured schedule." width="500" />
+<img src="../img/indexing/schedule-indexing/schedule-icon.png" alt="Clock icon next to an index name in the Indexes section indicating a configured schedule." width="500" />
 </Note>
 
 ### Schedule Notifications
@@ -156,7 +156,7 @@ You receive notifications for all indexing operations (initial indexing, manual 
 - Sent once at **7 days** and once at **24 hours** before the schedule's expiration date: *"Scheduled indexing for '{index}' will be switched off in less than 7 days / 24 hours ({date}). Reschedule it to keep it running."*
 - Sent once when the schedule actually expires and is switched off: *"Scheduled indexing for '{index}' reached its expiration date ({date}) and has been switched off. Turn the schedule back on to run it for another period."*
 
-       <img src="../../img/how-tos/indexing/schedule-indexing/expiration-notification.png" alt="Notifications panel." width="400" />
+       <img src="../img/indexing/schedule-indexing/expiration-notification.png" alt="Notifications panel." width="400" />
 
 **Notification details:**
 
@@ -165,13 +165,13 @@ You receive notifications for all indexing operations (initial indexing, manual 
 - Selecting a notification goes directly to the specific index page in the **Indexes** section.
 - Scheduled operations are clearly marked with "by schedule" text.
 
-<img src="../../img/how-tos/indexing/schedule-indexing/schedule-notifications.png" alt="Notifications panel showing a successful scheduled reindexing notification." width="500" />
+<img src="../img/indexing/schedule-indexing/schedule-notifications.png" alt="Notifications panel showing a successful scheduled reindexing notification." width="500" />
 
 ### Schedule Expiration
 
 Every schedule has an expiration date, calculated automatically from its cadence when the schedule is created or renewed:
 
-<img src="../../img/how-tos/indexing/schedule-indexing/schedule-expiration.png" alt="Notifications panel showing a successful scheduled reindexing notification." width="500" />
+<img src="../img/indexing/schedule-indexing/schedule-expiration.png" alt="Notifications panel showing a successful scheduled reindexing notification." width="500" />
 
 | Cadence | Expiration window |
 |---------|-------------------|
@@ -188,7 +188,7 @@ The 6× rule exists so a quarterly schedule is not retired after only two runs. 
 - The schedule card shows **"Expired: {date}"** with a banner: **"Schedule expired and was turned off."**
 - Turn the schedule back on to resume it — this also resets the expiration date to a fresh full window.
 
-       <img src="../../img/how-tos/indexing/schedule-indexing/schedule-expired.png" alt="Notifications panel showing a successful scheduled reindexing notification." width="500" />
+       <img src="../img/indexing/schedule-indexing/schedule-expired.png" alt="Notifications panel showing a successful scheduled reindexing notification." width="500" />
 
 <Note>
 Schedules created before this feature was introduced are priced starting from the first time the system checks them, not retroactively from their original creation date — so no existing schedule is unexpectedly disabled.
@@ -228,7 +228,7 @@ Scheduled reindexing cannot run more frequently than once per day.
 
 Use daily or less frequent schedules to avoid unnecessary resource usage:
 
-<img src="../../img/how-tos/indexing/schedule-indexing/minimum-frequency.png" alt="Minimum frequency setting showing once per day at midnight." width="250" />
+<img src="../img/indexing/schedule-indexing/minimum-frequency.png" alt="Minimum frequency setting showing once per day at midnight." width="250" />
 
 **Minimum supported frequency:** `0 0 * * *` (once per day at midnight) or less frequent.
 
@@ -251,7 +251,7 @@ The following table lists verified schedule patterns for typical reindexing scen
 <Tip title="Testing Your Cron Expression">
 Use [crontab.guru](https://crontab.guru) to validate and understand cron expressions. The system also provides real-time validation and human-readable descriptions when you configure schedules. You can also select the **info icon** in the Schedule Settings modal to quickly access crontab.guru.
 
-<img src="../../img/how-tos/indexing/schedule-indexing/crontab-guru.png" alt="Crontab Guru website showing a cron expression validator." width="250" />
+<img src="../img/indexing/schedule-indexing/crontab-guru.png" alt="Crontab Guru website showing a cron expression validator." width="250" />
 </Tip>
 
 ---
@@ -276,7 +276,7 @@ To temporarily pause scheduled reindexing without removing the schedule configur
 3. When the schedule is turned off, the page shows a banner with the message **"Schedule is turned off."**
 4. To resume scheduled reindexing, turn the toggle back on.
 
-<img src="../../img/how-tos/indexing/indexes/indexes-schedule-section.png" alt="Schedule card with the Schedule toggle turned off and the Schedule is turned off banner visible." width="500" />
+<img src="../img/indexing/schedule-indexing/indexes-schedule-section.png" alt="Schedule card with the Schedule toggle turned off and the Schedule is turned off banner visible." width="500" />
 
 **Renew an expired schedule**
 
@@ -586,8 +586,8 @@ When managing schedules across multiple indexes:
 **Guides & References**
 
 - [Create & Use Indexes](./using-indexes-tab-interface) — Comprehensive guide to the **Indexes** section and index pages.
-- [Indexing Overview](./indexing-overview) — General indexing concepts and architecture.
-- [Toolkits Menu](../../toolkits/toolkits) — Guide to the Toolkit menu interface.
+- [Indexing Overview](./overview) — General indexing concepts and architecture.
+- [Toolkits Menu](../toolkits/toolkits) — Guide to the Toolkit menu interface.
 </Info>
 
 ---

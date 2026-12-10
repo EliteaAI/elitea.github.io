@@ -4,7 +4,7 @@ description: "Indexing tools are available in the Next environment (Release 1.7.
 ---
 
 <Warning title="Availability">
-Indexing tools are available in the [Next environment](https://next.elitea.ai) (Release 1.7.0) and replace legacy Datasources/Datasets. For context, see [Release Notes 1.7.0](../../release-notes/archived/rn13#indexing-dedicated-toolkit-indexes-tab) and the [Indexing Overview](./indexing-overview).
+Indexing tools are available in the [Next environment](https://next.elitea.ai) (Release 1.7.0) and replace legacy Datasources/Datasets. For context, see [Release Notes 1.7.0](../../release-notes/archived/rn13#indexing-dedicated-toolkit-indexes-tab) and the [Indexing Overview](../overview).
 </Warning>
 
 <Info title="Migration from Datasources">
@@ -128,7 +128,7 @@ For complete toolkit configuration including site URL setup and authentication o
 2. Click the **Indexes** tab in the toolkit detail view.
 3. In the left sidebar, click **+ Create New Index** — the creation form opens in the center panel.
 
-    ![Indexes Tab](../../img/how-tos/indexing/sharepoint/index-tab-access.gif)
+    ![Indexes Tab](../../img/indexing/data/index-sharepoint-data/index-tab-access.gif)
 
     !!! tip "Indexes tab disabled?"
         Verify PgVector and Embedding Model are configured in **Settings → AI Configuration** and that the **Index Data** tool is enabled in your toolkit configuration.
@@ -167,16 +167,16 @@ Extension filtering for attachments reuses the top-level `include_extensions` an
 
       | Status | Indicator | Description |
       |--------|-----------|-------------|
-      | **In Progress** | ![in progress](../../img/how-tos/indexing/sharepoint/in-progress-badge.png)| Indexing is currently running |
+      | **In Progress** | ![in progress](../../img/indexing/data/index-sharepoint-data/in-progress-badge.png)| Indexing is currently running |
       | **Completed** | ✅ (no badge) | All documents indexed successfully |
       | **Partially Indexed** | ⚠️ "Partially indexed" badge | Some documents indexed successfully; others failed |
-      | **Failed** |![in progress](../../img/how-tos/indexing/sharepoint/error-badge.png)| Indexing encountered a fatal error |
-      | **Stopped** | ![in progress](../../img/how-tos/indexing/sharepoint/stopped-badge.png) | Indexing was manually cancelled |
+      | **Failed** |![in progress](../../img/indexing/data/index-sharepoint-data/error-badge.png)| Indexing encountered a fatal error |
+      | **Stopped** | ![in progress](../../img/indexing/data/index-sharepoint-data/stopped-badge.png) | Indexing was manually cancelled |
 
     !!! tip "Stopping an indexing run"
         If indexing is in progress and the backend task ID is available, a **Stop** button appears in place of the **Index** button. Click **Stop** to cancel the current run. The index retains any documents successfully indexed before the stop.
 
-    ![Indexes tab](../../img/how-tos/indexing/sharepoint/sharepoint-index-data.gif)
+    ![Indexes tab](../../img/indexing/data/index-sharepoint-data/sharepoint-index-data.gif)
 ---
 
 ## Managing Existing Indexes
@@ -193,7 +193,7 @@ Once an index exists, selecting it in the sidebar reveals a three-tab detail vie
 
 * To refresh an existing index with updated SharePoint content, click the **Reindex** button (visible in the **Run** tab header of an existing index). Reindexing uses the same configuration as the original index. The history entry for the new run is added to the **History** tab.
 
-     ![ReIndexes](../../img/how-tos/indexing/sharepoint/sharepoint-reindex-data.gif)
+     ![ReIndexes](../../img/indexing/data/index-sharepoint-data/sharepoint-reindex-data.gif)
 
 ### Scheduling Automatic Reindexing
 
@@ -207,14 +207,14 @@ The **Schedule** toggle (visible when an existing index is selected) lets you en
 The default cron value is `0 0 * * 6` (every Saturday at midnight). Scheduling requires appropriate project permissions.
 
 <Info title="Detailed Instructions">
-For a complete walkthrough of the scheduling feature, see [Schedule Indexing](./schedule-indexing).
+For a complete walkthrough of the scheduling feature, see [Schedule Indexing](../schedule-indexing).
 </Info>
 
 ### Deleting an Index
 
 * Click the **Delete** button on an existing index to permanently remove all indexed data for that collection. The **Remove index** tool must be enabled in the toolkit for this button to be active.
 
-    ![Deleting](../../img/how-tos/indexing/sharepoint/sharepoint-delete-index.gif)
+    ![Deleting](../../img/indexing/data/index-sharepoint-data/sharepoint-delete-index.gif)
 
 ---
 
@@ -236,7 +236,7 @@ Once your SharePoint data is indexed, you can use it in multiple ways:
 5. **Enter Query**: Type your natural language question
 6. **View Results**: See responses with citations to specific SharePoint documents
 
-    ![Run search](../../img/how-tos/indexing/sharepoint/sharepoint-search-index.gif)
+    ![Run search](../../img/indexing/data/index-sharepoint-data/sharepoint-search-index.gif)
 
 ### Using Toolkit in Conversations and Agents
 
@@ -251,7 +251,7 @@ Your SharePoint toolkit can be used in two main contexts:
 - **Add Toolkit as Participant**: Select your SharePoint toolkit from the available toolkits
 - **Ask Natural Language Questions**: The toolkit will automatically search your indexed data and provide relevant answers with citations
 
-    ![Chat](../../img/how-tos/indexing/sharepoint/sharepoint-chat-add.gif)
+    ![Chat](../../img/indexing/data/index-sharepoint-data/sharepoint-chat-add.gif)
 
 ### Real-Life Example Workflow
 
@@ -261,14 +261,14 @@ The following examples show a typical end-to-end flow: indexing documents, verif
 **User:**
 > "Index all documents from our SharePoint site with suffix 'docs'. Include Word and PDF files but skip image files. Clean any existing index first."
 
- ![SharePoint Index Chat](../../img/how-tos/indexing/sharepoint/sharepoint-index-chat.gif)
+ ![SharePoint Index Chat](../../img/indexing/data/index-sharepoint-data/sharepoint-index-chat.gif)
 </Info>
 
 <Info title="Verify Index Creation">
 **User:**
 > "List my collections"
 
-   ![SharePoint List](../../img/how-tos/indexing/sharepoint/sharepoint-list-collections.gif)
+   ![SharePoint List](../../img/indexing/data/index-sharepoint-data/sharepoint-list-collections.gif)
 
 This confirms the indexing completed successfully and the collection is available for searching.
 </Info>
@@ -284,7 +284,7 @@ This confirms the indexing completed successfully and the collection is availabl
 
 *Source: Q3_Financial_Report.pdf (Created: 2024-10-15, Modified: 2024-10-20)*"
 
-  ![SharePoint Search](../../img/how-tos/indexing/sharepoint/sharepoint-index-search-chat.gif)
+  ![SharePoint Search](../../img/indexing/data/index-sharepoint-data/sharepoint-index-search-chat.gif)
 
 * **User:** "Find me the latest project management templates"
 
@@ -450,7 +450,7 @@ Individual file-level parse errors are **non-fatal** — the SDK logs them as wa
 <Info title="Related Documentation">
 For additional information and detailed setup instructions, see:
 
-- [Indexing Overview](./indexing-overview) - General indexing concepts and features
+- [Indexing Overview](../overview) - General indexing concepts and features
 - [Create a Credential](../../credentials/create-credential) - Step-by-step credential creation guide
 - [How to Use Credentials](../../credentials/how-to-use-credentials) - Credential management and SharePoint setup
 - [Toolkits Menu](../../toolkits/toolkits) - Toolkit configuration and management
