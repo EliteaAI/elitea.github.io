@@ -1,182 +1,110 @@
 ---
 title: "Artifacts"
-description: "The Artifacts menu in ELITEA provides a dedicated interface for managing artifact buckets and the files they contain. Artifacts are primarily used in conjunction with ELITEA agents and toolkits to store, retrieve, and process files as part of automated workflows."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-09 | EliteaUI release/2.0.9@a40da9b | elitea-sdk release/2.0.9@63b5146 | elitea_core release/2.0.9@ac66da0*/}
 ---
 
-## Introduction
+The Artifacts menu is the place to store and manage the files that your agents work with. Files are kept in buckets, and each bucket has a retention policy that sets how long its files are kept. After the retention period ends, ELITEA deletes the files automatically.
 
-The Artifacts menu provides a dedicated interface for managing artifact buckets and the files they contain. Use it to store, retrieve, and process files as part of automated agent workflows. This section describes the available features and how to use them.
+In the Artifacts menu, you can:
+
+- Create, edit, pin, share and delete buckets, and switch between the storage configurations available to your project.
+- Upload files by drag and drop, with the toolbar button or from the bucket menu, and organize them in folders of up to 10 levels.
+- Preview, edit, rename, download and delete files without leaving the page.
+- Manage per-user access to a bucket in team and public projects.
 
 ## Navigate the Artifacts Menu
 
-The Artifacts menu is accessible from the main platform navigation. Upon entering the Artifacts section, you see a dashboard displaying artifact buckets and their contained files.
+In the main sidebar, select **Artifacts** to open the **Artifacts** page. The page shows the artifact buckets of the current project and the files they contain.
 
 <img src="../img/menus/artifacts/artifacts-menu-open.png" alt="The Artifacts page showing the bucket sidebar and file table." />
 
-### Main Elements
+**Main Elements**
 
-* **Buckets Sidebar:**
-    * A collapsible sidebar on the left displays all artifact buckets for the project.
-    * Shows a hierarchical tree structure with expandable buckets.
-    * Each bucket can be expanded to show its folder and file structure in a nested tree view.
-    * Includes bucket search functionality and a storage selector at the top.
-    * Displays bucket count and total size statistics at the bottom.
-* **Bucket Header:**
-    * Located at the top of the sidebar.
-    * Contains the "Buckets" title.
-    * **Create Bucket button**—Initiates the bucket creation process.
-    * **Search icon**—Activates bucket search functionality.
-    * **Collapse/Expand icon**—Toggles sidebar visibility.
-* **Storage Settings Selector:**
-    * Located below the bucket header in the sidebar.
-    * Displays the current storage configuration name and type.
-    * Select to open a dropdown menu showing all available storage configurations.
-    * Shows the storage type (for example, "S3 STORAGE") for each option.
-* **Bucket Footer:**
-    * Located at the bottom of the sidebar.
-    * Displays "Buckets:" count showing the total number of buckets.
-    * Displays "Size:" showing the total storage used across all buckets.
-* **File Table:**
-    * Located to the right of the bucket sidebar.
-    * Displays files and folders for the selected bucket or folder.
-    * Shows breadcrumb navigation at the top when navigating into folders.
-    * File table columns: Name, Type, Size, Last update, Actions.
-    * The **Actions** column shows a **View/Edit file** icon (eye symbol) plus a three-dot (⋮) menu with **Download**, **Rename**, and **Delete** for each file.
-    * Supports drag-and-drop file upload directly into the table area.
-    * Includes a search bar, upload button, download button, and delete button in the toolbar.
-    * Bucket info tooltip shows the retention policy and file count.
+* **Buckets Sidebar**: Located on the left. Lists the artifact buckets of the project as an expandable tree of folders and files. It contains the bucket header, the storage selector and the bucket footer.
+* **Bucket Header**: Located at the top of the sidebar. Contains the **Buckets** title, the **Create bucket** icon that opens the page to create a bucket and the **Search** icon that activates the bucket search.
+* **Storage Settings Selector**: Located under the bucket header. Shows the **Storage:** label and the name of the current storage configuration. Select it to switch to another configuration.
+* **Bucket Footer**: Located at the bottom of the sidebar. Shows **Buckets:** (the number of buckets) and **Size:** (the total storage used across all buckets).
+* **File Table**: Located to the right of the sidebar. Lists the files and folders of the selected bucket or folder. The toolbar contains a search bar and the **Upload files**, **Download files** and **Delete selected files** buttons. Breadcrumbs appear when you are inside a folder, and a bucket info tooltip shows the retention policy and file count. An empty bucket shows **No files** with an upload prompt and no toolbar.
 
-<img src="../img/menus/artifacts/artifact-interface.png" alt="The Artifacts interface showing the file list for a selected bucket." />
+## Artifact Buckets
 
-## Artifact Functionality
+A *bucket* is a top-level container for files and folders. Each bucket belongs to one storage configuration and has a unique name and a retention policy that sets how long its files are kept. After the retention period ends, ELITEA deletes the files automatically. Inside a bucket, you can organize files in folders of up to 10 levels. In team and public projects, you can also set per-user access to a bucket.
 
-**Buckets Sidebar**
+<img src="../img/menus/artifacts/buckets-bar.png" alt="The bucket sidebar showing the list of artifact buckets." width="200" />
 
-* **Sidebar:** The sidebar on the left lists all artifact buckets for the project. The sidebar is collapsible, allowing users to show or hide it as needed for a more flexible workspace.
-* **Tree Structure:** Buckets are displayed in a hierarchical tree view:
-    * Select a bucket to view its contents in the file table.
-    * Select a bucket again (when already selected) to expand or collapse its tree view.
-    * Expanded buckets show their folder and file structure in a nested tree directly in the sidebar.
-    * Folders are indicated with folder icons and can be expanded to show nested contents.
-    * Files are displayed with their names and can be selected to preview.
-* **Auto-expansion:** When a bucket is selected, it automatically expands to show its file tree structure in the sidebar.
-* **Auto-selection:** When no bucket is selected, the system automatically selects the most recently active bucket based on file activity.
-* **Bucket Sorting:** Pinned buckets always appear at the top of the sidebar list, above all other buckets. Below pinned buckets, the remaining buckets are sorted by recent activity, with the most recently used appearing first.
+The bucket sidebar works as follows:
 
-<img src="../img/menus/artifacts/bucket-side-bar.gif" alt="Animation showing the bucket sidebar expanding and collapsing." />
+| Feature | Description |
+| --- | --- |
+| **Sidebar** | The sidebar on the left lists all artifact buckets for the project. If the project has no buckets, it shows **No buckets created yet.** |
+| **Tree structure** | Buckets are displayed in a hierarchical tree view. Select a bucket to view its contents in the file table. Select the bucket again to expand or collapse its tree view. Expanded buckets show their folder and file structure in a nested tree in the sidebar. Folders have folder icons and can be expanded. Select a file to preview it. |
+| **Auto-expansion** | When you select a bucket, it expands to show its file tree structure in the sidebar. |
+| **Auto-selection** | When no bucket is selected, ELITEA selects the most recently active bucket based on file activity. |
+| **Bucket sorting** | Pinned buckets appear at the top of the sidebar list. The remaining buckets are sorted by recent activity, with the most recently used first. |
 
 ### Create a Bucket
 
-1. **Initiate bucket creation:** Select the **+ Create Bucket** button located at the top of the sidebar.
+1. **Open the page**: At the top of the sidebar, select the **Create bucket** icon. The **New Bucket** page opens.
+      <img src="../img/menus/artifacts/create-bucket-button.png" alt="The create bucket button in the sidebar." width="200" />
 
-2. **Bucket form:** A bucket creation form appears with the following fields:
+2. **Complete the fields**:
 
-    * **Name (Required):** Enter a unique name for the bucket.
-        * Must start with a letter.
-        * Can contain only letters, numbers, and hyphens.
-        * Maximum length: 56 characters.
-        * Default placeholder: "new-bucket".
+   | Field | Required | Description |
+   | --- | --- | --- |
+   | **Name** | Yes | Unique name of the bucket. It must start with a letter, can contain only letters, numbers and hyphens, and can be up to 56 characters long. The default value is `new-bucket`. |
+   | **Retention policy** > **Period Type** | Yes | How long files are kept. Select **Days**, **Weeks**, **Months** or **Years**. |
+   | **Retention policy** > **Value** | Yes | Number of periods. Enter a number greater than 0. |
 
-    * **Retention Policy (Required):** Configure how long files are retained.
-        * **Period Type:** Select from the dropdown (Days, Weeks, Months, Years).
-        * **Value:** Enter a number (minimum: 1).
+   <img src="../img/menus/artifacts/new-bucket.png" alt="The new bucket page." width="500" />
 
-        <Warning title="Default Retention Policy">
-            The default retention policy is set to one year. After the retention period expires, files in the bucket are automatically deleted and cannot be recovered. Set an appropriate retention period based on your data storage needs.
-        </Warning>
+   <Note>
+   **Default Retention Policy**
+   
+       The default retention policy is set to one year. After the retention period expires, files in the bucket are automatically deleted and cannot be recovered. Set an appropriate retention period based on your data storage needs.
+   </Note>
 
-3. **Save or cancel:**
-    * Select **Save** to create the bucket with the specified configuration.
-    * Select **Cancel** to discard and return to the bucket list.
-    * The **Save** button is disabled if the name is invalid or missing.
-
-4. **After creation:** The bucket appears in the bucket list.
-
-<img src="../img/menus/artifacts/bucket-create.gif" alt="Animation showing the bucket creation process." />
-
-<Info title="Bucket Name Uniqueness">
-If a bucket with the same name already exists in the selected storage, an error message appears: `Bucket with name [bucket-name] already exists`. Choose a different name to create a bucket.
-</Info>
+3. Select **Save**. The bucket is added to the bucket list.
 
 ### Storage Settings
 
-* **Storage Selector:** Located below the bucket header in the sidebar.
-* **Current Storage Display:** Shows the selected storage configuration:
-    * Storage configuration name or label.
-    * Storage type in uppercase format (for example, "S3 STORAGE").
-    * Select anywhere on the selector to open the storage menu.
-* **Storage Selection Menu:** When opened, displays all available storage configurations:
-    * Each storage option shows:
-        * Storage configuration name or label.
-        * Storage type (for example, "S3 STORAGE").
-        * Checkmark icon next to the selected storage.
-    * Select any storage option to switch to that configuration.
-    * The menu automatically closes after selection.
-* **Switching Storage:** When you switch storage configurations:
-    * The bucket list updates to show buckets from the storage.
-    * Any file selection is cleared.
-    * The selection history for the previous storage is cleared.
+A *storage* is the Amazon Simple Storage Service (S3) configuration where ELITEA keeps your buckets and files. The **Artifacts** page lists the storage configurations available to your project, including the shared ones. Each bucket belongs to one storage, so the sidebar shows only the buckets of the selected storage. If you have more than one storage, use the selector to switch between them. If no storage is selected, ELITEA selects the first one in the list.
 
-<img src="../img/menus/artifacts/storage-settings.gif" alt="Animation showing how to switch between storage configurations." />
+     <img src="../img/menus/artifacts/storage.png" alt="Storage settings." />
 
-### Search & Filter Buckets
+The storage selector is located under the bucket header in the sidebar. The following table describes it:
 
-* **Search Icon:** Located in the bucket header at the top of the sidebar.
-* **Search Activation:**
-    * Select the search icon to activate search mode.
-    * If the sidebar is collapsed, selecting the search icon automatically expands the sidebar first.
-    * Once activated, a search input field appears to enter search terms.
-* **Bucket Search:**
-    * Search buckets by name.
-    * Results filter instantly as you enter text.
-    * Shows "No buckets found" when the search returns no results, with the suggestion to "Try adjusting your search terms."
-    * Clear the search to return to the full bucket list.
-* **Storage Filter:** Use the storage selector dropdown to switch between different storage configurations if multiple are available.
-
-<img src="../img/menus/artifacts/buckets-search.gif" alt="Animation showing bucket search filtering results in real time." />
+| Element | Description |
+| --- | --- |
+| **Current storage** | Shows the **Storage:** label and the name of the selected storage configuration. If none is selected, it shows **Select Storage**. Select it to open the storage menu. |
+| **Storage menu** | Lists all available storage configurations. Each option shows the configuration name or label, the storage type (for example, **S3 Storage**) and a checkmark next to the selected configuration. Select an option to switch to it. |
+| **Switching storage** | The bucket list updates to show the buckets of the selected storage. Any file selection and the selection history of the previous storage are cleared. |
 
 ### Manage Buckets
 
-**Pin a Bucket:**
+Bucket actions are available in the three-dot menu next to each bucket in the sidebar. The available actions depend on your permissions and your access to the bucket. For example, you cannot upload files to, edit, pin or delete a bucket that you can only read. In your private project, all actions except **Share** and **Manage permissions** are always available.
 
-1. **Pin to top:** Hover over a bucket in the sidebar to reveal the pin icon, then select it to pin the bucket. Pinned buckets move to the top of the sidebar list, above all activity-sorted buckets.
-2. **Unpin:** Select the filled pin icon visible on any pinned bucket to unpin it. The bucket returns to its position in the activity-sorted list.
-3. **Via context menu:** Select the three dots icon next to any bucket and select **Pin to top** or **Unpin from top** from the menu. Pinning does not require any special permissions.
+<img src="../img/menus/artifacts/bucket-actions.png" alt="Bucket actions in the sidebar." width="150" />
 
-<img src="../img/menus/artifacts/pin-bucket.png" alt="The pin icon on a bucket in the sidebar." />
+The following table describes the actions:
 
-**Edit a Bucket:**
+| Action | Description |
+| --- | --- |
+| **Upload files** | Opens the file browser to upload files directly to the bucket. |
+| **Edit** | Opens the **Edit bucket** page, where you can change the **Period Type** and **Value** of the retention policy. You cannot change the bucket name. |
+| **Pin to top** / **Unpin from top** | Moves the bucket to the top of the sidebar list, before the buckets sorted by recent activity, or returns it to its place. You can also select the pin icon that appears when you hover over a bucket. |
+| **Share** | Copies a link to the bucket. The item is not shown in your private project. |
+| **Manage permissions** | Opens the **Manage Permissions** dialog, where you set per-user access exceptions for the bucket. The item is shown only in team and public projects. |
+| **Delete** | Opens the **Delete bucket?** dialog. Select **Delete** to remove the bucket and all its files. If the deleted bucket was selected, ELITEA selects the next available bucket. |
 
-1. **Access edit mode:** In the bucket list, select the three dots icon next to the bucket you want to modify. A context menu with an **Edit** icon appears. Select **Edit**.
-     <img src="../img/menus/artifacts/edit-bucket.png" alt="Animation showing how to edit a bucket retention policy." />
-2. **Modify retention policy:** The **Edit Bucket** dialog opens, displaying the current retention policy. Modify the **Period Type** and **Value** as needed to set a retention period. Note that you cannot change the bucket name in edit mode.
-3. **Permission-based access:** Edit functionality is available based on user permissions (bucket owner, or users with the `artifacts.buckets.update` permission).
-4. **Save or discard changes:**
-    * Select **Save** to apply the retention policy to the bucket.
-    * Select **Cancel** to discard the changes and revert to the original retention policy.
-
-
-**Delete a Bucket:**
-
-1. **Access delete mode:** In the bucket list, select the three dots icon next to the bucket you want to delete. A context menu with a **Delete** icon appears. Select **Delete**.
-2. **Confirmation dialog:** A confirmation dialog appears, prompting you to confirm the bucket deletion.
-3. **Delete bucket:** Select **Delete** in the confirmation dialog to permanently delete the bucket and all files it contains.
-
-<img src="../img/menus/artifacts/delete-bucket.png" alt="The delete bucket confirmation dialog." />
-
-<Warning title="Warning">
+<Note>
 Deleting a bucket is a permanent action. All files and folders within the bucket are deleted and cannot be recovered.
+</Note>
 
-**Permission-based Access:** Delete functionality is available based on user permissions (bucket owner, or users with the `artifacts.buckets.delete` permission).
+### Bucket Access
 
-**Auto-selection After Deletion:** When a bucket is deleted, if it was the selected bucket, the system automatically selects the next available bucket to maintain workflow continuity.
-</Warning>
+ELITEA includes a dialog for managing per-user access to individual artifact buckets. This feature is available in team and public projects. It is not available in your private project. The availability of the **Manage permissions** item depends on your permissions and your access to the bucket.
 
-#### Manage Bucket Access
-
-ELITEA includes a dedicated bucket access exceptions interface for managing per-user access to individual artifact buckets. This feature is available in team and public projects. It is not available in personal or private projects.
-
-**Available access levels:**
+**Available access levels**:
 
 | Access level | Behavior |
 |---|---|
@@ -184,423 +112,368 @@ ELITEA includes a dedicated bucket access exceptions interface for managing per-
 | **Read-only** | The user can access the bucket in read-only mode. |
 | **No access** | The user is explicitly blocked from accessing the bucket. |
 
-**Add access exceptions:**
+**Add access exceptions**:
 
 1. In the bucket list, open the bucket action menu and select **Manage permissions**.
 2. The **Manage Permissions** dialog opens.
 3. Review the **Exceptions** section:
     * If no exceptions exist, the dialog shows an empty state with the message **No exceptions added yet** and the note **All users have read/write permissions by default.**
-    * If exceptions exist, the dialog shows the exceptions table together with a search field, an **Add exception** button, and an **Edit selected** action.
+    * If exceptions exist, the dialog shows the exceptions table with the columns **Name**, **Email** and **Permissions**, a **Search** field, an **Add exception** button and an **Edit selected** action.
 4. Select **Add exception**. The **Add exceptions** dialog opens.
-5. In the **Add exceptions** dialog:
-    * Use the **Users** picker to select one or more users.
-    * Use the **Permissions** dropdown to choose one of the available exception values:
-      * **Read-only**
-      * **No access**
+5. In the **Add exceptions** dialog, select one or more users in the **Users** picker. In the **Permissions** dropdown, select **Read-only** or **No access**.
 6. Select **Save** to create the exception entries for the selected users.
 
-<video controls>
-  <source src="../img/menus/artifacts/bucket-access-management.mp4" type="video/mp4"/>
-  Your browser does not support the video tag.
-</video>
+     <video controls>
+       <source src="../img/menus/artifacts/bucket-access-management.mp4" type="video/mp4"/>
+     </video>
 
-<Info>
-Only users who do not already have an exception for that bucket are shown in the add-user dialog.
-</Info>
+<Note>
+The **Add exceptions** dialog shows only users who do not already have an exception for that bucket.
+</Note>
 
-**Edit existing exceptions:**
+**Edit exceptions**:
 
 * Use the edit action on a single row to change one user's bucket exception.
-* Select multiple rows and apply a bulk edit to update several users at once.
-* The edit dialog supports these values:
-    * **Read/write (default)**
-    * **Read-only**
-    * **No access**
+* Select multiple rows and select **Edit selected** to update several users at once.
+* The **Edit exception** dialog supports the values **Read/write (default)**, **Read-only** and **No access**.
 
 When **Read/write (default)** is selected during edit, ELITEA removes the bucket-specific exception for that user and restores default access behavior.
 
-<Info title="How Bucket Exceptions Are Stored">
-Bucket access exceptions are stored as per-bucket permission mappings. `Read-only` maps to `read`, `Read/write` maps to `read` + `write`, and `No access` stores an explicit empty permission list for that bucket.
-</Info>
+**How bucket exceptions are stored**: Bucket access exceptions are stored as per-bucket permission mappings. `Read-only` maps to `read`, `Read/write` maps to `read` + `write`, and `No access` stores an explicit empty permission list for that bucket.
 
-## Upload Files to a Bucket
+## Upload Files
 
-There are three ways to upload files to a bucket:
+The upload options depend on your permissions and your access to the bucket. You can upload files in two ways:
 
-1. **Drag and drop:** Drag files from your computer's file explorer and drop them directly into the file table area. A bucket or folder must be selected first.
+1. **Drag and drop**: Drag files from your computer's file explorer and drop them directly into the file table area. A bucket or folder must be selected first.
 
      <img src="../img/menus/artifacts/file-upload-drag&drop.gif" alt="Animation showing drag-and-drop file upload into the file table." />
 
-2. **Upload button:** Select the cloud upload icon in the file table toolbar to open a file browser and select files to upload. A bucket or folder must be selected.
+2. **Upload files**: Open a file browser and select the files to upload in one of two ways:
 
-     <img src="../img/menus/artifacts/file-upload-button.gif" alt="Animation showing file upload using the upload button." />
+    * In the file table toolbar, select the **Upload files** icon. A bucket or folder must be selected.
+    * Select the three-dot (⋮) menu next to a bucket in the sidebar, then select **Upload files**. The files are uploaded directly to that bucket.
 
-3. **Bucket action menu:** Select the three dots icon next to any bucket in the sidebar and select **Upload files** from the context menu to upload directly to that bucket.
+       <img src="../img/menus/artifacts/file-upload-button.png" alt="The Upload files icon in the file table toolbar." />
 
-<Info title="Multiple File Selection">
+<Note>
+**Multiple File Upload**
+
 You can select multiple files at once from your computer's file browser. All selected files are uploaded together.
-</Info>
+</Note>
 
-### Upload Path Dialog
+### Upload Path
 
-For all three upload methods, after you select files from your computer's file browser, the **Upload Path Dialog** opens to let you specify the upload destination:
+After you select files in the file browser, the **Upload files to** dialog opens. Use it to choose the folder where the files are uploaded:
 
-* **Purpose:** Allows you to specify a folder path (new or existing) where the selected files are uploaded.
-* **Current Location:** Shows the selected bucket name and current folder path if applicable.
-* **Folder Path Input:**
-    * Enter a folder path to organize files (for example, "data/reports" or "images/icons").
-    * Use "/" to create nested folders.
-    * Leave empty to upload to the bucket root or current folder if already inside a folder.
-    <Warning title="Path validation">
-        * Cannot start with "/".
-        * Cannot contain consecutive slashes "//".
-        * Folder names must contain only letters, numbers, dots, hyphens, and underscores.
-        * The bucket name path cannot be deleted or edited.
-    </Warning>
-* **Folder Depth Limit:** Maximum folder depth is 10 levels.
-    * The dialog shows the current folder depth and prevents exceeding the limit.
-    * If already at maximum depth, the folder path input is disabled.
-* **Actions:**
-    * Select **Cancel** to abort the upload.
-    * Select **Upload** to confirm and upload the selected files to the specified path.
+1. In the **Path** field, enter the folder path after the bucket name, for example `docs/reports`. The field is prefilled with the current folder if you are inside one. Leave the field empty to upload to the bucket root.
+2. Select **Upload**.
 
-<img src="../img/menus/artifacts/file-upload-folders.gif" alt="Animation showing how to set an upload path using the upload path dialog." />
+     <img src="../img/menus/artifacts/upload-path.png" alt="Upload path dialog showing the folder path field." width="500" />
 
-<Info title="Duplicate File Handling">
-If files with the same name already exist in the bucket, a confirmation dialog appears:
+The path must follow these rules:
 
-* Lists all duplicate filenames.
-* Warns that uploading overrides existing files.
-* Provides options to proceed or cancel.
-* Once confirmed, files are overwritten without additional prompts.
+| Rule | Description |
+| --- | --- |
+| **Relative path** | The path cannot start with `/` or contain consecutive slashes (`//`). Use a single `/` to separate nested folders. |
+| **Allowed characters** | Folder names can contain only letters, numbers, dots, hyphens and underscores. The path cannot contain `.` or `..` segments, `~` or `\`. |
+| **Folder depth** | The maximum depth is 10 levels, counting the current folder. |
+| **Bucket name** | The bucket name before the path is fixed and cannot be edited. |
 
-<img src="../img/menus/artifacts/file-upload-duplicate.png" alt="The duplicate file confirmation dialog listing filenames." width="400" />
-</Info>
+If the path breaks a rule, the dialog shows an error and the **Upload** button is turned off. New folders in the path are created automatically.
 
-**Supported File Types:**
+<Note title="Duplicate File Handling">
+If files with the same name already exist in the bucket, the **Resolve duplicates** dialog appears:
 
-All file types are accepted. Multiple files can be uploaded simultaneously.
+* Shows the text `This file already exists in this bucket. Choose how to handle duplicates.` or, for several files, `N files already exist in this bucket. Choose how to handle duplicates.`
+* Lists the duplicate file names. Five are shown. Select **Show all** or **Show less** to change the list.
+* Provides the options **Cancel**, **Skip**, **Replace** and **Keep both**.
 
-| Category | File Types |
+     <img src="../img/menus/artifacts/file-upload-duplicate.png" alt="The Resolve duplicates dialog listing file names." width="400" />
+</Note>
+
+### Supported File Types
+
+All file types are accepted. Multiple files can be uploaded simultaneously. The following limits apply:
+
+* Each file must be within the maximum upload size set on the server. Larger files are skipped with the message `The following files exceed the maximum size of X and were skipped: ...`. Images other than SVG have a separate size limit.
+* File names cannot contain `#`, `~`, `..`, `/`, `\`, `:`, `*`, `?`, `"`, `<`, `>` or `|`. Such files are skipped with the message `Upload blocked: The following files contain restricted characters: ...`.
+
+The following table lists the file types by category:
+
+| Category | File types |
 |----------|------------|
-| **Programming Languages** | Python, JavaScript, TypeScript, Java, C++, C#, Go, Rust, PHP, Ruby, Perl, Lua, Dart, Kotlin, Swift, Scala, R |
-| **Data Formats** | JSON, CSV, TSV, SQL, YAML, XML, JSONL, NDJSON |
+| **Programming languages** | Python, JavaScript, TypeScript, Java, C++, C#, Go, Rust, PHP, Ruby, Perl, Lua, Dart, Kotlin, Swift, Scala, R |
+| **Data formats** | JSON, CSV, TSV, SQL, YAML, XML, JSONL, NDJSON |
 | **Documents** | Markdown, MDX, Text, PDF, Word (DOC, DOCX), Excel (XLS, XLSX), PowerPoint (PPT, PPTX) |
-| **Configuration Files** | .env, .config, .properties, YAML, TOML, INI, .gitignore, .editorconfig, .eslintrc, .prettierrc |
-| **Web Technologies** | HTML, CSS, SCSS, Sass, Less, SVG |
+| **Configuration files** | .env, .config, .properties, YAML, TOML, INI, .gitignore, .editorconfig, .eslintrc, .prettierrc |
+| **Web technologies** | HTML, CSS, SCSS, Sass, Less, SVG |
 | **Images** | JPEG, PNG, GIF, BMP, WebP, ICO |
 | **Archives** | ZIP, TAR, GZ, RAR, 7Z |
-| **Shell Scripts** | Bash, Zsh, PowerShell |
-| **Build Files** | Dockerfile, Makefile, Gradle, Maven POM, CMake |
+| **Shell scripts** | Bash, Zsh, PowerShell |
+| **Build files** | Dockerfile, Makefile, Gradle, Maven POM, CMake |
 | **Other** | Log files, Patch files, Feature files, LaTeX, reStructuredText |
 
 ---
 
 ## View & Manage Files in a Bucket
 
-The following features are available when you select a bucket and view its files in the file table.
+Select a bucket in the sidebar to view its files in the file table. The following table describes the file table features:
 
-* **Select a bucket:** Select a bucket in the sidebar to view its files in the file table.
-* **File Table:** The table displays files and folders with the following columns:
-    * **Name**—File or folder name (folders always appear first, sorted separately from files).
-    * **Type**—File type.
-    * **Size**—File size.
-    * **Last update**—Last modification date and time in format "dd-MM-yyyy, hh:mm a".
-    * **Actions**—a **View/Edit file** icon (eye symbol), plus a three-dot (⋮) menu with **Download**, **Rename**, and **Delete** for files.
-* **Folder Navigation:**
-    * **Breadcrumb Navigation:** When inside a folder, breadcrumbs appear at the top of the file table showing the current path.
-        * Format: `[bucket name] > [folder1] > [folder2]` (with arrow separators).
-        * Select any breadcrumb segment to navigate back to that level.
-    * **Navigate into Folders:** Select a folder row in the table to navigate into it.
-    * **Tree View Navigation:** In the sidebar tree, select folders to expand or collapse them, or select to navigate.
-* **File List Features:**
-    * **Pagination:** Pagination controls appear below the file list (default: 50 files per page).
-    * **Items Per Page:** Use the "items per page" selector to choose: 10, 25, 50, or 100 files per page.
-    * **Sorting:** Select column headers ("Name," "Type," "Size," "Last update") to sort in ascending or descending order.
-    * **Search:** Use the search bar in the toolbar to filter files by name.
-    * **Selection:** Checkboxes allow selecting multiple files for batch operations (download or delete).
+| Feature | Description |
+| --- | --- |
+| **Columns** | **Name**, **Type**, **Size**, **Last update** and **Actions**. Folders always appear first, sorted separately from files. **Last update** shows the date and time in the format `dd-MM-yyyy, hh:mm a`. |
+| **Actions** | The **View/Edit file** icon (eye symbol) and a three-dot (⋮) menu with **Download**, **Rename** and **Delete** for each file. |
+| **Folder navigation** | Select a folder row in the table, or a folder in the sidebar tree, to open it. Inside a folder, breadcrumbs at the top of the table show the path, for example `[bucket name] > [folder1] > [folder2]`. Select a breadcrumb segment to go back to that level. |
+| **Search** | The search bar in the toolbar filters files by name. |
+| **Sorting** | Select the **Name**, **Type**, **Size** or **Last update** column header to sort in ascending or descending order. |
+| **Pagination** | Pagination controls at the bottom of the list show 10 files per page by default. Use the items per page selector to show 10, 25, 50 or 100 files. |
+| **Selection** | Select the checkboxes to choose several files to download or delete. |
 
-<img src="../img/menus/artifacts/file-table.gif" alt="Animation showing file table sorting and pagination." />
+<img src="../img/menus/artifacts/files-table.png" alt="The file table with columns, sorting and pagination." />
 
 ### Preview a File
 
 To preview a file, you can:
 
-* **Select a file in the bucket tree:** Select any file in the expanded bucket tree structure in the sidebar.
-* **Select the View/Edit File icon:** In the file table, select the View/Edit icon (eye symbol) on the right side of the file entry.
+* **Select a file in the bucket tree**: Select any file in the expanded bucket tree structure in the sidebar.
+* **Select the View/Edit file icon**: In the file table, select the **View/Edit file** icon (eye symbol) in the file entry.
 
-Files must be under the size limit for preview (varies by file type, with flexible limits based on file content). The file opens in Canvas Mode, providing a full-featured preview experience without leaving the Artifacts page.
+Files must be under the size limit for preview (2&nbsp;MB). The file opens in Canvas Mode, providing a full-featured preview experience without leaving the Artifacts page.
 
-**Preview Features:**
+**Preview Features**:
 
 | Feature | Description |
 |---------|--------------|
 | **Canvas-like interface** | Files open in a dedicated preview panel with header controls and a content area. |
 | **Language detection and selection** | Automatic programming language detection with manual override option via dropdown selector. |
-| **Multiple view modes** | Rendering modes vary by file type—see **View Modes by File Type** below. |
-| **Supported file types** | Includes text, Markdown, CSV, TSV, Mermaid, DOCX, image, and code files with various programming language extensions. |
+| **Multiple view modes** | Rendering modes vary by file type—see the following table. |
+| **Supported file types** | Includes text, Markdown, CSV, TSV, Mermaid, DOCX, image and code files with various programming language extensions. |
 
-**View Modes by File Type:**
+**View Modes by File Type**:
 
-| File Type | View Modes |
+| File type | View modes |
 |-----------|------------|
-| **Text and code files** | Syntax highlighting, line numbers, and proper formatting for 50+ supported programming languages and file types. |
+| **Text and code files** | Syntax highlighting, line numbers and proper formatting for 50+ supported programming languages and file types. |
 | **HTML files (.html)** | Toggle between **Raw** (source) and **Preview** modes. Preview mode renders the file and executes its embedded JavaScript in a sandboxed frame. |
-| **Markdown files** | Toggle between **Code** (source code with syntax highlighting) and **Rendered** (formatted output) modes. |
-| **MDX files (.mdx)** | Toggle between **Raw** and **Preview** modes. Preview mode evaluates MDX content and renders supported components such as headings, links, tables, alerts, callouts, cards, badges, and dividers. |
-| **CSV/TSV files** | Toggle between **Code** (text view) and **Rendered** (formatted table) modes for better data visualization. |
+| **Markdown files** | Toggle between **Raw** (source code with syntax highlighting) and **Preview** (formatted output) modes. |
+| **MDX files (.mdx)** | Toggle between **Raw** and **Preview** modes. Preview mode evaluates MDX content and renders supported components such as headings, links, tables, alerts, callouts, cards, badges and dividers. |
+| **CSV and TSV files** | Toggle between **Raw** (text view) and **Table** (formatted table) modes. |
 | **Image files** | Direct image preview with proper scaling and centering. |
-| **Mermaid Diagram files (.mermaid, .mmd)** | Toggle between **Code** (source) and **Rendered** (visual diagram) modes to view both the code and the visual diagram. |
-| **DOCX files (.docx)** | Open directly in a full WYSIWYG document editor with a formatting toolbar, ruler, and zoom control. Edit content in-place and save changes back to the bucket. |
+| **Mermaid diagram files (.mermaid, .mmd)** | Toggle between **Raw** (source) and **Diagram** (visual diagram) modes. |
+| **DOCX files (.docx)** | Open directly in a full what you see is what you get (WYSIWYG) document editor with a formatting toolbar, ruler and zoom control. Edit content in-place and save changes back to the bucket. |
 
 <img src="../img/menus/artifacts/file-preview.gif" alt="Animation showing the file preview panel with multiple view modes." />
 
 <Note>
 **HTML Preview & JavaScript Execution**
 
-HTML files open in **Preview** mode by default, rendering the file in a sandboxed frame and automatically **executing any embedded JavaScript** — there is no separate "Run" button and no confirmation prompt. Toggle to **Raw** mode to view or edit the source without executing anything.
+HTML files open in **Preview** mode by default, rendering the file in a sandboxed frame and automatically executing any embedded JavaScript—there is no separate "Run" button and no confirmation prompt. Toggle to **Raw** mode to view or edit the source without executing anything.
 
 For safety, the preview frame is sandboxed and restricted:
 
-* No network access—`fetch`/`XHR` requests and any outbound connections are blocked.
-* External `<script src="...">` tags and embedded `<iframe>`, `<object>`, or `<embed>` elements are stripped before rendering; a warning banner reports how many were removed.
+* No network access—`fetch` and `XHR` requests and any outbound connections are blocked.
+* External `<script src="...">` tags and embedded `<iframe>`, `<object>` or `<embed>` elements are stripped before rendering. A warning banner reports how many were removed.
 * Only `data:` and `blob:` images are allowed; other external resources do not load.
 * Links inside the preview never navigate—selecting one opens an **External Link** confirmation dialog showing the URL instead.
 
 This makes the HTML preview suitable for viewing dynamic, self-contained content (for example, interactive charts or small demos), but it is not a general-purpose browser sandbox.
 </Note>
 
+**Preview Controls**:
 
-**Preview Controls:**
+* **Header menu**: Select the three-dot (⋮) menu in the preview header to use **Copy Content**, **Download**, **Rename** and **Delete**. **Copy Content** is shown only for non-image files with loaded content. **Rename** is hidden and **Delete** is unavailable when the file is opened from a Chat conversation.
+* **Language override**: Manually select the syntax highlighting language from an extensive list of supported programming languages. The detected language is marked **(detected)**.
+* **Close**: Select the **Close preview** button to return to the file list.
+* **Auto-detection**: Supports a wide range of file types including programming languages, configuration files, documentation formats, data files and more.
 
-* **Copy functionality:** Copy the entire file content or selected portions using the **Copy** button in the preview toolbar.
-* **Language override:** Manually select the syntax highlighting language from an extensive list of supported programming languages.
-* **Close/Navigation:** Select the close button to return to the file list.
-* **Auto-detection:** Supports a wide range of file types including programming languages, configuration files, documentation formats, data files, and more.
+     <img src="../img/menus/artifacts/file-preview-controls.gif" alt="Animation showing the preview toolbar controls including copy and language selector." />
 
-<img src="../img/menus/artifacts/file-preview-controls.gif" alt="Animation showing the preview toolbar controls including copy and language selector." />
-
-<Info>
+<Note>
 **File Preview Requirements**
 
-Preview is available only for supported file types including programming languages (Python, JavaScript, Java, C++, etc.), data formats (JSON, CSV, YAML, XML), configuration files, web technologies (HTML, CSS), Markdown and MDX files, images (JPEG, PNG, GIF, SVG), Word documents (DOCX), and special files (Dockerfile, Makefile, .gitignore). Binary files and unsupported formats cannot be previewed.
+Preview is available only for supported file types including programming languages (Python, JavaScript, Java, C++, etc.), data formats (JSON, CSV, YAML, XML), configuration files, web technologies (HTML, CSS), Markdown and MDX files, images (JPEG, PNG, GIF, SVG), Word documents (DOCX) and special files (Dockerfile, Makefile, .gitignore). Binary files and unsupported formats cannot be previewed.
 
-**File size limit:**
+**File size limit**:
 
-Preview is available for files under 2&nbsp;MB. Files exceeding this limit show a "File too large to preview" message with a download option.
-
-This feature supports comprehensive inspection of file contents directly within the Artifacts interface, streamlining workflow and reducing context switching.
-</Info>
+Preview is available for files under 2&nbsp;MB. For larger files, the **Preview Not Available** panel shows the message `Files larger than 2 MB cannot be previewed.` and a **Download** button. The same panel appears for unsupported formats and lists the supported formats.
+</Note>
 
 ### Edit Files in Artifacts
 
-Canvas file editing allows you to edit files directly within the Artifacts interface without using external tools. You can work with code files, text documents, data files (CSV/TSV), Word documents (DOCX), and special formats like Markdown and Mermaid diagrams.
+In Canvas, you can edit files directly in the Artifacts interface without external tools. You can work with code files, text documents, data files (CSV and TSV), Word documents (DOCX) and special formats like Markdown and Mermaid diagrams.
 
-**How to edit files:**
+**How to edit files**:
 
-1. **Open the file:** Select a file in the bucket tree structure or select the **View/Edit File icon** (eye symbol) in the file table.
-2. **Edit in Canvas Mode:** The file opens in a dedicated preview panel with editing capabilities:
-    * **Code Editor:** Syntax highlighting, language dropdown, Find/Replace, code folding, Copy functionality, Undo/Redo.
-    * **Table Editor:** Toggle **Raw/Table** modes, edit cells, add or remove rows and columns, sort, filter, export to XLSX.
-    * **Markdown Editor:** Toggle **Raw/Preview** modes, edit Markdown source, view rendered output.
-    * **Mermaid Diagram Editor:** Edit diagram code in Raw mode, toggle to **Diagram** mode for visual diagram preview, export PNG, JPG, or SVG.
-    * **DOCX Editor:** Full WYSIWYG editor for `.docx` files—formatting toolbar (bold, italic, alignment, fonts, lists, tables, etc.), ruler, and zoom control. Edits are made directly in the rendered document view, with no Raw mode toggle. Save overwrites the original `.docx` file in the bucket. See [The DOCX Editor](../how-tos/chat-conversations/how-to-canvas#the-docx-editor) for a full walkthrough.
-    * **Image Preview:** View-only for JPG, PNG, GIF, BMP, WebP, SVG, TIFF.
-3. **Save or discard changes:**
-    * **Save button:** Select to save changes and overwrite the original file in the bucket.
-    * **Discard button:** Select to discard all unsaved changes.
-    * **Close (X icon):** If unsaved changes exist, an alert dialog appears asking you to confirm closure.
-    * The **Save** and **Discard** buttons are only active when you have unsaved changes.
+1. **Open the file**: Select a file in the bucket tree structure or select the **View/Edit file** icon (eye symbol) in the file table.
+2. **Edit in Canvas Mode**: The file opens in a dedicated preview panel. The editor depends on the file type:
 
-![Animation showing how to edit a file in the Artifacts canvas editor.](../img/how-tos/chat-conversations/edit-file-in-canvas/edit-files-in-artifacts.gif)
+   | Editor | File types | Capabilities |
+   | --- | --- | --- |
+   | **Code Editor** | Code and text files | Syntax highlighting, language dropdown, Find/Replace, code folding, Undo/Redo. |
+   | **Table Editor** | CSV, TSV | Toggle **Raw** and **Table** modes, edit cells, add or remove rows and columns, sort, filter, export to XLSX. |
+   | **Markdown Editor** | Markdown | Toggle **Raw** and **Preview** modes, edit the Markdown source, view the rendered output. |
+   | **Mermaid Diagram Editor** | Mermaid | Edit the diagram code in **Raw** mode, toggle to **Diagram** mode for the visual preview, export PNG, JPG or SVG. |
+   | **DOCX Editor** | DOCX | WYSIWYG editor with a formatting toolbar (bold, italic, alignment, fonts, lists, tables and more), a ruler and zoom control. There is no **Raw** mode. For more information, see [The DOCX Editor](../how-tos/chat-conversations/how-to-canvas#docx-editor). |
+   | **Image Preview** | JPG, PNG, GIF, BMP, WebP, SVG, TIFF | View-only. |
+3. Select **Save** to overwrite the original file in the bucket. To drop your unsaved changes, select **Discard**.
 
-<Info>
+     <img src="../img/how-tos/chat-conversations/edit-file-in-canvas/edit-files-in-artifacts.gif" alt="Animation showing how to edit a file in the Artifacts canvas editor." />
+
+<Note>
 **Editing Limitations**
 
-* **CSV/TSV files** can only be edited in **Raw mode**. Switch to Raw mode to make changes, then toggle back to Rendered mode to view the table.
-* **Markdown files** can only be edited in **Raw mode**. Switch to Raw mode to edit the Markdown source, then toggle to Preview mode to see the rendered output.
-* **MDX files** can only be edited in **Raw mode**. Switch to Raw mode to edit the MDX source, then toggle to Preview mode to evaluate and render the result.
-* **Mermaid diagrams** can only be edited in **Raw mode**. Edit the diagram code in Raw mode, then toggle to Rendered mode to see the visual diagram.
-* **DOCX files** are always opened in the WYSIWYG editor—there is no Raw mode for DOCX. The language dropdown selector is not available for DOCX files.
+* **CSV and TSV files** can only be edited in **Raw** mode. Switch to **Raw** mode to make changes, then toggle to **Table** mode to view the table.
+* **Markdown files** can only be edited in **Raw** mode. Switch to **Raw** mode to edit the Markdown source, then toggle to **Preview** mode to see the rendered output.
+* **MDX files** can only be edited in **Raw** mode. Switch to **Raw** mode to edit the MDX source, then toggle to **Preview** mode to evaluate and render the result.
+* **Mermaid diagrams** can only be edited in **Raw** mode. Edit the diagram code in **Raw** mode, then toggle to **Diagram** mode to see the visual diagram.
+* **DOCX files** are always opened in the WYSIWYG editor. DOCX has no **Raw** mode. The language dropdown selector is not available for DOCX files.
 * **Image files** are view-only and cannot be edited.
 * Files must be under 2&nbsp;MB for editing.
-* The file overwrites the original in the bucket with the same filename and location.
+* The file overwrites the original in the bucket with the same file name and location.
 * Other users with bucket access see the updated version.
-</Info>
+* Editing is single-user (last save wins). If several users edit the same file at the same time, the last save overwrites previous changes. Coordinate with team members to avoid conflicts.
+</Note>
 
-<Warning>
-**Single-User Editing**
-
-Artifact file editing is single-user (last save wins). If multiple users edit the same file simultaneously, the last person to save overwrites previous changes. Coordinate with team members to avoid conflicts.
-</Warning>
-
-For detailed information about file editing features, controls, and workflows, see **[File Editing in Canvas](../how-tos/chat-conversations/file-editing-canvas)**.
+For detailed information about file editing features, controls and workflows, see [File Editing in Canvas](../how-tos/chat-conversations/file-editing-canvas).
 
 ### Rename a File
 
-Select the three-dot (⋮) menu on a file's row — or in the file preview header — and select **Rename**. Only the base file name can be edited; the extension and folder location stay fixed. The name cannot be empty, match the current name, or contain a slash (`/`).
+Select the three-dot (⋮) menu on a file's row or in the file preview header, then select **Rename**. The **Rename file** dialog opens. Only the base file name can be edited. The extension and folder location stay fixed. Select **Rename** to confirm. The following errors can appear:
 
-<img src="../img/menus/artifacts/rename-file.png" alt="Animation showing single and multiple file download from a bucket." />
+* `File name cannot be empty`
+* `New name must be different from current name`
+* `File name cannot contain slashes`
 
+     <img src="../img/menus/artifacts/rename-file.png" alt="The Rename file dialog." width="150" />
 
 ### Download Files from a Bucket
 
-* **Download progress:** The system provides feedback during the download process.
-* **Single file download:** Go to the file list and select the three-dot (⋮) menu on the file's row, then select **Download** to download the file to your local computer.
-* **Multiple file download:** Select multiple files using the checkboxes, then select the **Download files** button in the toolbar to download all selected files as a ZIP archive.
+* **Download progress**: The system provides feedback during the download process.
+* **Single file download**: Go to the file list and select the three-dot (⋮) menu on the file's row, then select **Download** to download the file to your local computer.
+* **Multiple file download**: Select multiple files using the checkboxes, then select the **Download files** button in the toolbar to download all selected files as a ZIP archive. The button is turned off until you select a file. The **Preparing [bucket].zip** dialog shows the progress.
 
-<Info title="Multiple File Downloads">
-When downloading multiple files, all selected files are automatically packaged into a single ZIP file for convenient download.
-</Info>
-
-<img src="../img/menus/artifacts/file-download.png" alt="Animation showing single and multiple file download from a bucket." />
+     <img src="../img/menus/artifacts/file-download.png" alt="Single and multiple file download from a bucket." />
 
 ### Delete Files from a Bucket
 
-* **Access file list:** Go to the file list of the bucket containing the files you want to delete.
-* **Single file deletion:** Select the three-dot (⋮) menu on the file's row, then select **Delete** to delete individual files.
-* **Multiple file deletion:** To delete multiple files at once:
-    * Select the checkboxes next to each file you want to delete in the file list.
-    * Once one or more files are selected, a **Delete** icon becomes active in the toolbar above the file list. Select this icon to delete all selected files.
-* **Permission requirements:** Delete functionality requires appropriate permissions (`artifacts.delete` or bucket ownership).
-* **Confirmation:** You may be prompted to confirm the file deletion before it is permanently removed.
+* **Access file list**: Go to the file list of the bucket containing the files you want to delete.
+* **Single file deletion**: Select the three-dot (⋮) menu on the file's row, then select **Delete** to delete individual files.
+* **Multiple file deletion**: Select the checkboxes next to the files you want to delete, then select the **Delete selected files** icon in the toolbar (**Delete all files** if every row is selected).
+* **Confirmation**: A dialog can ask you to confirm the deletion.
 
-<img src="../img/menus/artifacts/file-delete.png" alt="Animation showing how to delete files from a bucket." />
+     <img src="../img/menus/artifacts/file-delete.png" alt="Deleting files from a bucket." />
 
-<Info title="Folder Deletion Behavior">
+<Note>
+**Folder Deletion Behavior**
+
 When you delete all files from a folder, the folder is automatically deleted. Empty folders are not supported in the Artifacts system.
-</Info>
+</Note>
 
 ## Troubleshooting
 
-You can find answers to common questions or solutions to known issues in the broader ELITEA documentation.
-
 <Accordion title="Cannot upload files to bucket">
-**Possible causes:**
+**Cause:** No bucket is selected, you lack the `configuration.artifacts.artifacts.create` permission, the file exceeds the maximum upload size, the file name contains restricted characters or the network connection failed.
 
-* No bucket is selected—Select a bucket from the sidebar before uploading.
-* Insufficient permissions—Ensure you have the `artifacts.create` or `artifacts.buckets.create` permission.
-* Storage quota exceeded—Check storage usage in the storage settings menu.
-* Network connectivity issues—Verify your internet connection and try again.
+**Solution:** Select a bucket in the sidebar before uploading. Check your permissions. Files over the size limit are skipped with a message, and files with restricted characters in the name are skipped with the message `Upload blocked: ...`. Rename or shrink them, verify your connection and try again.
 </Accordion>
 
 <Accordion title="File preview not available">
-**Possible causes:**
+**Cause:** The file type is not supported, the file is larger than 2&nbsp;MB, the file is corrupted or the file is binary.
 
-* File type not supported—Preview works only with supported file types (programming languages, data formats, configuration files, images, etc.).
-* File size exceeds 2&nbsp;MB limit—Files larger than 2&nbsp;MB cannot be previewed. Download the file to view it locally.
-* File is corrupted—Try re-uploading the file.
-* Binary file format—Binary files cannot be previewed in the browser.
+**Solution:** Preview works only with supported file types, and files larger than 2&nbsp;MB cannot be previewed. Select **Download** in the **Preview Not Available** panel to view the file locally, or upload the file again if it is corrupted.
 </Accordion>
 
 <Accordion title="Bucket creation fails">
-**Possible causes:**
+**Cause:** The bucket name already exists, the name format is invalid, you lack the `configuration.artifacts.buckets.create` permission or the retention value is not greater than 0.
 
-* Bucket name already exists—Choose a different unique name for the bucket.
-* Invalid bucket name format—The name must start with a letter and contain only letters, numbers, and hyphens (max 56 characters).
-* Insufficient permissions—Ensure you have the `artifacts.buckets.create` permission.
-* Invalid retention policy—Ensure the retention value is a positive integer and a period type is selected.
+**Solution:** Choose a unique name that starts with a letter and contains only letters, numbers and hyphens (maximum 56 characters). Enter a retention value greater than 0 and select a period type. Check your permissions.
 </Accordion>
 
 <Accordion title="Cannot rename a file, or the Rename option is missing">
-**Possible causes:**
+**Cause:** You lack the `configuration.artifacts.artifacts.edit` permission (not required in your private project), the item is a folder or a bucket or the file is opened from a Chat conversation preview.
 
-* Insufficient permissions—Ensure you have the `artifacts.edit` permission (not required in your Private workspace).
-* Renaming a folder or bucket—Only files can be renamed; folders and buckets do not have a rename option (buckets can only have their retention policy edited).
-* Previewing from Chat—The **Rename** option is hidden when a file is opened from a Chat conversation's preview; rename it from the Artifacts page instead.
-* Invalid new name—The name cannot be empty, cannot be the same as the current name, and cannot contain a slash (`/`).
+**Solution:** Only files can be renamed. Buckets can only have their retention policy edited. Open the file from the **Artifacts** page to see **Rename**. The new name cannot be empty, cannot match the current name and cannot contain a slash (`/`).
 </Accordion>
 
 <Accordion title="Cannot delete files or buckets">
-**Possible causes:**
+**Cause:** You lack the `configuration.artifacts.artifacts.delete` permission or a network issue interrupted the request.
 
-* Insufficient permissions—Ensure you have the `artifacts.delete` permission or are the bucket owner.
-* Files are in use—Wait for any ongoing operations to complete.
-* Network issues—Check your connection and try again.
+**Solution:** Ask your project administrator for the permission. Check your connection and try again.
 </Accordion>
 
 <Accordion title="Upload shows duplicate file warning">
-**Expected behavior:**
+**Cause:** Files with matching names already exist in the bucket. This is not an error.
 
-* This is a confirmation dialog, not an error—The system detects files with matching names in the bucket.
-* Select **Proceed** to overwrite existing files or **Cancel** to abort the upload.
-* Once confirmed, duplicate files are replaced without additional prompts.
+**Solution:** In the **Resolve duplicates** dialog, select **Replace** to overwrite the files in the bucket, **Skip** to keep them, **Keep both** to keep both versions or **Cancel** to stop the upload.
 </Accordion>
 
 <Accordion title="Cannot navigate into folders or breadcrumbs not working">
-**Possible causes:**
+**Cause:** The bucket is not selected or expanded or the folder row was not selected.
 
-* Select directly on the folder row in the table to navigate into it.
-* Use breadcrumb segments at the top of the file table to navigate back up the folder hierarchy.
-* In the sidebar tree, select folders to expand or collapse them.
-* Ensure the bucket is selected and expanded in the sidebar.
+**Solution:** Select the bucket in the sidebar, then select the folder row in the table. Use the breadcrumb segments at the top of the file table to go back up. In the sidebar tree, select folders to expand or collapse them.
 </Accordion>
 
-<Accordion title="Upload path dialog shows 'Maximum folder depth reached'">
-**Expected behavior:**
+<Accordion title="Upload dialog shows a maximum folder depth error">
+**Cause:** The path exceeds the maximum folder depth of 10 levels. The dialog shows `Maximum folder depth is 10 levels. Current location already has N level(s). Cannot add M more.` and turns off the **Upload** button.
 
-* The maximum folder nesting depth is 10 levels.
-* The dialog shows your current folder depth.
-* If already at level 10, you cannot create deeper nested folders.
-* Upload files to the current location or go to a shallower folder level.
+**Solution:** Shorten the path or go to a shallower folder level.
 </Accordion>
 
 <Accordion title="Bucket tree not showing files or folders">
-**Possible causes:**
+**Cause:** The bucket is empty (**No files in this bucket**), the bucket is not expanded or a network issue occurred (**Loading files...** or **Failed to load files**).
 
-* Bucket may be empty—Check the "No files in this bucket" message.
-* Bucket may not be expanded—Select the bucket to expand its tree view.
-* Network issues—Wait a moment and try expanding the bucket again.
-* Check for "Loading files..." or "Failed to load files" messages in the tree.
-</Accordion>
-
-<Accordion title="Storage settings show 'Loading usage...'">
-**Possible causes:**
-
-* Storage data is being retrieved—Wait a few seconds for the information to load.
-* Network latency—Check your internet connection.
-* Storage configuration issues—Contact your administrator if the issue persists.
+**Solution:** Select the bucket to expand its tree view. Wait a moment and try again if the files fail to load.
 </Accordion>
 
 <Accordion title="Files disappear from bucket">
-**Possible causes:**
+**Cause:** The retention policy expired, another user with the required permissions deleted the files or an agent with access to the Artifact Toolkit deleted them during a workflow.
 
-* Retention policy expired—Files are automatically deleted when the retention period ends.
-* Manual deletion—Another user with appropriate permissions may have deleted the files.
-* Agent actions—Agents with access to the Artifact Toolkit may have deleted files during workflow execution.
-* Check retention policy settings and project activity logs for more information.
+**Solution:** Check the retention policy of the bucket and the project activity logs.
 </Accordion>
+
+For further assistance, contact your platform administrator.
 
 ### Support Contact
 
-If you encounter issues not covered in this guide or need additional assistance with artifact management, see **[Contact Support](../support/contact-support)** for detailed information on how to reach the ELITEA Support Team.
+If you encounter issues not covered in this guide or need additional assistance with artifact management, see [Contact Support](../support/contact-support) for detailed information on how to reach the ELITEA Support Team.
+
+---
 
 ## FAQ
 
 <Accordion title="What types of files can I upload?">
-All file types are supported for upload. For optimal agent workflow integration, plain text files are recommended. The preview feature supports 50+ file types including programming languages, configuration files, documentation formats, data files (CSV/TSV), images, and Mermaid diagrams. See the [Artifact Toolkit Guide](../integrations/toolkits/artifact_toolkit) for agent-specific usage details.
+All file types are supported for upload. For optimal agent workflow integration, plain text files are recommended. The preview feature supports 50+ file types including programming languages, configuration files, documentation formats, data files (CSV and TSV), images and Mermaid diagrams. See the [Artifact Toolkit Guide](../integrations/toolkits/artifact_toolkit) for agent-specific usage details.
 </Accordion>
 
 <Accordion title="How can I preview files?">
-Select a file and select the preview icon (eye symbol) to open it in Canvas Mode. The preview supports multiple view modes: code with syntax highlighting, rendered Markdown, table view for CSV/TSV files, rendered diagrams for Mermaid files, and WYSIWYG editing for DOCX files. You can copy content, switch languages, and toggle between raw and rendered views (except for DOCX and image files, which use dedicated viewers).
+Select the **View/Edit file** icon (eye symbol) on a file to open it in Canvas Mode. The preview supports multiple view modes: code with syntax highlighting, **Preview** for Markdown, HTML and MDX files, **Table** for CSV and TSV files, **Diagram** for Mermaid files and WYSIWYG editing for DOCX files. You can copy content from the header menu, switch languages and toggle between **Raw** and the rendered view (except for DOCX and image files, which use dedicated viewers).
 </Accordion>
 
 <Accordion title="Who can access artifact files?">
-Access is controlled by project membership and specific permissions. Users need appropriate permissions for different actions: `artifacts.create` for uploading, `artifacts.edit` for renaming files, `artifacts.buckets.update` for editing buckets, `artifacts.delete` for deleting files, etc. In your Private workspace, these actions are always available regardless of permissions. Bucket owners have full control over their buckets.
+Access is controlled by project membership and specific permissions. Users need the following permissions for different actions:
+
+* `configuration.artifacts.artifacts.create` for uploading files.
+* `configuration.artifacts.artifacts.edit` for renaming files.
+* `configuration.artifacts.buckets.update` for editing buckets.
+* `configuration.artifacts.artifacts.delete` for deleting files and buckets.
+* `configuration.artifacts.s3_credentials.edit` for managing bucket permissions.
+
+In your private project, these actions are always available regardless of permissions.
 </Accordion>
 
 <Accordion title="Can I rename a file or a bucket?">
-**Files:** Yes — select the three-dot (⋮) menu on a file's row (in the file table or in the file preview) and select **Rename** to change its base name. The extension and folder location stay the same.
+**Files**: Yes—select the three-dot (⋮) menu on a file's row (in the file table or in the file preview) and select **Rename** to change its base name. The extension and folder location stay the same.
 
-**Buckets:** No. The bucket three-dot menu's **Edit** option only lets you change the bucket's retention policy — bucket names cannot be changed after creation.
+**Buckets**: No. The bucket three-dot menu's **Edit** option changes only the bucket's retention policy—bucket names cannot be changed after creation.
 </Accordion>
 
 <Accordion title="Can I use multiple storage configurations?">
-Yes, if your project has access to multiple storage integrations (personal and shared), you can switch between them using the storage settings menu. Each storage configuration maintains its own set of buckets and quota limits.
+Yes, if your project has access to multiple storage integrations (personal and shared), you can switch between them using the storage menu. Each storage configuration maintains its own set of buckets.
 </Accordion>
 
 <Accordion title="How does the file size limit work for previews?">
-Preview is available for files under 2&nbsp;MB. Files exceeding this limit show a "File too large to preview" message with the file size details and a download option.
+Preview is available for files under 2&nbsp;MB. For larger files, the **Preview Not Available** panel shows the message `Files larger than 2 MB cannot be previewed.` and a **Download** button.
 </Accordion>
 
 <Accordion title="What happens to my bucket selection when I switch projects?">
@@ -608,36 +481,36 @@ Bucket selections are isolated by project context. Each project maintains its ow
 </Accordion>
 
 <Accordion title="How do I navigate into folders within buckets?">
-There are two ways to navigate folders:
+You can navigate folders in two ways:
 
-1. **Sidebar Tree View:** Select a bucket to expand it, then select folders to expand and see nested contents. Select any file or folder to select it.
-2. **File Table:** Select any folder row in the file table to navigate into that folder. Use breadcrumb navigation at the top to move back up the folder hierarchy.
+1. **Sidebar Tree View**: Select a bucket to expand it, then select folders to expand and see nested contents. Select a file to preview it.
+2. **File Table**: Select any folder row in the file table to navigate into that folder. Use breadcrumb navigation at the top to move back up the folder hierarchy.
 </Accordion>
 
 <Accordion title="Why does the bucket automatically expand when I select it?">
-This is expected behavior. When you select a bucket, it automatically expands in the sidebar to show its folder and file tree structure, making it easy to browse and select files without additional selections.
+This is expected behavior. When you select a bucket, it automatically expands in the sidebar to show its folder and file tree structure, so you can browse and select files without additional selections.
 </Accordion>
 
 <Accordion title="Why do I get an error when creating a bucket?">
-Check that the retention policy is valid, the name follows naming conventions (starts with a letter, only letters, numbers, and hyphens, max 56 characters), and you have the necessary permissions.
+Check that the retention policy is valid, the name follows naming conventions (starts with a letter, only letters, numbers and hyphens, max 56 characters), and you have the necessary permissions.
 </Accordion>
 
 <Accordion title="Why are buckets displayed in a specific order?">
-Buckets are automatically sorted by recent activity. The most recently used buckets (based on file activity) appear at the top of the list for easier access.
+Pinned buckets appear first. The remaining buckets are sorted by recent activity, with the most recently used bucket first.
 </Accordion>
 
-<Accordion title="Why is the 'Save' button disabled?">
-The bucket name may be invalid or not unique, the retention value is not a valid integer, or you do not have the necessary permissions to create or modify buckets.
+<Accordion title="Why is the Save button turned off?">
+On the **New Bucket** and **Edit bucket** pages, **Save** is turned off if the name is empty or longer than 56 characters, or while the bucket is being saved.
 </Accordion>
 
 <Accordion title="Why are files missing from my bucket?">
-Files may be deleted due to retention policy expiration, manual deletion by users with appropriate permissions, or agent actions. Check the retention policy settings and project activity logs if available. Files are permanently deleted when buckets are removed.
+Files may be deleted due to retention policy expiration, manual deletion by users with appropriate permissions or agent actions. Check the retention policy settings and project activity logs if available. Files are permanently deleted when buckets are removed.
 </Accordion>
 
-<Info>
-**Additional Resources**
+---
 
-* **[Artifact Toolkit Guide](../integrations/toolkits/artifact_toolkit)**
-* **[Working with Chat Attachments](../how-tos/chat/attachments)**
-* **[Data Analysis](../how-tos/chat-conversations/data-analysis-internal-tool)**
-</Info>
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Artifact Toolkit Guide](../integrations/toolkits/artifact_toolkit)
+- [Working with Chat Attachments](../how-tos/chat/attachments)
+- [Data Analysis](../how-tos/chat-conversations/data-analysis-internal-tool)
+</Callout>
