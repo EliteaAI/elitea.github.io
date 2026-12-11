@@ -1,0 +1,274 @@
+---
+title: "Back Up & Restore Project Data"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-03 | EliteaUI release/2.0.9@3ef6212*/}
+---
+
+With ELITEA, you can preserve your project data by creating a backup.
+
+You can back up agents, skills, pipelines, toolkits and MCP servers into a single file, and restore the data later into the same project or, after you confirm, into a different project.
+
+You can also choose to include chats, with or without their attachments. Skill attachments are optional as well. ELITEA excludes credentials, tokens and other secrets from backup files, so you must reconfigure them after the restore.
+
+<Callout icon="lightbulb" color="#a855f7" title="When to Back Up a Project">
+Consider creating a backup before making large changes to your project.
+</Callout>
+
+## Back Up & Restore Settings
+
+To create a backup file or restore data from a backup:
+
+1. Select **Settings** > **General**.
+2. In **General**, expand **Back Up & Restore**.
+
+**Back Up & Restore** shows two independent actions, **Create a Backup** and **Restore from the Backup**.
+
+<img src="../img/settings/project/general/gen_backup.png" alt="The Back Up & Restore section in General settings, with the Create a Backup and Restore from the Backup buttons." />
+
+In your private project, you can always back up and restore. For team projects, ELITEA shows these actions only to users who have the required permissions. You can request the permissions from your project administrator.
+
+## Create a Backup
+
+What goes into a backup file:
+
+<CardGroup cols={3}>
+	<Card title="Included in the backup file" icon="check" color="#22c55e">
+		- Agents
+		- Skills
+		- Pipelines
+		- Toolkits
+		- MCP servers
+	</Card>
+	<Card title="Optional" icon="circle-half-stroke" color="#eab308">
+		- Chats
+		- Chat attachments
+		- Skill attachments
+	</Card>
+	<Card title="Excluded from the backup file" icon="circle-exclamation" color="#ef4444">
+		- Credentials
+		- Tokens
+		- Other secrets
+	</Card>
+</CardGroup>
+
+This is a general algorithm for creating a backup:
+
+```mermaid
+flowchart LR
+    A["Open the<br/>backup dialog"] --> B["Choose<br/>chats"] --> C["Choose skill<br/>attachments"] --> D["Start the<br/>backup"]
+```
+
+<img src="../img/entity-mnmt/backup/backup_project-data.png" width="400" alt="Create Project Backup dialog with the Chats and Skill attachments options and the Cancel and Backup buttons." />
+
+<Note>
+When creating a backup for team projects, remember that chats contain the conversation history of every project member, not just your own. Store a backup that includes chats securely.
+</Note>
+
+To create a backup:
+
+<Steps>
+  <Step title="Open the backup dialog">
+    In **Back Up & Restore**, select **Create a Backup**.
+  </Step>
+  <Step title="Choose chats">
+    In the **Create Project Backup** dialog, in **Chats**, choose whether to include chats: **Do not include chats**, **All chats without attachments** or **All chats with attachments**.
+
+    The options with chats are unavailable if the project has no chats.
+
+    The dialog shows how many chats and attachments the project has and their approximate size.
+  </Step>
+  <Step title="Choose skill attachments">
+    In **Skill attachments**, choose whether to include the files attached to the skills of the project: **Do not include attachments** or **Include attachments**.
+
+    **Include attachments** is unavailable if no files are attached to the skills.
+
+    If you keep **Do not include attachments** and the skills have attached files, ELITEA warns that the backup has no skill attachments. If you restore such a backup into another project, its skills list their attached files, but you cannot open the files.
+  </Step>
+  <Step title="Start the backup">
+    Select **Backup**.
+
+    The button label changes to *Preparing...* while ELITEA prepares the file. Then ELITEA downloads the backup as an encrypted file.
+
+    For a backup larger than 500&nbsp;MB, ELITEA shows a warning with the estimated file size. The estimate includes the attachments that you selected. A large backup can take longer to prepare.
+  </Step>
+</Steps>
+
+## Restore Data
+
+You can restore either some data into a project or the whole project.
+
+### Restore Data Into a Project
+
+This is a general algorithm for restoring data into a project:
+
+```mermaid
+flowchart LR
+    A["Open the<br/>restore dialog"] --> B["Choose a<br/>backup file"] --> C["Choose<br/>chats"] --> D["Preview<br/>the restore"] --> E["Review<br/>the summary"] --> F["Restore<br/>the data"]
+```
+
+<img src="../img/entity-mnmt/backup/restore_nothing-selected.png" width="400" alt="Restore Project Data dialog with no file selected, Preview only selected and the Preview button unavailable." />
+
+<Note>
+Credentials and tokens are never restored, even if the backup contains them.
+</Note>
+
+To restore data into a project:
+
+<Steps>
+  <Step title="Open the restore dialog">
+    In **Back Up & Restore**, select **Restore from the Backup**.
+  </Step>
+  <Step title="Choose a backup file">
+    In the **Restore Project Data** dialog, select **Choose a backup file**, then select a backup file (*.enc*, *.sql* or *.zip*).
+
+    <img src="../img/entity-mnmt/backup/restore_select-file.png" alt="Choose a backup file button with the name and size of the selected backup file next to it." />
+
+    ELITEA checks the file right away. If the file is not a valid backup, ELITEA shows an error, and **Preview** and **Restore** are unavailable.
+  </Step>
+  <Step title="Choose chats">
+    If the backup contains chats, choose how to restore them: **Do not restore chats**, **Restore all chats without attachments** or **Restore all chats with attachments**.
+
+    <img src="../img/entity-mnmt/backup/restore_select-chat.png" alt="Chat restore options with the number of chats and attachments that the backup contains." />
+
+    By default, ELITEA restores the chats as the backup includes them: with attachments if the backup includes attachment files, otherwise without attachments.
+
+    The dialog shows how many chats and attachments the backup contains. The attachments option is unavailable if the backup has no attachment files.
+  </Step>
+  <Step title="Preview the restore">
+    Keep **Preview only (no data is restored yet)** selected, clear **Replace existing data - do not merge**, then select **Preview**.
+
+    <img src="../img/entity-mnmt/backup/restore_preview.png" alt="Preview only selected and Replace existing data cleared, with an arrow pointing to the Preview button." />
+  </Step>
+  <Step title="Review the summary">
+    Review the restore summary:
+
+    - Number of statements and rows
+    - Tables affected and any truncated or skipped tables
+    - How many chats and attachments would be restored or skipped
+    - Status of skill attachments (present, uploaded or missing)
+    - Any columns that ELITEA dropped or filled because of differences between the backup and the current project structure
+
+    <img src="../img/entity-mnmt/backup/restore_preview-details.png" alt="Restore summary after a preview, with the dry run result, the statements, rows and tables, and the chats restored or skipped." />
+  </Step>
+  <Step title="Restore the data">
+    Clear **Preview only (no data is restored yet)** and select **Restore**.
+
+    <img src="../img/entity-mnmt/backup/restore_restore.png" alt="Preview only cleared, with an arrow pointing to the Restore button and the summary of the preview." />
+  </Step>
+</Steps>
+
+ELITEA merges the backup into the current data: it adds rows that are not in the project and preserves the rows that are already in the project.
+
+ELITEA runs the restore on the server. If you close the dialog, the restore continues. When you open the dialog again, the dialog shows the running restore, even after you reload the page in the same browser tab.
+
+If the file belongs to a different project, ELITEA shows a warning with the ID of the project that the data was backed up from, and makes **Preview** or **Restore** unavailable:
+
+<img src="../img/entity-mnmt/backup/restore_warning-other-project.png" alt="Warning that the data was backed up from another project and restoring it puts foreign data into this project." />
+
+To add data from a different project, select **Restore here anyway**. Then select **Preview** to check the changes first, or select **Restore**.
+
+<img src="../img/entity-mnmt/backup/restore_restore-other-project.png" alt="Restore here anyway selected, with Preview only cleared and the Restore button." />
+
+If **Replace existing data - do not merge** is cleared, ELITEA also warns that merging a backup of another project can attach agent and skill versions from the backup to the versions that already exist in this project. To avoid this mix-up, restore the backup into a new project or select **Replace existing data - do not merge**.
+
+### Restore the Whole Project
+
+To restore the whole project, you must create a new empty project or select a project whose data you are willing to overwrite.
+
+<Warning>
+When you select **Replace existing data - do not merge**, ELITEA deletes the current data in the affected tables before it applies the backup. Any data not in the backup file is lost. If the backup also restores chats, all existing chats in the project are permanently deleted and replaced with the chats from the backup.
+</Warning>
+
+1. Create a new empty project or select the project whose data you want to overwrite.
+2. In **Back Up & Restore**, select **Restore from the Backup**.
+3. In the **Restore Project Data** dialog, select **Choose a backup file**, then select a backup file (*.enc*, *.sql* or *.zip*).
+4. If the backup comes from a different project, select **Restore here anyway**.
+5. Select **Replace existing data - do not merge**.
+6. Keep **Preview only (no data is restored yet)** selected.
+7. To review the restore summary, including the number of tables that will be truncated, before you restore the data, select **Preview**.
+8. Clear **Preview only (no data is restored yet)** and select **Restore**.
+
+## Best Practices
+
+- Create a backup before you make large changes to a project.
+- Preview a restore before you apply it. ELITEA selects **Preview only (no data is restored yet)** by default.
+- Store backup files in a secure location, especially ones that include chats. A backup file, together with the restore permission, is enough to load its data into a project.
+- Reconfigure credentials, tokens and other secrets after every restore. ELITEA does not include them in a backup file.
+- Confirm the source project before you select **Restore here anyway**. Restoring a backup from a different project mixes that project's data into the current one.
+
+## Troubleshooting
+
+<Accordion title="I do not see Back Up & Restore in General settings">
+**Cause:** You do not have the required permissions for the project.
+
+**Solution:** Ask a project administrator for the required permissions.
+</Accordion>
+
+<Accordion title="Create a Backup fails to download">
+**Cause:** The download request failed.
+
+**Solution:** ELITEA shows an error message describing the failure. Try the download again. If the issue continues, contact your project administrator.
+</Accordion>
+
+<Accordion title="The Restore button is unavailable">
+**Cause #1:** No backup file is selected.
+
+**Solution #1:** Select a backup file. If the issue continues, contact your project administrator.
+
+**Cause #2:** The selected file belongs to a different project and **Restore here anyway** is not selected.
+
+**Solution #2:** If you do not intend to restore data from another project, select another file. If you do intend to restore data from another project, select **Restore here anyway**.
+
+**Cause #3:** ELITEA is still checking the file, a restore is running, or the restore is finished (the button reads **Restored**).
+
+**Solution #3:** Wait until ELITEA finishes the check or the restore. To restore another file, close the dialog and open it again.
+
+**Cause #4:** The selected file is not a valid backup.
+
+**Solution #4:** Read the error message in the dialog, then select a valid backup file.
+</Accordion>
+
+<Accordion title="ELITEA reports that you do not have permission to restore data">
+**Cause:** You do not have the permission to restore data into this project.
+
+**Solution:** Ask a project administrator for the required permissions.
+</Accordion>
+
+<Accordion title="ELITEA reports that a restore is already running">
+**Cause:** Another restore of this project is still running.
+
+**Solution:** Wait for the restore to finish, then try again.
+</Accordion>
+
+<Accordion title="ELITEA reports that the server is busy with another restore">
+**Cause:** The server is processing another restore.
+
+**Solution:** Try again in a minute.
+</Accordion>
+
+<Accordion title="ELITEA reports that the status of the last restore is no longer available">
+**Cause:** ELITEA can no longer read the status of the restore that you started earlier, for example because the status has expired or you no longer have access to the restore.
+
+**Solution:** Check whether the restore changed the data of the project. If the data is not restored, start the restore again.
+</Accordion>
+
+<Accordion title="ELITEA reports a project mismatch">
+**Cause:** The backup file comes from a different project than the project that receives the restored data.
+
+**Solution:** Confirm that you have the correct file for this project, or select **Restore here anyway** to restore the data from the other project into this project.
+</Accordion>
+
+<Accordion title="Columns were dropped or filled during a restore">
+**Cause:** The project structure changed between when ELITEA created the backup and when you restore the backup. ELITEA drops columns that the current project no longer has, and fills columns with empty values when the backup has no value for a column that the current project requires.
+
+**Solution:** Review the dropped and filled columns in the restore summary, then update the restored agents, pipelines, toolkits, MCP servers or skills as needed.
+</Accordion>
+
+<Accordion title="Some attachments were not restored">
+**Cause:** One or more chat attachments or skill attachments from the backup could not be restored.
+
+**Solution:** After the restore completes, ELITEA shows a warning that states how many chat attachments and skill attachments could not be restored. Check the restored chats and skills, and upload any missing attachments.
+</Accordion>
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [General Settings](../settings/project/general)
+</Callout>

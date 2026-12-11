@@ -1,0 +1,115 @@
+---
+title: "Entry Point"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-09 | EliteaUI release/2.0.9@a40da9b | elitea-sdk release/2.0.9@63b5146 | elitea_core release/2.0.9@ac66da0*/}
+---
+
+The entry point defines which node executes first when your pipeline runs. Every run begins at this node, whether a user sends a message in a chat, a webhook delivers a request or a schedule starts the run.
+
+**Key Rules**
+
+<CardGroup cols={2}>
+  <Card title="Single Entry Point" icon="flag">
+    Exactly one node must be designated as the entry point. Pipeline execution always begins at this node. Setting a new entry point automatically removes the previous designation.
+  </Card>
+  <Card title="Auto-Assignment" icon="wand-magic-sparkles">
+    When a node is added to a pipeline that has no entry point, the node is automatically designated as the entry point. Condition and End nodes are excluded from auto-assignment.
+  </Card>
+  <Card title="Can Be Entry Points" icon="circle-check">
+    Large language model (LLM), Agent, Toolkit, Model Context Protocol (MCP), Code, Printer, Router, State Modifier, Human-in-the-Loop (HITL)
+  </Card>
+  <Card title="Cannot Be Entry Points" icon="circle-xmark">
+    Condition, Decision and the deprecated node types Function, Pipeline, Loop, Loop From Tool, Tool and Custom
+  </Card>
+</CardGroup>
+
+---
+
+## Set an Entry Point
+
+### Visual Method (Flow Editor)
+
+1. Open your pipeline in the Flow Editor.
+2. Select a node on the canvas to open its configuration in the panel on the right.
+3. At the bottom of the panel, select **Make Entrypoint**. The button is hidden when the node is already the entry point or when the editor is in read-only mode. For Condition, Decision and deprecated nodes, the button never appears.
+
+    <img src="../img/pipelines/entry-point/make-entrypoint.png" alt="Make Entrypoint button in the node configuration panel." width="500"/>
+
+Once a node is designated as the entry point, an **Entrypoint** badge appears in its canvas card header and on its configuration panel, and the **Trigger** selector becomes visible at the top of the panel's Basic section.
+
+    <img src="../img/pipelines/entry-point/entrypoint-badge.png" alt="Entrypoint badge on the node card and configuration panel." width="300"/>
+
+### YAML Method
+
+In YAML configuration, declare the entry point at the top level using the node's `id`:
+
+```yaml
+entry_point: greeting
+
+nodes:
+  - id: greeting
+    type: llm
+```
+
+The YAML key order is `state`, `entry_point`, `interrupt_after`, `interrupt_before`, `nodes`.
+
+---
+
+## Chat Message
+
+**Chat Message** is the trigger that the entry point node offers by default. The pipeline runs each time a user sends a message in a chat session. Pipeline execution begins at the entry point node, and the message of the user is the first input of the run.
+
+When a node is the entry point, a **Trigger** selector appears at the top of its configuration panel. The selector always offers **Chat Message**. **Webhook** appears only if the version still stores a legacy webhook, and **Schedule** appears as unavailable only if the version stores a legacy schedule. Under the selector, a banner reads "Run this pipeline automatically: use **Schedules** for timed runs or **Webhooks** for external triggers." Both names link to the matching sections of the editor.
+
+<img src="../img/pipelines/entry-point/chat-message-type.png" alt="Chat Message trigger selected in the Trigger selector." width="350" />
+
+The user message is available to the nodes of the pipeline in the `input` state variable. The conversation history is available in `messages`.
+
+---
+
+## Start Without a Chat Message
+
+A pipeline can also run without a person in the chat. Webhooks and schedules are set up in the **Webhooks** and **Schedules** sections of the left configuration panel, not in the entry point node. Each run starts at the entry point.
+
+- To set up webhooks, see [Webhooks Setup in ELITEA](../asp/webhooks-setup).
+- To set up schedules, see [Schedules Setup in ELITEA](../asp/schedules-setup).
+
+---
+
+## Limitations
+
+The following table lists the restrictions that apply to the entry point and to the nodes around it:
+
+| Limitation | Description |
+| --- | --- |
+| Required value | The YAML must define `entry_point` with the `id` of an existing node. Without it, **Test Pipeline** is unavailable (`Set an entry point to test the pipeline.`), and a run fails with the message `Entry point is not defined in the schema.` |
+| End as entry point | `END` cannot be the entry point. Pipeline validation reports `entry_point cannot be END.` |
+| Missing Make Entrypoint button | Condition, Decision and deprecated node types do not have the **Make Entrypoint** button. |
+| Router, Decision and HITL nodes | Pipeline validation accepts them as the entry point with a warning, because they route only on the initial input and the state. A Decision node has no **Make Entrypoint** button, but ELITEA can set it as the entry point automatically when you add it. |
+| Path to End | The entry point must have a path to End. Otherwise, **Test Pipeline** is unavailable (`Connect the entry point to End to test the pipeline.`), and pipeline validation reports `No path from entry_point reaches END, so the run can never finish.` |
+| Unreachable nodes | Pipeline validation warns about a node that no path from the entry point reaches. |
+| Deleting and renaming | Deleting the entry point node clears `entry_point`, so you must set a new one. Renaming the node updates `entry_point` to the new `id`. |
+| Chat-only pipelines | If a pipeline has HITL or Printer nodes, `interrupt_before` or `interrupt_after` settings or a toolkit that needs an interactive login, **Chat Message** is the only available trigger. A webhook or a schedule cannot run such a pipeline without a person. ELITEA checks the saved version of the pipeline, not unsaved changes. The tooltip of **Trigger** explains why. |
+| Not in the YAML | Webhooks and schedules are stored on the server and are not part of the pipeline YAML. The YAML contains only the `entry_point` node `id`. |
+
+---
+
+## <Icon icon="circle-check" size={26} /> Best Practices
+
+<AccordionGroup>
+  <Accordion title="Interactive pipelines require Chat Message">
+    Any pipeline with HITL or Printer nodes, or a delegated-OAuth toolkit, must use the **Chat Message** trigger. A webhook or a schedule cannot run such a pipeline without a person.
+  </Accordion>
+  <Accordion title="Match entry_point value to a node id">
+    In YAML configuration, ensure the `entry_point` value exactly matches a node `id` defined in the `nodes` list.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Node Connectors](./nodes-connectors)
+- [State Management](./states)
+- [Flow Editor](./flow-editor)
+- [Control Flow Nodes](./nodes/control-flow-nodes)
+- [YAML Configuration](./yaml)
+</Callout>

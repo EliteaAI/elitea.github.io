@@ -1,0 +1,85 @@
+---
+title: "Surveys"
+description: "Create, edit and delete surveys with open, radio, checkbox and slider questions, and control which surveys users see in ELITEA Admin Portal."
+---
+
+In **Surveys**, you can create and edit surveys that ELITEA shows to users, and delete surveys.
+
+To open **Surveys**, in **Administration**, select **Configuration**, and then select **Surveys**. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../../img/admin-portal/administration/configuration/surveys/surveys.png | alt: Surveys section with the table of surveys and the Add survey button. */}
+
+## Surveys Table
+
+The table includes these columns:
+
+- **Name** — the survey name.
+- **Description** — the internal description.
+- **Status** — **Enabled** or **Disabled**.
+- **Questions** — the number of questions.
+- **Actions** — the delete action.
+
+If no survey exists, the section shows *No surveys yet*.
+
+## Create a Survey
+
+To create a survey:
+
+1. Select **Add survey** (+).
+2. Complete the general settings:
+   - **Survey Name** — required.
+   - **Description (internal)** — a note for administrators. Users do not see it.
+   - **Enabled** — turn on to show the survey to users. Off by default.
+   - **Dismissible** — turn on so that users can close the survey without an answer. ELITEA does not show a closed survey again at the next login. Off by default.
+3. Select **Add Question** and complete the question.
+4. Repeat the previous step for each question.
+5. Select **Create**. To cancel, select **Discard**.
+
+{/* SCREENSHOT: ../../../img/admin-portal/administration/configuration/surveys/edit-survey.png | alt: Survey form with the general settings and a list of questions. */}
+
+## Question Types
+
+Each question has a **Question Title** (required), a type and a **Position**. The position must be a unique number that is not negative. It sets the order of the questions.
+
+Select one of these types:
+
+- **Open (free text)** — the user enters a text answer.
+- **Radio (single-select)** — the user selects one choice. Enter the choices in the **Choices** list. Select **Add Choice** to add a choice. At least one choice must have text.
+- **Checkbox (multi-select)** — the user selects one or more choices. Enter the choices as for the radio type.
+- **Slider (numeric scale)** — the user selects a value on a scale. Enter **Min** (default `0`), **Max** (default `10`), **Min Label** and **Max Label**. The labels are required, and **Min** must be less than **Max**.
+
+## Who Sees a Survey
+
+ELITEA shows a user one survey at a time. The survey must meet these conditions:
+
+- The survey is **Enabled** and has at least one question.
+- The user has not answered or closed the survey since its last change.
+
+If more than one survey meets the conditions, ELITEA shows the survey that you created first. When you change a survey, ELITEA shows it again to users who answered or closed the earlier version. You cannot restrict a survey to specific users or projects.
+
+## Edit a Survey
+
+To edit a survey:
+
+1. Select the survey in the table.
+2. Change the settings or the questions.
+3. Select **Save**. To cancel, select **Discard**.
+
+To return to the table, select **Back to list**. ELITEA does not ask you to confirm unsaved changes.
+
+## Delete a Survey
+
+To delete a survey:
+
+1. In the **Actions** column of the survey, select the delete icon (**Delete survey**).
+2. In the **Delete Survey** dialog, confirm the deletion.
+
+ELITEA deletes the survey with all its questions and collected answers.
+
+## View the Results
+
+To review and export the answers, use **Survey Reports**. For more information, see [Survey Reports](../../monitoring-audit/survey-reports).
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Configuration Overview](./configuration-overview)
+</Callout>

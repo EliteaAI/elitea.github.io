@@ -1,0 +1,88 @@
+---
+title: "Features Overview"
+sidebarTitle: "Overview"
+description: "Turn platform features on or off, and set their defaults and limits for all projects, in ELITEA Admin Portal."
+---
+
+In **Features**, you can turn platform features on or off and set their defaults and limits for all projects. A setting applies to every user and project on the platform.
+
+To open **Features**, in the sidebar, select **Features**. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/features/features-overview/features.png | alt: Features page with the list of nine pages on the left, the Chat page with collapsed blocks and the Discard and Save buttons at the bottom. */}
+
+## Features Pages
+
+A list on the left side of **Features** has nine pages. Select a page to open it.
+
+<CardGroup cols={3}>
+  <Card title="Chat" icon="comments" href="./chat">
+    Auto Model Selection, voice, mentions, sharing, summarization testing, mid-turn input, suggestions, chat starters and Code Mode.
+  </Card>
+  <Card title="Skills" icon="bolt" href="./skills">
+    Skill limits and project skill access.
+  </Card>
+  <Card title="Publishing" icon="upload" href="./publishing">
+    Agent and skill publishing, validation rules and categories.
+  </Card>
+  <Card title="MCPs" icon="plug" href="./mcps">
+    The MCP feature switch and its menu entries.
+  </Card>
+  <Card title="Cost & Usage" icon="wallet" href="./cost-usage">
+    Budget defaults, usage mode, tool spend, model prices and complexity.
+  </Card>
+  <Card title="Schedules" icon="clock" href="./schedules">
+    Limits and switches for agent, pipeline and index schedules.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="./webhooks">
+    Limits for runs started by webhooks.
+  </Card>
+  <Card title="Run History" icon="clock-rotate-left" href="./run-history">
+    Recording of runs started through the API and MCP.
+  </Card>
+  <Card title="Notifications" icon="bell" href="./notifications">
+    Notifications about project membership changes.
+  </Card>
+</CardGroup>
+
+A setting appears only when the plugin that owns it is running. A page can show fewer settings than this documentation lists, and a page without available settings shows *No configurable fields available for this section*.
+
+## Page Layout
+
+Each page groups its settings in blocks. Select the title of a block to expand or collapse it. The number next to the title is the number of settings in the block. Each setting has a title, a short description and a control.
+
+The default value of a setting applies until you save a different value.
+
+## Save Settings
+
+The bar at the bottom of a page has two buttons:
+
+- **Save** — saves your changes. The button is available only when you changed a value and all values are valid.
+- **Discard** — resets all unsaved changes on the page to the saved values.
+
+To change settings:
+
+1. Open a page and change the settings.
+2. Select **Save**.
+
+ELITEA Admin Portal shows *Configuration saved successfully*. A page can include settings of several sections. ELITEA saves each section separately. If one section fails, it shows *Failed to save* with the reason, and the sections saved before it keep their changes.
+
+If you select another page while you have unsaved changes, ELITEA Admin Portal asks *You have unsaved changes. Discard them?* Select **OK** to discard the changes and open the page. Select **Cancel** to stay on the page.
+
+## Settings That Need a Reload
+
+A setting with the **Reload required** label takes effect only after its plugin reloads. After you save such a setting, ELITEA Admin Portal shows *Configuration saved. Reload required:* followed by the plugin and pylon names, and a **Reload required** bar with one button for each plugin. Select the button to reload the plugin.
+
+Only the **Schedules Max Parallel Runs** setting has this label. All other settings take effect without a reload, but some settings reach users only after they refresh the browser. The description of each setting states this. For more information, see [How Admin Settings Apply](../overview#how-admin-settings-apply).
+
+## Controls That Save at Once
+
+A few controls do not use **Save**. They save when you change them, and each shows its own success or error message:
+
+- **Auto Model Selection** and **Summarization Testing** on the **Chat** page
+- **Import** in **Model Prices Source** on the **Cost & Usage** page, which runs an import and does not store a setting
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Admin Portal Overview](../overview)
+- [Access & Roles](../overview#admin-roles--project-roles)
+- [Configuration Overview](../administration/configuration/configuration-overview)
+</Callout>

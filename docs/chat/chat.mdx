@@ -1,0 +1,558 @@
+---
+title: "Chat"
+---
+
+**Chat** is the central hub where all ELITEA capabilities come together. It provides a conversational interface where you can interact with AI models, agents, pipelines, skills, toolkits and MCP servers — all in one place, using natural language.
+
+<img src="../img/chat/chat/chat.png" alt="The Chat page with an ongoing chat." />
+
+Each chat is an independent dialogue session. You can refer to earlier messages within the same chat, but context is not shared between separate chats. All chats are securely stored on the ELITEA server and are accessible from any device via the **Chat** menu.
+
+<CardGroup cols={3}>
+  <Card title="Private and Shared Chats" icon="users">
+    Keep a chat private or share it with your team or external users.
+  </Card>
+  <Card title="Enhanced Interactions" icon="comments">
+    Extend chats with modules and interact with added human and AI participants.
+  </Card>
+  <Card title="Create and Edit Entities" icon="pen-to-square">
+    Create and edit agents, pipelines, skills, toolkits, MCPs and project contexts directly from the chat.
+  </Card>
+  <Card title="Canvas Mode" icon="diagram-project">
+    View, edit, copy and download generated code, tables and diagrams.
+  </Card>
+  <Card title="Clarifying Questions and Follow-up Suggestions" icon="wand-magic-sparkles">
+    Answer the assistant's clarifying questions and use its suggestions for what to ask next.
+  </Card>
+  <Card title="Voice Capabilities" icon="microphone">
+    Dictate messages, hear replies read aloud and talk hands-free in speaking mode.
+  </Card>
+  <Card title="Context Management" icon="gauge">
+    Track token usage and manage the context window as the chat grows.
+  </Card>
+  <Card title="Playback" icon="circle-play">
+    Replay a saved chat step by step without sending requests to models.
+  </Card>
+</CardGroup>
+
+## Creating Chats
+
+There are three ways to create a new chat:
+
+* [By the **New chat** button in the left sidebar](./config-mnmt#create-sidebar) — the quickest way to start a new conversation.
+* [From a folder](./config-mnmt#create-folder) — create a chat directly inside a folder.
+* [By duplicating a chat](./config-mnmt#create-duplicate) — reuse an existing chat's participants and settings.
+
+If your project has a [default chat template](../settings/project/general#chat-configuration), ELITEA [applies it automatically](./config-mnmt#work-with-chat-templates) when you create a new chat with a **New chat** button or from a folder.
+
+## Chat Structure
+
+In ELITEA, all chats are located in the dedicated **Chat** page that consists of the main chat area and the **PARTICIPANTS** panel. CHATS sidebar is integrated into the [ELITEA sidebar](../platform/interface#sidebar):
+
+- CHATS sidebar lists your chats, organized by time period or in folders.
+- Main chat area displays the chat header, message history and message input toolbar for the active chat.
+- PARTICIPANTS panel shows the human and AI participants added to the current chat—agents, skills, pipelines, toolkits, MCPs and users.
+
+<img src="../img/chat/chat/chat_page-structure.png" alt="The Chat page with the CHATS sidebar, PARTICIPANTS panel, Context Management widget and main chat area labeled." />
+
+### CHATS Sidebar
+
+In the CHATS sidebar, you can view all your chats, organized by time period or in folders. You can also create new or import external chats, rename or delete existing ones and manage folders.
+
+Public chats have the users icon to distinguish them from your private ones.
+
+<img src="../img/chat/chat/chat_public-icon.png" width="250" alt="The green users icon that marks a public chat in the CHATS sidebar." />
+
+At the top of the CHATS sidebar, you see three action icons:
+
+<img src="../img/chat/chat/chat_sidebar_actions-icons.png" width="300" alt="The CHATS header with the Search chats, Create folder and Import chat buttons." />
+
+* **Search chats**—to find chats in the list.
+* **Create folder**—to [create folders](./config-mnmt#create-folders) for organizing your chats. This icon is unavailable if you do not have permission to create folders.
+* **Import chat**—to [import chats from a backup file](./config-mnmt#import-a-chat). This icon requires permission to create chats and is not available in the public project.
+
+#### Chats and Folders Organization
+
+By default, chats are organized by time period:
+
+| Period | Description |
+|--------|-------------|
+| **Today** | Chats created or active today appear at the top. |
+| **This Week** | Chats from the current week are grouped together. |
+| **Older** | All chats older than this week are grouped under this section. |
+
+This automatic time-based sorting helps you quickly locate recent chats.
+
+<img src="../img/chat/chat/chat_sidebar_organization.png" width="250" alt="The CHATS sidebar with pinned chats, the Docs and Research folders and the collapsed Today, This Week and Older groups." />
+
+**Pinned chats** will always appear at the very top, regardless of their creation date.
+
+**Folders** allow you to organize chats into custom groups. You can create folders, rename them and move chats into them for better organization:
+
+* Folders are displayed in the CHATS sidebar above the time-based sections.
+* Within a folder, chats are sorted by their creation date.
+* You cannot pin chats inside a folder but you can pin the folder itself.
+* You can move chats between folders or back to the main list at any time.
+* You can [move a chat to a folder](./config-mnmt#move-chats-to-folders) from its overflow menu or by simply dragging and dropping it into the desired folder.
+
+#### Chats and Folders Actions
+
+In the CHATS sidebar, you can perform these actions from the chat's overflow menu:
+
+* **Rename**: Change the chat's name. Available to the chat's creator and to users who can manage the chat.
+* **Move to**: Move the chat into a folder, or back to the main list. If no folder exists, you can create one by selecting **+ New Folder**. Available only to the chat's creator, who must also have permission to create and update folders. Not available while the chat is pinned.
+* **Playback**: Simulate the chat without any engagement with models—a read-only replay with forward/backward navigation. Well suited for demos and for stepping through the chat turn by turn using the on-screen controls or the keyboard arrows (left/right).
+* **[Duplicate](./config-mnmt#create-duplicate)**: Create a new chat with the same privacy setting and participants as the original. Messages and history are not copied. Available to the chat's creator and to users who can manage the chat.
+* **[Export](./config-mnmt#export-a-chat)**: Download the chat as a file, with or without attachments. Available to the chat's creator and to users who can manage the chat.
+* **Share**: Share the chat with project members or with people outside ELITEA. What happens depends on your project and rights:
+  * In team projects, if you can manage the chat, **Share** opens the **Share Chat** dialog. Otherwise, it copies a link to the chat for project members who already have access.
+  * In private projects, **Share** opens the **Share Chat** dialog with external links only. It is hidden if your administrator turned off external sharing or if you cannot manage the chat.
+  * In the public project, **Share** copies a link to the chat.
+* **Pin on top** / **Unpin**: Pin the chat to the top of the list, or unpin it. Available to anyone who can see the chat; a chat already inside a folder cannot be pinned.
+* **Delete**: Permanently remove the chat after you confirm. Available only to the chat's creator.
+
+The **Share Chat** dialog has two tabs:
+
+* **Team**: Choose who has access to the chat: **Whole Team**, specific users or **Only You**. A chat shared with the whole team is public: all project members can see and interact with it.
+* **Externally**: Create, copy and revoke secure, read-only links so people outside ELITEA can view the chat. This tab is available after the first message in the chat.
+
+Unlike chat actions, all **folder actions are restricted to the folder's creator** and also require the corresponding folder permission:
+
+* **New chat**: Create a new chat already assigned to the folder.
+* **Rename**: Select **Rename** in the folder contextual menu, update the folder name and click the **✔** button to save your changes.
+* **Pin on top** / **Unpin**: Select **Pin on top** in the folder contextual menu to keep the folder at the top of the **CHATS** sidebar for quicker access. Select **Unpin** to remove it from the top.
+* **Delete**: Permanently remove the folder. Deleting a folder will not delete the chats inside it — they will be moved back to the main **CHATS** list.
+
+### Main Chat Area
+
+The main chat area contains the chat header, message history and message input field with the associated controls.
+
+The message input field of a new empty chat includes these controls:
+
+<img src="../img/chat/chat/chat_main-area_empty.png" alt="An empty chat with the message input field, the + button, voice input and speaking mode, and the model selector and settings below." />
+
+| Control | Description |
+| --- | --- |
+| **`+`** | Attach files, turn on modules, add agents, pipelines, skills, toolkits or MCPs, or invite users. |
+| **Voice input** | Dictate your message using the microphone. |
+| **Speaking mode** | Turn on hands-free speaking mode for a fully spoken chat. |
+
+Under the message input field, you can choose the model that responds and configure it:
+
+| Control | Description |
+| --- | --- |
+| **Model selector** | Choose which LLM model responds in this chat. |
+| **Model settings** | Configure the parameters of the selected model. |
+
+If an agent, pipeline or skill is the active participant, this row shows its panel instead. In the panel, you can switch the participant, select its version, set variables and open its settings. To return to a model, select **Switch to model**.
+
+<img src="../img/chat/chat/chat_msg-input-controls_agent-attached.png" width="250" alt="The row under the message input field with the active skill, its version and the settings and close icons." />
+
+As the conversation progresses, the message input field includes these additional controls:
+
+| Control | Appears when | Description |
+| --- | --- | --- |
+| **Send** | You have typed a message | Sends your message. Replaces the **Speaking mode** button once the input field is not empty. |
+| **Stop generating** | The AI is generating a response | Interrupts the response early and restores your last message to the input field. |
+| **Send to the running agent** | Mid-turn input is turned on and a response is being generated | Injects your message into the running turn instead of starting a new one. |
+| **Clear chat** | The chat is saved | Clears the current conversation. Only the chat author can use it, and only after the chat has messages. |
+| **Context management** | The chat is saved | Shows how much of the context window the chat uses. |
+
+#### Message Input Field
+
+Type your message in the input field, then select **Enter** to send it, or **Shift+Enter** to insert a line break without sending. Enter `@` followed by a name to mention a user, `#` followed by a name to mention an agent, pipeline or skill, or `/` followed by a name to mention a toolkit and select one of its tools.
+
+While the AI is generating a response (unless mid-turn input is turned on for your project), the input field is disabled — select **Stop generating** to interrupt the response early. Stopping restores your last message to the input field so you can edit and resend it.
+
+ELITEA shows how long each step of a response took — each tool call, LLM step and sub-agent section displays its duration, both while the response is generated and when you reopen the chat later. If the real duration is unknown, ELITEA does not show one.
+
+<img src="../img/chat/chat/chat_tool-responce-time.png" width="350" alt="A tool call chip showing its model and elapsed time." />
+
+While an agent or pipeline participant is running or paused for your input, a status pill appears above the message input, reading *"Agent is running..."* or *"Pipeline is running..."* while it works, or *"Agent paused — waiting for your input..."* once it needs you to respond (shortened to *"Waiting for your input..."* when the chat area is narrow).
+
+<img src="../img/chat/chat/chat_agent-running.png" alt="Status pill showing that the agent is running." />
+
+If your ELITEA administrator has [turned on mid-turn input for your project](../settings/project/general#chat-configuration), you can keep typing and send additional messages while the AI is still generating a response, up to 4000 characters per message. The message is injected into the running turn instead of starting a new one.
+
+Each message you send this way is queued until ELITEA can inject it into the running turn. While messages are waiting, ELITEA lists them above the input field as *"Waiting messages – N"*, and you can remove a queued message before it is delivered.
+
+<img src="../img/chat/chat/chat_min-turn-input.png" alt="The chat input field with a Send to the running agent button shown during response generation." />
+
+Chat answers keep running when you switch to another chat. In the CHATS sidebar, ELITEA shows you status indicators for your chats:
+
+- A spinning circle means that the chat is generating a response. A tooltip says that the chat is generating.
+- A dot means that the chat finished generating a response while it was not open or is waiting for your answer. The tooltip is "New response" or "Waiting for your answer".
+
+<img src="../img/chat/chat/chat_status-indicator.png" width="300" alt="Three chats under Today: one with a spinning circle, one with a dot and one with no indicator." />
+
+If a scheduled run of an agent or pipeline that is a participant of the open chat finishes while you have that chat open, ELITEA shows a dismissible notice above the message input reporting **Success** or **Failed**, with an **Open run** link to its run history.
+
+#### Model Selector & Settings
+
+You can use the **model selector dropdown** under the message input field to select the LLM that will respond to your messages.
+
+<img src="../img/chat/chat/chat_model-selector.png" width="350" alt="The model selector dropdown at the bottom of the chat." />
+
+The dropdown lists all LLMs available in your project as well as the **Auto** option that allows ELITEA to select the model automatically.
+
+Each model in the list can carry a capability label — an icon shown next to its name indicating that it supports **image analysis** or **reasoning**:
+
+<img src="../img/chat/chat/chat_model-labels.png" width="300" alt="A model name in the selector with an image analysis or reasoning capability icon." />
+
+| Label | Meaning |
+|-------|---------|
+| Image analysis | The model accepts image inputs alongside text |
+| Reasoning | The model uses extended chain-of-thought reasoning |
+
+Once you select a model, its name is displayed on the selector button.
+
+Next to the model selector, you can see the **Settings** (⚙️) icon where you can fine-tune the response generation.
+
+<Info>
+For detailed information about model settings, see [Select and Set up Models](./config-mnmt#configure-models).
+</Info>
+
+#### Attachments
+
+You can attach files and images directly to chats for AI-powered analysis. This enables multimodal interactions where AI can process visual content, documents and data files alongside text-based queries.
+
+<CardGroup cols={3}>
+  <Card title="Image analysis" icon="image">
+    Upload images for visual analysis, OCR, content extraction and AI-powered interpretation.
+  </Card>
+  <Card title="Document processing" icon="file-lines">
+    Attach documents for content indexing, semantic search and information retrieval.
+  </Card>
+  <Card title="Data files" icon="table">
+    Upload CSV, JSON and other data formats for data processing.
+  </Card>
+</CardGroup>
+
+You can attach files to a chat by clicking the **`+`** icon in the chat input toolbar and selecting **Attach Files**. You can also drag-and-drop files directly onto the chat input area or paste files from your clipboard.
+
+You can also enable attachments for [agents](../agents/agents) and [pipelines](../pipelines/pipelines).
+
+**How Attachments Work**
+
+Every file you attach is automatically uploaded to the default `attachments` bucket in *Artifacts* — no manual configuration is required.
+
+* **Images** are sent directly to the LLM for real-time vision analysis.
+* **Non-image files** (documents, code, data) are indexed into a vector database and retrieved via semantic search.
+
+**Attachment Limits**
+
+| Limit | Value |
+|-------|-------|
+| Max files per message | 10 |
+| Max total size | 150 MB |
+| Max size per file | 150 MB |
+| Max image attachments | 10 |
+
+**Attachments in Different Chats**
+
+| Chat Type | Attachment availability |
+|---------|------------------------|
+| **Direct LLM / model chat** | Always enabled — the **Attach Files** item is active whenever no agent or pipeline is selected. |
+| **Agent-based chat** | Only enabled if the agent has **Attachments** toggled on in **MODULES**. If not enabled, **Attach Files** is grayed out with the tooltip: *"Attachments aren't available for the selected agent or pipeline."* |
+| **Pipeline-based chat** | Same rule as agents — requires `attachments` in the pipeline's **MODULES**. |
+
+<Info>
+For detailed information about attachments, including agent configuration and file management, see [Working with Chat Attachments](./attachments).
+</Info>
+
+#### Modules
+
+Modules enhance your chats without requiring external integrations:
+
+<CardGroup cols={3}>
+  <Card title="Image Creation" icon="image" href="../modules/image-generation" />
+  <Card title="Web Search" icon="magnifying-glass" href="../modules/web-search" />
+  <Card title="Data Analysis" icon="chart-bar" href="../modules/data-analysis" />
+  <Card title="Elitea Builder" icon="sitemap" href="../modules/elitea-builder" />
+  <Card title="Ask User" icon="circle-question" href="../modules/ask-user" />
+  <Card title="Planner" icon="list-check" href="../modules/planner" />
+  <Card title="Python Sandbox" icon="terminal" href="../modules/python-sandbox" />
+  <Card title="Swarm Mode" icon="people-group" href="../modules/swarm-mode" />
+  <Card title="Smart Tools Selection" icon="bolt" href="../modules/smart-tools-selection" />
+</CardGroup>
+
+Default modules are configured by project administrators in **Settings**,  [General > Default Modules](../settings/project/general#default-modules).
+
+All team members can turn a module on or off for their own chats or agents at any time, regardless of the project default.
+
+ELITEA shows the number of turned-on modules next to **Modules** in the **+** menu.
+
+<img src="../img/chat/chat/chat_modules_number-on.png" width="350" alt="The + menu with the number 4 next to Modules and the list of modules with their toggles." />
+
+<Info>
+For detailed information about modules, see [Modules Overview](../modules/modules).
+</Info>
+
+#### Voice Capabilities
+
+ELITEA lets you interact with chat using your voice instead of (or alongside) typing:
+
+- **Voice Input** — dictate your messages using the microphone; the transcript is inserted directly into the chat input.
+- **Text-to-Speech** — have the AI's responses read aloud, with playback controls and voice settings you can customize.
+- **Speaking Mode** — hold a fully hands-free, spoken chat: ELITEA listens, sends, plays back the reply and listens again automatically.
+
+Voice capabilities rely on speech recognition (ASR) and text-to-speech (TTS) models configured for your project, falling back to your browser's built-in voice support when none is set up.
+
+<Info>
+For detailed information about voice capabilities, see [Voice Capabilities](./voice), including [Voice Input](./voice#voice-input), [Text-to-Speech](./voice#text-to-speech) and [Speaking Mode](./voice#speaking-mode).
+</Info>
+
+### PARTICIPANTS Panel
+
+The **PARTICIPANTS** panel lists human and AI participants taking part in the current chat.
+
+#### AI Participants
+
+AI Participants are additional resources you can add to a chat to extend its capabilities:
+
+<CardGroup cols={3}>
+  <Card title="Agents" icon="robot">
+    Pre-configured automated workflows or specialized bots designed for specific tasks.
+  </Card>
+  <Card title="Pipelines" icon="diagram-project">
+    Multi-step automated processes that orchestrate agents and toolkits.
+  </Card>
+  <Card title="Skills" icon="cogs">
+    Pre-configured functions that extend the capabilities of agents.
+  </Card>
+  <Card title="Toolkits" icon="toolbox">
+    Collections of tools and integrations (e.g., GitHub, Jira, Confluence) that extend chat capabilities.
+  </Card>
+  <Card title="MCPs" icon="server">
+    Pre-built or custom remote Model Context Protocol servers that expose additional tools to the chat (e.g., Playwright, Figma).
+  </Card>
+</CardGroup>
+
+You can add any combination of agents, pipelines, skills, toolkits and MCPs to a chat. ELITEA supports these actions on participants:
+
+* **Add**: Add a participant using the **`+`** button in the message input toolbar or the `#` and `~` mention in the chat input field.
+* **Edit or view settings**: Hover over a participant's card and select **Edit** on a toolkit's, skill's, pipeline's or agent's card to open it in the editor, or to view its settings if you do not have edit permission.
+* **Log out**: For a connected remote MCP participant, select the log-out icon on its card to disconnect your account.
+* **Remove**: Hover over a participant's card and select the remove icon to remove it from the chat.
+
+You can also collapse the panel to an icon-only view using the arrow button in the panel header.
+
+<Info>
+For detailed information about working with participants, see [Working with Participants and Users](./participants).
+</Info>
+
+#### Users
+
+In team projects, you can invite members of your team to collaborate in a chat.
+
+<Note>
+Users can only be invited to a chat in team projects. Private projects have no other members, so this section does not apply there.
+</Note>
+
+Unlike AI participants, users do not extend what the chat can do. Inviting a user gives that person access to the chat.
+
+A private chat is open only to its owner and the users invited to it, so a project member must be invited to see it. A chat that is open to the whole team needs no invitations, because every project member already has access. ELITEA notifies users when you add them to a chat or remove them from it. The chat owner cannot be removed.
+
+**New Chat**
+
+In a new chat, select **+** in the message input toolbar, then select **Invite Users**. Only the chat owner or an editor with access can invite users. The invited users are listed in the **PARTICIPANTS** panel as **Users**.
+
+The **Invite Users** option is available only in a new chat. 
+
+**Saved Chats**
+
+After you save the chat, the **Users** section shows who has access instead of the invited users: **Only You**, the number of invited users or **Whole Team** with the number of members.
+
+<img src="../img/chat/chat/chat_participants_2users.png" width="250" alt="The Users section of the PARTICIPANTS panel showing the access label 2 users." />
+
+To add a user to a saved chat, select **Share**, then use the **Team** tab to add people from the team project.
+
+<img src="../img/chat/chat/chat_participants_users.png" width="250" alt="The Users section of the PARTICIPANTS panel showing Only You and the Share button." />
+
+**Mention Users**
+
+You can mention only users who have access to the chat. If you mention someone who cannot open it, ELITEA shows an error that names those users.
+
+To mention a user, hover over their avatar in the PARTICIPANTS panel and select it, or type `@` followed by their name in the message input field. Either way, ELITEA inserts `@` and the user's name into your message and notifies that user. In a saved chat, select the access label to choose a user from a list, or select **All users** to mention everyone.
+
+#### Context Management
+
+The **Context Management** widget tracks token usage for the chat in real time and lets you adjust how ELITEA manages context as the conversation grows. Context management is always on — there is no setting to turn it off.
+
+Context Management has three modes — collapsed, compact and configuration:
+
+- **Collapsed** is a control in the message input field, a small ring takes its place, showing the percentage of the context window used. At hover, it displays the context window (**Balanced** or **Full**), the percentage of the window used and left, and the tokens used out of the maximum.
+
+  Select the control to open the compact view in a popover.
+
+  <img src="../img/chat/chat/chat_context-mngmt_collapsed.png" width="200" alt="The collapsed Context Management ring in the message input field with its tooltip showing the context window and tokens used." />
+
+- **Compact** — when you select the control in the message input field, the widget shows the current context window (**Balanced** or **Full**), a progress bar with current tokens used, **Messages** and **Summaries** counts and usage totals (input tokens, output tokens and an approximate cost). Select the edit icon to open the configuration modal, where you can set the context window, automatic summarization and the assistant's persona for the chat.
+
+  <img src="../img/chat/ctxt-bdgt/ctxt-bdgt_compact.png" width="250" alt="The Context Management widget in compact mode, showing the context window, token usage, messages and summaries counts and usage totals." />
+
+As usage approaches the limit, the progress bar turns amber at roughly 90% of usable input and red at 100%, and ELITEA begins automatically summarizing older messages if automatic summarization is on.
+
+<Info>
+For detailed information about the Context Management widget, including its configuration modal and automatic summarization, see [Managing Context and Budgets](./ctxt-bdgt#context-management).
+</Info>
+
+## Chat & Folder Visibility
+
+Visibility and access rules for chats and folders depend on your project type — private or team.
+
+**Private Project**
+
+In a private project, only you can see, access and manage any chats and folders:
+* **Visibility**: Only you (the creator) can see and access any chats and folders.
+* **AI participants**: You can add agents, pipelines, skills, toolkits and MCPs as AI participants.
+* **Users**: You cannot add other users as participants.
+
+**Team Project**
+
+Team projects support shared collaboration with configurable chat visibility.
+
+* **Folders**: Folders are private. Only you can see and delete the folders you create, and other team members cannot see them.
+* **Chats**: A chat is only visible to you if you are added to it as a user.
+* **Public chats**: Chats can be marked as public — visible and interactable by all project members.
+
+<Warning>
+Making a chat **public is reversible** — you can convert it back to private, when necessary.
+</Warning>
+
+In both private and team projects, you can [share a chat with users outside ELITEA](./config-mnmt#share-chats-with-external-users) through a secure, read-only link, unless your ELITEA administrator has turned off external chat sharing.
+
+## Chat Responses and Outputs
+
+Beyond plain text responses, ELITEA can ask you clarifying questions, suggest follow-up messages and open entities directly from a chat response.
+
+### Clarifying Questions
+
+When you turn on the **Ask User** module for your chat or agent, LLM can pause and ask you one or more clarifying questions instead of guessing. These clarifying questions are shown as a card in the chat:
+
+* Each question appears one at a time, with a stepper showing your position (e.g. `1/4`) and arrows to move between questions.
+* You can select one of the provided options, or use the free-text field to enter your own answer.
+* Select **Continue** to submit your answer and move to the next question, or **Skip** to leave a question unanswered.
+
+Your answers are sent directly back to the chat or agent to resume its run, not as a new chat message.
+
+<img src="../img/chat/chat/chat_clarify.png" alt="A clarifying question card in the chat with answer options and a free-text field." />
+
+<Note>
+**Ask User** must be turned on for the chat or agent you work with. You can check whether it is enabled by default for your project in **Settings** > **General**.
+</Note>
+
+<Info>
+For detailed information, see [Ask User](../modules/ask-user).
+</Info>
+
+### Follow-up Suggestions
+
+After a response, ELITEA can automatically suggest possible next messages, shown as clickable chips below the last message:
+
+<img src="../img/chat/chat/chat_follow-up-suggestions.png" alt="Follow-up suggestion chips shown below the last message in the chat." />
+
+Select a suggestion chip to insert its text into the message input field. The suggestion is not sent automatically — review or edit it, then send it like any other message.
+
+<Note>
+Follow-up suggestions are controlled by your ELITEA administrator and are only generated in live chat sessions, not in scheduled or webhook-triggered runs.
+</Note>
+
+### Conversation Starters
+
+When you add a participant to a chat, the configured conversation starter for that participant is automatically displayed in the chat. This provides you with the immediate context and guide you on how to interact with each participant.
+
+<img src="../img/chat/chat/chat_conversation-starters.png" alt="Two conversation starters above the message input field of a chat with the Button Name Suggester agent." />
+
+### Sensitive Action Authorization
+
+When an agent or pipeline attempts to call a **sensitive tool** (such as deleting a repository, running a shell command or dropping a database table), the conversation automatically pauses and displays an authorization card before anything is executed.
+
+Each sensitive tool invocation is reviewed independently. Authorizing one call does **not** auto-approve subsequent calls to the same tool — every invocation requires a separate user decision.
+
+<Info>
+For detailed information about how the guardrail works, configuration options and pipeline behavior, see [Sensitive Action Authorization Guardrail](./action-auth).
+</Info>
+
+### Input Guardrails
+
+Separately from sensitive tool calls, your platform administrator can configure guardrails that check the message you are about to send, before it reaches the model. Depending on the policy, ELITEA responds in one of three ways:
+
+* **Block** — your message is rejected outright, with an explanation of why.
+* **Redact** — sensitive content is removed from your message before it is processed, and you are notified.
+* **Warn** — your message is sent as usual, but ELITEA shows a caution alongside it.
+
+### Chat-Generated Entities
+
+When an agent or pipeline generates an **Agent**, **Pipeline**, **Toolkit**, **MCP**, **Skill** or **Project Context** in a chat message, ELITEA automatically opens it in the Canvas side-by-side with the chat main area:
+
+<img src="../img/chat/chat/chat_generated-open-in-canvas.png" alt="A chat-generated entity opened in the Canvas area next to the chat." />
+
+All entities open in the matching editor with the generated content pre-filled. You can review and refine your agent, skill or other generated entity before saving it to your project.
+
+If ELITEA generated several entities in a single message, they are opened in separate tabs in the Canvas area. You can switch between them using the tabs at the top of the Canvas:
+
+<video src="../img/chat/chat/chat_canvas-two-tabs.mp4" controls></video>
+
+Besides opening in Canvas, generated entities are displayed as chips in the chat message. You can interact with them directly from the chat:
+
+* Hover over the chip to reveal the **Edit** and **Delete** icons.
+* Select **Edit** to open the entity in its matching editor (Agent, Pipeline, Toolkit, Skill or Project Context editor) in a Canvas-side tab, where you can review and refine it before saving.
+* Select **Delete** to discard the generated entity without creating it.
+
+<Info>
+MCPs do not have a separate chip type — a generated MCP is a Toolkit definition, shown with the MCP icon on its chip and opened in the same Toolkit editor.
+</Info>
+
+## Troubleshooting
+
+<Accordion title="Chat Not Loading">
+Check your network connection and refresh the page. If the issue persists, verify you have access permissions to the chat.
+</Accordion>
+
+<Accordion title="Cannot Add Participants">
+Ensure you have the necessary permissions. For team projects, verify that the participant (agent, pipeline, toolkit or MCP) exists and is accessible to you.
+</Accordion>
+
+<Accordion title="Attachments Not Working">
+Verify that attachments are enabled for the chat. Check that your file format is supported and within size limits.
+</Accordion>
+
+<Accordion title="Modules Not Appearing">
+Ensure modules are enabled in the chat toolbar. For agents, verify the tools are configured in the agent's TOOLS section.
+</Accordion>
+
+<Accordion title="Model Not Responding">
+Check that you have selected a valid LLM model and that your project has access to it. Verify token limits and model settings are correctly configured.
+</Accordion>
+
+<Accordion title="A Response Shows an Error">
+If a response fails, ELITEA shows a plain-language headline explaining what happened. Select **Error debugging info** to expand the full error trace, which you can copy or download.
+
+If the model could not finish a response after several automatic continuation attempts, ELITEA shows the partial output it managed to generate along with the error, so you do not lose that output.
+
+If a response was blocked because your project's cost budget was reached, see [Budget Management](./ctxt-bdgt#budget-management) for what to do next.
+</Accordion>
+
+<Accordion title="Canvas Editor Not Opening">
+Verify that the generated content is in a supported format (code, table or Mermaid diagram). Check that you are interacting with a compatible participant (agent, pipeline or LLM model).
+</Accordion>
+
+<Accordion title="Shared Chat Link Not Working">
+Ensure the recipient has access to the team project and appropriate permissions. Verify the chat has not been deleted or made private.
+</Accordion>
+
+<Accordion title="Voice Input Not Working">
+- **Microphone icon is hidden**: No server-side ASR model is configured and your browser does not support the Web Speech API. Check your browser compatibility or ask your administrator to configure an ASR model.
+- *"Microphone access denied."*: Allow microphone access in your browser settings and reload the page.
+- *"No microphone found."*: Connect a microphone and try again.
+- *"Voice input requires an internet connection."*: A network error occurred during server-side transcription. Check your connection and try again.
+</Accordion>
+
+For further assistance, contact your platform administrator.
+
+<Info title="See Also">
+* [Chat Configuration & Management](./config-mnmt)
+* [Sensitive Action Authorization Guardrail](./action-auth)
+* [How to Use Canvas](../canvas/how-to-canvas)
+</Info>

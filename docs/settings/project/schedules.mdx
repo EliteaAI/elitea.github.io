@@ -1,0 +1,331 @@
+---
+title: "Schedules"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | rewritten 2026-12-02 | EliteaUI release/2.0.9@39d83ef | elitea-sdk release/2.0.9@e6748a0 | elitea_core release/2.0.9@1461134*/}
+---
+
+In **Schedules**, you can view, create and manage all agent, pipeline and toolkit index schedules in the project.
+To open **Schedules**, in **Settings**, select **Schedules**.
+
+<img src="../../img/settings/project/schedules/schedules.png" alt="Schedules page with the Export and Import buttons, the filters and the table of schedules." />
+
+## Permissions
+
+**Schedules** is shown only to users who have permission to list schedules. Creating, editing, running and deleting a schedule each require their own permission:
+
+| Permission | Controls |
+| --- | --- |
+| **List** | Viewing the **Schedules** page and list. |
+| **Details** | Viewing a single schedule. |
+| **Create** | Creating a schedule, including with **Build with AI**. |
+| **Update** | Editing, pausing and resuming a schedule. |
+| **Run** | **Run Now**, **Test Run** and triggering a manual run. |
+| **Delete** | Deleting a schedule. |
+| **Admin** | Filtering the list by owner, reassigning a schedule's owner and editing the project-wide **Run without approval** setting. |
+| **Export** and **Import** | Exporting or importing schedules. |
+
+<Note>
+In your private project, there are no other members to own a schedule, so every schedule belongs to you. With the permissions above, you see, run and delete every schedule in the project.
+</Note>
+
+## Schedules Page Structure
+
+The **Schedules** page includes a header, a table that lists all schedules in the project, and filters you can use to narrow the list.
+
+### Schedules Table
+
+The schedules table lists every schedule in the project, with these columns:
+
+| Column | Description |
+| --- | --- |
+| **Name & Description** | The schedule's name, linking to its detail page, and its description. |
+| **Entity Name** | The agent, pipeline or toolkit index the schedule runs, and its version. |
+| **Schedule** | A plain-language summary of when the schedule runs. |
+| **Next run** | When the schedule is next due to run. |
+| **Last run** | When the schedule last ran, with a status chip (for example, **Success**). |
+| **Owner** | The project member the schedule belongs to. |
+| **Enabled** | A toggle showing whether the schedule is active or paused. |
+| **Actions** | Actions you can perform on the selected schedule. |
+
+You can sort the table by **Name & Description**, **Entity Name**, **Next run**, **Last run** and **Enabled**. At the bottom of the table, you can set the number of schedules per page to 10, 20, 50 or 100.
+
+### Schedule Filters
+
+You can use the filters to narrow the list. To remove all filters, select **Clear filters**.
+
+| Filter | Filters by |
+| --- | --- |
+| **Search** | Schedule name. |
+| **Type** | *Agent*, *pipeline* or *toolkit index*. |
+| **Status** | The result of the schedule's last run: **Running**, **Success**, **Failed**, **Skipped**, **Blocked** or **Awaiting approval**. |
+| **Enabled** | Whether the schedule is currently active (**Yes**) or paused (**No**). |
+
+**Status** and **Enabled** are different: **Status** reflects the outcome of the last run, while **Enabled** reflects whether the schedule is currently turned on. A paused schedule still shows the status of its last run.
+
+| Status | Meaning |
+| --- | --- |
+| **Running** | The run is currently in progress. |
+| **Success** | The run completed successfully. |
+| **Failed** | The run encountered an error and did not complete. |
+| **Skipped** | The run did not start because the previous run of this schedule was still running. |
+| **Blocked** | The run stopped before starting because of a risk-check finding—for example, a missing credential that cannot wait for approval. |
+| **Awaiting approval** | The run reached a sensitive action and is paused, waiting for the owner to approve or reject it. If nobody answers within 24 hours, the run ends as **Expired**. |
+
+<Note>
+Project administrators also see an **Owner** filter, to filter the list by one or more owners. Other project members only see the schedules they own.
+
+To filter by owner, enter a name in the **Owner** filter to search the project members, then select one or more users. The first selected owner is shown as a chip, followed by the number of other selected owners. To remove an owner, select the remove icon on the chip.
+</Note>
+
+### Schedule Actions
+
+Select the **More actions** icon on a schedule to:
+
+- **Run Now** runs the saved schedule immediately, as a manual trigger. Next run does not change.
+- **Edit** opens the schedule for editing.
+- **Pause** turns the schedule off without deleting it. Shows **Resume** for a paused schedule.
+- **Run history** opens the schedule and scrolls to its **Runs** panel.
+- **Change owner** reassigns the schedule to another project member. Available to project administrators.
+- **Export** exports the schedule to a file. Requires the **Export** permission.
+- **Delete** permanently deletes the schedule.
+
+<img src="../../img/settings/project/schedules/schedules_actions.png" width="200" alt="More actions menu with the Run now, Edit, Pause, Run history, Change owner, Export and Delete actions." />
+
+If you do not have the **Run** permission, **Run Now** is shown as unavailable, with the reason.
+
+If a project administrator runs a schedule that belongs to another member, the run uses the administrator's credentials, not the owner's.
+
+ELITEA can also pause a schedule itself, for example when the owner loses access to the project, the schedule's version is deleted, the owner changes, a saved login stops working or runs are refused by credential governance. A schedule paused this way shows the reason. To turn it on again, resolve the reason and select **Resume**.
+
+<Warning>
+Deleting a schedule cannot be undone. ELITEA asks you to enter the schedule's name to confirm.
+</Warning>
+
+The exact actions you see on the selected schedule also depend on its own rules—for example, only the schedule owner or a project administrator can usually edit, pause or delete it.
+
+## Schedule Details
+
+If you select the name of the schedule in the table, ELITEA opens its details page that includes a header, a settings panel (on the left) and a runs panel (on the right).
+
+<img src="../../img/settings/project/schedules/schedules_details.png" alt="Schedule details page with the header, the Settings panel on the left and the Runs panel on the right." />
+
+In the header, you see:
+
+- The path **Schedules** > the name of the schedule. A new schedule shows **New schedule**.
+- The **Save** and **Cancel** buttons.
+- For a saved schedule, a menu with **Export**. The menu is shown only to users who have the **Export** permission.
+
+Before ELITEA saves a schedule, it checks the selected version for risks. While **Checking risks** is shown, or while the check is blocked, **Save** is unavailable. If the check finds sensitive tools, a dialog asks you to review and confirm them.
+
+After saving, a dialog can list warnings: **Waits for a person**, **Missing credential**, **Sign-in needed**, **Token may expire**, **Sensitive action** or **Scan incomplete**.
+
+### Settings Panel
+
+In the **Settings** panel, you can turn the schedule on or off and change its name, description, settings and approval rule. **Active**, at the top of the panel, turns the schedule on or off—the same state as the **Enabled** column in the table.
+
+<Note>
+You cannot change the agent, pipeline or toolkit index of a saved schedule. To use another one, create a new schedule.
+</Note>
+
+The panel has these sections: **General**, **What to Run**, **Schedule Settings** and **Approval Rule**.
+
+<img src="../../img/settings/project/schedules/schedules_details_settings.png" width="400" alt="Settings panel with the Active toggle and the General, What to Run, Schedule Settings and Approval Rule sections." />
+
+If you do not have the **Update** permission, the panel is read-only.
+
+**General**
+
+**General** shows the name, the description and the owner of the schedule.
+
+<img src="../../img/settings/project/schedules/schedules_details_general.png" width="400" alt="General section with the Name and Description fields and the owner of a saved schedule." />
+
+The name is required and can have up to 256 characters. The description can have up to 2,304 characters. You can change the name and the description.
+
+<Callout icon="lightbulb" color="#a855f7" title="Tip">
+Use a meaningful name and description. They are the only text that tells schedules apart in the **Schedules** table, and you can search the table by name.
+</Callout>
+
+In a saved schedule, **General** also shows the owner of the schedule. You cannot change the owner in the schedule details. To assign another owner, use **Change owner**.
+
+**What to Run**
+
+**What to Run** shows what the schedule runs and how. At the top, a switch has the options **Agent**, **Pipeline** and **Toolkit Index**. The fields depend on the option:
+
+<Tabs>
+  <Tab title="Agent">
+    The **Agent** tab shows:
+
+    - **Agent**, the agent to run. You can search the list by name.
+    - **Version**, the version of the agent to run. It is available after you select the agent.
+    - The **Connections** panel with one row for each toolkit of the version. A row shows **OK**, or the reason the connection is not ready. For a connection with a saved login, the row has a sign-in control.
+    - **Starting input**, the text that the run receives as its first message. It is required. Use `{{name}}` to add a variable. Each variable gets its own field.
+
+    <img src="../../img/settings/project/schedules/schedules_run_agent.png" width="400" alt="What to Run section with the Agent tab selected, showing the Agent, Version and Starting input fields." />
+
+    If you create the schedule from the agent's own **Schedules** section, the agent is already selected and you cannot change it.
+  </Tab>
+  <Tab title="Pipeline">
+    The **Pipeline** tab shows:
+
+    - **Pipeline**, the pipeline to run. You can search the list by name.
+    - **Version**, the version of the pipeline to run. It is available after you select the pipeline.
+    - The **Connections** panel with one row for each toolkit of the version. A row shows **OK**, or the reason the connection is not ready. For a connection with a saved login, the row has a sign-in control.
+    - **Starting input**, which sets how the run starts. Select one of these options:
+
+    | Option | Description |
+    | --- | --- |
+    | **Entrypoint** | Starts the pipeline from its entry point, with no starting input. |
+    | **Prompt** | Sends the **Starting input** text as the first message of the pipeline. The **Starting input** field appears only with this option. Use `{{name}}` to add a variable. |
+
+    <img src="../../img/settings/project/schedules/schedules_run_pipeline.png" width="400" alt="What to Run section with the Pipeline tab selected, showing the Pipeline and Version fields and the Entrypoint and Prompt options." />
+
+    If you create the schedule from the pipeline's own **Schedules** section, the pipeline is already selected and you cannot change it.
+  </Tab>
+  <Tab title="Toolkit Index">
+    The **Toolkit Index** tab shows:
+
+    - **Toolkit**, the toolkit that owns the index. The list shows only toolkits that have an index. You can search the list by name.
+    - **Index**, the index to run. Until you select a toolkit, ELITEA shows *Select a toolkit first to choose an index*.
+
+    <img src="../../img/settings/project/schedules/schedules_run_toolkit-index.png" width="400" alt="What to Run section with the Toolkit Index tab selected, showing the Toolkit and Index fields." />
+
+    A toolkit index runs with its saved settings, so the tab has no **Version**, **Connections** panel or **Starting input**, and the **Approval Rule** section is not shown.
+    
+    An index is unavailable for selection in these cases:
+
+    - It already has a schedule.
+    - It has no saved settings. Run the index once first.
+  </Tab>
+</Tabs>
+
+**Schedule Settings**
+
+**Schedule Settings** shows when the schedule runs. It has two tabs, **Builder** and **Cron Expression**.
+
+<img src="../../img/settings/project/schedules/schedules_details_schedule-settings.png" width="400" alt="Schedule Settings section with the Builder tab, the next run, a time zone notice and the Stop on date checkbox." />
+
+The **Builder** tab shows the schedule settings as a set of drop-down lists for the period (**Day**, **Week** or **Month**) and the time of the run.
+
+The **Cron Expression** tab shows an input with the placeholder `* * * * *`. Under the input, a hint shows the order of the five fields: minute, hour, day of the month, month and day of the week. The info icon next to the hint opens [crontab.guru](https://crontab.guru/#*_*_*_*), where you can build or check an expression.
+
+After the tabs, a box shows a summary of the rule in plain language, for example *Runs every day at 22:00*, and the next run, for example *Next run: Dec 2, 2026, 22:00*. If the expression is not valid, the box shows a dash instead of the summary, and an error message appears under the input.
+
+<Note>
+If a saved cron expression cannot be shown in the **Builder** tab, for example when it runs on several days of the month and weekdays at once, the tab is not available. ELITEA opens **Cron Expression** and shows *The Builder cannot show this expression. Edit it as text, or enter a daily time.*
+</Note>
+
+The times use your browser time zone. If a saved schedule was configured in another time zone, a notice shows both that zone and your zone. When you save the schedule, ELITEA converts the times to your time zone.
+
+If **Stop on date** is selected, ELITEA shows the selected date, and you can change it with a date picker. If the date is in the past, ELITEA shows *Pick today or a later date*. If you clear **Stop on date**, the schedule has no end date.
+
+<a id="approval-rule"></a>**Approval Rule**
+
+**Approval Rule** sets whether the schedule can skip approval when it runs a sensitive action. A sensitive action is a tool that your platform administrator marked as requiring authorization in Guardrails.
+
+- **Pause and ask me** (*default*)—the run stops and asks you for approval only when it uses a sensitive tool, or when a sign-in or credential is missing. If you do not answer within 24 hours, the run ends as **Expired**.
+- **Run without asking**—the run uses sensitive tools on its own and never waits. A missing sign-in or credential blocks saving. You are responsible for what the tools do. After you confirm this option, the section shows who confirmed it and when.
+
+<img src="../../img/settings/project/schedules/schedules_details_approval-rule.png" width="400" alt="Approval Rule section with the options Pause and ask me and Run without asking." />
+
+**Run without asking** is available only if your project administrator has turned on **Run without approval** in [General settings](./general#schedules). If that project-wide setting is off, every schedule must ask for approval on a sensitive action, and the section shows *This project does not allow running without asking*.
+
+For the full approval algorithm, see [Run Without Approval](./general#run-without-approval).
+
+### Runs Panel
+
+The **Runs** panel lists the runs of the schedule, from the newest to the oldest. The title of the panel shows the number of runs, for example **Runs (0)**. If the schedule has no runs, the panel shows **No runs yet**.
+
+<img src="../../img/settings/project/schedules/schedules_details_runs.png" alt="Runs panel with the Run Now button, the Type and Status filters and three run cards." />
+
+The title of the panel also has one of these buttons to start a run:
+
+- **Run Now** appears for a saved schedule. It runs the saved schedule and records the run as **Manual**. **Next run** does not change. If you changed the settings, ELITEA saves them first.
+- **Test Run** appears for a new schedule that is not saved yet. It runs the settings as they are, without saving the schedule. **Last run** and **Next run** do not change. After you save the schedule, **Run Now** replaces **Test Run**.
+
+<Note>
+**Run Now** and **Test Run** require the **Run** permission and are not available while a run is active. If a project administrator runs a schedule that belongs to another member, the run uses the credentials of the administrator, and the panel says so.
+</Note>
+
+The panel shows the latest 100 runs. If the schedule has more runs, the panel shows a note with the number of shown runs and the **Open Run History** link. The filters of the panel work only on the shown runs.
+
+**Filters**
+
+If the schedule has two or more runs, the panel has these filters:
+
+- **Type** lists the triggers of the runs that the schedule has.
+- **Status** lists the statuses of the runs that the schedule has.
+
+**Run cards**
+
+Each run has its own card. You can expand and collapse run cards. Only one card is expanded at a time.
+
+In the collapsed view, every run card shows:
+
+- The start time of the run. The newest run has the **LATEST** label.
+- The trigger of the run, for example **Scheduled** or **Manual**.
+- The status of the run.
+- The version of the agent or pipeline, the duration of the run and, when available, the number of tokens and the cost. For a run that waits for approval, the card shows *Paused until you decide*.
+
+<img src="../../img/settings/project/schedules/schedules_details_run-card_collapsed.png" width="400" alt="Collapsed run card with the LATEST label, the trigger, the status, the version, the duration, the tokens and the cost." />
+
+In the expanded view, every run card shows the details of the run in addition to the basic data displayed in the collapsed view:
+
+- The response of the run.
+- The **Run logs** toggle, which shows the log lines of the run. To close the log, select **Hide run logs**.
+- The **Open in Run History** button, which opens the run in Run History.
+- For a failed run, the **Run again** button, which starts the run again.
+
+<img src="../../img/settings/project/schedules/schedules_details_run-card_expanded.png" width="400" alt="Expanded run card with the response, the run logs and the Open in Run History button." />
+
+Runs can have one of these statuses:
+
+- **Success**—the run completed successfully.
+- **Failed**—the run encountered an error and did not complete.
+- **Running**—the run is in progress.
+- **Awaiting approval**—the run paused before a sensitive tool call and waits for the owner to approve or reject it.
+- **Waiting for input**—the run waits for input.
+- **Expired**—the run did not get a decision in time.
+- **Blocked**—the run stopped before starting because of a risk-check finding.
+- **Cancelled**—the run was stopped.
+- **Skipped**—the run did not start because the previous run of this schedule was still running.
+
+If a run has the status **Awaiting approval**, ELITEA expands its card and shows the **Action needed** card. The card says that the run is paused before a sensitive tool call. To continue the run, select **Approve**. To end the run, select **Reject**. The owner of the schedule decides. For a **Test Run**, the user who started it decides.
+
+## Create Schedules
+
+You can create a schedule in two ways, and the procedure is the same:
+
+- From **Settings**—in **Schedules**, select the **+** button. In **What to Run**, select the agent, pipeline or toolkit index. The button is shown only to users who have permission to create schedules.
+- From the agent or pipeline—in the editor, in the **Schedules** section, create a schedule. The agent or pipeline is already set in **What to Run**.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For detailed information about creating schedules for agents, see [Schedules in Agents](../../asp/schedules-setup).
+
+For detailed information about creating schedules for pipelines, see [Schedules Setup in ELITEA](../../asp/schedules-setup).
+</Callout>
+
+## Import & Export Schedules
+
+On the **Schedules** page, you can export schedules to a file and import them from a YAML file.
+
+The **Export** and **Import** buttons require the **Export** and **Import** permissions.
+
+In the **Import Schedules** dialog, select the YAML file to import and select **Upload**:
+
+<img src="../../img/settings/project/schedules/schedules_import.png" width="400" alt="Import Schedules dialog with the Choose a YAML file button, the selected file name and the Cancel and Upload buttons." />
+
+ELITEA shows a report of the result.
+
+## Best Practices
+
+- **Use meaningful names and descriptions**. As the number of schedules in a project grows, the **Name & Description** column is often the only way you or a teammate can tell schedules apart without opening each one.
+- **Use Test Run before saving**. Confirm the agent or pipeline runs the way you expect before the schedule goes live.
+- **Prefer Builder over Cron Expression** unless you need a pattern the Builder cannot express. The plain-language summary and next-run preview of the **Builder** make mistakes easier to catch than a raw cron string.
+- **Set Stop on date for temporary schedules**. For a schedule that should only run for a limited time, set an end date instead of relying on someone to pause or delete it manually later.
+- **Choose Run without asking consciously**. Only pick it for a schedule whose sensitive actions you trust to run unattended.
+- **Pause instead of delete when in doubt**. Pausing keeps the schedule's settings and history so you can resume it later. Deleting is permanent.
+- **Reassign ownership when someone leaves the project**. Use **Change owner** to keep each schedule's owner current, since its owner receives approval requests and schedule-related notifications.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [General Settings](./general.mdx#schedules)
+- [Webhooks](./webhooks)
+</Callout>

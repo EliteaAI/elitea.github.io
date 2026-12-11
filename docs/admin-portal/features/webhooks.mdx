@@ -1,0 +1,25 @@
+---
+title: "Webhooks Features"
+sidebarTitle: "Webhooks"
+description: "Set platform-wide limits for the runs that webhooks start in ELITEA Admin Portal."
+---
+
+In **Webhooks**, you can limit how many runs webhooks start at the same time on the platform.
+
+To open **Webhooks**, go to **Features** and select **Webhooks** in the list on the left. Requires **Super Admin** by default. For more information about webhooks for users, see [Webhooks](../../settings/project/webhooks).
+
+{/* SCREENSHOT: ../../img/admin-portal/features/webhooks/webhooks.png | alt: Webhooks page of Features with the expanded Webhooks block and four limit settings. */}
+
+The **Webhooks** block has four settings. Select **Save** to save your changes.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Webhook Max Running Runs** | 3 | The highest number of runs that one webhook can have at the same time. A delivery over the limit gets the response `429` with a `Retry-After` header. A project admin can set a lower value for a webhook. ELITEA keeps this value no higher than **Webhook Max Running Runs Limit**. Allowed values: 1 to 1000. |
+| **Webhook Max Running Runs Limit** | 20 | The highest per-webhook limit that a project admin can set in the project settings. Allowed values: 1 to 1000. |
+| **Webhook Project Max Running Runs** | 10 | The highest number of webhook runs that one project can have at the same time, across all its webhooks. Allowed values: 1 to 1000. |
+| **Webhook Max Waiting Runs** | 10 | The highest number of runs of one webhook that can wait for the approval of a sensitive tool at the same time. If a run pauses when this number is reached, ELITEA fails the run. A run that the owner already approved once does not count again when it pauses later. Allowed values: 1 to 1000. |
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Schedules Features](./schedules)
+- [Run History Features](./run-history)
+</Callout>

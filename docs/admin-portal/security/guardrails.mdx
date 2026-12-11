@@ -1,0 +1,84 @@
+---
+title: "Guardrails"
+description: "Block toolkits and tools, require authorization for sensitive tools, limit Enhance with AI, and inspect user input for credentials and personal data in ELITEA Admin Portal."
+---
+
+In **Guardrails**, you can set the security policies of the platform: block toolkits and tools, require authorization for sensitive tools, limit the suggestions of **Enhance with AI**, and inspect user input for credentials and personal data.
+
+To open **Guardrails**, in **Security**, select **Guardrails**. Requires **Super Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/security/guardrails/guardrails.png | alt: Guardrails page with the groups Blocked Toolkits & Tools, Sensitive Actions, Enhance with AI and Input Guardrail. */}
+
+## Guardrails Groups
+
+The settings are in four groups. All groups are collapsed when you open the page, and each group shows the number of its settings. After you change settings, select **Save**. To discard your changes, select **Discard**.
+
+ELITEA applies guardrail settings without a reload, and also on the indexer pylon. Background workers can take a short time to use the changed value.
+
+The guardrails for Model Context Protocol (MCP), publishing, mid-turn input, Code Mode, next-input suggestions and chat starters are in **Features**. For more information, see [Features Overview](../features/features-overview).
+
+## Blocked Toolkits & Tools
+
+Use this group to turn off toolkits and tools for the whole platform:
+
+- **Blocked Toolkits** — the toolkit types that are turned off. ELITEA does not register or list a blocked toolkit, and users cannot create it.
+- **Blocked Tools** — the tools that are blocked in toolkits that are otherwise allowed. For each toolkit type, add the names of the blocked tools.
+
+## Sensitive Actions
+
+Use this group to require the authorization of the user before a tool runs. The group includes these settings:
+
+- **Sensitive Action Tools** — the tools that need authorization. For each toolkit type, add the tool names. When such a tool is about to run, ELITEA shows an authorization dialog.
+- **Company Name for Policy Message** — the company name in the authorization dialog.
+- **Authorization Message Template** — the message in the authorization dialog. You can use the placeholders `{company_name}`, `{action_name}`, `{tool_name}` and `{toolkit_name}`.
+
+Outside the groups, **Sensitive Tool Effects** sets the badge and the effect text of a sensitive tool. ELITEA shows them when a user saves a schedule. Enter a JSON object that maps a toolkit type to a tool name and to `badge` and `effect`. The allowed badges are `sends_messages`, `deletes_data`, `changes_data`, `runs_code` and `needs_approval`. A tool without an entry gets the badge `needs_approval` and the effect *This tool can change data outside ELITEA.*
+
+## Enhance with AI
+
+Use this group to limit what **Enhance with AI** can propose. All settings are on by default. When you turn a setting off, **Enhance with AI** does not propose that kind of change:
+
+- **Allow Agent Instruction Fixes** — edits of agent instructions
+- **Allow Rubric Fixes** — rewording the rubric of an evaluation dimension
+- **Allow Target Threshold Fixes** — changes of the pass or fail target of a dimension
+- **Allow Expected-Output Fixes** — edits of the expected output of a dataset case
+- **Allow New Dataset Case Suggestions** — new dataset cases for a testing gap
+
+For more information about evaluations, see [Dimensions](../agent-evaluation/dimensions).
+
+## Input Guardrail
+
+Use this group to inspect the input of users for credentials and personal data. When **Inspect User Input** is on, ELITEA inspects every user message, chat history turn and agent instruction before it stores the text or sends it to a model. ELITEA never writes the detected value to logs, audit rows or traces.
+
+**Inspect User Input** is off by default. The other settings appear when you turn it on.
+
+### Actions
+
+**Credentials** and **Personal Data** each have an action. **Credentials** covers API keys, tokens, private keys and passwords. **Personal Data** covers email addresses, phone numbers, payment cards, International Bank Account Numbers (IBANs), U.S. Social Security numbers and U.K. National Insurance numbers.
+
+Select one of these actions:
+
+- `off` — ELITEA does not inspect this category. This is the default for **Personal Data**.
+- `record` — ELITEA writes an audit event and does nothing else.
+- `warn` — ELITEA writes an audit event and shows a notice to the user.
+- `redact` — ELITEA replaces the value before it stores the text or sends it to a model.
+- `block` — ELITEA refuses the message. This is the default for **Credentials**.
+
+Users see the result of `record` and `warn` in their chats. Administrators see the events in **Audit Trail** and in the logs. For more information, see [Audit Trail](../monitoring-audit/audit-trail).
+
+### Limits & Exceptions
+
+These settings control how ELITEA inspects the input:
+
+- **On Inspection Error** — what happens when an inspection fails or takes too long. With `fail_open`, the message goes through unchanged. With `fail_closed`, ELITEA refuses the message. The default is `fail_open`. ELITEA audits both cases.
+- **Inspection Time Budget (ms)** — the longest time of one inspection, from 10 to 5000 milliseconds. The default is 200.
+- **Maximum Inspected Characters** — the longest text that ELITEA inspects, from 1000 to 5000000 characters. The default is 200000. ELITEA handles a longer text as an inspection error.
+- **Allowed Patterns** — regular expressions for values that ELITEA never reports, for example the format of a known test key. Each entry must be a valid regular expression.
+- **Exempt Projects** — the projects whose input ELITEA does not inspect, for example automated test projects.
+
+To start, set the actions to `record` and review the events in **Audit Trail** before you use `redact` or `block`.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Governance](./governance)
+- [Schedules Features](../features/schedules)
+</Callout>

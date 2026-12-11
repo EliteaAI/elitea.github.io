@@ -1,0 +1,116 @@
+---
+title: "Roles"
+description: "Review and change the permissions of admin roles and project roles, and apply the standard project roles to all team projects in ELITEA Admin Portal."
+---
+
+In **Roles**, you can review and change which permissions each role includes. You can edit the admin roles, the standard project roles and the roles of the public and support projects.
+
+To open **Roles**, in **People & Access**, select **Roles**. Requires **Admin** by default.
+
+{/* SCREENSHOT: ../../img/admin-portal/people-access/roles/roles.png | alt: Roles page with the Admin Roles tab and the permission matrix with one column for each role. */}
+
+**Roles** does not create, rename or delete roles, and does not assign roles to users. To assign an admin role, use **Users**. To add a member to a project with a project role, use **Projects**. For more information, see [Users](./users) and [Projects](./projects).
+
+## Permissions & Roles
+
+A *permission* allows one area or action, for example viewing projects or editing budgets. ELITEA names each permission with dot-separated words, for example `projects.projects.projects.view`.
+
+A *role* is a set of permissions. Each user has roles, and the permissions of all roles of the user define what the user can do.
+
+## Roles Tabs
+
+**Roles** has four tabs:
+
+| Tab | Roles | Applies to |
+| --- | --- | --- |
+| **Admin Roles** | **System**, **Super Admin**, **Admin**, **Editor**, **Viewer** | ELITEA Admin Portal and platform-wide functions |
+| **Standard Roles** | **System**, **Admin**, **Editor**, **Viewer** | The template of project roles for all team projects |
+| **Public Project** | **System**, **Admin**, **Editor**, **Viewer** | The public project of the platform |
+| **Support Project** | **System**, **Admin**, **Editor**, **Viewer** | The project of the support assistant |
+
+A tab shows only the roles that exist for it. If your platform has no public project or no support project, the tab shows an error.
+
+## Permission Matrix
+
+Each tab shows a matrix of permissions and roles. Each row is a permission, and each column is a role. A selected checkbox means that the role includes the permission.
+
+ELITEA groups permissions by the first two words of their names, for example `configuration.users`. A group shows the number of its permissions. Expand a group to see its permissions.
+
+The permission matrix includes these elements:
+
+- **Search permissions** — filters permissions by name. Groups with matching permissions expand.
+- **Expand all** and **Collapse all** — expand or collapse all groups.
+- **Group checkbox** — selects or clears all permissions of the group for the role. A partly filled checkbox means that the role includes some permissions of the group.
+
+The **System** column is read-only. Only a **Super Admin** can change the **Super Admin** column.
+
+## Change Role Permissions
+
+To change role permissions:
+
+1. Select the tab of the roles.
+2. Find the permission or the group.
+3. Select or clear the checkbox in the column of the role.
+4. Select **Save**.
+
+To cancel your changes before you save, select **Discard**.
+
+ELITEA Admin Portal shows *Permissions saved successfully*. Users get the changed permissions after they reload ELITEA or ELITEA Admin Portal.
+
+<Note>
+If you remove a permission from your own role, you can lose access to a page, including **Roles**. Check the changes before you save.
+</Note>
+
+## Apply Standard Roles to Projects
+
+When you save the **Standard Roles** tab, ELITEA changes only the template. Team projects keep their permissions until you apply the template to them.
+
+To apply the standard roles to projects:
+
+1. On the **Standard Roles** tab, save your changes.
+2. Select **Apply to Projects**.
+
+ELITEA makes the permissions of the project roles in all team projects the same as the template, and shows *Permissions synced to projects successfully*. ELITEA adds the missing permissions and removes all permissions that are not in the template. Private projects and the public project keep their permissions.
+
+**Apply to Projects** is available only when the **Standard Roles** tab has no unsaved changes.
+
+**Apply to Projects** overwrites the project-specific permissions of all team projects. You cannot undo this action.
+
+## Edit the Public & Support Project Roles
+
+The public project and the support project can have permissions that differ from the standard roles. If such a project has no own permissions, its tab shows the standard roles.
+
+When you save the **Public Project** or **Support Project** tab, ELITEA replaces all permissions of that project with the matrix on the tab.
+
+## Permission Reference
+
+The following table lists the main permissions of each page of ELITEA Admin Portal. A role must include at least one of the permissions in **Open the page** to show the page in the sidebar. **SCIM Provisioning** needs both.
+
+| Page | Open the page | Change data |
+| --- | --- | --- |
+| **Users** | `admin.auth.users` | `configuration.users.users.edit`, `configuration.users.users.delete`, `admin.auth.users.super_admin` |
+| **Projects** | `projects.projects` | `projects.projects.projects.edit`, `projects.projects.backup.download`, `projects.projects.backup.full`, `projects.projects.restore.apply`, `projects.projects.restore.full` |
+| **Roles** | `configuration.roles`, `configuration.roles.permissions.view` | `configuration.roles.roles.edit`, `configuration.roles.permissions.edit` |
+| **App Requests** | `admin.auth.users` | `admin.moderation`, `admin.moderation.edit` |
+| **Secrets** | `configuration.secrets.secret.list`, `configuration.secrets.secret.create` | `configuration.secrets.secret.edit`, `configuration.secrets.secret.delete` |
+| **Authentication**, **Guardrails** | `runtime.plugins` | `runtime.plugins` |
+| **SCIM Provisioning** | `runtime.plugins` and `admin.scim.manage` | `admin.scim.manage` |
+| **Governance** | `governance.settings.view`, `governance.bindings.view`, `credentials.view` | `governance.settings.manage`, `governance.bindings.manage`, `governance.bindings.approve`, `credentials.manage`, `credentials.probe`, `credentials.approve` |
+| **Evaluation** | `configuration.evaluation.auto.view` | `configuration.evaluation.auto.edit`, `configuration.evaluation.auto.run` |
+| **Dimensions** | `configuration.evaluation.platform_dimensions.view` | `configuration.evaluation.platform_dimensions.create`, `configuration.evaluation.platform_dimensions.edit`, `configuration.evaluation.platform_dimensions.delete` |
+| **Budgets** | `models.admin.project_budgets.view` | `models.admin.project_budgets.edit` |
+| **LiteLLM** | `configuration.litellm` | `configuration.litellm.edit`, `runtime.plugins` |
+| **Model Prices** | `configuration.model_prices.prices.view` | `configuration.model_prices.prices.create`, `configuration.model_prices.prices.edit`, `configuration.model_prices.prices.delete`, `configuration.model_prices.prices.reimport` |
+| **Membership Audit** | `models.admin.lifecycle_audit.view` | None |
+| **Audit Trail** | `models.admin.audit_trail.view` | None |
+| **Survey Reports** | `models.admin.surveys.reports.view` | None |
+| **Features** | `runtime.plugins` | `runtime.plugins` |
+| **Configuration** | `runtime.plugins` | `configuration.advanced`, `configuration.service_descriptors`, `models.admin.banners.manage`, `models.admin.surveys.manage`, `configuration.oauth_apps.edit` |
+| **System Tasks** | `configuration.scheduling.schedules.view`, `runtime.plugins` | `configuration.scheduling.schedules.edit`, `runtime.plugins` |
+
+When you grant a custom set of permissions, grant both the permission to open a page and the permissions of the actions on it.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Access & Roles](../overview#admin-roles--project-roles)
+- [Membership Audit](../monitoring-audit/membership-audit)
+</Callout>

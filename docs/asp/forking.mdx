@@ -1,0 +1,258 @@
+---
+title: "Forking"
+---
+
+## Introduction
+
+The Forking feature supports:
+
+- **Specific version only** — Only the **currently selected version** of the agent or pipeline is forked
+- **Individual agents and pipelines** — Fork a single entity to any project you have access to
+- **Nested dependencies** — Agents and skills referencing other agents or skills are automatically included
+- **Toolkits on published agents** — Forking an agent published to the [ELITEA Catalog](../archive/agents-studio) also carries over the toolkits attached to that published version (and to its sub-agents), so you don't have to re-add them manually
+- **In-place project transfer** — No file downloads required; the operation is fully integrated in the UI
+- **Re-forking** — You can fork the same Catalog agent into the same target project more than once; each fork creates its own independent copy
+
+<Info title="Version Scope">
+The Fork Wizard forks only the **currently selected version** of the agent ar pipeline. There is no option to select multiple versions during forking.
+</Info>
+
+<Note title="Toolkit Carryover Applies to Published Agents">
+Carrying toolkits over on fork applies only to agents published **to the Catalog**. Toolkit configuration (type, name, settings, selected tools) is copied without credentials—authentication must still be configured after the fork. This only works for agents published after this capability was released; agents published earlier still fork without their toolkits, since publishing stripped them at the time.
+</Note>
+
+---
+
+## Forking Agents
+
+**Step 1: Initiate Fork**
+
+1. Navigate to the **Agents** menu within the project containing the agent you want to fork
+2. Open the agent detail page
+3. Select the version you want to fork using the version selector
+4. Click the **three-dot menu (⋮)** in the toolbar and select **Fork** from the dropdown menu
+      <img src="../img/asp/forking/fork-button.png" alt="Fork Button" width="200"/>
+5. The **Fork parameters** wizard opens
+
+     ![Initiate Fork](../img/asp/forking/fork-modal.png)
+
+**Step 2: Select Project and Review Configuration**
+
+The Fork Wizard opens as a modal dialog titled **"Fork parameters"**. It displays in a single-column layout:
+
+1. **Select a Target Project:**
+      - At the top of the modal, click the **Project** dropdown (placeholder: **"Select project"**)
+      - No project is pre-selected; you must choose a target project manually
+      - You must have the appropriate fork permission in the target project
+
+2. **Review Entity Cards:** The wizard displays a **Main entity** card for the agent being forked, a **Nested entities** section for any dependent agents that will be forked automatically, and a **Skills** section for any skills attached to the agent or its sub-agents
+      - Click **Show details** on any card to expand its full configuration
+      - Expanded details include: Description, Instructions, Tools, Welcome message, Conversation starters, Editor Notes, Internal tools (Modules), Tags, and Step limit
+
+     ![Config](../img/asp/forking/fork-configuration.gif)
+
+<Info>
+
+**Model Settings & Credentials**
+
+- **Model Settings:** The original model is preserved if it is available in the destination project. If the model is not available, the system falls back to the first model in the list. Review and adjust model settings after the fork if needed.
+- **Toolkits:** If the agent is published to the Catalog, the **Tools** section of its card lists the toolkits that will be forked along with it (type, name, and configured settings). Toolkits attached to an unpublished agent you own are always carried over as usual.
+- **Credentials:** For any toolkits requiring authentication, you will need to manually provide the necessary credentials (API Keys, usernames, tokens, passwords) after the fork—credentials are never copied by the fork.
+</Info>
+
+
+**Step 3: Fork**
+
+- **Click Fork** at the bottom of the modal. Upon a successful operation, the modal transitions to a **Fork Complete** screen.
+- Click **Got it** to dismiss the modal and navigate directly to the forked agent in the target project.
+
+     ![Fork](../img/asp/forking/fork.gif)
+
+<Info title="Forking Agents with Nested Dependencies">
+When the agent you are forking uses other agents or skills as toolkits (a "master agent" pattern), ELITEA automatically identifies and includes all nested agents and skills in the fork operation.
+
+- All nested agents and skills are copied to the **same target project** as the master agent.
+- Connections and configurations between the master agent and its nested agents/skills are preserved.
+- You can review each nested entity card (and each **Skills** card) in the Fork Wizard before proceeding.
+- If the master agent is published to the Catalog, toolkits attached to each nested sub-agent's published version are forked along with it, the same as for the main entity.
+- Authentication credentials for each toolkit must be reconfigured manually in the target project.
+- If entities with the same names already exist in the target project, you may encounter duplicate-detection warnings.
+</Info>
+
+---
+
+## Forking Pipelines
+
+**Step 1: Initiate Fork**
+
+1. Navigate to the **Pipelines** menu within the project containing the pipeline you want to fork
+2. Open the pipeline detail page
+3. Select the version you want to fork using the version selector
+4. Click the **three-dot menu (⋮)** in the toolbar
+5. Select **Fork** from the dropdown menu
+6. The **Fork parameters** wizard opens
+
+     ![Initiate Fork](../img/asp/forking/fork-pipeline-initiate.gif)
+
+**Step 2: Select Project and Review Configuration**
+
+The Fork Wizard opens as a modal dialog titled **"Fork parameters"**. It displays in a single-column layout:
+
+1. **Select a Target Project:**
+      - At the top of the modal, click the **Project** dropdown (placeholder: **"Select project"**)
+      - No project is pre-selected; you must choose a target project manually
+
+2. **Review the Entity Card:** The wizard displays the pipeline as a card showing its name and type
+      - Click **Show details** to expand the full configuration
+      - Expanded details include: Description, a live **Pipeline Diagram** (Mermaid, with fullscreen view option), Toolkits and their tools, Welcome message, Conversation starters, and Step limit
+
+     ![Fork Pipeline configs](../img/asp/forking/fork-pipeline-configs.gif)
+
+    !!! info "Model Settings & Credentials"
+        - **Model Settings:** The original model is preserved if it is available in the destination project. If the model is not available, the system falls back to the first model in the list. Review and adjust model settings after the fork if needed.
+        - **Credentials:** For any toolkits requiring authentication, you will need to manually provide the necessary credentials (API Keys, usernames, tokens, passwords) after the fork.
+
+
+**Step 3: Fork**
+
+- **Click Fork** at the bottom of the modal. Upon a successful operation, the modal transitions to a **Fork Complete** screen.
+- Click **Got it** to dismiss the modal and navigate directly to the forked pipeline in the target project.
+
+     ![Fork Pipeline](../img/asp/forking/fork-pipeline.gif)
+
+---
+
+## Best Practices
+
+<Accordion title="When to Fork vs. Export/Import">
+Use **Forking** when transferring entities between projects within the **same ELITEA environment** — it is faster and fully integrated.
+
+Use **Export/Import** when you need to:
+
+- Transfer entities between **different ELITEA environments**
+- Create **backups** of your entities as downloadable files
+- Create **duplicates within the same project** (forking to the same project is not supported)
+- Share entities with users who do not have access to your environment
+</Accordion>
+
+<Accordion title="Version Selection">
+- Only the **currently selected (viewed) version** of the agent or pipeline is forked — there is no multi-version selector in the Fork Wizard.
+- To fork a specific version, navigate to that version **before** opening the Fork Wizard.
+- It is strongly recommended to fork the **latest** version. Forking a non-latest version may cause validation errors or result in the latest version being cloned from the selected version.
+</Accordion>
+
+<Accordion title="Pre-Fork Checks">
+- Verify the destination project has the required toolkits configured
+- Ensure the necessary LLM and embedding models are available in the target project
+- Confirm you have fork permissions in the target project
+</Accordion>
+
+<Accordion title="Post-Fork Configuration">
+- Reconfigure all toolkit credentials in the forked entity
+- Test the forked agent or pipeline in the target project
+- Verify that nested dependencies function correctly
+</Accordion>
+
+<Accordion title="Project Organization">
+- Fork related entities together to preserve workflow integrity
+- Maintain consistent naming conventions across projects
+- Group forked entities by functionality or team
+</Accordion>
+
+---
+
+## Troubleshooting
+
+<Accordion title="Issue: Fork Button Not Visible or Disabled">
+**Possible Causes:**
+
+- You do not have the fork permission in the current project
+- The Fork Wizard is already open in another tab or session
+
+**Solution:**
+
+- Contact your project administrator to grant fork permissions
+- Close any existing wizard dialogs before initiating a new fork
+</Accordion>
+
+<Accordion title="Issue: No Projects Available in the Project Dropdown">
+**Cause:** You do not have access to any other project within the same ELITEA environment, or there are no other projects to fork into.
+
+**Solution:**
+
+- Request access to the target project from your administrator
+- Use Export and Import to move the entity to a different ELITEA environment
+</Accordion>
+
+<Accordion title="Issue: Forking Is Not Allowed on the Selected Project">
+**Cause:** Your account lacks the fork permission in the selected destination project.
+
+**Solution:**
+
+- Select a different destination project where you have the required permissions
+- Request the fork permission from the target project's administrator
+</Accordion>
+
+<Accordion title="Issue: Some Items Have Already Existed">
+**Cause:** An entity with the same internal object ID already exists in the target project. ELITEA prevents duplicate forks of the same entity to the same project.
+
+**Solution:**
+
+- Use the link provided in the wizard to navigate to the existing entity
+- Use **Export and Import** if you need to create an additional copy within the same project
+</Accordion>
+
+<Accordion title="Issue: Model Not Available After Fork">
+**Cause:** The model used by the original entity does not exist in the destination project.
+
+**Solution:**
+
+- The system will remap models automatically; verify the remapping in **Show details** before confirming
+- Add the required model configuration to the destination project first, then re-fork
+</Accordion>
+
+<Accordion title="Issue: Toolkit Credentials Missing After Fork">
+**Cause:** Authentication credentials are intentionally excluded from the fork for security reasons.
+
+**Solution:**
+
+- Open the forked entity in the target project
+- Navigate to each toolkit and reconfigure the required credentials (API Keys, usernames, tokens, passwords)
+- Test the entity to confirm all toolkits are operational
+</Accordion>
+
+<Accordion title="Issue: Nested Agent Not Forked">
+**Possible Causes:**
+
+- The nested agent belongs to a project you do not have access to
+- A permissions issue prevented the nested agent from being copied
+
+**Solution:**
+
+- Verify you have access to all projects involved in the master agent's toolkit chain
+- Fork each nested agent individually to the target project, then re-fork the master agent
+</Accordion>
+
+<Accordion title="Issue: Toolkits Missing on a Fork of a Catalog Agent">
+**Possible Causes:**
+
+- The agent was published to the Catalog before toolkit carryover was supported, so its published snapshot never captured the toolkits
+- The toolkits live on a sub-agent of a version that was published before this capability was available
+
+**Solution:**
+
+- Ask the agent's author to publish a new version now that toolkit carryover is supported, then fork that version
+- Alternatively, add the missing toolkits manually in the forked agent, as you would for any other fork
+</Accordion>
+
+---
+
+<Info title="Additional Resources">
+- **[Import/Export](./import-export):** Transfer entities between different ELITEA environments
+- **[Entity Versioning](./versioning):** Learn about version management
+- **[Agents Menu](../agents/agents):** Complete agents documentation
+- **[Pipelines Menu](../pipelines/pipelines):** Complete pipelines documentation
+- **[Toolkits Menu](../toolkits/toolkits):** Complete toolkits documentation
+- **[Credentials Menu](../credentials/credentials):** Configure authentication credentials for toolkits
+</Info>
+---

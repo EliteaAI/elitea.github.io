@@ -1,0 +1,65 @@
+---
+title: "Schedules Features"
+sidebarTitle: "Schedules"
+description: "Set platform-wide limits and switches for schedules of agents, pipelines and toolkit indexes, including the scheduled agent evaluation, in ELITEA Admin Portal."
+---
+
+In **Schedules**, you can set the limits that apply to all schedules on the platform, pause the schedules of one type and turn on the scheduled agent evaluation of the whole platform.
+
+To open **Schedules**, go to **Features** and select **Schedules** in the list on the left. Requires **Super Admin** by default. For more information about schedules for users, see [Schedules](../../settings/project/schedules).
+
+{/* SCREENSHOT: ../../img/admin-portal/features/schedules/schedules.png | alt: Schedules page of Features with the blocks Schedule Settings, Agent Schedules, Pipeline Schedules and Index Schedules. */}
+
+**Schedules** has four blocks. Select **Save** to save your changes. A setting that you turn off pauses the schedules without deleting their configuration.
+
+## Schedule Settings
+
+In **Schedule Settings**, you set the limits for all schedules.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Schedules Minimum Interval (minutes)** | 5 | The shortest gap between two runs of one schedule. ELITEA rejects a schedule that runs more often when users save it. Allowed values: 1 to 1440. |
+| **Schedules Max Enabled Per Project** | 50 | The highest number of enabled schedules in one project. Disabled schedules do not count. Allowed values: 1 to 1000. |
+| **Schedules Dispatch Cap** | 100 | The highest number of due schedules that ELITEA starts in one check, across all projects. Schedules that remain start in the next check. Allowed values: 1 to 10000. |
+| **Schedules Stale Run Minutes** | 120 | The time that a scheduled run can stay in the running state. After this time, ELITEA fails the run with the reason *the run did not finish in time*. Allowed values: 1 to 10080. |
+| **Schedules Max Parallel Runs** | 100 | The highest number of scheduled runs that one process starts at the same time. Keep the value at least as high as **Schedules Dispatch Cap**. A due run without a free slot fails at once, and the schedule tries again at its next due time. Allowed values: 1 to 1000. Reload required. |
+| **Schedules Approval Wait Hours** | 24 | The time that a scheduled run waits for the owner to approve a sensitive tool. After this time, the run fails. Allowed values: 1 to 720. |
+
+## Agent Schedules
+
+In **Agent Schedules**, you control the schedules of agents and the scheduled evaluation of agents.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Agent Scheduling Enabled** | On | When you turn it off, ELITEA skips agent schedules and keeps their next run time. Pipeline schedules still run. |
+| **Agent Evaluation Scheduling Enabled** | Off | Starts the evaluation of agents across the whole platform on the schedule of **Agent Evaluation Scheduling Cron**. |
+| **Agent Evaluation Scheduling Cron** | `17 2 * * 0` | When the evaluation starts, as a cron expression with five fields. The default value means Sundays at 02:17. ELITEA does not run again the agents that have not changed since their last result. Appears only while **Agent Evaluation Scheduling Enabled** is on. |
+
+The projects, the agents and the limits of the evaluation are set in **Evaluation**. For more information, see [Evaluation](../agent-evaluation/evaluation).
+
+## Pipeline Schedules
+
+In **Pipeline Schedules**, you control the schedules of pipelines.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Pipeline Scheduling Enabled** | On | The main switch for the check that starts scheduled pipeline runs. When you turn it off, all pipeline schedules pause on the whole platform. |
+| **Pipeline Scheduling Cron** | `* * * * *` | How often ELITEA checks for due pipeline schedules, as a cron expression with five fields. The default value means every minute. A slower check lowers the base load of the platform, but it delays the start of scheduled pipelines by up to this interval. Appears only while **Pipeline Scheduling Enabled** is on. |
+| **Schedules Legacy Step Enabled** | On | Moves legacy pipeline schedule triggers into schedules and still starts the triggers that ELITEA could not move. Turn it off after all projects are migrated. |
+
+## Index Schedules
+
+In **Index Schedules**, you control the schedules that rebuild toolkit indexes.
+
+| Setting | Default | Description |
+| --- | --- | --- |
+| **Toolkit Index Scheduling Enabled** | On | When you turn it off, ELITEA skips toolkit index schedules and keeps their next run time. Agent and pipeline schedules still run. |
+| **Toolkit Index Schedules Minimum Interval (minutes)** | 1440 | The shortest gap between two runs of one toolkit index schedule. Allowed values: 1 to 1440. |
+| **Legacy Index Schedule Migration Enabled** | Off | Moves the schedules of single indexes from the toolkit settings to the **Schedules** page. Before you turn it on, run the `migrate_legacy_index_schedules` admin task for each project, first as a dry run and then live. Turn it off before you restore legacy index schedules. For more information, see [System Tasks](../administration/system-tasks). |
+| **Index Scheduling Enabled** | On | The main switch for the check that starts scheduled index rebuilds. When you turn it off, all index schedules pause on the whole platform. |
+| **Index Scheduling Cron** | `* * * * *` | How often ELITEA checks for due index schedules, as a cron expression with five fields. A slower check delays scheduled rebuilds by up to this interval. Appears only while **Index Scheduling Enabled** is on. |
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Webhooks Features](./webhooks)
+- [Features Overview](./features-overview)
+</Callout>

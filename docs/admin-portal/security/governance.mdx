@@ -1,0 +1,107 @@
+---
+title: "Governance"
+description: "Control which agents run and which credentials they use with credential governance: modes, checks, approvals, preflight and settings history in ELITEA Admin Portal."
+---
+
+In **Governance**, you can turn on credential governance, check that the platform is ready for it, and manage the identities, credentials, grants and mandates that agent runs depend on.
+
+To open **Governance**, in **Security**, select **Governance**. Requires **Admin** by default. Changing the governance settings requires **Super Admin**. **Admin** can view them.
+
+{/* SCREENSHOT: ../../img/admin-portal/security/governance/overview.png | alt: Governance page with the Overview tab, the preflight panel and the governance settings. */}
+
+## How Credential Governance Works
+
+Credential governance makes every agent run prove who it is and that its credentials are approved. Without governance, an agent runs with the credentials of its toolkits and nothing checks the run. With governance, ELITEA checks a chain of items for each run:
+
+1. **Agent identity** — the approved identity of the agent version that runs. If someone edits the agent after the approval, the identity no longer matches until an administrator approves the agent again.
+2. **Credential reference** — a registered, approved and active credential that the agent uses.
+3. **Grant** — the permission for the agent identity to use the credential for a user.
+4. **Mandate** — the permission for scheduled and webhook runs to act without the user present, within limits.
+
+Administrators prepare these items per project in the tabs of **Governance**. For more information, see [Identities, Credentials, Grants & Mandates](./governance-records).
+
+Governance is off by default, and you can prepare all items while it is off.
+
+## Four-Eyes Approval
+
+Each item needs the approval of a second operator. The administrator who creates or last changes an item cannot approve it. When you approve an item, you enter an **Approval reference**, for example a ticket or change number, and the **Policy revision** that you approved against.
+
+Some items wait for a *platform operator*. These are items that no administrator of the project can approve. To see only these items, turn on **Needs a platform operator** in a tab.
+
+## Governance Modes
+
+The mode sets how ELITEA treats a run:
+
+- **Off** — agents run as they do without governance. ELITEA does no identity, binding or credential checks.
+- **Audit only** — ELITEA checks each run as if governance were enforced, and records the result, but refuses nothing. ELITEA does not evaluate webhook runs and legacy cron triggers in this mode.
+- **Enforce** — ELITEA refuses a run unless the identity of the user is verified, the agent version has an active identity, and every credential that it uses is approved and granted to the user. Users see a short refusal message.
+
+A deployment can limit the highest mode. If the limit is lower than a mode, the mode is unavailable.
+
+## Recommended Rollout
+
+Use the modes in this order:
+
+1. Keep **Off** while you prepare identities, credentials, grants and mandates.
+2. Switch to **Audit only** and review the events of runs that ELITEA would refuse.
+3. Switch to **Enforce** only when **Audit only** shows no unexpected refusals.
+
+To roll back, switch to **Off**.
+
+## Overview Tab
+
+The **Overview** tab shows the readiness of the platform and the governance settings. Other tabs are available according to your permissions. If you cannot view the settings, ELITEA hides the **Overview** tab.
+
+### Preflight
+
+The preflight panel checks that the platform has everything that governance needs. It shows one of these results:
+
+- **Ready** — everything that **Audit only** and **Enforce** depend on is in place.
+- **Ready, with warnings** — you can turn on governance, but the listed items limit some features.
+- **Not ready** — governance can stay off, but you cannot turn it on until you fix the failed checks.
+
+To run the checks again, select **Re-check**. The checks cover the identity verifier, the authentication mode, the security audit and its backlog, the credential services, the secrets master key, the settings storage, Corporate Vault, and the availability of a worker that can run governed agents. A missing Corporate Vault or worker is a warning. The other failed checks block governance.
+
+If governance is on and a required service becomes unavailable, ELITEA refuses governed runs. Fix the failed check or switch to **Off**.
+
+### Governance Settings
+
+The settings card includes these settings:
+
+- **Mode** — **Off**, **Audit only** or **Enforce**.
+- **Policy revision** — a label for the rules that you approved, for example a change ticket or a date. ELITEA records it on every run and approval. It is required for **Audit only** and **Enforce**.
+- **Environment label** — the name of the deployment in audit records, for example `prod-eu`. It changes no behavior. If the deployment sets the label, the field is locked.
+- **Admit legacy API tokens** — lets runs with an unscoped personal API token pass the identity check. These runs still cannot act for a user without a mandate. Keep it off and use scoped tokens with an expiry date.
+- **Allow runtime domain bindings** — lets agents use an identity that the identity provider resolves at run time. Keep it off unless your identity team set up runtime agent identities.
+- **Allow development runs** — lets test chats in the editors, toolkit tests, on-demand indexing and toolkits with credentials in a chat run without an agent identity. Such a run acts as the signed-in author with the author's own credentials only, and nothing that it produces can be shared, published or scheduled. The default is on in **Audit only** and off otherwise. When you select **Enforce**, ELITEA turns it on unless you turn it off in the same change.
+- **Change note** — the reason for the change, up to 256 characters. It is required to save, and ELITEA records it in the history. Do not enter secrets in the note, the policy revision or the environment label.
+
+To save the settings, select **Save**. To discard your changes, select **Cancel**. Under the buttons, ELITEA shows why **Save** is unavailable, for example a missing policy revision or a failed preflight. Without the permission to change the settings, the card is read-only.
+
+When you change the mode, the **Switch governance to** dialog asks for confirmation. For **Enforce**, it shows how many runs **Audit only** recorded in the last 24 hours that ELITEA would refuse, with the five most frequent reasons. For **Off**, it states that checks stop for new runs and that runs already admitted keep their admission.
+
+The saved settings reach all pylons within about 10 seconds.
+
+### History & Would-Deny Events
+
+Two drawers open from the settings card:
+
+- **History** — the saved changes. Each row shows the revision number, the mode, the change note, the main settings and the user who made the change.
+- **Would-deny events** — the runs that **Audit only** let through and **Enforce** would refuse. Each row shows the reason code, the time and the related user, project and identity.
+
+Use the events to decide when to switch to **Enforce**.
+
+## For DevOps
+
+The deployment can limit the highest governance mode and lock the environment label:
+
+- `ELITEA_CREDENTIAL_GOVERNANCE_MAX_MODE` — the highest mode that administrators can select. The values are `off`, `audit-only` and `enforce`. The default is `enforce`.
+- `ELITEA_CREDENTIAL_GOVERNANCE_ENVIRONMENT` — the environment label. When set, the **Environment label** field is locked.
+
+If the stored mode is higher than the limit, **Overview** shows a warning. ELITEA stores the governance settings in the platform database. If **Overview** reports that the settings storage is missing or needs an update, run the system tasks `create_governance_settings_tables` and `create_credential_governance_tables`. For more information, see [System Tasks](../administration/system-tasks).
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Guardrails](./guardrails)
+- [Schedules Features](../features/schedules)
+- [Webhooks Features](../features/webhooks)
+</Callout>
