@@ -54,10 +54,19 @@
   "navigation": {
     "tabs": [
       {
-        "tab": "Overview",
+        "tab": "Basics",
         "icon": "house",
         "pages": [
           "index",
+          "glossary",
+          {
+            "group": "Getting Started",
+            "icon": "rocket",
+            "pages": [
+              "getting-started/contact-support",
+              "getting-started/configure-epam-ai-dial-key"
+            ]
+          },
           {
             "group": "ELITEA Platform",
             "icon": "layer-group",
@@ -132,53 +141,6 @@
               "entity-mnmt/backup",
               "entity-mnmt/delete_project_data"
             ]
-          },
-          {
-            "group": "Getting Started",
-            "icon": "rocket",
-            "expanded": false,
-            "pages": [
-              {
-                "group": "Setup & Configuration",
-                "icon": "gear",
-                "expanded": false,
-                "pages": [
-                  "getting-started/configure-epam-ai-dial-key",
-                  "getting-started/create-personal-access-token",
-                  "credentials/create-secret",
-                  "credentials/create-credential"
-                ]
-              },
-              {
-                "group": "System Health",
-                "icon": "stethoscope",
-                "expanded": false,
-                "pages": ["getting-started/system-health-checklist"]
-              }
-            ]
-          },
-          {
-            "group": "References",
-            "icon": "book",
-            "expanded": false,
-            "pages": [
-              "glossary",
-              {
-                "group": "Key Concepts",
-                "icon": "lightbulb",
-                "expanded": false,
-                "pages": [
-                  "agents/what-is-an-agent",
-                  "skills/what-is-a-skill",
-                  "pipelines/what-is-a-pipeline",
-                  "credentials/what-is-a-credential",
-                  "toolkits/what-is-a-toolkit",
-                  "chat/what-is-a-conversation",
-                  "artifacts/what-is-an-artifact",
-                  "canvas/what-is-a-canvas"
-                ]
-              }
-            ]
           }
         ]
       },
@@ -187,7 +149,7 @@
         "icon": "comments",
         "groups": [
           {
-            "group": "Chat Basics",
+            "group": "Chat",
             "icon": "message",
             "pages": [
               "chat/config-mnmt",
@@ -248,12 +210,10 @@
                   "asp/schedules-setup",
                   "asp/webhooks-setup",
                   "asp/how-to-use-webhooks"
-
                 ]
               }
             ]
           },
-
           {
             "group": "Agents",
             "icon": "robot",
@@ -263,14 +223,19 @@
               {
                 "group": "Agent Evaluation",
                 "expanded": false,
-                "pages": ["agents/agent-evaluation", "agents/agent-evaluation-faq"]
+                "pages": [
+                  "agents/agent-evaluation",
+                  "agents/agent-evaluation-faq"
+                ]
               }
             ]
           },
           {
             "group": "Skills",
             "icon": "bolt",
-            "pages": ["skills/skill-publishing"]
+            "pages": [
+              "skills/skill-publishing"
+            ]
           },
           {
             "group": "Pipelines",
@@ -283,7 +248,10 @@
               {
                 "group": "Runs & Reference",
                 "expanded": false,
-                "pages": ["pipelines/pipeline-runs", "pipelines/appendix-comparison-tables"]
+                "pages": [
+                  "pipelines/pipeline-runs",
+                  "pipelines/appendix-comparison-tables"
+                ]
               },
               {
                 "group": "Pipeline Structure & Components",
@@ -314,9 +282,11 @@
         "icon": "screwdriver-wrench",
         "groups": [
           {
-            "group": "Credentials",
+            "group": "Secrets & Credentials",
             "icon": "key",
             "pages": [
+              "credentials/create-secret",
+              "credentials/what-is-a-credential",
               "credentials/how-to-use-credentials",
               "credentials/creating-toolkits-with-user-specific-credentials"
             ]
@@ -343,19 +313,27 @@
                 "group": "Communication",
                 "icon": "message",
                 "expanded": false,
-                "pages": ["toolkits/communication/slack_toolkit"]
+                "pages": [
+                  "toolkits/communication/slack_toolkit"
+                ]
               },
               {
                 "group": "Development",
                 "icon": "code",
                 "expanded": false,
-                "pages": ["toolkits/development/sonar_toolkit", "toolkits/development/sql_toolkit"]
+                "pages": [
+                  "toolkits/development/sonar_toolkit",
+                  "toolkits/development/sql_toolkit"
+                ]
               },
               {
                 "group": "Documentation",
                 "icon": "file-lines",
                 "expanded": false,
-                "pages": ["toolkits/documentation/ado_wiki_toolkit", "toolkits/documentation/confluence_toolkit"]
+                "pages": [
+                  "toolkits/documentation/ado_wiki_toolkit",
+                  "toolkits/documentation/confluence_toolkit"
+                ]
               },
               {
                 "group": "Office",
@@ -397,20 +375,37 @@
                 "group": "Testing",
                 "icon": "bug",
                 "expanded": false,
-                "pages": ["toolkits/testing/reportportal_toolkit", "toolkits/testing/testIO_toolkit"]
+                "pages": [
+                  "toolkits/testing/reportportal_toolkit",
+                  "toolkits/testing/testIO_toolkit"
+                ]
+              },
+              {
+                "group": "Storage",
+                "icon": "database",
+                "expanded": false,
+                "pages": [
+                  "toolkits/storage/artifact_toolkit"
+                ]
+              },
+              {
+                "group": "Integrations",
+                "icon": "plug",
+                "expanded": false,
+                "pages": [
+                  "toolkits/integrations/openapi_toolkit"
+                ]
               },
               {
                 "group": "Other",
                 "icon": "toolbox",
                 "expanded": false,
                 "pages": [
-                  "toolkits/storage/artifact_toolkit",
                   "toolkits/other/custom_toolkit",
                   "toolkits/other/dataverse_toolkit",
                   "toolkits/other/figma_toolkit",
                   "toolkits/other/google_places_toolkit",
                   "toolkits/other/memory_toolkit",
-                  "toolkits/integrations/openapi_toolkit",
                   "toolkits/other/postman_toolkit",
                   "toolkits/other/salesforce_toolkit",
                   "toolkits/other/servicenow_toolkit",
@@ -436,7 +431,10 @@
               {
                 "group": "Manage Indexes",
                 "expanded": false,
-                "pages": ["indexing/schedule-indexing", "indexing/vector_search"]
+                "pages": [
+                  "indexing/schedule-indexing",
+                  "indexing/vector_search"
+                ]
               },
               {
                 "group": "Index Specific Sources",
@@ -456,7 +454,10 @@
                   {
                     "group": "Development & Project Data",
                     "expanded": false,
-                    "pages": ["indexing/data/index-github-data", "indexing/data/index-jira-data"]
+                    "pages": [
+                      "indexing/data/index-github-data",
+                      "indexing/data/index-jira-data"
+                    ]
                   },
                   {
                     "group": "Test Management",
@@ -505,7 +506,11 @@
           {
             "group": "Applications",
             "icon": "puzzle-piece",
-            "pages": ["apps/wikis", "apps/inventory", "apps/questionnaire"]
+            "pages": [
+              "apps/wikis",
+              "apps/inventory",
+              "apps/questionnaire"
+            ]
           },
           {
             "group": "Third-Party Integrations",
@@ -525,12 +530,17 @@
           {
             "group": "Latest Release",
             "icon": "tag",
-            "pages": ["release-notes/rn-2-0-9"]
+            "pages": [
+              "release-notes/rn-2-0-9"
+            ]
           },
           {
             "group": "Recent Releases",
             "icon": "clock-rotate-left",
-            "pages": ["release-notes/archived/rn-2-0-8", "release-notes/archived/rn-2-0-7"]
+            "pages": [
+              "release-notes/archived/rn-2-0-8",
+              "release-notes/archived/rn-2-0-7"
+            ]
           },
           {
             "group": "Older Releases",
@@ -563,127 +573,120 @@
         ]
       },
       {
-        "tab": "Admin Portal",
+        "tab": "For Admins",
         "icon": "user-shield",
-        "groups": [
-          {
-            "group": "Get Started",
-            "icon": "rocket",
-            "pages": [
-              "admin-portal/overview",
-              "admin-portal/access-roles",
-              "admin-portal/settings-apply",
-              "admin-portal/glossary"
-            ]
-          },
-          {
-            "group": "People & Access",
-            "icon": "users",
-            "pages": [
-              "admin-portal/people-access/users",
-              "admin-portal/people-access/projects",
-              "admin-portal/people-access/roles",
-              "admin-portal/people-access/app-requests"
-            ]
-          },
-          {
-            "group": "Security",
-            "icon": "shield-halved",
-            "pages": [
-              "admin-portal/security/secrets",
-              "admin-portal/security/authentication",
-              "admin-portal/security/scim-provisioning",
-              "admin-portal/security/guardrails",
-              {
-                "group": "Governance",
-                "icon": "scale-balanced",
-                "pages": [
-                  "admin-portal/security/governance",
-                  "admin-portal/security/governance-records"
-                ]
-              }
-            ]
-          },
-          {
-            "group": "Agent Evaluation",
-            "icon": "clipboard-check",
-            "pages": [
-              "admin-portal/agent-evaluation/evaluation",
-              "admin-portal/agent-evaluation/dimensions"
-            ]
-          },
-          {
-            "group": "Cost & Usage",
-            "icon": "wallet",
-            "pages": [
-              "admin-portal/cost-usage/budgets",
-              "admin-portal/cost-usage/litellm",
-              "admin-portal/cost-usage/model-prices"
-            ]
-          },
-          {
-            "group": "Monitoring & Audit",
-            "icon": "chart-line",
-            "pages": [
-              "admin-portal/monitoring-audit/membership-audit",
-              "admin-portal/monitoring-audit/audit-trail",
-              "admin-portal/monitoring-audit/survey-reports"
-            ]
-          },
-          {
-            "group": "Features",
-            "icon": "sliders",
-            "pages": [
-              "admin-portal/features/features-overview",
-              "admin-portal/features/chat",
-              "admin-portal/features/skills",
-              "admin-portal/features/publishing",
-              "admin-portal/features/mcps",
-              "admin-portal/features/cost-usage",
-              "admin-portal/features/schedules",
-              "admin-portal/features/webhooks",
-              "admin-portal/features/run-history",
-              "admin-portal/features/notifications"
-            ]
-          },
-          {
-            "group": "Administration",
-            "icon": "gear",
-            "pages": [
-              {
-                "group": "Configuration",
-                "icon": "gears",
-                "pages": [
-                  "admin-portal/administration/configuration/configuration-overview",
-                  "admin-portal/administration/configuration/pylons-plugins",
-                  "admin-portal/administration/configuration/maintenance",
-                  "admin-portal/administration/configuration/banner",
-                  "admin-portal/administration/configuration/mcp-servers",
-                  "admin-portal/administration/configuration/oauth-apps",
-                  "admin-portal/administration/configuration/service-descriptors",
-                  "admin-portal/administration/configuration/runtime-observability",
-                  "admin-portal/administration/configuration/support-assistant",
-                  "admin-portal/administration/configuration/help-center",
-                  "admin-portal/administration/configuration/surveys",
-                  "admin-portal/administration/configuration/custom-theme"
-                ]
-              },
-              "admin-portal/administration/system-tasks"
-            ]
-          }
-        ]
-      },
-      {
-        "tab": "Support",
-        "icon": "life-ring",
         "groups": [
           {
             "group": "Help & Support",
             "icon": "circle-question",
             "pages": [
               "support/troubleshooting",
-              "support/request-a-project",
-              "getting-started/contact-support"
+              "support/request-a-project"
+            ]
+          },
+          {
+            "group": "Admin Portal",
+            "icon": "user-shield",
+            "hidden": true,
+            "pages": [
+              "admin-portal/overview",
+              "admin-portal/interface",
+              "admin-portal/glossary",
+              {
+                "group": "People & Access",
+                "icon": "users",
+                "pages": [
+                  "admin-portal/people-access/users",
+                  "admin-portal/people-access/projects",
+                  "admin-portal/people-access/roles",
+                  "admin-portal/people-access/app-requests"
+                ]
+              },
+              {
+                "group": "Security",
+                "icon": "shield-halved",
+                "pages": [
+                  "admin-portal/security/secrets",
+                  "admin-portal/security/authentication",
+                  "admin-portal/security/scim-provisioning",
+                  "admin-portal/security/guardrails",
+                  {
+                    "group": "Governance",
+                    "icon": "scale-balanced",
+                    "pages": [
+                      "admin-portal/security/governance",
+                      "admin-portal/security/governance-records"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Agent Evaluation",
+                "icon": "clipboard-check",
+                "pages": [
+                  "admin-portal/agent-evaluation/evaluation",
+                  "admin-portal/agent-evaluation/dimensions"
+                ]
+              },
+              {
+                "group": "Cost & Usage",
+                "icon": "wallet",
+                "pages": [
+                  "admin-portal/cost-usage/budgets",
+                  "admin-portal/cost-usage/litellm",
+                  "admin-portal/cost-usage/model-prices"
+                ]
+              },
+              {
+                "group": "Monitoring & Audit",
+                "icon": "chart-line",
+                "pages": [
+                  "admin-portal/monitoring-audit/membership-audit",
+                  "admin-portal/monitoring-audit/audit-trail",
+                  "admin-portal/monitoring-audit/survey-reports"
+                ]
+              },
+              {
+                "group": "Features",
+                "icon": "sliders",
+                "pages": [
+                  "admin-portal/features/features-overview",
+                  "admin-portal/features/chat",
+                  "admin-portal/features/skills",
+                  "admin-portal/features/publishing",
+                  "admin-portal/features/mcps",
+                  "admin-portal/features/cost-usage",
+                  "admin-portal/features/schedules",
+                  "admin-portal/features/webhooks",
+                  "admin-portal/features/run-history",
+                  "admin-portal/features/notifications"
+                ]
+              },
+              {
+                "group": "Administration",
+                "icon": "gear",
+                "pages": [
+                  {
+                    "group": "Configuration",
+                    "icon": "gears",
+                    "pages": [
+                      "admin-portal/administration/configuration/configuration-overview",
+                      "admin-portal/administration/configuration/pylons-plugins",
+                      "admin-portal/administration/configuration/maintenance",
+                      "admin-portal/administration/configuration/banner",
+                      "admin-portal/administration/configuration/mcp-servers",
+                      "admin-portal/administration/configuration/oauth-apps",
+                      "admin-portal/administration/configuration/service-descriptors",
+                      "admin-portal/administration/configuration/runtime-observability",
+                      "admin-portal/administration/configuration/support-assistant",
+                      "admin-portal/administration/configuration/help-center",
+                      "admin-portal/administration/configuration/surveys",
+                      "admin-portal/administration/configuration/custom-theme"
+                    ]
+                  },
+                  "admin-portal/administration/system-tasks"
+                ]
+              }
             ]
           },
           {
@@ -751,7 +754,6 @@
               "archive/ai-assistant-in-nodes",
               "archive/elitea-code",
               "archive/elitea-code-chat"
-              
             ]
           }
         ]
