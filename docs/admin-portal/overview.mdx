@@ -1,12 +1,11 @@
 ---
 title: "Admin Portal Overview"
 sidebarTitle: "Overview"
-description: "ELITEA Admin Portal is the platform-wide workspace where administrators manage users, projects, security, evaluation, costs, audit, features and system configuration."
 ---
 
 In ELITEA Admin Portal, platform administrators manage the whole ELITEA platform: users and projects, access and security, agent evaluation, costs and usage, audit, platform features and system configuration.
 
-Settings in ELITEA Admin Portal apply to the whole platform. Settings in a project apply only to that project. For more information about project settings, see [Settings Overview](../settings/settings-overview).
+**Settings in ELITEA Admin Portal apply to the whole platform**. Settings in a project apply only to that project.
 
 {/* SCREENSHOT: ../img/admin-portal/get-started/overview/admin-portal.png | alt: ELITEA Admin Portal with the sidebar groups on the left and the Users page on the right. */}
 
@@ -18,7 +17,90 @@ ELITEA Admin Portal is for these readers:
 - **Power users with an admin role** — review audit data, evaluation results, usage and survey reports.
 - **DevOps engineers** — maintain pylons and plugins, maintenance mode, authentication, SCIM provisioning, runtime settings and system tasks.
 
+<Note>
 Sections marked **For DevOps** describe steps that require access to the server configuration, for example to plugin configuration files or environment variables.
+</Note>
+
+Access to ELITEA Admin Portal depends on your admin role. Each role includes a set of permissions, and the permissions define which pages and actions you can use.
+
+## Admin Roles & Project Roles
+
+ELITEA uses two kinds of roles:
+
+- **Admin roles** — platform-wide roles that control access to ELITEA Admin Portal. You assign them in **Users**.
+- **Project roles** — roles inside one project, such as **Admin**, **Editor** and **Viewer**. They control what a member can do in that project. You assign them in **Projects** or in the project **Settings**. You cannot assign the **Super Admin** and **System** roles in a project.
+
+The two kinds of roles are independent. A project admin does not get access to ELITEA Admin Portal, and an admin role does not make a user a member of any project.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more information about project roles in the project settings, see [Users](../settings/project/users).
+</Callout>
+
+### Admin Roles
+
+Each user has one admin role or none. This table describes the admin roles and what each role can do by default:
+
+| Role | Default access |
+| --- | --- |
+| **None** | No access to ELITEA Admin Portal. This is the default for all users. |
+| **Viewer** | Read-only access to a few pages, for example **Dimensions** and **Model Prices**. |
+| **Editor** | The pages of **Viewer**, with changes to evaluation dimensions and model prices, and the **LiteLLM** page. |
+| **Admin** | Most pages of **People & Access**, **Security**, **Agent Evaluation**, **Cost & Usage** and **Monitoring & Audit**. |
+| **Super Admin** | All pages and actions, including **Features**, **Configuration**, **Authentication**, **SCIM Provisioning**, **Guardrails**, project backup and restore, and assignment of the **Super Admin** role. |
+
+The **Roles** page also shows a **System** role. ELITEA uses the **System** role for technical accounts. You cannot assign or change it.
+
+Each page in this documentation states which role it requires by default, for example "Requires **Super Admin**". A platform administrator can change the permissions of each role.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more information, see [Roles](./people-access/roles).
+</Callout>
+
+### Assign an Admin Role
+
+You can assign an admin role in **Users**.
+
+To assign an admin role:
+
+1. In **People & Access**, select **Users**.
+2. On the **Platform Users** tab, find the user.
+3. In the **Admin Role** column, select the role.
+
+ELITEA Admin Portal applies the role at once and reloads the page. Only a **Super Admin** can assign or remove the **Super Admin** role.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more information, see [Users](./people-access/users#change-an-admin-role).
+</Callout>
+
+### How Access Works
+
+ELITEA checks access at three points:
+
+1. **Opening the portal** — ELITEA Admin Portal opens only for users who have at least one admin permission.
+2. **Sidebar and pages** — the sidebar shows a page when your role has at least one of the permissions of that page. If you open a page that your role cannot access, ELITEA Admin Portal opens the first page that you can access.
+3. **Actions** — the server checks the permission of each action, such as save or delete, again. A button can be unavailable when your role can open the page but cannot change data.
+
+When your admin role changes, reload ELITEA Admin Portal to see the pages of the role.
+
+### Pages Available by Default
+
+These table lists the lowest admin role that can open each page by default:
+
+| Group | Page | Lowest role |
+| --- | --- | --- |
+| People & Access | **Users**, **Projects**, **Roles**, **App Requests** | **Admin** |
+| Security | **Secrets**, **Governance** | **Admin** |
+| Security | **Authentication**, **SCIM Provisioning**, **Guardrails** | **Super Admin** |
+| Agent Evaluation | **Evaluation** | **Admin** |
+| Agent Evaluation | **Dimensions** | **Viewer** |
+| Cost & Usage | **Budgets** | **Admin** |
+| Cost & Usage | **LiteLLM** | **Editor** |
+| Cost & Usage | **Model Prices** | **Viewer** |
+| Monitoring & Audit | **Membership Audit**, **Audit Trail**, **Survey Reports** | **Admin** |
+| Features | **Features** | **Super Admin** |
+| Administration | **Configuration**, **System Tasks** | **Super Admin** |
+
+Some actions require a higher role than the page. For example, an **Admin** can open **Projects**, but only a **Super Admin** can back up and restore projects. Only a **Super Admin** can change the governance settings.
 
 ## Admin Portal & Project Settings
 
@@ -31,160 +113,91 @@ ELITEA has two levels of administration:
 
 Some platform settings define what project members see. For example, cost budgets that you turn on in ELITEA Admin Portal make **Usage** available in the **Settings** of every project.
 
-## Open ELITEA Admin Portal
+## How Admin Settings Apply
 
-ELITEA Admin Portal has its own address. The main ELITEA interface has no link to it.
+When you save a setting in **Features** or **Configuration**, ELITEA Admin Portal sends the value to the running parts of the platform. Most settings take effect at once. Some settings need a plugin reload, and a few settings are available only in the server configuration.
 
-To open ELITEA Admin Portal:
+### Pylons & Plugins
 
-1. In your browser, go to `https://<your_elitea_host>/admin/app`.
-2. If ELITEA asks you to sign in, sign in with your ELITEA account.
+ELITEA runs as a set of server processes. Each process is a *pylon*. Each pylon runs a set of *plugins*. A plugin provides one part of the platform, for example authentication, chat, usage tracking or ELITEA Admin Portal itself.
 
-ELITEA Admin Portal opens the first page that your role can access. If your account has no admin role, ELITEA refuses access to the portal. To get access, contact a platform administrator who has the **Super Admin** role. For more information about admin roles, see [Access & Roles](./access-roles).
+A typical deployment has several pylons, for example a main pylon and an indexer pylon. The same plugin can run on more than one pylon.
 
-## Interface
-
-ELITEA Admin Portal has a sidebar on the left and the selected page on the right.
-
-{/* SCREENSHOT: ../img/admin-portal/get-started/overview/sidebar.png | alt: ELITEA Admin Portal sidebar with the header, the menu groups and the user menu. */}
-
-The sidebar includes these elements:
-
-- **Header** — the ELITEA logo, the connection indicator, the title **Elitea Admin** and the theme switch.
-- **Menu groups** — **People & Access**, **Security**, **Agent Evaluation**, **Cost & Usage**, **Monitoring & Audit**, **Features** and **Administration**. Select a group heading to expand or collapse the group. The group of the open page stays expanded.
-- **User menu** — your name at the bottom of the sidebar. Select it, and then select **Logout** to sign out.
-
-To collapse or expand the sidebar, select the ELITEA logo or the arrow on the sidebar edge. A collapsed sidebar shows only icons.
-
-The connection indicator shows whether ELITEA Admin Portal is connected to the server: *Server is connected* or *Server is disconnected*. The indicator does not show the health of the platform.
-
-The theme switch changes between the dark and light themes of ELITEA Admin Portal. The switch does not change the theme of the main ELITEA interface.
-
-The sidebar shows only the pages that your role can access. A group with no available pages does not appear.
-
-If you open an address that does not exist, ELITEA Admin Portal shows *404 — Page not found*. If you open a page that your role cannot access, ELITEA Admin Portal opens the first page that you can access instead.
-
-## Common Page Elements
-
-Most pages in ELITEA Admin Portal use the same elements:
-
-- **Tables** — sortable column headers, a search field and pagination with a rows-per-page selector (10, 20, 50 or 100 on most pages). In a narrow browser window, some columns are hidden.
-- **Export to Excel** — on some pages, downloads all rows of all tabs as an Excel file. The export ignores the search text and the sort order.
-- **Settings forms** — on **Features** and some **Configuration** pages, each setting is a card with a title, a description and a control. A setting with the **Reload required** label takes effect after a plugin reload. For more information, see [How Admin Settings Apply](./settings-apply).
-- **Save** and **Discard** — appear at the bottom of settings forms and become available after you change a value. If you switch to another section of **Features** or **Configuration** with unsaved changes, ELITEA Admin Portal asks you to confirm.
-
-Many actions in ELITEA Admin Portal, such as a role change, take effect at once without a confirmation dialog. After an action, check that the table shows the expected result.
-
-## People & Access
-
-In **People & Access**, you can manage user accounts, projects, roles and access requests for applications.
-
-<CardGroup cols={2}>
-   <Card title="Users" icon="users" href="./people-access/users">
-      Review all accounts, assign admin roles, suspend and delete users.
-   </Card>
-   <Card title="Projects" icon="folder" href="./people-access/projects">
-      Create, rename, suspend and delete projects, manage project admins, back up and restore projects.
-   </Card>
-   <Card title="Roles" icon="user-gear" href="./people-access/roles">
-      Review and change the permissions of admin roles and project roles.
-   </Card>
-   <Card title="App Requests" icon="clipboard-list" href="./people-access/app-requests">
-      Approve or reject user requests for access to applications.
-   </Card>
-</CardGroup>
-
-## Security
-
-In **Security**, you can manage platform secrets, sign-in, user provisioning, guardrails and credential governance.
-
-<CardGroup cols={2}>
-   <Card title="Secrets" icon="key" href="./security/secrets">
-      Store platform-level secrets that configurations reference by name.
-   </Card>
-   <Card title="Authentication" icon="lock" href="./security/authentication">
-      Configure how users sign in to ELITEA.
-   </Card>
-   <Card title="SCIM Provisioning" icon="users-gear" href="./security/scim-provisioning">
-      Provision users and team projects from your identity provider.
-   </Card>
-   <Card title="Guardrails" icon="shield-halved" href="./security/guardrails">
-      Block toolkits and tools, protect sensitive actions and check chat input.
-   </Card>
-   <Card title="Governance" icon="scale-balanced" href="./security/governance">
-      Control which agents can use which credentials, and when.
-   </Card>
-</CardGroup>
-
-## Agent Evaluation
-
-In **Agent Evaluation**, you can check the health of agents across the platform and define the criteria for evaluation.
-
-<CardGroup cols={2}>
-   <Card title="Evaluation" icon="clipboard-check" href="./agent-evaluation/evaluation">
-      Review scheduled evaluation results for all agents and configure the evaluation.
-   </Card>
-   <Card title="Dimensions" icon="ruler" href="./agent-evaluation/dimensions">
-      Define platform-wide evaluation criteria and sync them to projects.
-   </Card>
-</CardGroup>
-
-## Cost & Usage
-
-In **Cost & Usage**, you can set budgets for shared models and paid tools, configure the LiteLLM proxy and manage model prices.
-
-<CardGroup cols={2}>
-   <Card title="Budgets" icon="wallet" href="./cost-usage/budgets">
-      Set monthly limits for projects and members, review spend and set limits for paid tools.
-   </Card>
-   <Card title="LiteLLM" icon="network-wired" href="./cost-usage/litellm">
-      Configure the LiteLLM proxy that connects ELITEA to model providers.
-   </Card>
-   <Card title="Model Prices" icon="tags" href="./cost-usage/model-prices">
-      Review and override the token prices that ELITEA uses to calculate cost.
-   </Card>
-</CardGroup>
-
-## Monitoring & Audit
-
-In **Monitoring & Audit**, you can review changes to users and projects, technical activity and survey answers.
-
-<CardGroup cols={2}>
-   <Card title="Membership Audit" icon="user-clock" href="./monitoring-audit/membership-audit">
-      Review the history of user, project, membership and role changes.
-   </Card>
-   <Card title="Audit Trail" icon="clock-rotate-left" href="./monitoring-audit/audit-trail">
-      Review API calls, agent runs, tool and LLM calls and other technical events.
-   </Card>
-   <Card title="Survey Reports" icon="square-poll-vertical" href="./monitoring-audit/survey-reports">
-      Generate and download reports of survey answers.
-   </Card>
-</CardGroup>
-
-## Features
-
-In **Features**, you can turn platform features on or off and set their defaults and limits for all projects.
-
-<CardGroup cols={2}>
-   <Card title="Features" icon="sliders" href="./features/features-overview">
-      Configure chat, skills, publishing, MCPs, cost and usage, schedules, webhooks, run history and notifications.
-   </Card>
-</CardGroup>
-
-## Administration
-
-In **Administration**, you can configure and maintain the platform and run system tasks.
-
-<CardGroup cols={2}>
-   <Card title="Configuration" icon="gear" href="./administration/configuration/configuration-overview">
-      Manage pylons and plugins, maintenance, banners, OAuth apps, runtime settings, Help Center, surveys and the custom theme.
-   </Card>
-   <Card title="System Tasks" icon="list-check" href="./administration/system-tasks">
-      Review and run schedules, admin tasks and active tasks.
-   </Card>
-</CardGroup>
+You can review pylons, plugins and their versions in **Administration** > **Configuration** > **Pylons & Plugins**.
 
 <Callout icon="book" color="#C9B896" title="See Also">
-- [Admin Portal Glossary](./glossary)
-- [Glossary](../glossary)
+For more information, see [Pylons & Plugins](./administration/configuration/pylons-plugins).
 </Callout>
+
+### How a Setting Is Saved
+
+Most settings in **Features** and **Configuration** belong to a plugin. When you select **Save**, ELITEA Admin Portal does the following:
+
+1. Checks each changed value against the limits of the setting. If a value is not valid, **Save** is unavailable or ELITEA Admin Portal shows *Failed to save* with the reason.
+2. Writes the value to the configuration of the plugin on each pylon that runs the plugin.
+3. Applies the value on each pylon without a restart.
+
+Some settings are copied to other pylons at the same time. For example, a guardrail setting is also written to the indexer pylon.
+
+On the **Features** page, one save can include changes to several sections. ELITEA Admin Portal saves each section separately. If one section fails, the sections saved before it keep their changes.
+
+Some controls save at once, without **Save**. The documentation of each setting states this.
+
+Banners, surveys and OAuth apps do not belong to a plugin configuration. ELITEA stores them in the platform database, and they apply to the whole platform when you save them.
+
+### Settings That Need a Reload
+
+A setting with the **Reload required** label takes effect only after its plugin reloads.
+
+{/* SCREENSHOT: ../img/admin-portal/get-started/settings-apply/reload-required.png | alt: Setting card with the Reload required label, and the Reload required bar with a reload button for a plugin. */}
+
+To apply a setting that needs a reload:
+
+1. Change the setting, and then select **Save**.
+2. In the message *Configuration saved. Reload required:* followed by the list of plugins, check which plugins and pylons require a reload.
+3. In the **Reload required** bar at the bottom of the page, select the button of each plugin.
+
+ELITEA Admin Portal shows *Reload signal sent* for each plugin. While a plugin reloads, the features of that plugin can be unavailable for a short time.
+
+### Settings & Running Pylons
+
+ELITEA Admin Portal knows only the pylons that are running. Each pylon reports its plugins and settings every 15&nbsp;seconds, and ELITEA Admin Portal ignores a pylon that has not reported for 60&nbsp;seconds.
+
+As a result:
+
+- A pylon that is stopped when you save does not get the change. After the pylon starts again, check the setting and save it again if needed.
+- Some sections of **Configuration** appear only when the pylon that owns them is running. For example, **MCP Servers** appears only when the indexer pylon is running.
+- If a setting has the same name on several pylons, ELITEA Admin Portal shows the setting once for each pylon.
+
+If a stored value is not usable, ELITEA Admin Portal shows a warning at the top of the section. The platform uses the default value until you save a valid value.
+
+### Restart & Maintenance
+
+Some actions affect running work on the platform:
+
+- **Restart** of a pylon, in **Pylons & Plugins**, stops and starts the pylon. Before the restart, the pylon waits for its running tasks to finish, up to 15&nbsp;minutes by default. During that time and the restart, the features of that pylon are unavailable.
+- **Maintenance** mode shows a maintenance page to all users except users with the **Admin** or **Super Admin** role. When you turn on maintenance mode, ELITEA also stops the running tasks.
+
+**Restart** has no confirmation dialog. Plan restarts and maintenance for a time when few users work on the platform, and inform users in advance, for example with a banner.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more information, see [Maintenance](./administration/configuration/maintenance) and [Banner](./administration/configuration/banner).
+</Callout>
+
+### For DevOps
+
+Some settings are not available in ELITEA Admin Portal. You configure them in the plugin configuration or in environment variables on the server, and then restart the pylon.
+
+The following table lists these settings:
+
+| Area | Setting | Description |
+| --- | --- | --- |
+| SCIM provisioning | `scim.enabled`, `scim.public_url` in the configuration of the `admin` plugin | Turns on SCIM provisioning and sets the address that your identity provider calls. SCIM provisioning is off by default. |
+| Membership audit | `lifecycle_audit.retention_months` in the configuration of the `admin` plugin | Sets how many months of membership audit to keep. By default, ELITEA keeps all months. |
+| Project backups | `SECRETS_MASTER_KEY` environment variable | When set, ELITEA encrypts project backups. An encrypted backup can be restored only where the same key is set. |
+| Credential governance | `ELITEA_CREDENTIAL_GOVERNANCE_MAX_MODE` environment variable | Sets the highest governance mode that administrators can select: `off`, `audit-only` or `enforce`. The default is `enforce`. |
+| OpenID Connect | Configuration of the `auth_oidc` plugin | Sets the advanced OpenID Connect options, such as scopes and token verification keys. |
+
+In **Pylons & Plugins**, you can view and edit the configuration of each plugin.
+
+Settings that you save in ELITEA Admin Portal stay after a pylon restart. If a platform update requires a change to a plugin configuration and applies it, the update overwrites the affected settings. After a platform update, check the settings that you changed in ELITEA Admin Portal.
