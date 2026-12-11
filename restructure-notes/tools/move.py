@@ -38,6 +38,7 @@ DOCS = ROOT / "docs"
 MEDIA_EXT = M.MEDIA_EXT
 LOG_JSON = NOTES / "changelog.json"
 LOG_MD = NOTES / "changelog.md"
+LOG_PAGES_MD = NOTES / "changelog-pages.md"     # short copy: pages only, no media
 
 
 # ---------- files and text ----------
@@ -382,19 +383,55 @@ def render_log(log):
               "| Old URL | New URL |", "|---|---|"]
         L += [f"| `{p['old']}` | " + ("deleted later (see Deleted pages)" if p["new_file"] in gone else f"`{p['new']}`") + " |"
               for p in b["pages"]]
-        L += ["", "<details><summary>Media files moved</summary>", "", "| Old | New |", "|---|---|"]
-        L += [f"| `{m['old']}` | `{m['new']}` |" for m in b["media"]] + ["", "</details>", ""]
+        L += ["", MEDIA_START, "<details><summary>Media files moved</summary>", "", "| Old | New |", "|---|---|"]
+        L += [f"| `{m['old']}` | `{m['new']}` |" for m in b["media"]] + ["", "</details>", MEDIA_END, ""]
     if deleted:
         L += ["## Deleted pages", "", "These pages no longer exist. Their old addresses show \"page not found\".", "",
               "| Old URL | Deleted on |", "|---|---|"]
         L += [f"| `{d['url']}` | {d['date']} |" for d in deleted] + [""]
-    LOG_MD.write_text("\n".join(L), encoding="utf-8")
+    changes = json.loads((NOTES / "content-changes.json").read_text(encoding="utf-8")) if (NOTES / "content-changes.json").exists() else []
+    if changes:
+        L += ["## Merged, added and rewritten pages", "",
+              "Changes to page content and fixed redirects, not moves. Admin Portal pages were never published, so they need no redirects.", "",
+              "| Date | Change | Old URL | New URL | Note | Commit |", "|---|---|---|---|---|---|"]
+        L += [f"| {c['date']} | {c['change']} | " + (f"`{c['old']}`" if c["old"] else "") + f" | `{c['new']}` | {c['note']} | `{c['commit']}` |"
+              for c in changes] + [""]
+    if (NOTES / "navigation-changes.md").exists():
+        L += ["## Navigation changes", "",
+              "The menu was rebuilt into 7 tabs. Addresses did not change. Where each page now shows in the menu, "
+              "and which pages are hidden or out of the menu, is in [Navigation changes](./navigation-changes.md).", ""]
+    if (NOTES / "deleted-media.md").exists():
+        L += ["## Deleted media", "",
+              "Media files that no page used were deleted. The full list, and how to restore a file, "
+              "is in [Deleted unused media](./deleted-media.md).", ""]
+    full = "\n".join(L)
+    LOG_MD.write_text(full.replace(MEDIA_START + "\n", "").replace(MEDIA_END + "\n", ""), encoding="utf-8")
+    LOG_PAGES_MD.write_text(pages_only(full, log), encoding="utf-8")
+
+
+MEDIA_START, MEDIA_END = "<!-- media -->", "<!-- /media -->"
+
+
+def pages_only(full, log):
+    """The change log without media: batches with no moved pages are dropped, media lists removed."""
+    import re
+    t = re.sub(re.escape(MEDIA_START) + r".*?" + re.escape(MEDIA_END) + r"\n", "", full, flags=re.S)
+    for b in log:
+        if not b["pages"]:
+            t = re.sub(rf"## {re.escape(b['date'])}: {re.escape(b['batch'])}\n.*?(?=\n## |\Z)", "", t, flags=re.S)
+    t = re.sub(r"(\d+) pages, \d+ media files moved\.", r"\1 pages moved.", t)
+    t = t.replace("# ELITEA docs restructure: change log",
+                  "# ELITEA docs restructure: page changes\n\nShort version of `changelog.md`: pages only. "
+                  "Moved media files are listed in the full change log.", 1)
+    t = re.sub(r"\n## Deleted media\n.*?(?=\n## |\Z)", "", t, flags=re.S)
+    return re.sub(r"\n{3,}", "\n\n", t)
 
 
 def check_after():
     subprocess.run([sys.executable, str(TOOLS / "repo_map.py")], check=True)
-    before = json.loads((NOTES / "repo-map-before.json").read_text(encoding="utf-8"))
-    now = json.loads((NOTES / "repo-map-current.json").read_text(encoding="utf-8"))
+    from repo_map import BASELINE, latest_map
+    before = json.loads((NOTES / f"{BASELINE}.json").read_text(encoding="utf-8"))
+    now = json.loads(latest_map(NOTES).read_text(encoding="utf-8"))
     log = json.loads(LOG_JSON.read_text(encoding="utf-8")) if LOG_JSON.exists() else []
     back = {}
     for b in reversed(log):                       # new key -> original key, through all batches
@@ -412,7 +449,9 @@ def check_after():
 
 def report():
     files = scan()
-    data = json.loads((NOTES / "repo-map-current.json").read_text(encoding="utf-8")) if (NOTES / "repo-map-current.json").exists() else None
+    from repo_map import latest_map
+    cur = latest_map(NOTES)
+    data = json.loads(cur.read_text(encoding="utf-8")) if cur else None
     if not data:
         sys.exit("run repo_map.py first")
     empty = []

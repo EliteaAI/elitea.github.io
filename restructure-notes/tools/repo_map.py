@@ -1,8 +1,9 @@
 """Build the repository map of docs/ as it is now (read-only on docs/).
 
 Usage (from elitea.github.io):  python restructure-notes/tools/repo_map.py
-Writes:  restructure-notes/repo-map-current.md/.json  (rewritten on every run)
-         restructure-notes/repo-map-before.md/.json   (only if missing; frozen state before the restructure)
+Writes:  restructure-notes/repo-map-<day>-<mon>-<year>.md/.json  for today, e.g. repo-map-11-dec-2026
+         (rewritten on every run of the same day). repo-map-9-dec-2026 is the frozen state before the
+         restructure and is never overwritten.
 """
 import json
 import os
@@ -10,6 +11,28 @@ import sys
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
+
+BASELINE = "repo-map-9-dec-2026"          # frozen map of docs/ before the restructure
+MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+
+
+def map_name(day=None):
+    d = day or date.today()
+    return f"repo-map-{d.day}-{MONTHS[d.month - 1]}-{d.year}"
+
+
+def latest_map(notes):
+    """Path of the newest dated map json (not the baseline), or None."""
+    best = None
+    for p in notes.glob("repo-map-*-*-*.json"):
+        try:
+            dd, mon, yy = p.stem.split("-")[2:5]
+            key = (int(yy), MONTHS.index(mon) + 1, int(dd))
+        except (ValueError, IndexError):
+            continue
+        if p.stem != BASELINE and (best is None or key > best[0]):
+            best = (key, p)
+    return best[1] if best else None
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -119,10 +142,10 @@ def main():
             "orphans": sorted(f for f, n in media_all.items() if n == 0)}
     OUT.mkdir(exist_ok=True)
     # The "before" map is frozen: written only once, never overwritten.
-    names = ["repo-map-current"] + ([] if (OUT / "repo-map-before.json").exists() else ["repo-map-before"])
+    names = [map_name()] + ([] if (OUT / f"{BASELINE}.json").exists() else [BASELINE])
     for n in names:
         md = render(data, media_all)
-        if n == "repo-map-before":
+        if n == BASELINE:
             md = md.replace("# Repository map: docs/", "# Repository map: docs/ BEFORE the restructure (frozen)", 1)
         (OUT / f"{n}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
         (OUT / f"{n}.md").write_text(md, encoding="utf-8")

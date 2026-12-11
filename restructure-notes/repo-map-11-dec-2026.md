@@ -1,21 +1,21 @@
 # Repository map: docs/
 
-Generated 2026-12-10 by `restructure-notes/tools/repo_map.py`. Do not edit by hand; run the script again after every move.
+Generated 2026-12-11 by `restructure-notes/tools/repo_map.py`. Do not edit by hand; run the script again after every move.
 
 ## Summary
 
 | Item | Count |
 |---|---|
-| Pages (.mdx) | 302 |
-| Media files | 2030 |
-| Media folders | 252 |
-| Page-to-page links | 2198 |
-| Media references | 1954 |
+| Pages (.mdx) | 301 |
+| Media files | 1791 |
+| Media folders | 202 |
+| Page-to-page links | 2192 |
+| Media references | 1999 |
 | Redirects in docs.json | 189 |
-| Broken references (now) | 55 |
+| Broken references (now) | 9 |
 | Nav entries with no page | 0 |
-| Pages not in nav | 21 |
-| Orphan media (used nowhere) | 279 |
+| Pages not in nav | 31 |
+| Orphan media (used nowhere) | 0 |
 
 ## 1. Pages by folder
 
@@ -25,98 +25,97 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `glossary.mdx` | Glossary | Overview > References | 18 | 0 | 0 |  |
-| `index.mdx` | Welcome to ELITEA | Overview | 8 | 19 | 0 |  |
+| `glossary.mdx` | ELITEA Glossary | Basics | 17 | 0 | 0 |  |
+| `index.mdx` | Welcome to ELITEA | Basics | 8 | 19 | 0 |  |
 
 ### admin-portal/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `access-roles.mdx` | Access & Roles | Admin Portal > Get Started | 11 | 5 | 0 |  |
-| `glossary.mdx` | Admin Portal Glossary | Admin Portal > Get Started | 1 | 20 | 0 |  |
-| `overview.mdx` | Admin Portal Overview | Admin Portal > Get Started | 4 | 25 | 0 |  |
-| `settings-apply.mdx` | How Admin Settings Apply | Admin Portal > Get Started | 15 | 7 | 0 |  |
+| `glossary.mdx` | Admin Portal Glossary | For Admins > Admin Portal | 0 | 20 | 0 |  |
+| `interface.mdx` | Admin Portal Interface | For Admins > Admin Portal | 0 | 22 | 0 |  |
+| `overview.mdx` | Admin Portal Overview | For Admins > Admin Portal | 26 | 6 | 0 |  |
 
 ### admin-portal/administration/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `system-tasks.mdx` | System Tasks | Admin Portal > Administration | 9 | 6 | 0 |  |
+| `system-tasks.mdx` | System Tasks | For Admins > Admin Portal > Administration | 9 | 6 | 0 |  |
 
 ### admin-portal/administration/configuration/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `banner.mdx` | Banner | Admin Portal > Administration > Configuration | 4 | 2 | 0 |  |
-| `configuration-overview.mdx` | Configuration Overview | Admin Portal > Administration > Configuration | 15 | 19 | 0 |  |
-| `custom-theme.mdx` | Custom Theme | Admin Portal > Administration > Configuration | 1 | 3 | 0 |  |
-| `help-center.mdx` | Help Center | Admin Portal > Administration > Configuration | 1 | 3 | 0 |  |
-| `maintenance.mdx` | Maintenance | Admin Portal > Administration > Configuration | 7 | 3 | 0 |  |
-| `mcp-servers.mdx` | MCP Servers | Admin Portal > Administration > Configuration | 2 | 3 | 0 |  |
-| `oauth-apps.mdx` | OAuth Apps | Admin Portal > Administration > Configuration | 3 | 2 | 0 |  |
-| `pylons-plugins.mdx` | Pylons & Plugins | Admin Portal > Administration > Configuration | 6 | 4 | 0 |  |
-| `runtime-observability.mdx` | Runtime & Observability | Admin Portal > Administration > Configuration | 2 | 4 | 0 |  |
-| `service-descriptors.mdx` | Service Descriptors | Admin Portal > Administration > Configuration | 2 | 2 | 0 |  |
-| `support-assistant.mdx` | Support Assistant | Admin Portal > Administration > Configuration | 1 | 4 | 0 |  |
-| `surveys.mdx` | Surveys | Admin Portal > Administration > Configuration | 2 | 2 | 0 |  |
+| `banner.mdx` | Banner | For Admins > Admin Portal > Administration > Configuration | 4 | 2 | 0 |  |
+| `configuration-overview.mdx` | Configuration Overview | For Admins > Admin Portal > Administration > Configuration | 14 | 19 | 0 |  |
+| `custom-theme.mdx` | Custom Theme | For Admins > Admin Portal > Administration > Configuration | 1 | 3 | 0 |  |
+| `help-center.mdx` | Help Center | For Admins > Admin Portal > Administration > Configuration | 1 | 3 | 0 |  |
+| `maintenance.mdx` | Maintenance | For Admins > Admin Portal > Administration > Configuration | 7 | 3 | 0 |  |
+| `mcp-servers.mdx` | MCP Servers | For Admins > Admin Portal > Administration > Configuration | 2 | 3 | 0 |  |
+| `oauth-apps.mdx` | OAuth Apps | For Admins > Admin Portal > Administration > Configuration | 3 | 2 | 0 |  |
+| `pylons-plugins.mdx` | Pylons & Plugins | For Admins > Admin Portal > Administration > Configuration | 6 | 4 | 0 |  |
+| `runtime-observability.mdx` | Runtime & Observability | For Admins > Admin Portal > Administration > Configuration | 2 | 4 | 0 |  |
+| `service-descriptors.mdx` | Service Descriptors | For Admins > Admin Portal > Administration > Configuration | 2 | 2 | 0 |  |
+| `support-assistant.mdx` | Support Assistant | For Admins > Admin Portal > Administration > Configuration | 1 | 4 | 0 |  |
+| `surveys.mdx` | Surveys | For Admins > Admin Portal > Administration > Configuration | 2 | 2 | 0 |  |
 
 ### admin-portal/agent-evaluation/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `dimensions.mdx` | Dimensions | Admin Portal > Agent Evaluation | 4 | 2 | 0 |  |
-| `evaluation.mdx` | Evaluation | Admin Portal > Agent Evaluation | 4 | 5 | 0 |  |
+| `dimensions.mdx` | Dimensions | For Admins > Admin Portal > Agent Evaluation | 4 | 2 | 0 |  |
+| `evaluation.mdx` | Evaluation | For Admins > Admin Portal > Agent Evaluation | 4 | 5 | 0 |  |
 
 ### admin-portal/cost-usage/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `budgets.mdx` | Budgets | Admin Portal > Cost & Usage | 7 | 5 | 0 |  |
-| `litellm.mdx` | LiteLLM | Admin Portal > Cost & Usage | 6 | 4 | 0 |  |
-| `model-prices.mdx` | Model Prices | Admin Portal > Cost & Usage | 4 | 3 | 0 |  |
+| `budgets.mdx` | Budgets | For Admins > Admin Portal > Cost & Usage | 7 | 5 | 0 |  |
+| `litellm.mdx` | LiteLLM | For Admins > Admin Portal > Cost & Usage | 6 | 4 | 0 |  |
+| `model-prices.mdx` | Model Prices | For Admins > Admin Portal > Cost & Usage | 4 | 3 | 0 |  |
 
 ### admin-portal/features/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `chat.mdx` | Chat Features | Admin Portal > Features | 2 | 8 | 0 |  |
-| `cost-usage.mdx` | Cost & Usage Features | Admin Portal > Features | 3 | 5 | 0 |  |
-| `features-overview.mdx` | Features Overview | Admin Portal > Features | 8 | 13 | 0 |  |
-| `mcps.mdx` | MCPs Features | Admin Portal > Features | 1 | 3 | 0 |  |
-| `notifications.mdx` | Notifications Features | Admin Portal > Features | 1 | 3 | 0 |  |
-| `publishing.mdx` | Publishing Features | Admin Portal > Features | 3 | 5 | 0 |  |
-| `run-history.mdx` | Run History Features | Admin Portal > Features | 2 | 3 | 0 |  |
-| `schedules.mdx` | Schedules Features | Admin Portal > Features | 6 | 5 | 0 |  |
-| `skills.mdx` | Skills Features | Admin Portal > Features | 3 | 3 | 0 |  |
-| `webhooks.mdx` | Webhooks Features | Admin Portal > Features | 4 | 3 | 0 |  |
+| `chat.mdx` | Chat Features | For Admins > Admin Portal > Features | 2 | 8 | 0 |  |
+| `cost-usage.mdx` | Cost & Usage Features | For Admins > Admin Portal > Features | 3 | 5 | 0 |  |
+| `features-overview.mdx` | Features Overview | For Admins > Admin Portal > Features | 7 | 13 | 0 |  |
+| `mcps.mdx` | MCPs Features | For Admins > Admin Portal > Features | 1 | 3 | 0 |  |
+| `notifications.mdx` | Notifications Features | For Admins > Admin Portal > Features | 1 | 3 | 0 |  |
+| `publishing.mdx` | Publishing Features | For Admins > Admin Portal > Features | 3 | 5 | 0 |  |
+| `run-history.mdx` | Run History Features | For Admins > Admin Portal > Features | 2 | 3 | 0 |  |
+| `schedules.mdx` | Schedules Features | For Admins > Admin Portal > Features | 6 | 5 | 0 |  |
+| `skills.mdx` | Skills Features | For Admins > Admin Portal > Features | 3 | 3 | 0 |  |
+| `webhooks.mdx` | Webhooks Features | For Admins > Admin Portal > Features | 4 | 3 | 0 |  |
 
 ### admin-portal/monitoring-audit/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `audit-trail.mdx` | Audit Trail | Admin Portal > Monitoring & Audit | 7 | 5 | 0 |  |
-| `membership-audit.mdx` | Membership Audit | Admin Portal > Monitoring & Audit | 8 | 5 | 0 |  |
-| `survey-reports.mdx` | Survey Reports | Admin Portal > Monitoring & Audit | 2 | 2 | 0 |  |
+| `audit-trail.mdx` | Audit Trail | For Admins > Admin Portal > Monitoring & Audit | 7 | 5 | 0 |  |
+| `membership-audit.mdx` | Membership Audit | For Admins > Admin Portal > Monitoring & Audit | 8 | 5 | 0 |  |
+| `survey-reports.mdx` | Survey Reports | For Admins > Admin Portal > Monitoring & Audit | 2 | 2 | 0 |  |
 
 ### admin-portal/people-access/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `app-requests.mdx` | App Requests | Admin Portal > People & Access | 2 | 3 | 0 |  |
-| `projects.mdx` | Projects | Admin Portal > People & Access | 9 | 6 | 0 |  |
-| `roles.mdx` | Roles | Admin Portal > People & Access | 5 | 4 | 0 |  |
-| `users.mdx` | Users | Admin Portal > People & Access | 10 | 6 | 0 |  |
+| `app-requests.mdx` | App Requests | For Admins > Admin Portal > People & Access | 2 | 3 | 0 |  |
+| `projects.mdx` | Projects | For Admins > Admin Portal > People & Access | 9 | 6 | 0 |  |
+| `roles.mdx` | Roles | For Admins > Admin Portal > People & Access | 5 | 4 | 0 |  |
+| `users.mdx` | Users | For Admins > Admin Portal > People & Access | 10 | 6 | 0 |  |
 
 ### admin-portal/security/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `authentication.mdx` | Authentication | Admin Portal > Security | 3 | 4 | 0 |  |
-| `governance.mdx` | Governance | Admin Portal > Security > Governance | 5 | 5 | 0 |  |
-| `governance-records.mdx` | Identities, Credentials, Grants & Mandates | Admin Portal > Security > Governance | 2 | 3 | 0 |  |
-| `guardrails.mdx` | Guardrails | Admin Portal > Security | 6 | 5 | 0 |  |
-| `scim-provisioning.mdx` | SCIM Provisioning | Admin Portal > Security | 7 | 5 | 0 |  |
-| `secrets.mdx` | Secrets | Admin Portal > Security | 1 | 4 | 0 |  |
+| `authentication.mdx` | Authentication | For Admins > Admin Portal > Security | 3 | 4 | 0 |  |
+| `governance.mdx` | Governance | For Admins > Admin Portal > Security > Governance | 5 | 5 | 0 |  |
+| `governance-records.mdx` | Identities, Credentials, Grants & Mandates | For Admins > Admin Portal > Security > Governance | 2 | 3 | 0 |  |
+| `guardrails.mdx` | Guardrails | For Admins > Admin Portal > Security | 6 | 5 | 0 |  |
+| `scim-provisioning.mdx` | SCIM Provisioning | For Admins > Admin Portal > Security | 7 | 5 | 0 |  |
+| `secrets.mdx` | Secrets | For Admins > Admin Portal > Security | 1 | 4 | 0 |  |
 
 ### agents/
 
@@ -125,15 +124,15 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 | `agent-evaluation.mdx` | Agent Evaluation | Agents, Skills & Pipelines > Agents > Agent Evaluation | 11 | 4 | 31 | `img/agents/agent-evaluation` |
 | `agent-evaluation-faq.mdx` | Agent Evaluation FAQs | Agents, Skills & Pipelines > Agents > Agent Evaluation | 6 | 0 | 0 |  |
 | `agent-publishing.mdx` | Agent Publishing | Agents, Skills & Pipelines > Agents | 6 | 4 | 6 | `img/agents/agent-publishing` |
-| `agents.mdx` | Agents | Overview > ELITEA Platform > Explore | 108 | 35 | 38 | `img/agents/agents`<br/>`img/menus/ai-models`<br/>`img/menus/folders` |
+| `agents.mdx` | Agents | Basics > ELITEA Platform > Explore | 109 | 35 | 38 | `img/agents/agents`<br/>`img/menus/ai-models`<br/>`img/menus/folders` |
 | `build-agent-with-ai.mdx` | Build an Agent with AI | Agents, Skills & Pipelines > Agents | 6 | 2 | 8 | `img/agents/agents`<br/>`img/agents/build-agent-with-ai` |
-| `what-is-an-agent.mdx` | What is an Agent? | Overview > References > Key Concepts | 0 | 2 | 0 |  |
+| `what-is-an-agent.mdx` | What is an Agent? | — not in nav | 0 | 2 | 0 |  |
 
 ### apps/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `applications.mdx` | Applications | Overview > ELITEA Platform > Explore | 2 | 2 | 3 | `img/apps/applications` |
+| `applications.mdx` | Applications | Basics > ELITEA Platform > Explore | 2 | 2 | 3 | `img/apps/applications` |
 | `inventory.mdx` | Inventory | Integrations > Applications | 4 | 6 | 20 | `img/apps/inventory` |
 | `questionnaire.mdx` | Questionnaire | Integrations > Applications | 0 | 4 | 0 |  |
 | `wikis.mdx` | Wikis | Integrations > Applications | 4 | 6 | 19 | `img/apps/wikis` |
@@ -142,40 +141,40 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `ado_wiki_plan_board_toolkit.mdx` | ADO Wiki, Boards & Plans | Support > Archived Documentation | 0 | 20 | 4 | `img/toolkits/code/ado_repos_toolkit`<br/>`img/toolkits/documentation/ado_wiki_toolkit`<br/>`img/toolkits/test-mnmt/ado_plans_toolkit` |
-| `agents-&-pipeline-builder.mdx` | Agent & Pipeline Builder | Support > Archived Documentation | 1 | 5 | 4 | `img/how-tos/chat-conversations/internal-tools/agent-&-pipeline-builder` |
-| `agents-examples.mdx` |  | Support > Archived Documentation | 0 | 1 | 1 | `img/archive/agents` |
-| `agents-studio.mdx` | Catalog | Support > Archived Documentation | 14 | 6 | 9 | `img/archive/agents-studio` |
-| `ai-assistant-in-nodes.mdx` | AI Assistant in Pipeline Nodes | Support > Archived Documentation | 1 | 8 | 5 | `img/archive/ai-assistant` |
-| `ai-configuration.mdx` | AI Configuration | Support > Archived Documentation | 61 | 0 | 16 | `img/archive/ai-configuration` |
-| `alita-dial.mdx` | Interoperability Guide: ELITEA and EPAM AI Dial | Support > Archived Documentation | 1 | 1 | 3 | `img/archive/alita-dial`<br/>`img/archive/prompts` |
-| `browser_toolkit.mdx` | ELITEA Toolkit Guide: Browser Integration | Support > Archived Documentation | 0 | 3 | 14 | `img/archive/browser` |
+| `ado_wiki_plan_board_toolkit.mdx` | ADO Wiki, Boards & Plans | For Admins > Archived Documentation | 0 | 20 | 8 | `img/toolkits/code/ado_repos_toolkit`<br/>`img/toolkits/documentation/ado_wiki_toolkit`<br/>`img/toolkits/pm/ado_boards_toolkit`<br/>`img/toolkits/test-mnmt/ado_plans_toolkit` |
+| `agents-&-pipeline-builder.mdx` | Agent & Pipeline Builder | For Admins > Archived Documentation | 1 | 5 | 4 | `img/archive/agents-&-pipeline-builder` |
+| `agents-examples.mdx` |  | For Admins > Archived Documentation | 0 | 1 | 1 | `img/archive/agents` |
+| `agents-studio.mdx` | Catalog | For Admins > Archived Documentation | 14 | 6 | 9 | `img/archive/agents-studio` |
+| `ai-assistant-in-nodes.mdx` | AI Assistant in Pipeline Nodes | For Admins > Archived Documentation | 1 | 8 | 5 | `img/archive/ai-assistant` |
+| `ai-configuration.mdx` | AI Configuration | For Admins > Archived Documentation | 61 | 0 | 16 | `img/archive/ai-configuration` |
+| `alita-dial.mdx` | Interoperability Guide: ELITEA and EPAM AI Dial | For Admins > Archived Documentation | 1 | 1 | 3 | `img/archive/alita-dial`<br/>`img/archive/prompts` |
+| `browser_toolkit.mdx` | ELITEA Toolkit Guide: Browser Integration | For Admins > Archived Documentation | 0 | 3 | 14 | `img/archive/browser` |
 | `collections.mdx` | Collections | — not in nav | 1 | 1 | 7 | `img/menus/collections` |
 | `create-agent.mdx` | Create Your First Agent | — not in nav | 0 | 8 | 4 | `img/getting-started/create-agent` |
 | `create-conversation.mdx` | Creating a Conversation and Adding AI Assistants (Agents, Pipelines and Toolkits) into Conversation | — not in nav | 4 | 1 | 4 | `img/getting-started/create-conversation` |
 | `create-pipeline.mdx` | Create Your First Pipeline | — not in nav | 0 | 9 | 5 | `img/getting-started/create-pipeline` |
 | `create-toolkit.mdx` | Create a Toolkit and Add It to an Agent | — not in nav | 3 | 6 | 0 |  |
-| `creating-prompts.mdx` | How to Create and Publish Useful Prompts for Testing and QA Activities | — not in nav | 0 | 1 | 7 | `img/archive/prompts`<br/>`img/how-tos/entity-management/publishing`<br/>`img/menus/collections` |
+| `creating-prompts.mdx` | How to Create and Publish Useful Prompts for Testing and QA Activities | — not in nav | 0 | 1 | 7 | `img/archive/creating-prompts`<br/>`img/archive/prompts`<br/>`img/menus/collections` |
 | `datasources.mdx` | Datasources | — not in nav | 0 | 3 | 22 | `img/archive/datasources` |
-| `elitea-code.mdx` | ELITEA Code | Support > Archived Documentation | 1 | 0 | 0 |  |
-| `elitea-code-chat.mdx` | ELITEA Code Chat | Support > Archived Documentation | 0 | 1 | 1 | `img/archive/extensions/chat` |
+| `elitea-code.mdx` | ELITEA Code | For Admins > Archived Documentation | 1 | 0 | 22 | `img/archive/elitea-code` |
+| `elitea-code-chat.mdx` | ELITEA Code Chat | For Admins > Archived Documentation | 0 | 1 | 17 | `img/archive/elitea-code-chat` |
 | `export-import.mdx` | Export and Import Guide: Managing Prompts, Datasources, and Agents for Backup, Migration, and Collaboration | — not in nav | 1 | 0 | 13 | `img/archive/features/export-import` |
 | `forking.mdx` | Forking Guide: Transferring Entities Between Projects in ELITEA | — not in nav | 0 | 0 | 7 | `img/archive/features/forking` |
 | `indexing-quick-start.mdx` | Indexing Quick Start | — not in nav | 0 | 5 | 1 | `img/getting-started/index-tab` |
-| `manage-users-and-roles.mdx` | Permission Management | Support > Archived Documentation | 0 | 1 | 4 | `img/archive/roles` |
-| `mcp-client.mdx` | Connect External MCP Servers with Elitea | Support > Archived Documentation | 1 | 6 | 11 | `img/integrations/mcp`<br/>`img/menus/mcps` |
-| `mcp-server-stdio.mdx` | Connect to Elitea MCP Server via STDIO | Support > Archived Documentation | 0 | 8 | 20 | `img/integrations/mcp`<br/>`img/mcp/create-and-use-server-stdio`<br/>`img/mcp/mcp-server-sse` |
-| `monitoring.mdx` | Monitoring | Support > Archived Documentation | 2 | 1 | 10 | `img/archive/monitoring` |
+| `manage-users-and-roles.mdx` | Permission Management | For Admins > Archived Documentation | 0 | 1 | 4 | `img/archive/roles` |
+| `mcp-client.mdx` | Connect External MCP Servers with Elitea | For Admins > Archived Documentation | 1 | 6 | 11 | `img/integrations/mcp`<br/>`img/menus/mcps` |
+| `mcp-server-stdio.mdx` | Connect to Elitea MCP Server via STDIO | For Admins > Archived Documentation | 0 | 8 | 20 | `img/integrations/mcp`<br/>`img/mcp/create-and-use-server-stdio`<br/>`img/mcp/mcp-server-sse` |
+| `monitoring.mdx` | Monitoring | For Admins > Archived Documentation | 2 | 1 | 10 | `img/archive/monitoring` |
 | `monitoring-old.mdx` | ELITEA Monitoring User Guide: Understanding Application Usage and Performance | — not in nav | 0 | 0 | 13 | `img/archive/features/monitoring` |
-| `pandas_toolkit.mdx` | ELITEA Agent Toolkit Guide: Pandas Integration | Support > Archived Documentation | 1 | 6 | 0 |  |
-| `pipeline-agent-framework.mdx` | Pipeline Framework | Support > Archived Documentation | 2 | 1 | 1 | `img/archive/features/pipelines` |
-| `project-context-builder.mdx` | Project Context Builder | Support > Archived Documentation | 1 | 5 | 4 | `img/how-tos/chat-conversations/internal-tools/project-context-builder` |
-| `prompt-magic-assistant.mdx` | Prompt Magic Assistant: Your Guide to Effortless Prompt Creation | Support > Archived Documentation | 0 | 1 | 4 | `img/archive/magic-assistant` |
+| `pandas_toolkit.mdx` | ELITEA Agent Toolkit Guide: Pandas Integration | For Admins > Archived Documentation | 1 | 6 | 0 |  |
+| `pipeline-agent-framework.mdx` | Pipeline Framework | For Admins > Archived Documentation | 2 | 1 | 1 | `img/archive/features/pipelines` |
+| `project-context-builder.mdx` | Project Context Builder | For Admins > Archived Documentation | 1 | 5 | 4 | `img/archive/project-context-builder` |
+| `prompt-magic-assistant.mdx` | Prompt Magic Assistant: Your Guide to Effortless Prompt Creation | For Admins > Archived Documentation | 0 | 1 | 4 | `img/archive/magic-assistant` |
 | `prompts.mdx` | Prompts | — not in nav | 0 | 4 | 16 | `img/archive/prompts` |
 | `prompts-examples.mdx` | Prompts Examples and Materials | — not in nav | 1 | 1 | 0 |  |
 | `public-project.mdx` | Public Project Guide: Explore, Utilize, and Collaborate within the ELITEA Community | — not in nav | 0 | 1 | 0 |  |
 | `quick-start.mdx` | Quick Start with ELITEA | — not in nav | 0 | 9 | 8 | `img/getting-started/quick-start` |
-| `skill-builder.mdx` | Skill Builder | Support > Archived Documentation | 1 | 4 | 4 | `img/how-tos/chat-conversations/internal-tools/skill-builder` |
+| `skill-builder.mdx` | Skill Builder | For Admins > Archived Documentation | 1 | 4 | 4 | `img/archive/skill-builder` |
 | `very-quick-start.mdx` | Very Quick Start with ELITEA | — not in nav | 0 | 7 | 3 | `img/getting-started/very-quick-start` |
 | `what-is-a-collection.mdx` | What is a Collection? | — not in nav | 0 | 2 | 0 |  |
 
@@ -186,14 +185,14 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 | `chat-quick-start.mdx` | Quick Start | — not in nav | 4 | 6 | 5 | `img/archive/check/chat-quick-start` |
 | `connect-toolkits-quick-start.mdx` | Quick Start: Connect Toolkits | — not in nav | 1 | 6 | 6 | `img/archive/check/chat-quick-start`<br/>`img/archive/check/connect-toolkits-quick-start` |
 | `create-artifact.mdx` | Create an Artifact Using an Agent | — not in nav | 0 | 1 | 0 |  |
-| `onboarding-tips.mdx` | ELITEA Onboarding Tips | — not in nav | 1 | 5 | 48 | `img/archive/check/onboarding-tips` |
+| `onboarding-tips.mdx` | ELITEA Onboarding Tips | — not in nav | 0 | 5 | 48 | `img/archive/check/onboarding-tips` |
 
 ### artifacts/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `artifacts.mdx` | Artifacts | Overview > ELITEA Platform | 34 | 7 | 18 | `img/artifacts/artifacts`<br/>`img/canvas/file-editing-canvas` |
-| `what-is-an-artifact.mdx` | What is an Artifact? | Overview > References > Key Concepts | 0 | 2 | 0 |  |
+| `artifacts.mdx` | Artifacts | Basics > ELITEA Platform | 34 | 7 | 18 | `img/artifacts/artifacts`<br/>`img/canvas/file-editing-canvas` |
+| `what-is-an-artifact.mdx` | What is an Artifact? | — not in nav | 0 | 2 | 0 |  |
 
 ### asp/
 
@@ -213,55 +212,55 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 |---|---|---|---|---|---|---|
 | `file-editing-canvas.mdx` | Edit Files in Canvas | Chat, Modules & Canvas > Canvas | 3 | 6 | 3 | `img/canvas/file-editing-canvas` |
 | `how-to-canvas.mdx` | Use Canvas in Conversations | Chat, Modules & Canvas > Canvas | 11 | 3 | 7 | `img/canvas/how-to-canvas` |
-| `how-to-create-and-edit-agents-from-canvas.mdx` |  | Chat, Modules & Canvas > Canvas | 29 | 19 | 15 | `img/canvas/how-to-create-and-edit-agents-from-canvas`<br/>`img/canvas/how-to-create-and-edit-pipelines-from-canvas` |
+| `how-to-create-and-edit-agents-from-canvas.mdx` |  | Chat, Modules & Canvas > Canvas | 29 | 19 | 16 | `img/agents/build-agent-with-ai`<br/>`img/canvas/how-to-create-and-edit-agents-from-canvas`<br/>`img/canvas/how-to-create-and-edit-pipelines-from-canvas` |
 | `how-to-create-and-edit-mcps-from-canvas.mdx` | Create and Edit MCPs from Canvas | Chat, Modules & Canvas > Canvas | 2 | 9 | 8 | `img/canvas/how-to-create-and-edit-mcps-from-canvas` |
 | `how-to-create-and-edit-pipelines-from-canvas.mdx` | Create and Edit Pipelines from Canvas | Chat, Modules & Canvas > Canvas | 23 | 7 | 12 | `img/canvas/how-to-create-and-edit-pipelines-from-canvas` |
 | `how-to-create-and-edit-toolkits-from-canvas.mdx` | Create and Edit Toolkits from Canvas | Chat, Modules & Canvas > Canvas | 25 | 6 | 5 | `img/canvas/how-to-create-and-edit-toolkits-from-canvas` |
-| `what-is-a-canvas.mdx` | What is a Canvas? | Overview > References > Key Concepts | 0 | 6 | 1 | `img/canvas/what-is-a-canvas` |
+| `what-is-a-canvas.mdx` | What is a Canvas? | — not in nav | 0 | 6 | 1 | `img/canvas/what-is-a-canvas` |
 
 ### chat/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `action-auth.mdx` | Sensitive Action Authorization Guardrail | Chat, Modules & Canvas > Chat Basics | 8 | 0 | 9 | `img/chat/action-auth` |
-| `attachments.mdx` | Working with Chat Attachments | Chat, Modules & Canvas > Chat Basics | 11 | 1 | 7 | `img/chat/attachments` |
-| `chat.mdx` | Chat | Overview > ELITEA Platform | 78 | 40 | 23 | `img/chat/chat`<br/>`img/chat/ctxt-bdgt` |
-| `config-mnmt.mdx` | Chat Configuration & Management | Chat, Modules & Canvas > Chat Basics | 28 | 5 | 27 | `img/chat/chat`<br/>`img/chat/config-mnmt` |
-| `ctxt-bdgt.mdx` | Managing Context and Budgets | Chat, Modules & Canvas > Chat Basics | 9 | 4 | 7 | `img/chat/ctxt-bdgt` |
-| `participants.mdx` | Working with Participants and Users | Chat, Modules & Canvas > Chat Basics | 8 | 1 | 14 | `img/chat/participants` |
-| `responses.mdx` | Working with Chat Responses | Chat, Modules & Canvas > Chat Basics | 3 | 6 | 8 | `img/chat/chat`<br/>`img/chat/responses` |
-| `voice.mdx` | Voice Capabilities | Chat, Modules & Canvas > Chat Basics | 10 | 2 | 4 | `img/chat/voice` |
-| `what-is-a-conversation.mdx` | What is a Conversation? | Overview > References > Key Concepts | 0 | 2 | 0 |  |
+| `action-auth.mdx` | Sensitive Action Authorization Guardrail | Chat, Modules & Canvas > Chat | 8 | 0 | 9 | `img/chat/action-auth` |
+| `attachments.mdx` | Working with Chat Attachments | Chat, Modules & Canvas > Chat | 11 | 1 | 7 | `img/chat/attachments` |
+| `chat.mdx` | Chat | Basics > ELITEA Platform | 79 | 40 | 23 | `img/chat/chat`<br/>`img/chat/ctxt-bdgt` |
+| `config-mnmt.mdx` | Chat Configuration & Management | Chat, Modules & Canvas > Chat | 28 | 5 | 27 | `img/chat/chat`<br/>`img/chat/config-mnmt` |
+| `ctxt-bdgt.mdx` | Managing Context and Budgets | Chat, Modules & Canvas > Chat | 9 | 4 | 7 | `img/chat/ctxt-bdgt` |
+| `participants.mdx` | Working with Participants and Users | Chat, Modules & Canvas > Chat | 8 | 1 | 14 | `img/chat/participants` |
+| `responses.mdx` | Working with Chat Responses | Chat, Modules & Canvas > Chat | 3 | 6 | 8 | `img/chat/chat`<br/>`img/chat/responses` |
+| `voice.mdx` | Voice Capabilities | Chat, Modules & Canvas > Chat | 10 | 2 | 4 | `img/chat/voice` |
+| `what-is-a-conversation.mdx` | What is a Conversation? | — not in nav | 0 | 2 | 0 |  |
 
 ### credentials/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `create-credential.mdx` | Create a Credential and Add It to a Toolkit | Overview > Getting Started > Setup & Configuration | 22 | 0 | 0 |  |
-| `create-secret.mdx` | Create a Secret | Overview > Getting Started > Setup & Configuration | 3 | 1 | 0 |  |
-| `creating-toolkits-with-user-specific-credentials.mdx` | Individual User Credentials for Shared Toolkits | Toolkits & Indexes > Credentials | 2 | 5 | 11 | `img/credentials/creating-toolkits-with-user-specific-credentials` |
-| `credentials.mdx` | Credentials | Overview > ELITEA Platform > Explore | 51 | 5 | 15 | `img/credentials/credentials`<br/>`img/menus/folders` |
-| `how-to-use-credentials.mdx` | Credentials | Toolkits & Indexes > Credentials | 45 | 8 | 31 | `img/credentials/how-to-use-credentials` |
-| `what-is-a-credential.mdx` | What is a Credential? | Overview > References > Key Concepts | 0 | 2 | 0 |  |
+| `create-credential.mdx` | Create a Credential and Add It to a Toolkit | — not in nav | 22 | 0 | 0 |  |
+| `create-secret.mdx` | Create a Secret | Toolkits & Indexes > Secrets & Credentials | 4 | 1 | 0 |  |
+| `creating-toolkits-with-user-specific-credentials.mdx` | Individual User Credentials for Shared Toolkits | Toolkits & Indexes > Secrets & Credentials | 2 | 5 | 11 | `img/credentials/creating-toolkits-with-user-specific-credentials` |
+| `credentials.mdx` | Credentials | Basics > ELITEA Platform > Explore | 51 | 5 | 15 | `img/credentials/credentials`<br/>`img/menus/folders` |
+| `how-to-use-credentials.mdx` | Credentials | Toolkits & Indexes > Secrets & Credentials | 44 | 8 | 31 | `img/credentials/how-to-use-credentials` |
+| `what-is-a-credential.mdx` | What is a Credential? | Toolkits & Indexes > Secrets & Credentials | 0 | 2 | 0 |  |
 
 ### entity-mnmt/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `backup.mdx` | Back Up & Restore Project Data | Overview > Entity Management | 4 | 1 | 10 | `img/entity-mnmt/backup`<br/>`img/settings/project/general` |
-| `delete_project_data.mdx` | Delete Project Data | Overview > Entity Management | 2 | 2 | 1 | `img/entity-mnmt/delete_project_data` |
-| `organize-entities.mdx` | Organizing Entities in ELITEA | Overview > Entity Management | 0 | 7 | 2 | `img/entity-mnmt/organize-entities` |
-| `pin-entities.mdx` | Working with PINs | Overview > Entity Management | 5 | 0 | 3 | `img/entity-mnmt/pin-entities` |
-| `search-entities.mdx` | ELITEA Search Functionality | Overview > Entity Management | 2 | 5 | 6 | `img/entity-mnmt/search-entities` |
+| `backup.mdx` | Back Up & Restore Project Data | Basics > Entity Management | 4 | 1 | 10 | `img/entity-mnmt/backup`<br/>`img/settings/project/general` |
+| `delete_project_data.mdx` | Delete Project Data | Basics > Entity Management | 2 | 2 | 1 | `img/entity-mnmt/delete_project_data` |
+| `organize-entities.mdx` | Organizing Entities in ELITEA | Basics > Entity Management | 0 | 7 | 2 | `img/entity-mnmt/organize-entities` |
+| `pin-entities.mdx` | Working with PINs | Basics > Entity Management | 5 | 0 | 3 | `img/entity-mnmt/pin-entities` |
+| `search-entities.mdx` | ELITEA Search Functionality | Basics > Entity Management | 2 | 5 | 6 | `img/entity-mnmt/search-entities` |
 
 ### getting-started/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `configure-epam-ai-dial-key.mdx` | Configure EPAM AI DIAL Keys | Overview > Getting Started > Setup & Configuration | 7 | 3 | 7 | `img/getting-started/configure-epam-ai-dial-key` |
-| `contact-support.mdx` | How to Contact ELITEA Support | Support > Help & Support | 42 | 0 | 0 |  |
-| `create-personal-access-token.mdx` | Create a Personal Access Token | Overview > Getting Started > Setup & Configuration | 7 | 0 | 0 |  |
-| `system-health-checklist.mdx` | System Health & Troubleshooting Guide | Overview > Getting Started > System Health | 0 | 14 | 25 | `img/getting-started/redesign/troubleshooting`<br/>`img/support/troubleshooting` |
+| `configure-epam-ai-dial-key.mdx` | Configure EPAM AI DIAL Keys | Basics > Getting Started | 7 | 3 | 7 | `img/getting-started/configure-epam-ai-dial-key` |
+| `contact-support.mdx` | How to Contact ELITEA Support | Basics > Getting Started | 42 | 0 | 0 |  |
+| `create-personal-access-token.mdx` | Create a Personal Access Token | — not in nav | 7 | 0 | 0 |  |
+| `system-health-checklist.mdx` | System Health & Troubleshooting Guide | — not in nav | 0 | 14 | 25 | `img/getting-started/redesign/troubleshooting`<br/>`img/support/troubleshooting` |
 
 ### indexing/
 
@@ -298,38 +297,38 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 | `epam-mcps.mdx` | EPAM MCP Servers | Integrations > MCPs > Connect External Tools to ELITEA | 0 | 7 | 9 | `img/mcp/epam-mcps` |
 | `make-tools-available-by-mcp.mdx` | Use Elitea Tools via MCP | Integrations > MCPs > Use ELITEA in Your IDE | 26 | 4 | 3 | `img/mcp/make-tools-available-by-mcp` |
 | `mcp-server-sse.mdx` | Connect to Elitea MCP Server via SSE | Integrations > MCPs > Use ELITEA in Your IDE | 7 | 10 | 18 | `img/mcp/create-and-use-server-stdio`<br/>`img/mcp/mcp-server-sse` |
-| `mcps.mdx` | MCPs | Overview > ELITEA Platform > Explore | 16 | 12 | 24 | `img/mcp/mcps`<br/>`img/menus/folders` |
+| `mcps.mdx` | MCPs | Basics > ELITEA Platform > Explore | 16 | 12 | 24 | `img/mcp/mcps`<br/>`img/menus/folders` |
 | `use-elitea-in-claude-code.mdx` | Use Elitea in Claude Code via MCP | Integrations > MCPs > Use ELITEA in Your IDE | 1 | 6 | 6 | `img/mcp/use-elitea-in-claude-code` |
 
 ### migration/v1.7.0/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `migrate-datasources-to-indexing.mdx` | Migrate Datasources to Indexing | Support > Migration & Upgrade > Upgrading to v1.7.0 | 2 | 26 | 0 |  |
-| `migration-overview.mdx` | Migration Guide: Upgrading to v1.7.0 | Support > Migration & Upgrade > Upgrading to v1.7.0 | 0 | 14 | 0 |  |
-| `next-quick-start.mdx` | Next Environment Quick Start | Support > Migration & Upgrade > Upgrading to v1.7.0 | 5 | 14 | 0 |  |
+| `migrate-datasources-to-indexing.mdx` | Migrate Datasources to Indexing | For Admins > Migration & Upgrade > Upgrading to v1.7.0 | 2 | 26 | 0 |  |
+| `migration-overview.mdx` | Migration Guide: Upgrading to v1.7.0 | For Admins > Migration & Upgrade > Upgrading to v1.7.0 | 0 | 14 | 0 |  |
+| `next-quick-start.mdx` | Next Environment Quick Start | For Admins > Migration & Upgrade > Upgrading to v1.7.0 | 5 | 14 | 0 |  |
 
 ### migration/v2.0.0/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `migration-overview.mdx` | Migration Guide: Upgrading to v2.0.0 | Support > Migration & Upgrade > Upgrading to v2.0.0 | 0 | 15 | 1 | `img/migration/v2.0.0` |
-| `update-llm-nodes.mdx` | Updating LLM Nodes in Pipelines | Support > Migration & Upgrade > Upgrading to v2.0.0 | 6 | 1 | 2 | `img/migration/v2.0.0` |
-| `update-pipelines.mdx` | Pipeline Migration Guide: Updating from Previous Versions | Support > Migration & Upgrade > Upgrading to v2.0.0 | 0 | 2 | 9 | `img/migration/v2.0.0` |
+| `migration-overview.mdx` | Migration Guide: Upgrading to v2.0.0 | For Admins > Migration & Upgrade > Upgrading to v2.0.0 | 0 | 15 | 1 | `img/migration/v2.0.0` |
+| `update-llm-nodes.mdx` | Updating LLM Nodes in Pipelines | For Admins > Migration & Upgrade > Upgrading to v2.0.0 | 6 | 1 | 2 | `img/migration/v2.0.0` |
+| `update-pipelines.mdx` | Pipeline Migration Guide: Updating from Previous Versions | For Admins > Migration & Upgrade > Upgrading to v2.0.0 | 0 | 2 | 9 | `img/migration/v2.0.0` |
 
 ### migration/v2.0.1/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `condition-node-migration.mdx` | Migrating from Condition Node to Router or Decision Nodes | Support > Migration & Upgrade > Upgrading to v2.0.1 | 5 | 6 | 6 | `img/migration/v2.0.1/condition-node` |
-| `function-node-migration.mdx` | Migrating from Function Node to Toolkit/MCP/Agent Nodes | Support > Migration & Upgrade > Upgrading to v2.0.1 | 5 | 7 | 8 | `img/migration/v2.0.1/function-node` |
-| `loop-node-migration.mdx` | Loop Node Deprecation and Migration Guide | Support > Migration & Upgrade > Upgrading to v2.0.1 | 6 | 4 | 5 | `img/migration/v2.0.1/loop-node` |
-| `migration-overview.mdx` | Migration Guide: Upgrading to v2.0.0 B2 | Support > Migration & Upgrade > Upgrading to v2.0.1 | 1 | 14 | 0 |  |
-| `openapi-toolkit-migration.mdx` | Migration Guide: Existing OpenAPI Toolkits to v2.0.0 B2 | Support > Migration & Upgrade > Upgrading to v2.0.1 | 3 | 6 | 1 | `img/migration/v2.0.1/openapi-toolkit` |
-| `pandas-toolkit-migration.mdx` | Migration Guide: Pandas Toolkit to Data Analysis Internal Tool v2.0.0 B2 | Support > Migration & Upgrade > Upgrading to v2.0.1 | 2 | 5 | 1 | `img/migration/v2.0.1/pandas` |
-| `pipeline-node-migration.mdx` | Migrating from Pipeline Node to Agent Node | Support > Migration & Upgrade > Upgrading to v2.0.1 | 5 | 5 | 4 | `img/migration/v2.0.1/pipeline-node` |
-| `pipeline-save-button.mdx` | Pipeline Save Button State Change | Support > Migration & Upgrade > Upgrading to v2.0.1 | 1 | 11 | 0 |  |
-| `tool-node-migration.mdx` | Tool Node Deprecation and Migration Guide | Support > Migration & Upgrade > Upgrading to v2.0.1 | 5 | 14 | 3 | `img/migration/v2.0.1/tool-node` |
+| `condition-node-migration.mdx` | Migrating from Condition Node to Router or Decision Nodes | For Admins > Migration & Upgrade > Upgrading to v2.0.1 | 5 | 6 | 6 | `img/migration/v2.0.1/condition-node` |
+| `function-node-migration.mdx` | Migrating from Function Node to Toolkit/MCP/Agent Nodes | For Admins > Migration & Upgrade > Upgrading to v2.0.1 | 5 | 7 | 8 | `img/migration/v2.0.1/function-node` |
+| `loop-node-migration.mdx` | Loop Node Deprecation and Migration Guide | For Admins > Migration & Upgrade > Upgrading to v2.0.1 | 6 | 4 | 5 | `img/migration/v2.0.1/loop-node` |
+| `migration-overview.mdx` | Migration Guide: Upgrading to v2.0.0 B2 | For Admins > Migration & Upgrade > Upgrading to v2.0.1 | 1 | 14 | 0 |  |
+| `openapi-toolkit-migration.mdx` | Migration Guide: Existing OpenAPI Toolkits to v2.0.0 B2 | For Admins > Migration & Upgrade > Upgrading to v2.0.1 | 3 | 6 | 1 | `img/migration/v2.0.1/openapi-toolkit` |
+| `pandas-toolkit-migration.mdx` | Migration Guide: Pandas Toolkit to Data Analysis Internal Tool v2.0.0 B2 | For Admins > Migration & Upgrade > Upgrading to v2.0.1 | 2 | 5 | 3 | `img/migration/v2.0.1/pandas` |
+| `pipeline-node-migration.mdx` | Migrating from Pipeline Node to Agent Node | For Admins > Migration & Upgrade > Upgrading to v2.0.1 | 5 | 5 | 4 | `img/migration/v2.0.1/pipeline-node` |
+| `pipeline-save-button.mdx` | Pipeline Save Button State Change | For Admins > Migration & Upgrade > Upgrading to v2.0.1 | 1 | 11 | 0 |  |
+| `tool-node-migration.mdx` | Tool Node Deprecation and Migration Guide | For Admins > Migration & Upgrade > Upgrading to v2.0.1 | 5 | 14 | 3 | `img/migration/v2.0.1/tool-node` |
 
 ### modules/
 
@@ -358,9 +357,9 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 | `nodes-connectors.mdx` | Node Connectors | Agents, Skills & Pipelines > Pipelines > Pipeline Structure & Components | 24 | 10 | 5 | `img/pipelines/nodes-connectors` |
 | `overview.mdx` | How Do Pipelines Work? | Agents, Skills & Pipelines > Pipelines | 5 | 15 | 1 | `img/pipelines/overview` |
 | `pipeline-runs.mdx` | Pipeline Runs | Agents, Skills & Pipelines > Pipelines > Runs & Reference | 5 | 7 | 7 | `img/pipelines/pipeline-runs` |
-| `pipelines.mdx` | Pipelines | Overview > ELITEA Platform > Explore | 61 | 43 | 35 | `img/menus/folders`<br/>`img/pipelines/pipelines` |
+| `pipelines.mdx` | Pipelines | Basics > ELITEA Platform > Explore | 62 | 43 | 35 | `img/menus/folders`<br/>`img/pipelines/pipelines` |
 | `states.mdx` | Pipeline States | Agents, Skills & Pipelines > Pipelines > Pipeline Structure & Components | 28 | 8 | 6 | `img/pipelines/states` |
-| `what-is-a-pipeline.mdx` | What is a Pipeline? | Overview > References > Key Concepts | 0 | 2 | 0 |  |
+| `what-is-a-pipeline.mdx` | What is a Pipeline? | — not in nav | 0 | 2 | 0 |  |
 | `yaml.mdx` | YAML Configuration | Agents, Skills & Pipelines > Pipelines | 21 | 10 | 2 | `img/pipelines/yaml` |
 
 ### pipelines/nodes/
@@ -370,7 +369,7 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 | `control-flow-nodes.mdx` | Control Flow Nodes | Agents, Skills & Pipelines > Pipelines > Pipeline Structure & Components > Nodes | 22 | 10 | 13 | `img/pipelines/nodes`<br/>`img/pipelines/nodes/control-flow-nodes`<br/>`img/pipelines/nodes/interaction-nodes` |
 | `execution-nodes.mdx` | Execution Nodes | Agents, Skills & Pipelines > Pipelines > Pipeline Structure & Components > Nodes | 23 | 11 | 15 | `img/pipelines/nodes`<br/>`img/pipelines/nodes/execution-nodes`<br/>`img/pipelines/nodes/interaction-nodes` |
 | `interaction-nodes.mdx` | Interaction Nodes | Agents, Skills & Pipelines > Pipelines > Pipeline Structure & Components > Nodes | 15 | 8 | 10 | `img/pipelines/nodes`<br/>`img/pipelines/nodes/interaction-nodes` |
-| `iteration-nodes.mdx` | Iteration Nodes | Support > Archived Documentation | 2 | 6 | 2 | `img/pipelines/nodes/iteration-nodes` |
+| `iteration-nodes.mdx` | Iteration Nodes | For Admins > Archived Documentation | 2 | 6 | 2 | `img/pipelines/nodes/iteration-nodes` |
 | `overview.mdx` | Pipeline Nodes Overview | Agents, Skills & Pipelines > Pipelines > Pipeline Structure & Components > Nodes | 17 | 26 | 1 | `img/pipelines/nodes/overview` |
 | `utility-nodes.mdx` | Utility Nodes | Agents, Skills & Pipelines > Pipelines > Pipeline Structure & Components > Nodes | 11 | 7 | 8 | `img/pipelines/nodes`<br/>`img/pipelines/nodes/utility-nodes` |
 
@@ -378,9 +377,9 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `help-center.mdx` | Help Center | Overview > ELITEA Platform | 2 | 3 | 2 | `img/platform/resources` |
-| `interface.mdx` | ELITEA Interface | Overview > ELITEA Platform | 7 | 2 | 17 | `img/platform/interface` |
-| `support-bot.mdx` | Support Bot | Overview > ELITEA Platform | 3 | 2 | 5 | `img/platform/support-assistant` |
+| `help-center.mdx` | Help Center | Basics > ELITEA Platform | 2 | 3 | 2 | `img/platform/resources` |
+| `interface.mdx` | ELITEA Interface | Basics > ELITEA Platform | 7 | 2 | 17 | `img/platform/interface` |
+| `support-bot.mdx` | Support Bot | Basics > ELITEA Platform | 3 | 2 | 5 | `img/platform/support-assistant` |
 
 ### release-notes/
 
@@ -403,8 +402,8 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 | `rn-2-0-4.mdx` | Release Notes - 2.0.4 | Release Notes > Older Releases | 0 | 40 | 0 |  |
 | `rn-2-0-5.mdx` | Release Notes - 2.0.5 | Release Notes > Older Releases | 0 | 27 | 8 | `img/agents/build-agent-with-ai`<br/>`img/release-notes`<br/>`img/settings/project/usage` |
 | `rn-2-0-6.mdx` | Release Notes - 2.0.6 | Release Notes > Older Releases | 0 | 32 | 9 | `img/agents/agent-evaluation`<br/>`img/agents/agents`<br/>`img/archive/agents-studio`<br/>`img/menus/agents`<br/>`img/menus/folders`<br/>`img/menus/toolkits`<br/>`img/settings/project/general`<br/>`img/toolkits/toolkits` |
-| `rn-2-0-7.mdx` | Release Notes - 2.0.7 | Release Notes > Recent Releases | 0 | 23 | 7 | `img/agents/agent-evaluation`<br/>`img/chat/config-mnmt`<br/>`img/how-tos/chat-conversations/chats/config-mnmt`<br/>`img/pipelines/nodes/execution-nodes`<br/>`img/release-notes`<br/>`img/settings/personal/preferences` |
-| `rn-2-0-8.mdx` | Release Notes - 2.0.8 | Release Notes > Recent Releases | 0 | 28 | 7 | `img/chat/config-mnmt`<br/>`img/how-tos/chat-conversations/internal-tools`<br/>`img/pipelines/flow-editor`<br/>`img/settings/personal/memory`<br/>`img/settings/project/analytics`<br/>`img/settings/project/schedules`<br/>`img/settings/project/usage` |
+| `rn-2-0-7.mdx` | Release Notes - 2.0.7 | Release Notes > Recent Releases | 0 | 23 | 7 | `img/agents/agent-evaluation`<br/>`img/chat/config-mnmt`<br/>`img/pipelines/nodes/execution-nodes`<br/>`img/release-notes`<br/>`img/settings/personal/preferences` |
+| `rn-2-0-8.mdx` | Release Notes - 2.0.8 | Release Notes > Recent Releases | 0 | 28 | 7 | `img/chat/config-mnmt`<br/>`img/pipelines/flow-editor`<br/>`img/release-notes`<br/>`img/settings/personal/memory`<br/>`img/settings/project/analytics`<br/>`img/settings/project/schedules`<br/>`img/settings/project/usage` |
 | `rn1.mdx` | Release Notes - 1.0.0 | Release Notes > Older Releases | 0 | 1 | 0 |  |
 | `rn10.mdx` | Release Notes - 1.6.0 | Release Notes > Older Releases | 0 | 3 | 0 |  |
 | `rn2.mdx` | Release Notes - 1.0.1 | Release Notes > Older Releases | 0 | 1 | 0 |  |
@@ -420,41 +419,41 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `settings-overview.mdx` | Settings Overview | Overview > ELITEA Platform > Settings | 6 | 16 | 1 | `img/settings/settings-overview` |
+| `settings-overview.mdx` | Settings Overview | Basics > ELITEA Platform > Settings | 5 | 16 | 1 | `img/settings/settings-overview` |
 
 ### settings/personal/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `ai-personality.mdx` | AI Personality | Overview > ELITEA Platform > Settings > Personal Settings | 4 | 0 | 3 | `img/settings/personal/ai-personality` |
-| `memory.mdx` | Memory | Overview > ELITEA Platform > Settings > Personal Settings | 4 | 3 | 4 | `img/settings/personal/memory` |
-| `notifications.mdx` | Notifications | Overview > ELITEA Platform > Settings > Personal Settings | 7 | 1 | 41 | `img/settings/personal/notifications` |
-| `personal-tokens.mdx` | Personal Tokens | Overview > ELITEA Platform > Settings > Personal Settings | 13 | 0 | 6 | `img/settings/personal/personal-tokens` |
-| `preferences.mdx` | Preferences | Overview > ELITEA Platform > Settings > Personal Settings | 3 | 0 | 5 | `img/settings/personal/preferences` |
-| `user-profile.mdx` | Profile | Overview > ELITEA Platform > Settings > Personal Settings | 1 | 0 | 1 | `img/settings/personal/user-profile` |
+| `ai-personality.mdx` | AI Personality | Basics > ELITEA Platform > Settings > Personal Settings | 4 | 0 | 3 | `img/settings/personal/ai-personality` |
+| `memory.mdx` | Memory | Basics > ELITEA Platform > Settings > Personal Settings | 4 | 3 | 4 | `img/settings/personal/memory` |
+| `notifications.mdx` | Notifications | Basics > ELITEA Platform > Settings > Personal Settings | 7 | 1 | 41 | `img/settings/personal/notifications` |
+| `personal-tokens.mdx` | Personal Tokens | Basics > ELITEA Platform > Settings > Personal Settings | 13 | 0 | 6 | `img/settings/personal/personal-tokens` |
+| `preferences.mdx` | Preferences | Basics > ELITEA Platform > Settings > Personal Settings | 3 | 0 | 5 | `img/settings/personal/preferences` |
+| `user-profile.mdx` | Profile | Basics > ELITEA Platform > Settings > Personal Settings | 1 | 0 | 1 | `img/settings/personal/user-profile` |
 
 ### settings/project/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `ai-providers.mdx` | AI Providers | Overview > ELITEA Platform > Settings > Project Settings | 9 | 2 | 11 | `img/settings/project/ai-providers` |
-| `analytics.mdx` | Analytics | Overview > ELITEA Platform > Settings > Project Settings | 12 | 1 | 31 | `img/settings/project/analytics` |
-| `complexity.mdx` | Complexity | Overview > ELITEA Platform > Settings > Project Settings | 2 | 2 | 6 | `img/settings/project/complexity` |
-| `general.mdx` | General | Overview > ELITEA Platform > Settings > Project Settings | 45 | 8 | 21 | `img/settings/project/general` |
-| `project-context.mdx` | Project Context | Overview > ELITEA Platform > Settings > Project Settings | 7 | 5 | 7 | `img/settings/project/project-context` |
-| `schedules.mdx` | Schedules | Overview > ELITEA Platform > Settings > Project Settings | 9 | 6 | 14 | `img/settings/project/schedules` |
-| `secrets.mdx` | Secrets | Overview > ELITEA Platform > Settings > Project Settings | 82 | 0 | 6 | `img/settings/project/secrets` |
-| `usage.mdx` | Usage | Overview > ELITEA Platform > Settings > Project Settings | 7 | 2 | 19 | `img/settings/project/usage` |
-| `users.mdx` | Users | Overview > ELITEA Platform > Settings > Project Settings | 8 | 0 | 6 | `img/settings/project/users` |
-| `webhooks.mdx` | Webhooks | Overview > ELITEA Platform > Settings > Project Settings | 7 | 6 | 13 | `img/settings/project/webhooks` |
+| `ai-providers.mdx` | AI Providers | Basics > ELITEA Platform > Settings > Project Settings | 9 | 2 | 11 | `img/settings/project/ai-providers` |
+| `analytics.mdx` | Analytics | Basics > ELITEA Platform > Settings > Project Settings | 12 | 1 | 31 | `img/settings/project/analytics` |
+| `complexity.mdx` | Complexity | Basics > ELITEA Platform > Settings > Project Settings | 2 | 2 | 6 | `img/settings/project/complexity` |
+| `general.mdx` | General | Basics > ELITEA Platform > Settings > Project Settings | 45 | 8 | 21 | `img/settings/project/general` |
+| `project-context.mdx` | Project Context | Basics > ELITEA Platform > Settings > Project Settings | 7 | 5 | 7 | `img/settings/project/project-context` |
+| `schedules.mdx` | Schedules | Basics > ELITEA Platform > Settings > Project Settings | 9 | 6 | 14 | `img/settings/project/schedules` |
+| `secrets.mdx` | Secrets | Basics > ELITEA Platform > Settings > Project Settings | 82 | 0 | 6 | `img/settings/project/secrets` |
+| `usage.mdx` | Usage | Basics > ELITEA Platform > Settings > Project Settings | 7 | 2 | 19 | `img/settings/project/usage` |
+| `users.mdx` | Users | Basics > ELITEA Platform > Settings > Project Settings | 8 | 0 | 6 | `img/settings/project/users` |
+| `webhooks.mdx` | Webhooks | Basics > ELITEA Platform > Settings > Project Settings | 7 | 6 | 13 | `img/settings/project/webhooks` |
 
 ### skills/
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
 | `skill-publishing.mdx` | Skill Publishing | Agents, Skills & Pipelines > Skills | 4 | 3 | 6 | `img/skills/skill-publishing` |
-| `skills.mdx` | Skills | Overview > ELITEA Platform > Explore | 19 | 16 | 37 | `img/agents/agents`<br/>`img/menus/ai-models`<br/>`img/menus/folders`<br/>`img/skills/skills` |
-| `what-is-a-skill.mdx` | What is a Skill? | Overview > References > Key Concepts | 0 | 2 | 0 |  |
+| `skills.mdx` | Skills | Basics > ELITEA Platform > Explore | 19 | 16 | 37 | `img/agents/agents`<br/>`img/menus/ai-models`<br/>`img/menus/folders`<br/>`img/skills/skills` |
+| `what-is-a-skill.mdx` | What is a Skill? | — not in nav | 0 | 2 | 0 |  |
 
 ### styleguides/
 
@@ -469,8 +468,8 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `request-a-project.mdx` | How to Request a Project Space | Support > Help & Support | 0 | 7 | 0 |  |
-| `troubleshooting.mdx` | Troubleshooting | Support > Help & Support | 12 | 1 | 29 | `img/support/troubleshooting` |
+| `request-a-project.mdx` | How to Request a Project Space | For Admins > Help & Support | 0 | 7 | 0 |  |
+| `troubleshooting.mdx` | Troubleshooting | For Admins > Help & Support | 13 | 1 | 29 | `img/support/troubleshooting` |
 
 ### third-party/
 
@@ -486,8 +485,8 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 |---|---|---|---|---|---|---|
 | `how-to-test-toolkit-tools.mdx` | Test Toolkit Tools | Toolkits & Indexes > Toolkits | 26 | 5 | 8 | `img/toolkits/how-to-test-toolkit-tools` |
 | `toolkit_history_tab.mdx` | Toolkit Run History | Toolkits & Indexes > Toolkits | 6 | 2 | 4 | `img/toolkits/toolkit_history_tab` |
-| `toolkits.mdx` | Toolkits & Indexes | Overview > ELITEA Platform > Explore | 85 | 48 | 24 | `img/menus/folders`<br/>`img/toolkits/toolkits` |
-| `what-is-a-toolkit.mdx` | What is a Toolkit? | Overview > References > Key Concepts | 0 | 2 | 0 |  |
+| `toolkits.mdx` | Toolkits & Indexes | Basics > ELITEA Platform > Explore | 85 | 51 | 24 | `img/menus/folders`<br/>`img/toolkits/toolkits` |
+| `what-is-a-toolkit.mdx` | What is a Toolkit? | — not in nav | 0 | 2 | 0 |  |
 
 ### toolkits/code/
 
@@ -523,7 +522,7 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `openapi_toolkit.mdx` | OpenAPI | Toolkits & Indexes > Toolkits > Other | 4 | 8 | 13 | `img/toolkits/integrations/openapi_toolkit` |
+| `openapi_toolkit.mdx` | OpenAPI | Toolkits & Indexes > Toolkits > Integrations | 4 | 8 | 13 | `img/toolkits/integrations/openapi_toolkit` |
 
 ### toolkits/office/
 
@@ -563,7 +562,7 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 
 | Page | Title | Navigation | In | Out | Media | Media folders |
 |---|---|---|---|---|---|---|
-| `artifact_toolkit.mdx` | Artifact | Toolkits & Indexes > Toolkits > Other | 11 | 20 | 8 | `img/chat/attachments`<br/>`img/toolkits/storage/artifact_toolkit` |
+| `artifact_toolkit.mdx` | Artifact | Toolkits & Indexes > Toolkits > Storage | 11 | 20 | 8 | `img/chat/attachments`<br/>`img/toolkits/storage/artifact_toolkit` |
 
 ### toolkits/test-mnmt/
 
@@ -587,22 +586,6 @@ In: pages that link here. Out: links to other pages. Media: references / media f
 
 Consult before moving a page: every row here is a link that must be rewritten.
 
-### admin-portal/access-roles.mdx (11)
-
-| From page | Line | Anchor |
-|---|---|---|
-| `admin-portal/administration/configuration/configuration-overview.mdx` | 89 |  |
-| `admin-portal/administration/system-tasks.mdx` | 220 |  |
-| `admin-portal/agent-evaluation/dimensions.mdx` | 91 |  |
-| `admin-portal/agent-evaluation/evaluation.mdx` | 200 |  |
-| `admin-portal/cost-usage/budgets.mdx` | 129 |  |
-| `admin-portal/features/features-overview.mdx` | 86 |  |
-| `admin-portal/glossary.mdx` | 12 |  |
-| `admin-portal/overview.mdx` | 43 |  |
-| `admin-portal/people-access/roles.mdx` | 114 |  |
-| `admin-portal/people-access/users.mdx` | 41 |  |
-| `admin-portal/settings-apply.mdx` | 87 |  |
-
 ### admin-portal/administration/configuration/banner.mdx (4)
 
 | From page | Line | Anchor |
@@ -610,9 +593,9 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/administration/configuration/configuration-overview.mdx` | 58 |  |
 | `admin-portal/administration/configuration/custom-theme.mdx` | 87 |  |
 | `admin-portal/administration/configuration/maintenance.mdx` | 19 |  |
-| `admin-portal/settings-apply.mdx` | 65 |  |
+| `admin-portal/overview.mdx` | 184 |  |
 
-### admin-portal/administration/configuration/configuration-overview.mdx (15)
+### admin-portal/administration/configuration/configuration-overview.mdx (14)
 
 | From page | Line | Anchor |
 |---|---|---|
@@ -628,9 +611,8 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/administration/configuration/support-assistant.mdx` | 39 |  |
 | `admin-portal/administration/configuration/surveys.mdx` | 84 |  |
 | `admin-portal/features/features-overview.mdx` | 87 |  |
+| `admin-portal/interface.mdx` | 157 |  |
 | `admin-portal/monitoring-audit/survey-reports.mdx` | 44 |  |
-| `admin-portal/overview.mdx` | 179 |  |
-| `admin-portal/settings-apply.mdx` | 89 |  |
 
 ### admin-portal/administration/configuration/custom-theme.mdx (1)
 
@@ -653,8 +635,8 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/administration/configuration/pylons-plugins.mdx` | 89 |  |
 | `admin-portal/administration/configuration/support-assistant.mdx` | 36 |  |
 | `admin-portal/administration/system-tasks.mdx` | 219 |  |
-| `admin-portal/glossary.mdx` | 71 |  |
-| `admin-portal/settings-apply.mdx` | 65 |  |
+| `admin-portal/glossary.mdx` | 104 |  |
+| `admin-portal/overview.mdx` | 184 |  |
 
 ### admin-portal/administration/configuration/mcp-servers.mdx (2)
 
@@ -679,8 +661,8 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/administration/configuration/maintenance.mdx` | 58 |  |
 | `admin-portal/administration/configuration/runtime-observability.mdx` | 76 |  |
 | `admin-portal/administration/configuration/service-descriptors.mdx` | 39 |  |
-| `admin-portal/glossary.mdx` | 97 |  |
-| `admin-portal/settings-apply.mdx` | 14 |  |
+| `admin-portal/glossary.mdx` | 140 |  |
+| `admin-portal/overview.mdx` | 129 |  |
 
 ### admin-portal/administration/configuration/runtime-observability.mdx (2)
 
@@ -694,7 +676,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `admin-portal/administration/configuration/configuration-overview.mdx` | 67 |  |
-| `admin-portal/glossary.mdx` | 113 |  |
+| `admin-portal/glossary.mdx` | 164 |  |
 
 ### admin-portal/administration/configuration/support-assistant.mdx (1)
 
@@ -718,9 +700,9 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/cost-usage/litellm.mdx` | 57 |  |
 | `admin-portal/features/publishing.mdx` | 27 |  |
 | `admin-portal/features/schedules.mdx` | 58 |  |
+| `admin-portal/interface.mdx` | 160 |  |
 | `admin-portal/monitoring-audit/audit-trail.mdx` | 71 |  |
 | `admin-portal/monitoring-audit/membership-audit.mdx` | 95 | #release-groups |
-| `admin-portal/overview.mdx` | 182 |  |
 | `admin-portal/security/governance.mdx` | 101 |  |
 
 ### admin-portal/agent-evaluation/dimensions.mdx (4)
@@ -728,8 +710,8 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `admin-portal/agent-evaluation/evaluation.mdx` | 199 |  |
-| `admin-portal/glossary.mdx` | 42 |  |
-| `admin-portal/overview.mdx` | 127 |  |
+| `admin-portal/glossary.mdx` | 60 |  |
+| `admin-portal/interface.mdx` | 105 |  |
 | `admin-portal/security/guardrails.mdx` | 47 |  |
 
 ### admin-portal/agent-evaluation/evaluation.mdx (4)
@@ -738,8 +720,8 @@ Consult before moving a page: every row here is a link that must be rewritten.
 |---|---|---|
 | `admin-portal/agent-evaluation/dimensions.mdx` | 14 |  |
 | `admin-portal/features/schedules.mdx` | 38 |  |
-| `admin-portal/glossary.mdx` | 141 |  |
-| `admin-portal/overview.mdx` | 124 |  |
+| `admin-portal/glossary.mdx` | 204 |  |
+| `admin-portal/interface.mdx` | 102 |  |
 
 ### admin-portal/cost-usage/budgets.mdx (7)
 
@@ -749,9 +731,9 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/cost-usage/litellm.mdx` | 16 |  |
 | `admin-portal/cost-usage/model-prices.mdx` | 21 |  |
 | `admin-portal/features/cost-usage.mdx` | 17 |  |
-| `admin-portal/glossary.mdx` | 29 |  |
-| `admin-portal/glossary.mdx` | 133 | #tool-spend-limits |
-| `admin-portal/overview.mdx` | 137 |  |
+| `admin-portal/glossary.mdx` | 40 |  |
+| `admin-portal/glossary.mdx` | 192 | #tool-spend-limits |
+| `admin-portal/interface.mdx` | 115 |  |
 
 ### admin-portal/cost-usage/litellm.mdx (6)
 
@@ -761,8 +743,8 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/cost-usage/budgets.mdx` | 14 |  |
 | `admin-portal/cost-usage/model-prices.mdx` | 80 |  |
 | `admin-portal/features/cost-usage.mdx` | 119 |  |
-| `admin-portal/glossary.mdx` | 66 |  |
-| `admin-portal/overview.mdx` | 140 |  |
+| `admin-portal/glossary.mdx` | 96 |  |
+| `admin-portal/interface.mdx` | 118 |  |
 
 ### admin-portal/cost-usage/model-prices.mdx (4)
 
@@ -771,7 +753,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/cost-usage/budgets.mdx` | 16 |  |
 | `admin-portal/cost-usage/litellm.mdx` | 60 |  |
 | `admin-portal/features/cost-usage.mdx` | 76 |  |
-| `admin-portal/overview.mdx` | 143 |  |
+| `admin-portal/interface.mdx` | 121 |  |
 
 ### admin-portal/features/chat.mdx (2)
 
@@ -788,7 +770,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/cost-usage/model-prices.mdx` | 23 |  |
 | `admin-portal/features/features-overview.mdx` | 30 |  |
 
-### admin-portal/features/features-overview.mdx (8)
+### admin-portal/features/features-overview.mdx (7)
 
 | From page | Line | Anchor |
 |---|---|---|
@@ -797,9 +779,8 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/features/mcps.mdx` | 23 |  |
 | `admin-portal/features/publishing.mdx` | 43 |  |
 | `admin-portal/features/schedules.mdx` | 64 |  |
-| `admin-portal/overview.mdx` | 169 |  |
+| `admin-portal/interface.mdx` | 147 |  |
 | `admin-portal/security/guardrails.mdx` | 18 |  |
-| `admin-portal/settings-apply.mdx` | 88 |  |
 
 ### admin-portal/features/mcps.mdx (1)
 
@@ -856,21 +837,15 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `admin-portal/features/schedules.mdx` | 63 |  |
 | `admin-portal/security/governance.mdx` | 106 |  |
 
-### admin-portal/glossary.mdx (1)
-
-| From page | Line | Anchor |
-|---|---|---|
-| `admin-portal/overview.mdx` | 188 |  |
-
 ### admin-portal/monitoring-audit/audit-trail.mdx (7)
 
 | From page | Line | Anchor |
 |---|---|---|
 | `admin-portal/administration/configuration/runtime-observability.mdx` | 73 |  |
 | `admin-portal/administration/system-tasks.mdx` | 182 |  |
-| `admin-portal/glossary.mdx` | 24 |  |
+| `admin-portal/glossary.mdx` | 32 |  |
+| `admin-portal/interface.mdx` | 134 |  |
 | `admin-portal/monitoring-audit/membership-audit.mdx` | 19 |  |
-| `admin-portal/overview.mdx` | 156 |  |
 | `admin-portal/people-access/users.mdx` | 108 |  |
 | `admin-portal/security/guardrails.mdx` | 67 |  |
 
@@ -879,9 +854,9 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `admin-portal/administration/system-tasks.mdx` | 160 | #for-devops |
-| `admin-portal/glossary.mdx` | 77 |  |
+| `admin-portal/glossary.mdx` | 112 |  |
+| `admin-portal/interface.mdx` | 131 |  |
 | `admin-portal/monitoring-audit/audit-trail.mdx` | 12 |  |
-| `admin-portal/overview.mdx` | 153 |  |
 | `admin-portal/people-access/projects.mdx` | 205 |  |
 | `admin-portal/people-access/roles.mdx` | 115 |  |
 | `admin-portal/people-access/users.mdx` | 119 |  |
@@ -892,32 +867,54 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `admin-portal/administration/configuration/surveys.mdx` | 81 |  |
-| `admin-portal/overview.mdx` | 159 |  |
+| `admin-portal/interface.mdx` | 137 |  |
 
-### admin-portal/overview.mdx (4)
+### admin-portal/overview.mdx (26)
 
 | From page | Line | Anchor |
 |---|---|---|
-| `admin-portal/access-roles.mdx` | 82 |  |
+| `admin-portal/administration/configuration/configuration-overview.mdx` | 38 | #how-admin-settings-apply |
+| `admin-portal/administration/configuration/configuration-overview.mdx` | 44 | #settings-that-need-a-reload |
 | `admin-portal/administration/configuration/configuration-overview.mdx` | 88 |  |
+| `admin-portal/administration/configuration/configuration-overview.mdx` | 89 | #admin-roles--project-roles |
+| `admin-portal/administration/configuration/help-center.mdx` | 60 | #how-admin-settings-apply |
+| `admin-portal/administration/configuration/mcp-servers.mdx` | 67 | #how-admin-settings-apply |
+| `admin-portal/administration/configuration/pylons-plugins.mdx` | 12 | #pylons--plugins |
+| `admin-portal/administration/configuration/runtime-observability.mdx` | 25 | #settings-that-need-a-reload |
+| `admin-portal/administration/configuration/support-assistant.mdx` | 40 | #how-admin-settings-apply |
+| `admin-portal/administration/system-tasks.mdx` | 220 | #admin-roles--project-roles |
+| `admin-portal/agent-evaluation/dimensions.mdx` | 91 | #admin-roles--project-roles |
+| `admin-portal/agent-evaluation/evaluation.mdx` | 200 | #admin-roles--project-roles |
+| `admin-portal/cost-usage/budgets.mdx` | 129 | #admin-roles--project-roles |
+| `admin-portal/cost-usage/litellm.mdx` | 25 | #how-admin-settings-apply |
+| `admin-portal/features/chat.mdx` | 116 | #how-admin-settings-apply |
+| `admin-portal/features/features-overview.mdx` | 75 | #how-admin-settings-apply |
 | `admin-portal/features/features-overview.mdx` | 85 |  |
-| `admin-portal/settings-apply.mdx` | 86 |  |
+| `admin-portal/features/features-overview.mdx` | 86 | #admin-roles--project-roles |
+| `admin-portal/glossary.mdx` | 16 | #admin-roles--project-roles |
+| `admin-portal/glossary.mdx` | 124 | #how-admin-settings-apply |
+| `admin-portal/interface.mdx` | 19 | #admin-roles--project-roles |
+| `admin-portal/interface.mdx` | 49 | #how-admin-settings-apply |
+| `admin-portal/monitoring-audit/audit-trail.mdx` | 18 | #settings-that-need-a-reload |
+| `admin-portal/people-access/roles.mdx` | 114 | #admin-roles--project-roles |
+| `admin-portal/people-access/users.mdx` | 41 | #admin-roles--project-roles |
+| `admin-portal/security/authentication.mdx` | 54 | #settings-that-need-a-reload |
 
 ### admin-portal/people-access/app-requests.mdx (2)
 
 | From page | Line | Anchor |
 |---|---|---|
-| `admin-portal/glossary.mdx` | 18 |  |
-| `admin-portal/overview.mdx` | 92 |  |
+| `admin-portal/glossary.mdx` | 24 |  |
+| `admin-portal/interface.mdx` | 70 |  |
 
 ### admin-portal/people-access/projects.mdx (9)
 
 | From page | Line | Anchor |
 |---|---|---|
 | `admin-portal/features/notifications.mdx` | 22 |  |
-| `admin-portal/glossary.mdx` | 45 | #restore-a-project |
+| `admin-portal/glossary.mdx` | 64 | #restore-a-project |
+| `admin-portal/interface.mdx` | 64 |  |
 | `admin-portal/monitoring-audit/membership-audit.mdx` | 101 |  |
-| `admin-portal/overview.mdx` | 86 |  |
 | `admin-portal/people-access/app-requests.mdx` | 62 |  |
 | `admin-portal/people-access/roles.mdx` | 12 |  |
 | `admin-portal/people-access/users.mdx` | 117 |  |
@@ -928,9 +925,9 @@ Consult before moving a page: every row here is a link that must be rewritten.
 
 | From page | Line | Anchor |
 |---|---|---|
-| `admin-portal/access-roles.mdx` | 33 |  |
-| `admin-portal/glossary.mdx` | 21 |  |
-| `admin-portal/overview.mdx` | 89 |  |
+| `admin-portal/glossary.mdx` | 28 |  |
+| `admin-portal/interface.mdx` | 67 |  |
+| `admin-portal/overview.mdx` | 56 |  |
 | `admin-portal/people-access/projects.mdx` | 204 |  |
 | `admin-portal/people-access/users.mdx` | 118 |  |
 
@@ -938,10 +935,10 @@ Consult before moving a page: every row here is a link that must be rewritten.
 
 | From page | Line | Anchor |
 |---|---|---|
-| `admin-portal/access-roles.mdx` | 65 | #change-an-admin-role |
 | `admin-portal/features/notifications.mdx` | 21 |  |
+| `admin-portal/interface.mdx` | 61 |  |
 | `admin-portal/monitoring-audit/membership-audit.mdx` | 100 |  |
-| `admin-portal/overview.mdx` | 83 |  |
+| `admin-portal/overview.mdx` | 72 | #change-an-admin-role |
 | `admin-portal/people-access/projects.mdx` | 126 | #review-user-activity |
 | `admin-portal/people-access/roles.mdx` | 12 |  |
 | `admin-portal/security/authentication.mdx` | 57 |  |
@@ -954,15 +951,15 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `admin-portal/administration/configuration/configuration-overview.mdx` | 32 |  |
-| `admin-portal/overview.mdx` | 105 |  |
+| `admin-portal/interface.mdx` | 83 |  |
 | `admin-portal/security/scim-provisioning.mdx` | 121 |  |
 
 ### admin-portal/security/governance.mdx (5)
 
 | From page | Line | Anchor |
 |---|---|---|
-| `admin-portal/glossary.mdx` | 34 |  |
-| `admin-portal/overview.mdx` | 114 |  |
+| `admin-portal/glossary.mdx` | 48 |  |
+| `admin-portal/interface.mdx` | 92 |  |
 | `admin-portal/security/governance-records.mdx` | 9 |  |
 | `admin-portal/security/guardrails.mdx` | 82 |  |
 | `admin-portal/security/secrets.mdx` | 83 |  |
@@ -971,7 +968,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 
 | From page | Line | Anchor |
 |---|---|---|
-| `admin-portal/glossary.mdx` | 15 |  |
+| `admin-portal/glossary.mdx` | 20 |  |
 | `admin-portal/security/governance.mdx` | 21 |  |
 
 ### admin-portal/security/guardrails.mdx (6)
@@ -980,9 +977,9 @@ Consult before moving a page: every row here is a link that must be rewritten.
 |---|---|---|
 | `admin-portal/administration/configuration/configuration-overview.mdx` | 32 |  |
 | `admin-portal/features/run-history.mdx` | 29 |  |
-| `admin-portal/glossary.mdx` | 61 |  |
+| `admin-portal/glossary.mdx` | 88 |  |
+| `admin-portal/interface.mdx` | 89 |  |
 | `admin-portal/monitoring-audit/audit-trail.mdx` | 42 |  |
-| `admin-portal/overview.mdx` | 111 |  |
 | `admin-portal/security/governance.mdx` | 104 |  |
 
 ### admin-portal/security/scim-provisioning.mdx (7)
@@ -990,9 +987,9 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `admin-portal/administration/configuration/configuration-overview.mdx` | 32 |  |
-| `admin-portal/glossary.mdx` | 110 |  |
+| `admin-portal/glossary.mdx` | 160 |  |
+| `admin-portal/interface.mdx` | 86 |  |
 | `admin-portal/monitoring-audit/membership-audit.mdx` | 39 |  |
-| `admin-portal/overview.mdx` | 108 |  |
 | `admin-portal/people-access/projects.mdx` | 25 |  |
 | `admin-portal/people-access/users.mdx` | 12 |  |
 | `admin-portal/security/authentication.mdx` | 58 |  |
@@ -1001,27 +998,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 
 | From page | Line | Anchor |
 |---|---|---|
-| `admin-portal/overview.mdx` | 102 |  |
-
-### admin-portal/settings-apply.mdx (15)
-
-| From page | Line | Anchor |
-|---|---|---|
-| `admin-portal/access-roles.mdx` | 83 |  |
-| `admin-portal/administration/configuration/configuration-overview.mdx` | 38 |  |
-| `admin-portal/administration/configuration/configuration-overview.mdx` | 44 | #settings-that-need-a-reload |
-| `admin-portal/administration/configuration/help-center.mdx` | 60 |  |
-| `admin-portal/administration/configuration/mcp-servers.mdx` | 67 |  |
-| `admin-portal/administration/configuration/pylons-plugins.mdx` | 12 | #pylons--plugins |
-| `admin-portal/administration/configuration/runtime-observability.mdx` | 25 | #settings-that-need-a-reload |
-| `admin-portal/administration/configuration/support-assistant.mdx` | 40 |  |
-| `admin-portal/cost-usage/litellm.mdx` | 25 |  |
-| `admin-portal/features/chat.mdx` | 116 |  |
-| `admin-portal/features/features-overview.mdx` | 75 |  |
-| `admin-portal/glossary.mdx` | 85 |  |
-| `admin-portal/monitoring-audit/audit-trail.mdx` | 18 | #settings-that-need-a-reload |
-| `admin-portal/overview.mdx` | 73 |  |
-| `admin-portal/security/authentication.mdx` | 54 | #settings-that-need-a-reload |
+| `admin-portal/interface.mdx` | 80 |  |
 
 ### agents/agent-evaluation.mdx (11)
 
@@ -1061,7 +1038,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `skills/skill-publishing.mdx` | 329 |  |
 | `support/request-a-project.mdx` | 102 |  |
 
-### agents/agents.mdx (108)
+### agents/agents.mdx (109)
 
 | From page | Line | Anchor |
 |---|---|---|
@@ -1093,7 +1070,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `asp/run-history.mdx` | 420 |  |
 | `asp/versioning.mdx` | 109 | #discover-tab |
 | `asp/versioning.mdx` | 446 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 490 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 487 |  |
 | `chat/chat.mdx` | 233 |  |
 | `entity-mnmt/search-entities.mdx` | 11 |  |
 | `index.mdx` | 18 |  |
@@ -1173,6 +1150,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `toolkits/test-mnmt/xray_toolkit.mdx` | 253 |  |
 | `toolkits/test-mnmt/zephyr_scale_toolkit.mdx` | 303 |  |
 | `toolkits/testing/reportportal_toolkit.mdx` | 379 |  |
+| `toolkits/toolkits.mdx` | 404 |  |
 
 ### agents/build-agent-with-ai.mdx (6)
 
@@ -1180,7 +1158,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 |---|---|---|
 | `agents/agents.mdx` | 273 |  |
 | `agents/agents.mdx` | 349 | #edit-an-agent-with-ai |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 153 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 150 |  |
 | `index.mdx` | 19 |  |
 | `pipelines/build-pipeline-with-ai.mdx` | 324 |  |
 | `release-notes/archived/rn-2-0-4.mdx` | 31 |  |
@@ -1252,7 +1230,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `archive/mcp-server-stdio.mdx` | 61 |  |
 | `archive/mcp-server-stdio.mdx` | 64 |  |
 | `archive/mcp-server-stdio.mdx` | 523 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 493 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 490 |  |
 | `canvas/how-to-create-and-edit-pipelines-from-canvas.mdx` | 404 |  |
 | `canvas/how-to-create-and-edit-toolkits-from-canvas.mdx` | 209 |  |
 | `chat/voice.mdx` | 42 | #speech-recognition-asr |
@@ -1327,12 +1305,6 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `archive/check/chat-quick-start.mdx` | 196 |  |
-
-### archive/check/onboarding-tips.mdx (1)
-
-| From page | Line | Anchor |
-|---|---|---|
-| `index.mdx` | 91 |  |
 
 ### archive/collections.mdx (1)
 
@@ -1496,7 +1468,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 |---|---|---|
 | `admin-portal/features/run-history.mdx` | 9 |  |
 | `agents/agents.mdx` | 734 |  |
-| `index.mdx` | 70 |  |
+| `index.mdx` | 69 |  |
 | `pipelines/pipeline-runs.mdx` | 75 |  |
 | `pipelines/pipelines.mdx` | 744 |  |
 | `release-notes/archived/rn-2-0-0-b2.mdx` | 104 |  |
@@ -1619,7 +1591,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `archive/ado_wiki_plan_board_toolkit.mdx` | 902 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 494 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 491 |  |
 | `canvas/how-to-create-and-edit-mcps-from-canvas.mdx` | 268 |  |
 | `canvas/how-to-create-and-edit-toolkits-from-canvas.mdx` | 211 |  |
 | `canvas/what-is-a-canvas.mdx` | 54 |  |
@@ -1692,7 +1664,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `agents/agents.mdx` | 435 |  |
 | `artifacts/artifacts.mdx` | 514 |  |
 | `canvas/file-editing-canvas.mdx` | 281 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 273 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 270 |  |
 | `chat/chat.mdx` | 260 |  |
 | `release-notes/archived/rn-2-0-0-b2.mdx` | 222 |  |
 | `release-notes/archived/rn-2-0-0-beta.mdx` | 41 |  |
@@ -1701,7 +1673,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `toolkits/storage/artifact_toolkit.mdx` | 137 |  |
 | `toolkits/storage/artifact_toolkit.mdx` | 948 |  |
 
-### chat/chat.mdx (78)
+### chat/chat.mdx (79)
 
 | From page | Line | Anchor |
 |---|---|---|
@@ -1718,7 +1690,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `archive/quick-start.mdx` | 248 |  |
 | `archive/very-quick-start.mdx` | 91 |  |
 | `canvas/how-to-canvas.mdx` | 266 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 491 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 488 |  |
 | `canvas/how-to-create-and-edit-mcps-from-canvas.mdx` | 264 |  |
 | `canvas/how-to-create-and-edit-pipelines-from-canvas.mdx` | 402 |  |
 | `canvas/how-to-create-and-edit-toolkits-from-canvas.mdx` | 207 |  |
@@ -1783,6 +1755,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `toolkits/test-mnmt/qtest_toolkit.mdx` | 264 |  |
 | `toolkits/test-mnmt/testrail_toolkit.mdx` | 201 |  |
 | `toolkits/test-mnmt/xray_toolkit.mdx` | 276 |  |
+| `toolkits/toolkits.mdx` | 429 |  |
 
 ### chat/config-mnmt.mdx (28)
 
@@ -1894,13 +1867,14 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `release-notes/archived/rn-1-7-0.mdx` | 25 |  |
 | `release-notes/archived/rn-1-7-1.mdx` | 26 |  |
 
-### credentials/create-secret.mdx (3)
+### credentials/create-secret.mdx (4)
 
 | From page | Line | Anchor |
 |---|---|---|
 | `archive/check/chat-quick-start.mdx` | 198 |  |
 | `archive/check/connect-toolkits-quick-start.mdx` | 459 |  |
 | `archive/very-quick-start.mdx` | 99 |  |
+| `index.mdx` | 75 |  |
 
 ### credentials/creating-toolkits-with-user-specific-credentials.mdx (2)
 
@@ -1922,7 +1896,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `archive/very-quick-start.mdx` | 38 |  |
 | `asp/forking.mdx` | 256 |  |
 | `asp/import-export.mdx` | 377 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 492 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 489 |  |
 | `canvas/how-to-create-and-edit-mcps-from-canvas.mdx` | 265 |  |
 | `canvas/how-to-create-and-edit-pipelines-from-canvas.mdx` | 403 |  |
 | `canvas/how-to-create-and-edit-toolkits-from-canvas.mdx` | 208 |  |
@@ -1965,7 +1939,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `toolkits/test-mnmt/xray_toolkit.mdx` | 149 |  |
 | `toolkits/toolkits.mdx` | 499 |  |
 
-### credentials/how-to-use-credentials.mdx (45)
+### credentials/how-to-use-credentials.mdx (44)
 
 | From page | Line | Anchor |
 |---|---|---|
@@ -1973,7 +1947,6 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `credentials/creating-toolkits-with-user-specific-credentials.mdx` | 292 |  |
 | `credentials/creating-toolkits-with-user-specific-credentials.mdx` | 322 |  |
 | `credentials/credentials.mdx` | 165 |  |
-| `index.mdx` | 75 |  |
 | `indexing/data/index-ado-wiki-data.mdx` | 31 | #ado-azure-devops-credential-setup |
 | `indexing/data/index-ado-wiki-data.mdx` | 80 | #ado-azure-devops-credential-setup |
 | `indexing/data/index-confluence-data.mdx` | 41 | #confluence-credential-setup |
@@ -2119,12 +2092,11 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `third-party/api-usage.mdx` | 871 |  |
 | `third-party/power-automate-integration.mdx` | 1340 |  |
 
-### glossary.mdx (18)
+### glossary.mdx (17)
 
 | From page | Line | Anchor |
 |---|---|---|
-| `admin-portal/glossary.mdx` | 7 |  |
-| `admin-portal/overview.mdx` | 189 |  |
+| `admin-portal/glossary.mdx` | 9 |  |
 | `agents/what-is-an-agent.mdx` | 67 |  |
 | `archive/check/onboarding-tips.mdx` | 523 |  |
 | `archive/create-agent.mdx` | 172 |  |
@@ -2617,7 +2589,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `archive/agents-&-pipeline-builder.mdx` | 416 |  |
 | `archive/project-context-builder.mdx` | 173 |  |
 | `archive/skill-builder.mdx` | 206 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 285 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 282 |  |
 | `chat/chat.mdx` | 272 |  |
 | `chat/chat.mdx` | 446 |  |
 | `modules/modules.mdx` | 30 |  |
@@ -2629,7 +2601,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 |---|---|---|
 | `admin-portal/features/chat.mdx` | 106 |  |
 | `agents/agents.mdx` | 444 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 303 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 300 |  |
 | `modules/modules.mdx` | 45 |  |
 | `release-notes/rn-2-0-9.mdx` | 130 |  |
 
@@ -2640,7 +2612,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `agents/agents.mdx` | 437 |  |
 | `archive/pandas_toolkit.mdx` | 10 |  |
 | `artifacts/artifacts.mdx` | 515 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 279 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 276 |  |
 | `chat/chat.mdx` | 270 |  |
 | `migration/v2.0.1/pandas-toolkit-migration.mdx` | 143 | #troubleshooting |
 | `migration/v2.0.1/pandas-toolkit-migration.mdx` | 148 |  |
@@ -2659,7 +2631,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `archive/agents-&-pipeline-builder.mdx` | 10 |  |
 | `archive/project-context-builder.mdx` | 9 |  |
 | `archive/skill-builder.mdx` | 9 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 282 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 279 |  |
 | `chat/chat.mdx` | 271 |  |
 | `modules/ask-user.mdx` | 148 |  |
 | `modules/modules.mdx` | 27 |  |
@@ -2676,7 +2648,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `agents/agents.mdx` | 436 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 276 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 273 |  |
 | `chat/chat.mdx` | 268 |  |
 | `modules/modules.mdx` | 18 |  |
 | `release-notes/archived/rn-2-0-1.mdx` | 34 |  |
@@ -2692,7 +2664,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `agents/agents.mdx` | 439 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 288 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 285 |  |
 | `chat/chat.mdx` | 273 |  |
 | `modules/modules.mdx` | 33 |  |
 | `release-notes/archived/rn-2-0-0-b2.mdx` | 138 |  |
@@ -2702,7 +2674,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `agents/agents.mdx` | 440 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 291 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 288 |  |
 | `chat/chat.mdx` | 274 |  |
 | `modules/code-mode.mdx` | 147 |  |
 | `modules/data-analysis.mdx` | 283 |  |
@@ -2716,7 +2688,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `agents/agents.mdx` | 442 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 297 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 294 |  |
 | `chat/chat.mdx` | 276 |  |
 | `modules/modules.mdx` | 42 |  |
 | `modules/swarm-mode.mdx` | 266 |  |
@@ -2728,7 +2700,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `agents/agents.mdx` | 441 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 294 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 291 |  |
 | `chat/chat.mdx` | 275 |  |
 | `modules/modules.mdx` | 39 |  |
 | `modules/python-sandbox.mdx` | 422 |  |
@@ -2740,7 +2712,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | From page | Line | Anchor |
 |---|---|---|
 | `agents/agents.mdx` | 443 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 300 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 297 |  |
 | `chat/chat.mdx` | 269 |  |
 | `modules/modules.mdx` | 21 |  |
 | `release-notes/archived/rn-2-0-8.mdx` | 42 |  |
@@ -2975,7 +2947,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `release-notes/archived/rn-2-0-0-b2.mdx` | 85 |  |
 | `release-notes/rn-2-0-9.mdx` | 363 | #run-details-dialog |
 
-### pipelines/pipelines.mdx (61)
+### pipelines/pipelines.mdx (62)
 
 | From page | Line | Anchor |
 |---|---|---|
@@ -3040,6 +3012,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `toolkits/test-mnmt/qtest_toolkit.mdx` | 251 |  |
 | `toolkits/test-mnmt/testrail_toolkit.mdx` | 189 |  |
 | `toolkits/test-mnmt/xray_toolkit.mdx` | 265 |  |
+| `toolkits/toolkits.mdx` | 417 |  |
 
 ### pipelines/states.mdx (28)
 
@@ -3144,7 +3117,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 
 | From page | Line | Anchor |
 |---|---|---|
-| `index.mdx` | 86 |  |
+| `index.mdx` | 85 |  |
 
 ### settings/personal/ai-personality.mdx (4)
 
@@ -3425,7 +3398,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 
 | From page | Line | Anchor |
 |---|---|---|
-| `admin-portal/access-roles.mdx` | 17 |  |
+| `admin-portal/overview.mdx` | 36 |  |
 | `admin-portal/people-access/projects.mdx` | 89 |  |
 | `archive/manage-users-and-roles.mdx` | 10 |  |
 | `release-notes/archived/rn-1-7-0.mdx` | 160 |  |
@@ -3446,11 +3419,10 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `settings/project/schedules.mdx` | 330 |  |
 | `settings/settings-overview.mdx` | 29 |  |
 
-### settings/settings-overview.mdx (6)
+### settings/settings-overview.mdx (5)
 
 | From page | Line | Anchor |
 |---|---|---|
-| `admin-portal/overview.mdx` | 9 |  |
 | `release-notes/archived/rn-2-0-0.mdx` | 180 |  |
 | `release-notes/archived/rn-2-0-4.mdx` | 62 |  |
 | `release-notes/archived/rn-2-0-5.mdx` | 118 |  |
@@ -3475,7 +3447,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `archive/skill-builder.mdx` | 207 |  |
 | `asp/import-export.mdx` | 380 |  |
 | `asp/versioning.mdx` | 448 |  |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 325 |  |
+| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 322 |  |
 | `index.mdx` | 18 |  |
 | `modules/elitea-builder.mdx` | 258 |  |
 | `release-notes/archived/rn-2-0-4.mdx` | 47 |  |
@@ -3497,7 +3469,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `styleguides/visual standards.mdx` | 117 | #sensitive-data |
 | `styleguides/visual standards.mdx` | 119 | #sensitive-data |
 
-### support/troubleshooting.mdx (12)
+### support/troubleshooting.mdx (13)
 
 | From page | Line | Anchor |
 |---|---|---|
@@ -3512,6 +3484,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `getting-started/system-health-checklist.mdx` | 295 | #2-entry-point-not-defined |
 | `getting-started/system-health-checklist.mdx` | 323 | #6-nodes-not-receiving-input-data |
 | `getting-started/system-health-checklist.mdx` | 340 |  |
+| `index.mdx` | 90 |  |
 | `pipelines/pipeline-runs.mdx` | 341 |  |
 
 ### third-party/api-usage.mdx (1)
@@ -3980,7 +3953,7 @@ Consult before moving a page: every row here is a link that must be rewritten.
 | `toolkits/toolkit_history_tab.mdx` | 302 |  |
 | `toolkits/what-is-a-toolkit.mdx` | 40 |  |
 
-Pages with no inbound links (63): `agents/what-is-an-agent`, `apps/questionnaire`, `archive/ado_wiki_plan_board_toolkit`, `archive/agents-examples`, `archive/browser_toolkit`, `archive/check/create-artifact`, `archive/create-agent`, `archive/create-pipeline`, `archive/creating-prompts`, `archive/datasources`, `archive/elitea-code-chat`, `archive/forking`, `archive/indexing-quick-start`, `archive/manage-users-and-roles`, `archive/mcp-server-stdio`, `archive/monitoring-old`, `archive/prompt-magic-assistant`, `archive/prompts`, `archive/public-project`, `archive/quick-start`, `archive/very-quick-start`, `archive/what-is-a-collection`, `artifacts/what-is-an-artifact`, `canvas/what-is-a-canvas`, `chat/what-is-a-conversation`, `credentials/what-is-a-credential`, `entity-mnmt/organize-entities`, `getting-started/system-health-checklist`, `indexing/vector_search`, `mcp/epam-mcps`, `migration/v1.7.0/migration-overview`, `migration/v2.0.0/migration-overview`, `migration/v2.0.0/update-pipelines`, `pipelines/appendix-comparison-tables`, `pipelines/what-is-a-pipeline`, `release-notes/archived/rn-1-7-1`, `release-notes/archived/rn-2-0-0-b2`, `release-notes/archived/rn-2-0-0-beta`, `release-notes/archived/rn-2-0-1`, `release-notes/archived/rn-2-0-2`, `release-notes/archived/rn-2-0-3`, `release-notes/archived/rn-2-0-4`, `release-notes/archived/rn-2-0-5`, `release-notes/archived/rn-2-0-6`, `release-notes/archived/rn-2-0-7`, `release-notes/archived/rn-2-0-8`, `release-notes/archived/rn1`, `release-notes/archived/rn10`, `release-notes/archived/rn2`, `release-notes/archived/rn3`, `release-notes/archived/rn4`, `release-notes/archived/rn5`, `release-notes/archived/rn6`, `release-notes/archived/rn7`, `release-notes/archived/rn8`, `release-notes/archived/rn9`, `skills/what-is-a-skill`, `styleguides/usage dictionary`, `styleguides/visual standards`, `styleguides/wording and formatting`, `support/request-a-project`, `toolkits/other/syngen_toolkit`, `toolkits/what-is-a-toolkit`
+Pages with no inbound links (66): `admin-portal/glossary`, `admin-portal/interface`, `agents/what-is-an-agent`, `apps/questionnaire`, `archive/ado_wiki_plan_board_toolkit`, `archive/agents-examples`, `archive/browser_toolkit`, `archive/check/create-artifact`, `archive/check/onboarding-tips`, `archive/create-agent`, `archive/create-pipeline`, `archive/creating-prompts`, `archive/datasources`, `archive/elitea-code-chat`, `archive/forking`, `archive/indexing-quick-start`, `archive/manage-users-and-roles`, `archive/mcp-server-stdio`, `archive/monitoring-old`, `archive/prompt-magic-assistant`, `archive/prompts`, `archive/public-project`, `archive/quick-start`, `archive/very-quick-start`, `archive/what-is-a-collection`, `artifacts/what-is-an-artifact`, `canvas/what-is-a-canvas`, `chat/what-is-a-conversation`, `credentials/what-is-a-credential`, `entity-mnmt/organize-entities`, `getting-started/system-health-checklist`, `indexing/vector_search`, `mcp/epam-mcps`, `migration/v1.7.0/migration-overview`, `migration/v2.0.0/migration-overview`, `migration/v2.0.0/update-pipelines`, `pipelines/appendix-comparison-tables`, `pipelines/what-is-a-pipeline`, `release-notes/archived/rn-1-7-1`, `release-notes/archived/rn-2-0-0-b2`, `release-notes/archived/rn-2-0-0-beta`, `release-notes/archived/rn-2-0-1`, `release-notes/archived/rn-2-0-2`, `release-notes/archived/rn-2-0-3`, `release-notes/archived/rn-2-0-4`, `release-notes/archived/rn-2-0-5`, `release-notes/archived/rn-2-0-6`, `release-notes/archived/rn-2-0-7`, `release-notes/archived/rn-2-0-8`, `release-notes/archived/rn1`, `release-notes/archived/rn10`, `release-notes/archived/rn2`, `release-notes/archived/rn3`, `release-notes/archived/rn4`, `release-notes/archived/rn5`, `release-notes/archived/rn6`, `release-notes/archived/rn7`, `release-notes/archived/rn8`, `release-notes/archived/rn9`, `skills/what-is-a-skill`, `styleguides/usage dictionary`, `styleguides/visual standards`, `styleguides/wording and formatting`, `support/request-a-project`, `toolkits/other/syngen_toolkit`, `toolkits/what-is-a-toolkit`
 
 ## 3. Media folders
 
@@ -3990,11 +3963,12 @@ Pages with no inbound links (63): `agents/what-is-an-agent`, `apps/questionnaire
 | `img/agents/agent-evaluation` | 31 | 31 | `agents/agent-evaluation`, `release-notes/archived/rn-2-0-6`, `release-notes/archived/rn-2-0-7` |
 | `img/agents/agent-publishing` | 6 | 6 | `agents/agent-publishing` |
 | `img/agents/agents` | 29 | 29 | `agents/agents`, `agents/build-agent-with-ai`, `asp/import-export`, `asp/run-history`, `asp/versioning`, `release-notes/archived/rn-2-0-6`, `skills/skills` |
-| `img/agents/build-agent-with-ai` | 7 | 7 | `agents/build-agent-with-ai`, `release-notes/archived/rn-2-0-5` |
+| `img/agents/build-agent-with-ai` | 7 | 7 | `agents/build-agent-with-ai`, `canvas/how-to-create-and-edit-agents-from-canvas`, `release-notes/archived/rn-2-0-5` |
 | `img/apps/applications` | 3 | 3 | `apps/applications` |
 | `img/apps/inventory` | 19 | 19 | `apps/inventory` |
 | `img/apps/wikis` | 19 | 19 | `apps/wikis` |
 | `img/archive/agents` | 1 | 1 | `archive/agents-examples` |
+| `img/archive/agents-&-pipeline-builder` | 4 | 4 | `archive/agents-&-pipeline-builder` |
 | `img/archive/agents-studio` | 9 | 9 | `archive/agents-studio`, `release-notes/archived/rn-2-0-6` |
 | `img/archive/ai-assistant` | 5 | 5 | `archive/ai-assistant-in-nodes` |
 | `img/archive/ai-configuration` | 16 | 16 | `archive/ai-configuration` |
@@ -4003,18 +3977,20 @@ Pages with no inbound links (63): `agents/what-is-an-agent`, `apps/questionnaire
 | `img/archive/check/chat-quick-start` | 5 | 5 | `archive/check/chat-quick-start`, `archive/check/connect-toolkits-quick-start` |
 | `img/archive/check/connect-toolkits-quick-start` | 5 | 5 | `archive/check/connect-toolkits-quick-start` |
 | `img/archive/check/onboarding-tips` | 48 | 48 | `archive/check/onboarding-tips` |
-| `img/archive/datasources` | 23 | 22 | `archive/datasources` |
-| `img/archive/extensions/chat` | 31 | 1 | `archive/elitea-code-chat` |
-| `img/archive/extensions/code` | 42 | 0 |  |
+| `img/archive/creating-prompts` | 1 | 1 | `archive/creating-prompts` |
+| `img/archive/datasources` | 22 | 22 | `archive/datasources` |
+| `img/archive/elitea-code` | 22 | 22 | `archive/elitea-code` |
+| `img/archive/elitea-code-chat` | 17 | 17 | `archive/elitea-code-chat` |
 | `img/archive/features/export-import` | 13 | 13 | `archive/export-import` |
 | `img/archive/features/forking` | 7 | 7 | `archive/forking` |
 | `img/archive/features/monitoring` | 13 | 13 | `archive/monitoring-old` |
 | `img/archive/features/pipelines` | 1 | 1 | `archive/pipeline-agent-framework` |
 | `img/archive/magic-assistant` | 4 | 4 | `archive/prompt-magic-assistant` |
-| `img/archive/monitoring` | 11 | 10 | `archive/monitoring` |
-| `img/archive/pandas` | 3 | 0 |  |
+| `img/archive/monitoring` | 10 | 10 | `archive/monitoring` |
+| `img/archive/project-context-builder` | 4 | 4 | `archive/project-context-builder` |
 | `img/archive/prompts` | 19 | 19 | `archive/alita-dial`, `archive/creating-prompts`, `archive/prompts` |
 | `img/archive/roles` | 4 | 4 | `archive/manage-users-and-roles` |
+| `img/archive/skill-builder` | 4 | 4 | `archive/skill-builder` |
 | `img/artifacts/artifacts` | 17 | 17 | `artifacts/artifacts` |
 | `img/asp/forking` | 7 | 7 | `asp/forking` |
 | `img/asp/how-to-use-webhooks` | 7 | 7 | `asp/how-to-use-webhooks` |
@@ -4046,51 +4022,14 @@ Pages with no inbound links (63): `agents/what-is-an-agent`, `apps/questionnaire
 | `img/entity-mnmt/organize-entities` | 2 | 2 | `entity-mnmt/organize-entities` |
 | `img/entity-mnmt/pin-entities` | 3 | 3 | `entity-mnmt/pin-entities` |
 | `img/entity-mnmt/search-entities` | 6 | 6 | `entity-mnmt/search-entities` |
-| `img/getting-started/configure-and-use-mcp` | 1 | 0 |  |
-| `img/getting-started/configure-epam-ai-dial-key` | 11 | 7 | `getting-started/configure-epam-ai-dial-key` |
+| `img/getting-started/configure-epam-ai-dial-key` | 7 | 7 | `getting-started/configure-epam-ai-dial-key` |
 | `img/getting-started/create-agent` | 4 | 4 | `archive/create-agent` |
 | `img/getting-started/create-conversation` | 4 | 4 | `archive/create-conversation` |
 | `img/getting-started/create-pipeline` | 5 | 5 | `archive/create-pipeline` |
 | `img/getting-started/index-tab` | 1 | 1 | `archive/indexing-quick-start` |
-| `img/getting-started/mcp` | 18 | 0 |  |
 | `img/getting-started/quick-start` | 8 | 8 | `archive/quick-start` |
 | `img/getting-started/redesign/troubleshooting` | 6 | 6 | `getting-started/system-health-checklist` |
 | `img/getting-started/very-quick-start` | 3 | 3 | `archive/very-quick-start` |
-| `img/how-tos/agents-pipelines/agent-evaluation` | 1 | 0 |  |
-| `img/how-tos/agents-pipelines/build-agent-ai` | 1 | 0 |  |
-| `img/how-tos/agents-pipelines/forking` | 1 | 0 |  |
-| `img/how-tos/agents-pipelines/pipeline-building-blocks/nodes` | 3 | 0 |  |
-| `img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs` | 7 | 0 |  |
-| `img/how-tos/agents-pipelines/pipeline-llm-node-update` | 2 | 0 |  |
-| `img/how-tos/chat-conversations/add-teammates-to-conversation` | 1 | 0 |  |
-| `img/how-tos/chat-conversations/attachments` | 2 | 0 |  |
-| `img/how-tos/chat-conversations/canvas` | 11 | 0 |  |
-| `img/how-tos/chat-conversations/canvas-agent` | 5 | 0 |  |
-| `img/how-tos/chat-conversations/canvas-in-conversation` | 4 | 0 |  |
-| `img/how-tos/chat-conversations/canvas-pipeline` | 4 | 0 |  |
-| `img/how-tos/chat-conversations/chats/config-mnmt` | 1 | 1 | `release-notes/archived/rn-2-0-7` |
-| `img/how-tos/chat-conversations/context-management` | 13 | 0 |  |
-| `img/how-tos/chat-conversations/internal-tools` | 1 | 1 | `release-notes/archived/rn-2-0-8` |
-| `img/how-tos/chat-conversations/internal-tools/agent-&-pipeline-builder` | 5 | 4 | `archive/agents-&-pipeline-builder` |
-| `img/how-tos/chat-conversations/internal-tools/ask-user` | 1 | 0 |  |
-| `img/how-tos/chat-conversations/internal-tools/data-analysis` | 2 | 0 |  |
-| `img/how-tos/chat-conversations/internal-tools/image-generation` | 3 | 0 |  |
-| `img/how-tos/chat-conversations/internal-tools/planner` | 4 | 0 |  |
-| `img/how-tos/chat-conversations/internal-tools/project-context-builder` | 5 | 4 | `archive/project-context-builder` |
-| `img/how-tos/chat-conversations/internal-tools/python-sandbox` | 2 | 0 |  |
-| `img/how-tos/chat-conversations/internal-tools/skill-builder` | 5 | 4 | `archive/skill-builder` |
-| `img/how-tos/chat-conversations/internal-tools/smart-tools-selection` | 2 | 0 |  |
-| `img/how-tos/chat-conversations/internal-tools/swarm-mode` | 2 | 0 |  |
-| `img/how-tos/chat-conversations/sensitive-action` | 1 | 0 |  |
-| `img/how-tos/credentials-toolkits/jira_automation` | 1 | 0 |  |
-| `img/how-tos/entity-management/organizing-entities` | 7 | 0 |  |
-| `img/how-tos/entity-management/publishing` | 5 | 1 | `archive/creating-prompts` |
-| `img/how-tos/entity-management/search-entities` | 2 | 0 |  |
-| `img/how-tos/indexing` | 7 | 0 |  |
-| `img/how-tos/indexing/artifacts` | 2 | 0 |  |
-| `img/how-tos/indexing/figma` | 1 | 0 |  |
-| `img/how-tos/indexing/jira` | 1 | 0 |  |
-| `img/how-tos/indexing/testrail` | 1 | 0 |  |
 | `img/indexing/data/index-ado-wiki-data` | 5 | 5 | `indexing/data/index-ado-wiki-data` |
 | `img/indexing/data/index-artifacts-data` | 4 | 4 | `indexing/data/index-artifacts-data` |
 | `img/indexing/data/index-confluence-data` | 12 | 12 | `indexing/data/index-confluence-data` |
@@ -4104,13 +4043,7 @@ Pages with no inbound links (63): `agents/what-is-an-agent`, `apps/questionnaire
 | `img/indexing/schedule-indexing` | 13 | 13 | `indexing/schedule-indexing`, `indexing/using-indexes-tab-interface` |
 | `img/indexing/tools` | 3 | 3 | `indexing/tools` |
 | `img/indexing/using-indexes-tab-interface` | 16 | 16 | `indexing/data/index-ado-wiki-data`, `indexing/data/index-confluence-data`, `indexing/schedule-indexing`, `indexing/tools`, `indexing/using-indexes-tab-interface` |
-| `img/integrations/apps/inventory` | 1 | 0 |  |
 | `img/integrations/mcp` | 26 | 26 | `archive/mcp-client`, `archive/mcp-server-stdio` |
-| `img/integrations/toolkits/figma` | 1 | 0 |  |
-| `img/integrations/toolkits/google_places` | 2 | 0 |  |
-| `img/integrations/toolkits/reportportal` | 1 | 0 |  |
-| `img/integrations/toolkits/sonar` | 1 | 0 |  |
-| `img/integrations/toolkits/testrail` | 1 | 0 |  |
 | `img/mcp/create-and-use-client-stdio` | 19 | 19 | `mcp/create-and-use-client-stdio`, `mcp/create-and-use-server-stdio` |
 | `img/mcp/create-and-use-remote-mcp` | 10 | 10 | `mcp/create-and-use-remote-mcp` |
 | `img/mcp/create-and-use-server-stdio` | 15 | 15 | `archive/mcp-server-stdio`, `mcp/create-and-use-server-stdio`, `mcp/mcp-server-sse` |
@@ -4119,26 +4052,18 @@ Pages with no inbound links (63): `agents/what-is-an-agent`, `apps/questionnaire
 | `img/mcp/mcp-server-sse` | 10 | 10 | `archive/mcp-server-stdio`, `mcp/mcp-server-sse` |
 | `img/mcp/mcps` | 18 | 18 | `mcp/mcps` |
 | `img/mcp/use-elitea-in-claude-code` | 6 | 6 | `mcp/use-elitea-in-claude-code` |
-| `img/menus/agents` | 2 | 1 | `release-notes/archived/rn-2-0-6` |
+| `img/menus/agents` | 1 | 1 | `release-notes/archived/rn-2-0-6` |
 | `img/menus/ai-models` | 3 | 3 | `agents/agents`, `skills/skills` |
-| `img/menus/applications` | 1 | 0 |  |
-| `img/menus/catalog` | 4 | 0 |  |
-| `img/menus/collections` | 13 | 8 | `archive/collections`, `archive/creating-prompts` |
+| `img/menus/collections` | 8 | 8 | `archive/collections`, `archive/creating-prompts` |
 | `img/menus/folders` | 6 | 6 | `agents/agents`, `credentials/credentials`, `mcp/mcps`, `pipelines/pipelines`, `release-notes/archived/rn-2-0-6`, `skills/skills`, `toolkits/toolkits` |
 | `img/menus/mcps` | 1 | 1 | `archive/mcp-client` |
-| `img/menus/profile/personalization` | 12 | 0 |  |
-| `img/menus/resources` | 1 | 0 |  |
-| `img/menus/settings/ai-configurations` | 10 | 0 |  |
-| `img/menus/settings/project/analytics` | 3 | 0 |  |
-| `img/menus/settings/project/project-context` | 1 | 0 |  |
-| `img/menus/settings/secrets` | 3 | 0 |  |
-| `img/menus/toolkits` | 4 | 1 | `release-notes/archived/rn-2-0-6` |
-| `img/migration/v2.0.0` | 28 | 12 | `migration/v2.0.0/migration-overview`, `migration/v2.0.0/update-llm-nodes`, `migration/v2.0.0/update-pipelines` |
+| `img/menus/toolkits` | 1 | 1 | `release-notes/archived/rn-2-0-6` |
+| `img/migration/v2.0.0` | 12 | 12 | `migration/v2.0.0/migration-overview`, `migration/v2.0.0/update-llm-nodes`, `migration/v2.0.0/update-pipelines` |
 | `img/migration/v2.0.1/condition-node` | 6 | 6 | `migration/v2.0.1/condition-node-migration` |
 | `img/migration/v2.0.1/function-node` | 8 | 8 | `migration/v2.0.1/function-node-migration` |
 | `img/migration/v2.0.1/loop-node` | 4 | 4 | `migration/v2.0.1/loop-node-migration` |
 | `img/migration/v2.0.1/openapi-toolkit` | 1 | 1 | `migration/v2.0.1/openapi-toolkit-migration` |
-| `img/migration/v2.0.1/pandas` | 1 | 1 | `migration/v2.0.1/pandas-toolkit-migration` |
+| `img/migration/v2.0.1/pandas` | 3 | 3 | `migration/v2.0.1/pandas-toolkit-migration` |
 | `img/migration/v2.0.1/pipeline-node` | 4 | 4 | `migration/v2.0.1/pipeline-node-migration` |
 | `img/migration/v2.0.1/tool-node` | 3 | 3 | `migration/v2.0.1/tool-node-migration` |
 | `img/modules/ask-user` | 4 | 4 | `modules/ask-user` |
@@ -4152,7 +4077,6 @@ Pages with no inbound links (63): `agents/what-is-an-agent`, `apps/questionnaire
 | `img/modules/smart-tools-selection` | 2 | 2 | `modules/smart-tools-selection` |
 | `img/modules/swarm-mode` | 2 | 2 | `modules/swarm-mode` |
 | `img/modules/web-search` | 2 | 2 | `modules/web-search` |
-| `img/onboarding` | 3 | 0 |  |
 | `img/pipelines/build-pipeline-with-ai` | 10 | 10 | `pipelines/build-pipeline-with-ai`, `release-notes/rn-2-0-9` |
 | `img/pipelines/entry-point` | 3 | 3 | `pipelines/entry-point` |
 | `img/pipelines/flow-editor` | 10 | 10 | `pipelines/flow-editor`, `release-notes/archived/rn-2-0-8` |
@@ -4170,10 +4094,9 @@ Pages with no inbound links (63): `agents/what-is-an-agent`, `apps/questionnaire
 | `img/pipelines/states` | 6 | 6 | `pipelines/states` |
 | `img/pipelines/yaml` | 2 | 2 | `pipelines/yaml` |
 | `img/platform/interface` | 17 | 17 | `platform/interface`, `release-notes/rn-2-0-9` |
-| `img/platform/menus/toolkits` | 8 | 0 |  |
 | `img/platform/resources` | 2 | 2 | `platform/help-center` |
 | `img/platform/support-assistant` | 5 | 5 | `platform/support-bot` |
-| `img/release-notes` | 14 | 14 | `release-notes/archived/rn-2-0-5`, `release-notes/archived/rn-2-0-7`, `release-notes/archived/rn7`, `release-notes/archived/rn8` |
+| `img/release-notes` | 16 | 16 | `release-notes/archived/rn-2-0-5`, `release-notes/archived/rn-2-0-7`, `release-notes/archived/rn-2-0-8`, `release-notes/archived/rn7`, `release-notes/archived/rn8` |
 | `img/settings/personal/ai-personality` | 3 | 3 | `settings/personal/ai-personality` |
 | `img/settings/personal/memory` | 4 | 4 | `release-notes/archived/rn-2-0-8`, `settings/personal/memory` |
 | `img/settings/personal/notifications` | 14 | 14 | `settings/personal/notifications` |
@@ -4222,7 +4145,7 @@ Pages with no inbound links (63): `agents/what-is-an-agent`, `apps/questionnaire
 | `img/toolkits/other/servicenow_toolkit` | 5 | 5 | `toolkits/other/servicenow_toolkit` |
 | `img/toolkits/other/syngen_toolkit` | 8 | 8 | `toolkits/other/syngen_toolkit` |
 | `img/toolkits/other/tavily_toolkit` | 8 | 8 | `toolkits/other/tavily_toolkit` |
-| `img/toolkits/pm/ado_boards_toolkit` | 5 | 5 | `toolkits/pm/ado_boards_toolkit` |
+| `img/toolkits/pm/ado_boards_toolkit` | 5 | 5 | `archive/ado_wiki_plan_board_toolkit`, `toolkits/pm/ado_boards_toolkit` |
 | `img/toolkits/pm/aha_toolkit` | 9 | 9 | `toolkits/pm/aha_toolkit` |
 | `img/toolkits/pm/jira-automation-with-elitea` | 17 | 17 | `toolkits/pm/jira-automation-with-elitea` |
 | `img/toolkits/pm/jira_toolkit` | 11 | 11 | `toolkits/pm/jira_toolkit` |
@@ -4239,13 +4162,13 @@ Pages with no inbound links (63): `agents/what-is-an-agent`, `apps/questionnaire
 | `img/toolkits/toolkit_history_tab` | 4 | 4 | `toolkits/toolkit_history_tab` |
 | `img/toolkits/toolkits` | 18 | 18 | `release-notes/archived/rn-2-0-6`, `toolkits/toolkits` |
 
-### Folders used by more than one page (47)
+### Folders used by more than one page (48)
 
 Moving one of these pages needs a decision: move, copy or leave the shared files.
 
 - `img/agents/agent-evaluation`: `agents/agent-evaluation`, `release-notes/archived/rn-2-0-6`, `release-notes/archived/rn-2-0-7`
 - `img/agents/agents`: `agents/agents`, `agents/build-agent-with-ai`, `asp/import-export`, `asp/run-history`, `asp/versioning`, `release-notes/archived/rn-2-0-6`, `skills/skills`
-- `img/agents/build-agent-with-ai`: `agents/build-agent-with-ai`, `release-notes/archived/rn-2-0-5`
+- `img/agents/build-agent-with-ai`: `agents/build-agent-with-ai`, `canvas/how-to-create-and-edit-agents-from-canvas`, `release-notes/archived/rn-2-0-5`
 - `img/archive/agents-studio`: `archive/agents-studio`, `release-notes/archived/rn-2-0-6`
 - `img/archive/check/chat-quick-start`: `archive/check/chat-quick-start`, `archive/check/connect-toolkits-quick-start`
 - `img/archive/prompts`: `archive/alita-dial`, `archive/creating-prompts`, `archive/prompts`
@@ -4275,7 +4198,7 @@ Moving one of these pages needs a decision: move, copy or leave the shared files
 - `img/pipelines/nodes/execution-nodes`: `pipelines/nodes/execution-nodes`, `release-notes/archived/rn-2-0-7`
 - `img/pipelines/nodes/interaction-nodes`: `pipelines/nodes/control-flow-nodes`, `pipelines/nodes/execution-nodes`, `pipelines/nodes/interaction-nodes`
 - `img/platform/interface`: `platform/interface`, `release-notes/rn-2-0-9`
-- `img/release-notes`: `release-notes/archived/rn-2-0-5`, `release-notes/archived/rn-2-0-7`, `release-notes/archived/rn7`, `release-notes/archived/rn8`
+- `img/release-notes`: `release-notes/archived/rn-2-0-5`, `release-notes/archived/rn-2-0-7`, `release-notes/archived/rn-2-0-8`, `release-notes/archived/rn7`, `release-notes/archived/rn8`
 - `img/settings/personal/memory`: `release-notes/archived/rn-2-0-8`, `settings/personal/memory`
 - `img/settings/personal/preferences`: `release-notes/archived/rn-2-0-7`, `settings/personal/preferences`
 - `img/settings/project/analytics`: `release-notes/archived/rn-2-0-8`, `settings/project/analytics`
@@ -4288,6 +4211,7 @@ Moving one of these pages needs a decision: move, copy or leave the shared files
 - `img/toolkits/code/ado_repos_toolkit`: `archive/ado_wiki_plan_board_toolkit`, `toolkits/code/ado_repos_toolkit`, `toolkits/documentation/ado_wiki_toolkit`, `toolkits/pm/ado_boards_toolkit`, `toolkits/test-mnmt/ado_plans_toolkit`
 - `img/toolkits/documentation/ado_wiki_toolkit`: `archive/ado_wiki_plan_board_toolkit`, `toolkits/documentation/ado_wiki_toolkit`
 - `img/toolkits/office/outlook_toolkit`: `toolkits/office/outlook_toolkit`, `toolkits/office/sharepoint_toolkit`, `toolkits/office/teams_toolkit`, `toolkits/other/dataverse_toolkit`
+- `img/toolkits/pm/ado_boards_toolkit`: `archive/ado_wiki_plan_board_toolkit`, `toolkits/pm/ado_boards_toolkit`
 - `img/toolkits/test-mnmt/ado_plans_toolkit`: `archive/ado_wiki_plan_board_toolkit`, `toolkits/test-mnmt/ado_plans_toolkit`
 - `img/toolkits/toolkits`: `release-notes/archived/rn-2-0-6`, `toolkits/toolkits`
 
@@ -4297,7 +4221,7 @@ Moving one of these pages needs a decision: move, copy or leave the shared files
 
 | Source | Destination |
 |---|---|
-| `/release-notes//rn-2-0-6` | `/release-notes/archived/rn-2-0-6` |
+| `/release-notes/rn-2-0-6` | `/release-notes/archived/rn-2-0-6` |
 | `/release-notes/rn_current` | `/release-notes/rn-2-0-4` |
 | `/release-notes/rn-2-0-3` | `/release-notes/archived/rn-2-0-3` |
 | `/release-notes/rn-2-0-1` | `/release-notes/archived/rn-2-0-1` |
@@ -4493,6 +4417,7 @@ None.
 
 ### Pages not in nav
 
+- `agents/what-is-an-agent`
 - `archive/check/chat-quick-start`
 - `archive/check/connect-toolkits-quick-start`
 - `archive/check/create-artifact`
@@ -4514,54 +4439,20 @@ None.
 - `archive/quick-start`
 - `archive/very-quick-start`
 - `archive/what-is-a-collection`
+- `artifacts/what-is-an-artifact`
+- `canvas/what-is-a-canvas`
+- `chat/what-is-a-conversation`
+- `credentials/create-credential`
+- `getting-started/create-personal-access-token`
+- `getting-started/system-health-checklist`
+- `pipelines/what-is-a-pipeline`
+- `skills/what-is-a-skill`
+- `toolkits/what-is-a-toolkit`
 
 ## 5. Broken references now (before any move)
 
 | Page | Line | Kind | Target |
 |---|---|---|---|
-| `archive/ado_wiki_plan_board_toolkit.mdx` | 121 | media | `../img/integrations/toolkits/ado/ado-credentials-create.gif` |
-| `archive/ado_wiki_plan_board_toolkit.mdx` | 320 | media | `../img/integrations/toolkits/ado/ado-board-agent-add.gif` |
-| `archive/ado_wiki_plan_board_toolkit.mdx` | 334 | media | `../img/integrations/toolkits/ado/ado-board-pipeline-add.gif` |
-| `archive/ado_wiki_plan_board_toolkit.mdx` | 347 | media | `../img/integrations/toolkits/ado/ado-board-chat-add.gif` |
-| `archive/elitea-code.mdx` | 54 | media | `../../img/archive/extensions/code/VS-EliteaCode-Install.png` |
-| `archive/elitea-code.mdx` | 73 | media | `../../img/archive/extensions/code/VS-Elitea-Config.png` |
-| `archive/elitea-code.mdx` | 86 | media | `../../img/archive/extensions/code/VS-EliteaCode-Settings.png` |
-| `archive/elitea-code.mdx` | 139 | media | `../../img/archive/extensions/code/VS-EliteaCode-Init.png` |
-| `archive/elitea-code.mdx` | 165 | media | `../../img/archive/extensions/code/VS-EliteaCode-Sync.png` |
-| `archive/elitea-code.mdx` | 181 | media | `../../img/archive/extensions/code/VS-EliteaCode-CreatePrompt.png` |
-| `archive/elitea-code.mdx` | 183 | media | `../../img/archive/extensions/code/VS-EliteaCode-Prompt.png` |
-| `archive/elitea-code.mdx` | 185 | media | `../../img/archive/extensions/code/VS-EliteaCode-PromptExample.png` |
-| `archive/elitea-code.mdx` | 211 | media | `../../img/archive/extensions/code/VS-EliteaCode-Predict.png` |
-| `archive/elitea-code.mdx` | 214 | media | `../../img/archive/extensions/code/VS-EliteaCode-Predict(Response).png` |
-| `archive/elitea-code.mdx` | 229 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Install.png` |
-| `archive/elitea-code.mdx` | 244 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Download.png` |
-| `archive/elitea-code.mdx` | 262 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Settings.png` |
-| `archive/elitea-code.mdx` | 289 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Settings1.png` |
-| `archive/elitea-code.mdx` | 291 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Settings2.png` |
-| `archive/elitea-code.mdx` | 293 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Settings3.png` |
-| `archive/elitea-code.mdx` | 306 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Init.png` |
-| `archive/elitea-code.mdx` | 330 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Sync.png` |
-| `archive/elitea-code.mdx` | 347 | media | `../../img/archive/extensions/code/IJ-EliteaCode-CreatePrompt.png` |
-| `archive/elitea-code.mdx` | 359 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Edit.png` |
-| `archive/elitea-code.mdx` | 374 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Predict.png` |
-| `archive/elitea-code.mdx` | 376 | media | `../../img/archive/extensions/code/IJ-EliteaCode-Predict(Response).png` |
-| `archive/elitea-code-chat.mdx` | 69 | media | `../../img/archive/extensions/chat/VS-EliteaChat-StopGen.png` |
-| `archive/elitea-code-chat.mdx` | 83 | media | `../../img/archive/extensions/chat/VS-EliteaChat-Buttons.png` |
-| `archive/elitea-code-chat.mdx` | 97 | media | `../../img/archive/extensions/chat/VS-EliteaChat-CallPrompt.png` |
-| `archive/elitea-code-chat.mdx` | 99 | media | `../../img/archive/extensions/chat/VS-EliteaChat-PromptVariable.png` |
-| `archive/elitea-code-chat.mdx` | 111 | media | `../../img/archive/extensions/chat/VS-EliteaChat-Datasource.png` |
-| `archive/elitea-code-chat.mdx` | 125 | media | `../../img/archive/extensions/chat/VS-EliteaChat-Agent.png` |
-| `archive/elitea-code-chat.mdx` | 143 | media | `../../img/archive/extensions/chat/IJ-EliteaChat-Install.png` |
-| `archive/elitea-code-chat.mdx` | 172 | media | `../../img/archive/extensions/chat/IJ-EliteaChat-Prompt.png` |
-| `archive/elitea-code-chat.mdx` | 174 | media | `../../img/archive/extensions/chat/IJ-EliteaChat-Variable.png` |
-| `archive/elitea-code-chat.mdx` | 180 | media | `../../img/archive/extensions/chat/IJ-EliteaChat-Chat.png` |
-| `archive/elitea-code-chat.mdx` | 193 | media | `../../img/archive/extensions/chat/IJ-EliteaChat-Datasource.png` |
-| `archive/elitea-code-chat.mdx` | 208 | media | `../../img/archive/extensions/chat/IJ-EliteaChat-Agent.png` |
-| `archive/elitea-code-chat.mdx` | 216 | media | `../../img/archive/extensions/chat/IJ-EliteaChat-Native.png` |
-| `archive/elitea-code-chat.mdx` | 224 | media | `../../img/archive/extensions/chat/IJ-EliteaChat-Buttons.png` |
-| `archive/elitea-code-chat.mdx` | 238 | media | `../../img/archive/extensions/chat/IJ-EliteaChat-Download.png` |
-| `archive/elitea-code-chat.mdx` | 247 | media | `../../img/archive/extensions/chat/IJ-EliteaChat-NativeButton.png` |
-| `canvas/how-to-create-and-edit-agents-from-canvas.mdx` | 148 | media | `../../img/how-tos/agents-pipelines/build-agent-ai/build-ai-create-chat.mp4` |
 | `indexing/data/index-artifacts-data.mdx` | 7 | page | `../../release-notes/archived/rn13#indexing-dedicated-toolkit-indexes-tab` |
 | `indexing/data/index-figma-data.mdx` | 7 | page | `../../release-notes/archived/rn13#indexing-dedicated-toolkit-indexes-tab` |
 | `indexing/data/index-github-data.mdx` | 7 | page | `../../release-notes/archived/rn13#indexing-dedicated-toolkit-indexes-tab` |
@@ -4571,292 +4462,10 @@ None.
 | `migration/v1.7.0/migration-overview.mdx` | 64 | page | `../../release-notes/archived/rn11` |
 | `migration/v1.7.0/migration-overview.mdx` | 199 | page | `../../release-notes/archived/rn11` |
 | `toolkits/pm/jira-automation-with-elitea.mdx` | 281 | page | `../../img/how-tos/credentials-toolkits/jira_automation/instructions.txt` |
-| `toolkits/toolkits.mdx` | 404 | page | `../../menus/agents` |
-| `toolkits/toolkits.mdx` | 417 | page | `../../menus/pipelines` |
-| `toolkits/toolkits.mdx` | 429 | page | `../../menus/chat` |
 
-## 6. Orphan media (279)
+## 6. Orphan media (0)
 
 <details><summary>Show list</summary>
 
-- `img/archive/datasources/Datasources-Executing_Published_Datasource.png`
-- `img/archive/extensions/chat/IJ-AlitaChat_Agent.png`
-- `img/archive/extensions/chat/IJ-AlitaChat_Buttons.png`
-- `img/archive/extensions/chat/IJ-AlitaChat_Datasource.png`
-- `img/archive/extensions/chat/IJ-AlitaChat_Install.png`
-- `img/archive/extensions/chat/IJ-AlitaChat_Native.png`
-- `img/archive/extensions/chat/IJ-AlitaChat_Prompt_Select.png`
-- `img/archive/extensions/chat/IJ-AlitaChat_Prompt_Variable.png`
-- `img/archive/extensions/chat/IJ-AlitaChat_Type.png`
-- `img/archive/extensions/chat/IJ-EliteaChat-Agent.png`
-- `img/archive/extensions/chat/IJ-EliteaChat-Buttons.png`
-- `img/archive/extensions/chat/IJ-EliteaChat-Chat.png`
-- `img/archive/extensions/chat/IJ-EliteaChat-Datasource.png`
-- `img/archive/extensions/chat/IJ-EliteaChat-Download.png`
-- `img/archive/extensions/chat/IJ-EliteaChat-Install.png`
-- `img/archive/extensions/chat/IJ-EliteaChat-Native.png`
-- `img/archive/extensions/chat/IJ-EliteaChat-NativeButton.png`
-- `img/archive/extensions/chat/IJ-EliteaChat-Prompt.png`
-- `img/archive/extensions/chat/IJ-EliteaChat-Variable.png`
-- `img/archive/extensions/chat/VS-AlitaChat_Agent.png`
-- `img/archive/extensions/chat/VS-AlitaChat_Buttons.png`
-- `img/archive/extensions/chat/VS-AlitaChat_Datasource.png`
-- `img/archive/extensions/chat/VS-AlitaChat_Install.png`
-- `img/archive/extensions/chat/VS-AlitaChat_Prompt_Select.png`
-- `img/archive/extensions/chat/VS-AlitaChat_Prompt_Variable.png`
-- `img/archive/extensions/chat/VS-EliteaChat-Agent.png`
-- `img/archive/extensions/chat/VS-EliteaChat-Buttons.png`
-- `img/archive/extensions/chat/VS-EliteaChat-CallPrompt.png`
-- `img/archive/extensions/chat/VS-EliteaChat-Datasource.png`
-- `img/archive/extensions/chat/VS-EliteaChat-PromptVariable.png`
-- `img/archive/extensions/chat/VS-EliteaChat-StopGen.png`
-- `img/archive/extensions/code/IJ-AlitaCode_Create_Prompt.png`
-- `img/archive/extensions/code/IJ-AlitaCode_Edit_Prompt.png`
-- `img/archive/extensions/code/IJ-AlitaCode_Init.png`
-- `img/archive/extensions/code/IJ-AlitaCode_Install.png`
-- `img/archive/extensions/code/IJ-AlitaCode_Predict(Response).png`
-- `img/archive/extensions/code/IJ-AlitaCode_Predict.png`
-- `img/archive/extensions/code/IJ-AlitaCode_Settings(part1).png`
-- `img/archive/extensions/code/IJ-AlitaCode_Settings(part2).png`
-- `img/archive/extensions/code/IJ-AlitaCode_Settings(part3).png`
-- `img/archive/extensions/code/IJ-AlitaCode_Settings.png`
-- `img/archive/extensions/code/IJ-AlitaCode_Sync_Prompt.png`
-- `img/archive/extensions/code/IJ-EliteaCode-CreatePrompt.png`
-- `img/archive/extensions/code/IJ-EliteaCode-Download.png`
-- `img/archive/extensions/code/IJ-EliteaCode-Edit.png`
-- `img/archive/extensions/code/IJ-EliteaCode-Init.png`
-- `img/archive/extensions/code/IJ-EliteaCode-Install.png`
-- `img/archive/extensions/code/IJ-EliteaCode-Predict(Response).png`
-- `img/archive/extensions/code/IJ-EliteaCode-Predict.png`
-- `img/archive/extensions/code/IJ-EliteaCode-Settings.png`
-- `img/archive/extensions/code/IJ-EliteaCode-Settings1.png`
-- `img/archive/extensions/code/IJ-EliteaCode-Settings2.png`
-- `img/archive/extensions/code/IJ-EliteaCode-Settings3.png`
-- `img/archive/extensions/code/IJ-EliteaCode-Sync.png`
-- `img/archive/extensions/code/IJ-Settings_Configuration.png`
-- `img/archive/extensions/code/VS-AlitaCode_Create_Prompt.png`
-- `img/archive/extensions/code/VS-AlitaCode_Init.png`
-- `img/archive/extensions/code/VS-AlitaCode_Install.png`
-- `img/archive/extensions/code/VS-AlitaCode_Predict(Response).png`
-- `img/archive/extensions/code/VS-AlitaCode_Predict.png`
-- `img/archive/extensions/code/VS-AlitaCode_Settings.png`
-- `img/archive/extensions/code/VS-AlitaCode_Sync_Prompt.png`
-- `img/archive/extensions/code/VS-Elitea-Config.png`
-- `img/archive/extensions/code/VS-EliteaCode-CreatePrompt.png`
-- `img/archive/extensions/code/VS-EliteaCode-Init.png`
-- `img/archive/extensions/code/VS-EliteaCode-Install.png`
-- `img/archive/extensions/code/VS-EliteaCode-Predict(Response).png`
-- `img/archive/extensions/code/VS-EliteaCode-Predict.png`
-- `img/archive/extensions/code/VS-EliteaCode-Prompt.png`
-- `img/archive/extensions/code/VS-EliteaCode-PromptExample.png`
-- `img/archive/extensions/code/VS-EliteaCode-Settings.png`
-- `img/archive/extensions/code/VS-EliteaCode-Sync.png`
-- `img/archive/extensions/code/VS-Settings_Configuration.png`
-- `img/archive/monitoring/treemap.png`
-- `img/archive/pandas/create_agent.png`
-- `img/archive/pandas/create_toolkit.png`
-- `img/archive/pandas/toolkits.png`
-- `img/getting-started/configure-and-use-mcp/mcp-quick-conversation.png`
-- `img/getting-started/configure-epam-ai-dial-key/ai-providers.png`
-- `img/getting-started/configure-epam-ai-dial-key/anthropic-configs.png`
-- `img/getting-started/configure-epam-ai-dial-key/llm-configs.png`
-- `img/getting-started/configure-epam-ai-dial-key/select-ai-dial.png`
-- `img/getting-started/mcp/add-mcp-server.png`
-- `img/getting-started/mcp/add-project-id.png`
-- `img/getting-started/mcp/alita-mcp bootstrap.gif`
-- `img/getting-started/mcp/alita-mcp-bootstrap-server.gif`
-- `img/getting-started/mcp/alita-mcp-tray.png`
-- `img/getting-started/mcp/config-file-open.png`
-- `img/getting-started/mcp/connection status.png`
-- `img/getting-started/mcp/install-alita-mcp.png`
-- `img/getting-started/mcp/install-pipx.png`
-- `img/getting-started/mcp/mcp-add-to-agent.gif`
-- `img/getting-started/mcp/mcp-add-to-chat.gif`
-- `img/getting-started/mcp/mcp-enable-toolkit.gif`
-- `img/getting-started/mcp/mcp-tag-agent.gif`
-- `img/getting-started/mcp/mcp-toolkit-create.gif`
-- `img/getting-started/mcp/pipx-ensurepath.png`
-- `img/getting-started/mcp/restart-server.gif`
-- `img/getting-started/mcp/start-server.png`
-- `img/getting-started/mcp/workspace.png`
-- `img/how-tos/agents-pipelines/agent-evaluation/suite-general.png`
-- `img/how-tos/agents-pipelines/build-agent-ai/build-ai-open.png`
-- `img/how-tos/agents-pipelines/forking/fork-agent-detail-page.gif`
-- `img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/flow-yaml-sync.gif`
-- `img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/tool-node-add.png`
-- `img/how-tos/agents-pipelines/pipeline-building-blocks/nodes/tool-node-interface.png`
-- `img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/completed-indicator.png`
-- `img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/error-indicator.png`
-- `img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/inprogress-indicator.png`
-- `img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/make-entrypoint.gif`
-- `img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/run-from-chat.gif`
-- `img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/states-section.png`
-- `img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs/stopped-indicator.png`
-- `img/how-tos/agents-pipelines/pipeline-llm-node-update/new-llm-node.png`
-- `img/how-tos/agents-pipelines/pipeline-llm-node-update/old-llm-node.png`
-- `img/how-tos/chat-conversations/add-teammates-to-conversation/add-user.gif`
-- `img/how-tos/chat-conversations/attachments/attachment-settings-chat.png`
-- `img/how-tos/chat-conversations/attachments/attachment-settings-chat1.png`
-- `img/how-tos/chat-conversations/canvas-agent/canvas-agent-internal-tools.gif`
-- `img/how-tos/chat-conversations/canvas-agent/canvas-agent-save.gif`
-- `img/how-tos/chat-conversations/canvas-agent/euch_modules.png`
-- `img/how-tos/chat-conversations/canvas-agent/image-analysis-badge.png`
-- `img/how-tos/chat-conversations/canvas-agent/reasoning-badge.png`
-- `img/how-tos/chat-conversations/canvas-in-conversation/canvas_open.png`
-- `img/how-tos/chat-conversations/canvas-in-conversation/code.png`
-- `img/how-tos/chat-conversations/canvas-in-conversation/mermaid.png`
-- `img/how-tos/chat-conversations/canvas-in-conversation/table.png`
-- `img/how-tos/chat-conversations/canvas-pipeline/canvas-pipeline-add-mcp.gif`
-- `img/how-tos/chat-conversations/canvas-pipeline/canvas-pipeline-add-toolkit.gif`
-- `img/how-tos/chat-conversations/canvas-pipeline/canvas-pipeline-nested-agent.gif`
-- `img/how-tos/chat-conversations/canvas-pipeline/canvas-pipeline-nested-pipeline.gif`
-- `img/how-tos/chat-conversations/canvas/Canvas_Edit.png`
-- `img/how-tos/chat-conversations/canvas/canvas-agent-edit.png`
-- `img/how-tos/chat-conversations/canvas/canvas-agent-open.png`
-- `img/how-tos/chat-conversations/canvas/canvas-agent-toolkit.png`
-- `img/how-tos/chat-conversations/canvas/canvas-agent-version.png`
-- `img/how-tos/chat-conversations/canvas/canvas-create.gif`
-- `img/how-tos/chat-conversations/canvas/canvas-open.png`
-- `img/how-tos/chat-conversations/canvas/canvas-table-filtering.gif`
-- `img/how-tos/chat-conversations/canvas/canvas_code.png`
-- `img/how-tos/chat-conversations/canvas/canvas_mermaid.png`
-- `img/how-tos/chat-conversations/canvas/canvas_table.png`
-- `img/how-tos/chat-conversations/context-management/agent-context-budget.gif`
-- `img/how-tos/chat-conversations/context-management/chat-context-budget.gif`
-- `img/how-tos/chat-conversations/context-management/collapsed-view.png`
-- `img/how-tos/chat-conversations/context-management/compact-view-agent.png`
-- `img/how-tos/chat-conversations/context-management/compact-view.png`
-- `img/how-tos/chat-conversations/context-management/context-managment-off.png`
-- `img/how-tos/chat-conversations/context-management/context-strategy.png`
-- `img/how-tos/chat-conversations/context-management/expanded-view.png`
-- `img/how-tos/chat-conversations/context-management/overview-metrics.png`
-- `img/how-tos/chat-conversations/context-management/pipeline-context-budget.gif`
-- `img/how-tos/chat-conversations/context-management/summarization.png`
-- `img/how-tos/chat-conversations/context-management/token-limit-message.png`
-- `img/how-tos/chat-conversations/context-management/user-instruction.png`
-- `img/how-tos/chat-conversations/internal-tools/agent-&-pipeline-builder/enable-general.png`
-- `img/how-tos/chat-conversations/internal-tools/ask-user/enable-general.png`
-- `img/how-tos/chat-conversations/internal-tools/data-analysis/data-analysis-enable-agent.gif`
-- `img/how-tos/chat-conversations/internal-tools/data-analysis/data-analysis-enable-chat.gif`
-- `img/how-tos/chat-conversations/internal-tools/image-generation/agent-image-creation.gif`
-- `img/how-tos/chat-conversations/internal-tools/image-generation/chat-image-creation.gif`
-- `img/how-tos/chat-conversations/internal-tools/image-generation/image-generation-model.gif`
-- `img/how-tos/chat-conversations/internal-tools/planner/euch_planner-for-agent.png`
-- `img/how-tos/chat-conversations/internal-tools/planner/planner-create-plan.gif`
-- `img/how-tos/chat-conversations/internal-tools/planner/planner-enable-agent.gif`
-- `img/how-tos/chat-conversations/internal-tools/planner/planner-enable-chat.gif`
-- `img/how-tos/chat-conversations/internal-tools/project-context-builder/enable-general.png`
-- `img/how-tos/chat-conversations/internal-tools/python-sandbox/python-sandbox-agent.gif`
-- `img/how-tos/chat-conversations/internal-tools/python-sandbox/python-sandbox-chat.gif`
-- `img/how-tos/chat-conversations/internal-tools/skill-builder/enable-general.png`
-- `img/how-tos/chat-conversations/internal-tools/smart-tools-selection/smart-tools-enable-agent.gif`
-- `img/how-tos/chat-conversations/internal-tools/smart-tools-selection/smart-tools-enable-chat.gif`
-- `img/how-tos/chat-conversations/internal-tools/swarm-mode/swarm-mode-agent.gif`
-- `img/how-tos/chat-conversations/internal-tools/swarm-mode/swarm-mode-chat.gif`
-- `img/how-tos/chat-conversations/sensitive-action/action-modal.png`
-- `img/how-tos/credentials-toolkits/jira_automation/manual-trigger_c.png`
-- `img/how-tos/entity-management/organizing-entities/CardView_Add_to_Collection.png`
-- `img/how-tos/entity-management/organizing-entities/Collection-Available_Actions.png`
-- `img/how-tos/entity-management/organizing-entities/Collection-Create_Collection.png`
-- `img/how-tos/entity-management/organizing-entities/Collection-Filtering.png`
-- `img/how-tos/entity-management/organizing-entities/Collection-Publishing.png`
-- `img/how-tos/entity-management/organizing-entities/Collections-Menu.png`
-- `img/how-tos/entity-management/organizing-entities/TableView_Add_to_Collection.png`
-- `img/how-tos/entity-management/publishing/Prompt-Export_Prompt_Dial.png`
-- `img/how-tos/entity-management/publishing/Prompt-Import_Alita.png`
-- `img/how-tos/entity-management/publishing/Prompt-Import_Dial.png`
-- `img/how-tos/entity-management/publishing/Prompt-Publishing_Part_1.png`
-- `img/how-tos/entity-management/search-entities/artifacts_search.png`
-- `img/how-tos/entity-management/search-entities/tag_filtering.png`
-- `img/how-tos/indexing/artifacts/artifacts-index-toolkits.png`
-- `img/how-tos/indexing/artifacts/artifacts-list-toolkit.png`
-- `img/how-tos/indexing/figma/figma-index-toolkit.png`
-- `img/how-tos/indexing/index-test-settings.gif`
-- `img/how-tos/indexing/indexing-from-chat.gif`
-- `img/how-tos/indexing/jira/jira-index-toolkit.png`
-- `img/how-tos/indexing/list-collection.gif`
-- `img/how-tos/indexing/remove-index-tool.gif`
-- `img/how-tos/indexing/search-index-tool.gif`
-- `img/how-tos/indexing/stepback-search-tool.gif`
-- `img/how-tos/indexing/testrail/testrail-list-collections.png`
-- `img/how-tos/indexing/toolkit-config.gif`
-- `img/integrations/apps/inventory/chat-tools-executed.gif`
-- `img/integrations/toolkits/figma/Figma-CreateAppDetails.png`
-- `img/integrations/toolkits/google_places/Select project.png`
-- `img/integrations/toolkits/google_places/create_project (2).png`
-- `img/integrations/toolkits/reportportal/ReportPortal-API_Keys.png`
-- `img/integrations/toolkits/sonar/2025-02-24_17h10_00.png`
-- `img/integrations/toolkits/testrail/testrail-credential-create.png`
-- `img/menus/agents/schedule-create.png`
-- `img/menus/applications/applications-tab.gif`
-- `img/menus/catalog/agent-tab.png`
-- `img/menus/catalog/catalog-filters.png`
-- `img/menus/catalog/open-catalog.png`
-- `img/menus/catalog/skills-tab.png`
-- `img/menus/collections/Collections-Export_Dial.png`
-- `img/menus/collections/Collections-Menu_Card_View.png`
-- `img/menus/collections/Collections-Menu_Public.png`
-- `img/menus/collections/Collections-My_Likes.png`
-- `img/menus/collections/Collections-Prompts.png`
-- `img/menus/profile/personalization/access-personalization.gif`
-- `img/menus/profile/personalization/auto-sum-edit-bttn.png`
-- `img/menus/profile/personalization/auto-sum.png`
-- `img/menus/profile/personalization/default-context-management.png`
-- `img/menus/profile/personalization/default-summarization.png`
-- `img/menus/profile/personalization/euch_context-editing.png`
-- `img/menus/profile/personalization/euch_context-management.png`
-- `img/menus/profile/personalization/personalization-general.gif`
-- `img/menus/profile/personalization/personalization-sub-section.gif`
-- `img/menus/profile/personalization/settings-memory.png`
-- `img/menus/profile/personalization/sound-notifications.gif`
-- `img/menus/profile/personalization/voice-personalization.gif`
-- `img/menus/resources/euch_version.gif`
-- `img/menus/settings/ai-configurations/access-configurations.gif`
-- `img/menus/settings/ai-configurations/ai-credentials.png`
-- `img/menus/settings/ai-configurations/new-ai-credentials.gif`
-- `img/menus/settings/ai-configurations/new-asr-model.gif`
-- `img/menus/settings/ai-configurations/new-configs.png`
-- `img/menus/settings/ai-configurations/new-embedding-model.gif`
-- `img/menus/settings/ai-configurations/new-image-generation-model.gif`
-- `img/menus/settings/ai-configurations/new-llm-model.gif`
-- `img/menus/settings/ai-configurations/new-tts-model.gif`
-- `img/menus/settings/ai-configurations/new-vector-storage.gif`
-- `img/menus/settings/project/analytics/analytics-overview-daily.png`
-- `img/menus/settings/project/analytics/date-presets.png`
-- `img/menus/settings/project/analytics/euch_overview-all-cards.png`
-- `img/menus/settings/project/project-context/project-context-open.png`
-- `img/menus/settings/secrets/euch_create-secret.png`
-- `img/menus/settings/secrets/euch_secrets.png`
-- `img/menus/settings/secrets/use-secrets.gif`
-- `img/menus/toolkits/model-settings.gif`
-- `img/menus/toolkits/move-to-folder.png`
-- `img/menus/toolkits/toolkit-run-history.png`
-- `img/migration/v2.0.0/AI-Dial-credential-form.png`
-- `img/migration/v2.0.0/AI-configuration-page.png`
-- `img/migration/v2.0.0/Dial-home-page.png`
-- `img/migration/v2.0.0/Dial-key-request-form.png`
-- `img/migration/v2.0.0/Empty_function1.png`
-- `img/migration/v2.0.0/LLM-model-creation-form.png`
-- `img/migration/v2.0.0/LLM-model-visible-in-new-conversation.png`
-- `img/migration/v2.0.0/agent_new.png`
-- `img/migration/v2.0.0/broken.png`
-- `img/migration/v2.0.0/mcp-quick-conversation.png`
-- `img/migration/v2.0.0/mcp-tray-macos.png`
-- `img/migration/v2.0.0/mcp-tray-terminal.png`
-- `img/migration/v2.0.0/mcp-tray-windows.png`
-- `img/migration/v2.0.0/mcps_creating_an_mcp.png`
-- `img/migration/v2.0.0/mcps_test_panel.png`
-- `img/migration/v2.0.0/project.png`
-- `img/onboarding/model-parameters.png`
-- `img/onboarding/toolkit-created.png`
-- `img/onboarding/what-are-toolkits.png`
-- `img/platform/menus/toolkits/LLM_model.png`
-- `img/platform/menus/toolkits/config_toolkit.png`
-- `img/platform/menus/toolkits/new_configs.png`
-- `img/platform/menus/toolkits/new_toolkit.png`
-- `img/platform/menus/toolkits/run_tool.png`
-- `img/platform/menus/toolkits/select_tool.png`
-- `img/platform/menus/toolkits/test_interface.png`
-- `img/platform/menus/toolkits/toolkits_menu.png`
 
 </details>

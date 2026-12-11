@@ -1925,6 +1925,90 @@ Pages that were deleted are listed in the last section; their old addresses no l
 
 </details>
 
+## 2026-12-11: 23-how-tos-media
+
+0 pages, 15 media files moved.
+
+| Old URL | New URL |
+|---|---|
+
+<details><summary>Media files moved</summary>
+
+| Old | New |
+|---|---|
+| `img/how-tos/chat-conversations/internal-tools/agent-&-pipeline-builder/answer-questions.png` | `img/archive/agents-&-pipeline-builder/answer-questions.png` |
+| `img/how-tos/chat-conversations/internal-tools/agent-&-pipeline-builder/agent-pipeline-review.png` | `img/archive/agents-&-pipeline-builder/agent-pipeline-review.png` |
+| `img/how-tos/chat-conversations/internal-tools/agent-&-pipeline-builder/agent&pipeline-builder-chat.png` | `img/archive/agents-&-pipeline-builder/agent&pipeline-builder-chat.png` |
+| `img/how-tos/chat-conversations/internal-tools/agent-&-pipeline-builder/agent&pipeline-builder-agent.png` | `img/archive/agents-&-pipeline-builder/agent&pipeline-builder-agent.png` |
+| `img/how-tos/entity-management/publishing/Prompts-Trending.png` | `img/archive/creating-prompts/Prompts-Trending.png` |
+| `img/how-tos/chat-conversations/internal-tools/project-context-builder/context-ask.png` | `img/archive/project-context-builder/context-ask.png` |
+| `img/how-tos/chat-conversations/internal-tools/project-context-builder/context-review.png` | `img/archive/project-context-builder/context-review.png` |
+| `img/how-tos/chat-conversations/internal-tools/project-context-builder/enable-chat.png` | `img/archive/project-context-builder/enable-chat.png` |
+| `img/how-tos/chat-conversations/internal-tools/project-context-builder/enable-agent.png` | `img/archive/project-context-builder/enable-agent.png` |
+| `img/how-tos/chat-conversations/internal-tools/skill-builder/ask-questions.png` | `img/archive/skill-builder/ask-questions.png` |
+| `img/how-tos/chat-conversations/internal-tools/skill-builder/review-created-skill.png` | `img/archive/skill-builder/review-created-skill.png` |
+| `img/how-tos/chat-conversations/internal-tools/skill-builder/enable-skill-builder-chat.png` | `img/archive/skill-builder/enable-skill-builder-chat.png` |
+| `img/how-tos/chat-conversations/internal-tools/skill-builder/enable-skill-builder-agent.png` | `img/archive/skill-builder/enable-skill-builder-agent.png` |
+| `img/how-tos/chat-conversations/chats/config-mnmt/chat_restrict-access.png` | `img/release-notes/chat_restrict-access.png` |
+| `img/how-tos/chat-conversations/internal-tools/modules_web-search_chat.png` | `img/release-notes/modules_web-search_chat.png` |
+
+</details>
+
+## 2026-12-11: 24-broken-images
+
+0 pages, 41 media files moved.
+
+| Old URL | New URL |
+|---|---|
+
+<details><summary>Media files moved</summary>
+
+| Old | New |
+|---|---|
+| `img/archive/extensions/chat/VS-EliteaChat-Install.png` | `img/archive/elitea-code-chat/VS-EliteaChat-Install.png` |
+| `img/archive/extensions/chat/VS-EliteaChat-StopGen.png` | `img/archive/elitea-code-chat/VS-EliteaChat-StopGen.png` |
+| `img/archive/extensions/chat/VS-EliteaChat-Buttons.png` | `img/archive/elitea-code-chat/VS-EliteaChat-Buttons.png` |
+| `img/archive/extensions/chat/VS-EliteaChat-CallPrompt.png` | `img/archive/elitea-code-chat/VS-EliteaChat-CallPrompt.png` |
+| `img/archive/extensions/chat/VS-EliteaChat-PromptVariable.png` | `img/archive/elitea-code-chat/VS-EliteaChat-PromptVariable.png` |
+| `img/archive/extensions/chat/VS-EliteaChat-Datasource.png` | `img/archive/elitea-code-chat/VS-EliteaChat-Datasource.png` |
+| `img/archive/extensions/chat/VS-EliteaChat-Agent.png` | `img/archive/elitea-code-chat/VS-EliteaChat-Agent.png` |
+| `img/archive/extensions/chat/IJ-EliteaChat-Install.png` | `img/archive/elitea-code-chat/IJ-EliteaChat-Install.png` |
+| `img/archive/extensions/chat/IJ-EliteaChat-Prompt.png` | `img/archive/elitea-code-chat/IJ-EliteaChat-Prompt.png` |
+| `img/archive/extensions/chat/IJ-EliteaChat-Variable.png` | `img/archive/elitea-code-chat/IJ-EliteaChat-Variable.png` |
+| `img/archive/extensions/chat/IJ-EliteaChat-Chat.png` | `img/archive/elitea-code-chat/IJ-EliteaChat-Chat.png` |
+| `img/archive/extensions/chat/IJ-EliteaChat-Datasource.png` | `img/archive/elitea-code-chat/IJ-EliteaChat-Datasource.png` |
+| `img/archive/extensions/chat/IJ-EliteaChat-Agent.png` | `img/archive/elitea-code-chat/IJ-EliteaChat-Agent.png` |
+| `img/archive/extensions/chat/IJ-EliteaChat-Native.png` | `img/archive/elitea-code-chat/IJ-EliteaChat-Native.png` |
+| `img/archive/extensions/chat/IJ-EliteaChat-Buttons.png` | `img/archive/elitea-code-chat/IJ-EliteaChat-Buttons.png` |
+| `img/archive/extensions/chat/IJ-EliteaChat-Download.png` | `img/archive/elitea-code-chat/IJ-EliteaChat-Download.png` |
+| `img/archive/extensions/chat/IJ-EliteaChat-NativeButton.png` | `img/archive/elitea-code-chat/IJ-EliteaChat-NativeButton.png` |
+| `img/archive/extensions/code/VS-EliteaCode-Install.png` | `img/archive/elitea-code/VS-EliteaCode-Install.png` |
+| `img/archive/extensions/code/VS-Elitea-Config.png` | `img/archive/elitea-code/VS-Elitea-Config.png` |
+| `img/archive/extensions/code/VS-EliteaCode-Settings.png` | `img/archive/elitea-code/VS-EliteaCode-Settings.png` |
+| `img/archive/extensions/code/VS-EliteaCode-Init.png` | `img/archive/elitea-code/VS-EliteaCode-Init.png` |
+| `img/archive/extensions/code/VS-EliteaCode-Sync.png` | `img/archive/elitea-code/VS-EliteaCode-Sync.png` |
+| `img/archive/extensions/code/VS-EliteaCode-CreatePrompt.png` | `img/archive/elitea-code/VS-EliteaCode-CreatePrompt.png` |
+| `img/archive/extensions/code/VS-EliteaCode-Prompt.png` | `img/archive/elitea-code/VS-EliteaCode-Prompt.png` |
+| `img/archive/extensions/code/VS-EliteaCode-PromptExample.png` | `img/archive/elitea-code/VS-EliteaCode-PromptExample.png` |
+| `img/archive/extensions/code/VS-EliteaCode-Predict.png` | `img/archive/elitea-code/VS-EliteaCode-Predict.png` |
+| `img/archive/extensions/code/VS-EliteaCode-Predict(Response).png` | `img/archive/elitea-code/VS-EliteaCode-Predict(Response).png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Install.png` | `img/archive/elitea-code/IJ-EliteaCode-Install.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Download.png` | `img/archive/elitea-code/IJ-EliteaCode-Download.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Settings.png` | `img/archive/elitea-code/IJ-EliteaCode-Settings.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Settings1.png` | `img/archive/elitea-code/IJ-EliteaCode-Settings1.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Settings2.png` | `img/archive/elitea-code/IJ-EliteaCode-Settings2.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Settings3.png` | `img/archive/elitea-code/IJ-EliteaCode-Settings3.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Init.png` | `img/archive/elitea-code/IJ-EliteaCode-Init.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Sync.png` | `img/archive/elitea-code/IJ-EliteaCode-Sync.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-CreatePrompt.png` | `img/archive/elitea-code/IJ-EliteaCode-CreatePrompt.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Edit.png` | `img/archive/elitea-code/IJ-EliteaCode-Edit.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Predict.png` | `img/archive/elitea-code/IJ-EliteaCode-Predict.png` |
+| `img/archive/extensions/code/IJ-EliteaCode-Predict(Response).png` | `img/archive/elitea-code/IJ-EliteaCode-Predict(Response).png` |
+| `img/how-tos/chat-conversations/internal-tools/data-analysis/data-analysis-enable-chat.gif` | `img/migration/v2.0.1/pandas/data-analysis-enable-chat.gif` |
+| `img/how-tos/chat-conversations/internal-tools/data-analysis/data-analysis-enable-agent.gif` | `img/migration/v2.0.1/pandas/data-analysis-enable-agent.gif` |
+
+</details>
+
 ## Deleted pages
 
 These pages no longer exist. Their old addresses show "page not found".
@@ -1933,3 +2017,26 @@ These pages no longer exist. Their old addresses show "page not found".
 |---|---|
 | `/support/faqs` | 2026-12-10 |
 | `/support/additional-resources` | 2026-12-10 |
+
+## Merged, added and rewritten pages
+
+Changes to page content and fixed redirects, not moves. Admin Portal pages were never published, so they need no redirects.
+
+| Date | Change | Old URL | New URL | Note | Commit |
+|---|---|---|---|---|---|
+| 2026-12-11 | merged | `/admin-portal/access-roles` | `/admin-portal/overview#admin-roles--project-roles` | Merged into Admin Portal Overview; the page file was deleted | `12866e7` |
+| 2026-12-11 | merged | `/admin-portal/settings-apply` | `/admin-portal/overview#how-admin-settings-apply` | Merged into Admin Portal Overview; the page file was deleted | `12866e7` |
+| 2026-12-11 | rewritten | `/admin-portal/overview` | `/admin-portal/overview` | Restructured; now holds the two merged pages | `12866e7` |
+| 2026-12-11 | added |  | `/admin-portal/interface` | New page, draft 1 | `5d5474d` |
+| 2026-12-11 | rewritten | `/admin-portal/glossary` | `/admin-portal/glossary` | Restructured | `cd210b9` |
+| 2026-12-11 | rewritten | `/index` | `/index` | Section cards rewritten for the 7 new tabs; the Support card link to /archive/check/onboarding-tips replaced | `a6d7822` |
+| 2026-12-11 | rewritten | `/glossary` | `/glossary` | Title changed to ELITEA Glossary | `a6d7822` |
+| 2026-12-11 | redirect fixed | `/release-notes//rn-2-0-6` | `/release-notes/rn-2-0-6` | Redirect source had a double slash and never matched; it now leads to /release-notes/archived/rn-2-0-6 | `not committed` |
+
+## Navigation changes
+
+The menu was rebuilt into 7 tabs. Addresses did not change. Where each page now shows in the menu, and which pages are hidden or out of the menu, is in [Navigation changes](./navigation-changes.md).
+
+## Deleted media
+
+Media files that no page used were deleted. The full list, and how to restore a file, is in [Deleted unused media](./deleted-media.md).

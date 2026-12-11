@@ -1,6 +1,6 @@
 # Repository map: docs/ BEFORE the restructure (frozen)
 
-Generated 2026-12-10 by `restructure-notes/tools/repo_map.py`. Frozen snapshot of docs/ before any move. Never regenerated; for the live state see `repo-map-current.md`.
+Generated 2026-12-10 by `restructure-notes/tools/repo_map.py`. Frozen snapshot of docs/ before any move. Never regenerated; for later states see the dated maps, such as `repo-map-11-dec-2026.md`.
 
 ## Summary
 

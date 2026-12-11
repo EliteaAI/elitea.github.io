@@ -26,6 +26,7 @@ DOCS = ROOT / "docs"
 OUT = ROOT / "restructure-notes" / "page-inventory.mdx"
 RESTRUCTURE_BASE = "42c57ec"      # restructure/repo after the admin-portal merge, before the first move
 NO_STAMP = "not stamped"
+EDITOR_OVERRIDES = {"admin-portal/": "Levon Dadayan"}   # folder prefix -> author named by the docs owner
 
 
 def git(*args):
@@ -86,7 +87,7 @@ def main():
         rel = p.relative_to(DOCS).as_posix()
         text = p.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n").lstrip("﻿")
         st = S.read(text)
-        name, _ = editor(rel, restructure)
+        name = next((v for k, v in EDITOR_OVERRIDES.items() if rel.startswith(k)), None) or editor(rel, restructure)[0]
         repos = "<br/>".join(f"{k} `{b}@{s}`" for k, (b, s) in st["repos"].items())
         counts["pages"] += 1
         counts["stamped"] += st["present"]
@@ -100,7 +101,8 @@ def main():
          f"Generated {date.today().isoformat()} by `restructure-notes/tools/inventory.py` from the current `docs/` "
          "and its git history. Not published. Run the script again to refresh it.", "",
          "- **Editor**: the last person who changed the page's content. Restructure commits that only moved the file "
-         "or rewrote link and image paths are skipped.",
+         "or rewrote link and image paths are skipped. "
+         + "".join(f"Pages in `{k}` show their author, {v}, as set by the docs owner. " for k, v in EDITOR_OVERRIDES.items()),
          "- **Latest review**, **Release**, **Repo data**: from the page's accuracy stamp. "
          f"\"{NO_STAMP}\" means the page has no stamp; \"—\" means the stamp has no such field.", "",
          "| Item | Count |", "|---|---|",
