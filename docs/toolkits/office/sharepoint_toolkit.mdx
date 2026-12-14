@@ -63,7 +63,7 @@ To enable secure integration between ELITEA and SharePoint, you must register an
     |-----------|-----------------|-------------|
     | **Name** | Enter a meaningful and descriptive name for your application registration. This name helps you identify the purpose of this app registration later. | `ELITEA SharePoint Integration`|
     | **Supported account types** | Select the appropriate account type based on your organization's requirements. In most cases, **Single tenant only - \[Your Organization Name]** is the recommended option for internal organizational use. If you need to access SharePoint resources across multiple organizations, you may need to select a different option. | **Single tenant only - Contoso** |
-    | **Redirect URI** | If you plan to use **Delegated (User OAuth)** authentication, set the redirect URI here during registration. In the **Select a platform** dropdown, select **Web**. In the URI field, enter the ELITEA callback URL for your instance. The correct value depends on your deployment, as the redirect URI table that follows these steps shows. If you are using **App-only** mode only, leave this field blank. | Platform: **Web**<br />URI: `https://next.elitea.ai/app/mcp-auth-callback` |
+    | **Redirect URI** | If you plan to use **Custom app** mode, set the redirect URI here during registration. In the **Select a platform** dropdown, select **Web**. In the URI field, enter the ELITEA callback URL for your instance. The correct value depends on your deployment, as the redirect URI table that follows these steps shows. If you are using **App-only** mode only, leave this field blank. | Platform: **Web**<br />URI: `https://next.elitea.ai/app/mcp-auth-callback` |
     | **Service management reference (optional)** | Optional. You can leave this field empty. | None |
 
      <img src="../../img/toolkits/office/microsoft-entra/app-registrations-configs.png" alt="The Register an application page with the name, account type and redirect URI fields." />
@@ -85,7 +85,7 @@ The redirect URI is derived from the domain your ELITEA instance is deployed on 
 After you create the app registration, the **Overview** page opens. Copy the following values. You need them to configure the SharePoint toolkit in ELITEA:
 
 *   **Application (client) ID**—Copy and store this value securely.
-*   **Directory (tenant) ID**—Copy and store this value securely. It is needed for the Delegated app mode only.
+*   **Directory (tenant) ID**—Copy and store this value securely. It is needed for the Custom app mode only.
 
      <img src="../../img/toolkits/office/microsoft-entra/application-credentials.png" alt="The app registration Overview page with the application (client) ID and directory (tenant) ID." />
   
@@ -104,9 +104,9 @@ To allow ELITEA to access SharePoint resources, you must configure API permissio
     <img src="../../img/toolkits/office/microsoft-entra/microsoft-graph.png" alt="The Request API permissions panel with the Microsoft Graph tile." width="600" />
 
 <Tabs>
-<Tab title="Delegated app">
+<Tab title="Custom app (Delegated)">
 
-Use these steps for the **Custom app** credential mode. The app acts on behalf of the signed-in user, and the delegated connection uses Microsoft Graph only.
+Use these steps for the **Custom app** credential mode. The app acts on behalf of the signed-in user (Delegated access), and the connection uses Microsoft Graph only.
 
 4.  **Select Delegated Permissions:** Select **Delegated permissions** as the permission type. Do not add SharePoint API permissions for this mode.
 
@@ -163,6 +163,8 @@ Azure Access Control Service (ACS) is no longer available for SharePoint Online.
 
     <Note>
     Each `ReadWrite.All` scope already includes the matching `Read.All` scope. For example, `Sites.ReadWrite.All` includes `Sites.Read.All`. If your Agents only read content, select the `Read.All` scopes and skip the `ReadWrite.All` scopes.
+
+    In App-only mode, the OneNote tools, `read_file_from_sharing_link` and `read_file_from_url` are not available. To use them, select **Default app** or **Custom app** for the credential.
     </Note>
 
 6.  **Save the Graph Permissions:** Select the **Add permissions** button at the bottom of the "Request API permissions" panel.
@@ -211,6 +213,16 @@ To securely authenticate your ELITEA Agents with SharePoint, you must create a C
     Copy the **Value** column, not the **Secret ID** column. The Value is the actual credential used for authentication.
     </Note>
 
+### Setup Checklist
+
+You are ready to create the credential in ELITEA when you have the following:
+
+- [x] **Application (client) ID**, for **Custom app** and **App-only**.
+- [x] **Directory (tenant) ID**, for **Custom app** only.
+- [x] **Client secret Value** (not the **Secret ID**) and its expiration date, for **Custom app** and **App-only**.
+- [x] **Redirect URI** added under the **Web** platform, for **Custom app** only.
+- [x] **API permissions** that show a green "Granted for \[Your Organization Name]" status for each scope. This is required for **App-only**. For **Custom app**, it applies only if your organization requires administrator approval.
+
 
 ---
 
@@ -225,8 +237,8 @@ Microsoft has retired **Azure ACS (Access Control Services)** for SharePoint Onl
 
 For ELITEA SharePoint toolkit usage in SharePoint Online:
 
-- Prefer **Delegated (User OAuth)** credentials for ongoing supported access.
-- Treat legacy **App-Only** patterns that depend on Azure ACS as migration scenarios, not as the recommended long-term setup.
+- Use **Default app** or **Custom app** credentials, which sign in on behalf of a user, for ongoing supported access.
+- An **App-only** setup that depends on Azure ACS no longer works on SharePoint Online. App-only works there only with Microsoft Graph application permissions and admin consent. Use it only when no user sign-in is possible.
 - If you are assessing older SharePoint Online integrations, review Microsoft's Azure ACS retirement guidance and migration recommendations before continuing with production use.
 
 This retirement does **not** apply to SharePoint Server on-premises hybrid scenarios in the same way, but it does apply to SharePoint Online and Project Online.
@@ -270,7 +282,7 @@ Select the tab in the ELITEA credential form that matches your organization's ac
 
    <Tabs>
         <Tab title="Default app">
-             **Used for:** Signing in with the Microsoft Entra ID app your ELITEA administrator has already registered and configured in the Admin Portal. No Microsoft Entra ID work is required on your part—the form shows a note instead of a dropdown: *"Sign-in settings are managed by your administrator."* This mode always acts as **Delegated (User OAuth)**.
+             **Used for:** Signing in with the Microsoft Entra ID app your ELITEA administrator has already registered and configured in the Admin Portal. No Microsoft Entra ID work is required on your part—the form shows the note *"Sign-in settings are managed by your administrator."* when one app applies, or an **App** dropdown when your administrator configured several apps. This mode always acts as **Delegated (User OAuth)**.
 
              **Configuration:**
 
@@ -486,54 +498,55 @@ The Login button in the toolkit form uses the scopes configured in the linked Sh
 
 #### Available Tools
 
-* The SharePoint toolkit provides the following tools for interacting with SharePoint sites, document libraries and lists, organized by functional categories:
+* The SharePoint toolkit provides the following tools for interacting with SharePoint sites, document libraries and lists. In the toolkit configuration form, tools are grouped by the effect they have: **Read** returns data, **Create & update** creates or changes data, and **Delete** removes data.
 
-    | **Tool Category** | **Tool Name** | **Description** | **Primary Use Case** |
-    |:-----------------:|---------------|-----------------|----------------------|
-    | **File Operations** | | | |
-    | | **Get files list** | Lists files in a SharePoint document library, optionally filtered by folder or library name; supports `include_extensions` and `skip_extensions` filters to narrow results by file type | Browse and discover files across document libraries |
-    | | **Read document** | Reads the content of a document at a given server-relative path; supports `.md`, `.docx`, `.pptx`, `.xlsx`, `.py`, `.java`, `.txt`, `.json`, `.js` and `.pdf`; optional `page_number` (for multi-page documents), `sheet_name` (Excel), and `is_capture_image` (AI image description) parameters | Extract text content from SharePoint documents for analysis or summarization |
-    | | **Read file from sharing link** | Reads the content of a file from a SharePoint/OneDrive sharing link (`Anyone with the link` or explicitly shared with your account), without listing the containing folder first; supports `is_capture_image`, `start_line`/`end_line` for partial reads | Access files shared via a link (for example, from ADO tickets, Jira issues, chat) without needing to import them into a workspace first |
-    | | **Read file from url** | Reads a file directly from a SharePoint/OneDrive **browser URL** copied from the address bar (`AllItems.aspx?id=...`, `Doc.aspx?sourcedoc=...`, `onedrive.aspx?id=...`) or a sharing link, resolving straight to that one file—no need to call **Get files list** first; supports `is_capture_image`, `start_line`/`end_line` for partial reads | Open a file a user pasted a link to, without enumerating the folder it lives in |
-    | | **Upload file** | Uploads a file to a specified SharePoint document library folder, from artifact storage or direct string content | Automate file delivery and publishing to SharePoint |
-    | **List & Data Operations** | | | |
-    | | **Get lists** | Returns all visible SharePoint lists on the configured site with their titles, IDs, descriptions and item counts | Discover lists on a site before reading or writing data |
-    | | **Read list** | Reads items from a specified SharePoint list (up to a configurable limit) | Access and process data stored in SharePoint lists |
-    | | **Get list columns** | Returns all column metadata for a specified list, including field names, display names, types, required flags and valid choice values | Discover available columns before creating list items |
-    | | **Create list item** | Creates a new item in a specified SharePoint list using a dictionary of field-value pairs | Automate data entry and record creation in SharePoint lists |
-    | **OneNote Operations** | | | |
-    | | **Onenote get notebooks** | Lists all OneNote notebooks in the configured SharePoint site, returning ids, display names, creation dates and web URLs | Discover notebooks on a site before reading or writing OneNote content |
-    | | **Onenote get sections** | Lists all sections in a specific OneNote notebook, returning section ids, display names and page URLs | Browse notebook structure to locate a section before reading pages |
-    | | **Onenote get pages** | Lists page metadata (id, title, dates, webUrl) from a OneNote section; does not return page content | Discover pages in a section before reading their content |
-    | | **Onenote get page content** | Retrieves the raw HTML content of a OneNote page as stored by the service | Access the raw XHTML of a page for programmatic processing or export |
-    | | **Onenote list attachments** | Lists all file attachments on a OneNote page, returning filenames, resource IDs and download URLs | Discover files attached to a page before downloading or reading them |
-    | | **Onenote read attachment** | Downloads and parses a file attachment from a OneNote page; supports PDF, DOCX, XLSX, PPTX, images and more | Extract text content from files attached to OneNote pages for analysis |
-    | | **Onenote read page** | Reads and converts a OneNote page into beautified plain text; supports `capture_images` (AI image descriptions, default on), `include_attachments` (list attachments inline, default on), and `read_attachment_content` (parse attachment content inline, default off) | Retrieve human-readable page content for summarization or analysis |
-    | | **Onenote read page items** | Reads a OneNote page into a structured list of typed items (text, image, attachment) in document order; supports `capture_images`, `include_attachments`, and `read_attachment_content` parameters | Process page content programmatically with fine-grained control over each element |
-    | | **Onenote create notebook** | Creates a new OneNote notebook in the SharePoint site, returning the notebook id, display name and web URL | Set up new notebooks for organizing notes and content |
-    | | **Onenote create section** | Creates a new section within an existing OneNote notebook, returning the section id and display name | Add organizational sections to an existing notebook |
-    | | **Onenote create page** | Creates a new page in a OneNote section from an HTML document, returning the page id, title and web URL | Publish AI-generated or automated content as OneNote pages |
-    | | **Onenote update page** | Updates a OneNote page using Graph API PATCH commands to append, prepend, replace or delete specific content elements | Make targeted incremental edits to existing OneNote pages |
-    | | **Onenote replace page content** | Replaces the entire body of a OneNote page with new HTML content | Fully overwrite a page's content with a new version |
-    | | **Onenote delete page** | Permanently deletes a OneNote page (this action is irreversible) | Remove outdated or incorrect OneNote pages |
-    | **Indexing & Search** | | | |
-    | | **Index data** | Creates searchable indexes of SharePoint document library content; supports `include_onenote` flag (with optional `onenote_filter`) to also index OneNote pages and attachments alongside document library files | Enable advanced semantic search across SharePoint files and OneNote pages |
-    | | **List collections** | Lists available indexed content collections | View and manage indexed SharePoint data collections |
-    | | **Remove index** | Removes a previously created search index | Clean up indexed SharePoint data |
-    | | **Search index** | Performs semantic searches across indexed SharePoint content | Find specific documents or file content across the site |
-    | | **Stepback search index** | Performs advanced contextual searches with broader scope | Execute sophisticated searches with expanded context |
-    | | **Stepback summary index** | Creates comprehensive summaries of indexed SharePoint content | Generate intelligent summaries of documents and files |
-
-<Tip> 
-**Vector Search Tools**
-
-The tools **Index data**, **List collections**, **Remove index**, **Search index**, **Stepback search index** and **Stepback summary index** require PgVector configuration and an embedding model. These enable advanced semantic search capabilities across your SharePoint documents.
-</Tip>
+    | **Category** | **Tool Name** | **Description** | **Primary Use Case** |
+    |---|---|---|---|
+    | **Read** | **Get files list** | Lists files in a SharePoint document library, optionally filtered by folder or library name; supports `include_extensions` and `skip_extensions` filters to narrow results by file type | Browse and discover files across document libraries |
+    |  | **Read document** | Reads the content of a document at a given server-relative path; supports `.md`, `.docx`, `.pptx`, `.xlsx`, `.py`, `.java`, `.txt`, `.json`, `.js` and `.pdf`; optional `page_number` (for multi-page documents), `sheet_name` (Excel), and `is_capture_image` (AI image description) parameters | Extract text content from SharePoint documents for analysis or summarization |
+    |  | **Read file from sharing link** | Reads the content of a file from a SharePoint/OneDrive sharing link (`Anyone with the link` or explicitly shared with your account), without listing the containing folder first; supports `is_capture_image`, `start_line`/`end_line` for partial reads | Access files shared via a link (for example, from ADO tickets, Jira issues, chat) without needing to import them into a workspace first |
+    |  | **Read file from url** | Reads a file directly from a SharePoint/OneDrive **browser URL** copied from the address bar (`AllItems.aspx?id=...`, `Doc.aspx?sourcedoc=...`, `onedrive.aspx?id=...`) or a sharing link, resolving straight to that one file—no need to call **Get files list** first; supports `is_capture_image`, `start_line`/`end_line` for partial reads | Open a file a user pasted a link to, without enumerating the folder it lives in |
+    |  | **Get lists** | Returns all visible SharePoint lists on the configured site with their titles, IDs, descriptions and item counts | Discover lists on a site before reading or writing data |
+    |  | **Read list** | Reads items from a specified SharePoint list (up to a configurable limit) | Access and process data stored in SharePoint lists |
+    |  | **Get list columns** | Returns all column metadata for a specified list, including field names, display names, types, required flags and valid choice values | Discover available columns before creating list items |
+    |  | **Onenote get notebooks** | Lists all OneNote notebooks in the configured SharePoint site, returning ids, display names, creation dates and web URLs | Discover notebooks on a site before reading or writing OneNote content |
+    |  | **Onenote get sections** | Lists all sections in a specific OneNote notebook, returning section ids, display names and page URLs | Browse notebook structure to locate a section before reading pages |
+    |  | **Onenote get pages** | Lists page metadata (id, title, dates, webUrl) from a OneNote section; does not return page content | Discover pages in a section before reading their content |
+    |  | **Onenote get page content** | Retrieves the raw HTML content of a OneNote page as stored by the service | Access the raw XHTML of a page for programmatic processing or export |
+    |  | **Onenote list attachments** | Lists all file attachments on a OneNote page, returning filenames, resource IDs and download URLs | Discover files attached to a page before downloading or reading them |
+    |  | **Onenote read attachment** | Downloads and parses a file attachment from a OneNote page; supports PDF, DOCX, XLSX, PPTX, images and more | Extract text content from files attached to OneNote pages for analysis |
+    |  | **Onenote read page** | Reads and converts a OneNote page into beautified plain text; supports `capture_images` (AI image descriptions, default on), `include_attachments` (list attachments inline, default on), and `read_attachment_content` (parse attachment content inline, default off) | Retrieve human-readable page content for summarization or analysis |
+    |  | **Onenote read page items** | Reads a OneNote page into a structured list of typed items (text, image, attachment) in document order; supports `capture_images`, `include_attachments`, and `read_attachment_content` parameters | Process page content programmatically with fine-grained control over each element |
+    |  | **List collections** | Lists available indexed content collections | View and manage indexed SharePoint data collections |
+    |  | **Search index** | Performs semantic searches across indexed SharePoint content | Find specific documents or file content across the site |
+    |  | **Stepback search index** | Performs advanced contextual searches with broader scope | Execute sophisticated searches with expanded context |
+    |  | **Stepback summary index** | Creates comprehensive summaries of indexed SharePoint content | Generate intelligent summaries of documents and files |
+    | **Create & update** | **Upload file** | Uploads a file to a specified SharePoint document library folder, from artifact storage or direct string content | Automate file delivery and publishing to SharePoint |
+    |  | **Create list item** | Creates a new item in a specified SharePoint list using a dictionary of field-value pairs | Automate data entry and record creation in SharePoint lists |
+    |  | **Onenote create notebook** | Creates a new OneNote notebook in the SharePoint site, returning the notebook id, display name and web URL | Set up new notebooks for organizing notes and content |
+    |  | **Onenote create section** | Creates a new section within an existing OneNote notebook, returning the section id and display name | Add organizational sections to an existing notebook |
+    |  | **Onenote create page** | Creates a new page in a OneNote section from an HTML document, returning the page id, title and web URL | Publish AI-generated or automated content as OneNote pages |
+    |  | **Onenote update page** | Updates a OneNote page using Graph API PATCH commands to append, prepend, replace or delete specific content elements | Make targeted incremental edits to existing OneNote pages |
+    |  | **Onenote replace page content** | Replaces the entire body of a OneNote page with new HTML content | Fully overwrite a page's content with a new version |
+    |  | **Index data** | Creates searchable indexes of SharePoint document library content; supports `include_onenote` flag (with optional `onenote_filter`) to also index OneNote pages and attachments alongside document library files | Enable advanced semantic search across SharePoint files and OneNote pages |
+    | **Delete** | **Onenote delete page** | Permanently deletes a OneNote page (this action is irreversible) | Remove outdated or incorrect OneNote pages |
+    |  | **Remove index** | Removes a previously created search index | Clean up indexed SharePoint data |
 
     <Note>
-    **Read file from url: supported link formats**
+    **Tools that are not available in App-only mode**
 
-    **Read file from url** resolves a single file directly from whatever URL a user pastes, without listing its folder:
+    If the credential uses **App-only** mode, the following tools are not available:
+
+    * All OneNote tools
+    * **Read file from sharing link**
+    * **Read file from url**
+
+    To use these tools, select **Default app** or **Custom app** for the credential.
+    </Note>
+
+    **Read file from url: supported links**
+
+    **Read file from url** opens a single file from a URL that you paste, without listing its folder. It accepts the following links:
 
     * A direct server-relative file path, for example, `/sites/Site/Shared Documents/report.pdf`
     * A library viewer link, for example, `.../Forms/AllItems.aspx?id=/sites/Site/Shared Documents/report.pdf`
@@ -541,8 +554,7 @@ The tools **Index data**, **List collections**, **Remove index**, **Search index
     * An Office for the web / "existing access" link, for example, `.../_layouts/15/Doc.aspx?sourcedoc={GUID}&file=report.docx` or `/:w:/r/sites/Site/_layouts/15/Doc.aspx?sourcedoc={GUID}`
     * A sharing link, for example, `/:w:/s/Site/EaBcD...?e=xyz` (resolved the same way as **Read file from sharing link**)
 
-    If the URL points to a site, library, folder, or list view rather than a single file, the tool returns a clear error asking for the file's own URL or a sharing link instead. Prefer this tool over **Get files list** + **Read document** whenever a user gives you a link—it skips the folder listing entirely.
-    </Note>
+    The link must point to a single file. If it points to a site, library, folder or list view, the tool returns an error that asks for the file's own URL or a sharing link. When you have a link to a file, use this tool instead of **Get files list** + **Read document**, because it skips the folder listing.
 
 #### Testing Toolkit Tools
 
@@ -1021,7 +1033,7 @@ If you encounter issues not covered in this guide or need additional assistance 
 ## FAQ
 
 <Accordion title="Can I use my regular SharePoint username and password instead of a Microsoft Entra ID App Registration?">
-**No—using a Microsoft Entra ID App Registration with a Client Secret is the required and recommended method.** It provides secure App-Only access without exposing user credentials. The ELITEA SharePoint toolkit authenticates using the OAuth 2.0 client credentials flow (`client_id` + `client_secret` + `site_url`) and does not support username/password authentication.
+**No.** The ELITEA SharePoint toolkit does not support username and password authentication. For SharePoint Online, use **Default app** or **Custom app**, which sign in on behalf of a user through Microsoft Entra ID. **App-only** uses a client ID and client secret from a Microsoft Entra ID app registration and needs Microsoft Graph application permissions with admin consent.
 </Accordion>
 
 <Accordion title="What are the required credential fields for the SharePoint toolkit?">
@@ -1033,7 +1045,7 @@ The remaining required fields depend on the authentication mode:
 
 **Default app**—one field:
 
-* **App**—the administrator-configured OAuth app to sign in with.
+* **App**—the administrator-configured OAuth app to sign in with. If your administrator configured only one app, the form shows a note instead of a dropdown.
 
 **Custom app (Delegated, User OAuth)**—four fields:
 
@@ -1050,8 +1062,8 @@ The remaining required fields depend on the authentication mode:
 For App-only, the tenant is derived automatically from the toolkit's Site URL; you do not need to enter it separately. A credential must use one mode or the other—ELITEA rejects a credential with neither a selected app nor a Client ID/Client Secret pair.
 </Accordion>
 
-<Accordion title="Do I need to register a Redirect URI for the Delegated auth flow?">
-**Yes—for Delegated modes (Default app or Custom app) only.** The OAuth 2.0 authorization code flow requires a redirect URI registered on the Entra ID app behind the credential, under **Authentication → Redirect URIs**. Without it, Microsoft Entra ID will reject the authorization request with `AADSTS500113: No reply address is registered`. This step is **not required** for App-only (client credentials) authentication.
+<Accordion title="Do I need to register a Redirect URI for the Custom app and Default app sign-in?">
+**Yes—for the modes that sign in a user (Default app or Custom app) only.** The OAuth 2.0 authorization code flow requires a redirect URI registered on the Entra ID app behind the credential, under **Authentication → Redirect URIs**. Without it, Microsoft Entra ID will reject the authorization request with `AADSTS500113: No reply address is registered`. This step is **not required** for App-only (client credentials) authentication.
 
 * **Custom app mode:** you register it yourself, on your own app registration—see the steps below.
 * **Default app mode:** your administrator registers it once on the shared app in the Admin Portal—you don't need to do anything. Report a "No reply address" error on a Default app credential to your administrator instead.
@@ -1075,7 +1087,7 @@ You can set it during app registration (step 4 in [Registering an App](#register
 </Accordion>
 
 <Accordion title="How do I find my Directory (Tenant) ID?">
-The **Directory (tenant) ID** is needed for the **OAuth Discovery Endpoint** field in Delegated credentials. You can find it in two places:
+The **Directory (tenant) ID** is needed for the **OAuth Discovery Endpoint** field in Custom app credentials. You can find it in two places:
 
 **Option 1—Microsoft Entra ID Overview:**
 1. In the **[Azure Portal](https://portal.azure.com)**, search for **Microsoft Entra ID** and select it.
