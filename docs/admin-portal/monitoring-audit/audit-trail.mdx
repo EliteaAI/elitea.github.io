@@ -1,19 +1,25 @@
 ---
 title: "Audit Trail"
-description: "Explore the technical activity log of the platform, including API calls, agent runs, tool calls, LLM calls and guardrail events, in ELITEA Admin Portal."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-16 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
 ---
 
-In **Audit Trail**, you can explore what happened on the platform: API calls, agent runs, tool calls, LLM calls, guardrail events, scheduled jobs and admin tasks. Use it to investigate errors, slow operations and unexpected activity.
+**Audit Trail** is the technical log of the platform. It helps you investigate errors, slow operations and unexpected activity.
 
-To open **Audit Trail**, in **Monitoring & Audit**, select **Audit Trail**. Requires **Admin** by default.
+In **Audit Trail**, you can:
 
-{/* SCREENSHOT: ../../img/admin-portal/monitoring-audit/audit-trail/audit-trail.png | alt: Audit Trail page with the latency heatmap, the filters and the Traces table. */}
+- Explore API calls, agent runs, tool calls, LLM calls, guardrail events, scheduled jobs and admin tasks.
+- Filter the events and find slow operations in the latency heatmap.
+- Open a trace to see its spans and detections.
 
-**Audit Trail** is a technical log. To review changes of projects, users and roles, use **Membership Audit**. For more information, see [Membership Audit](./membership-audit).
+To open **Audit Trail**, in **Monitoring & Audit**, select **Audit Trail**. By default, this page requires the **Admin** role.
+
+<img src="../../img/admin-portal/monitoring-audit/audit-trail/audit-trail.png" alt="Audit Trail page with the latency heatmap, the filters and the Traces table." />
+
+**Audit Trail** is a technical log. To review changes to projects, users and roles, use **Membership Audit**. For more information, see [Membership Audit](./membership-audit).
 
 ## Turn On Audit Trail
 
-**Audit Trail** is off by default. ELITEA records events only when the **Audit Trail** setting is on. A Super Admin turns it on in **Administration** > **Configuration** > **Observability**. For more information, see [Runtime & Observability](../administration/configuration/runtime-observability).
+**Audit Trail** is off by default. ELITEA records events only when the **Audit Trail** setting is on. In **Administration** > **Configuration** > **Observability**, a Super Admin turns on the **Audit Trail** setting. For more information, see [Runtime & Observability](../administration/configuration/runtime-observability).
 
 The setting takes effect after a plugin reload. For more information, see [Settings That Need a Reload](../overview#settings-that-need-a-reload).
 
@@ -21,51 +27,57 @@ When the setting is off, **Audit Trail** records no events, and the history of s
 
 ## Recorded Events
 
-**Audit Trail** has two tabs. Each event has a type.
+**Audit Trail** has two tabs, **User** and **System**. Each event has a type. The following table lists the types.
 
-The **User** tab shows the activity of users and agents:
+| Tab | Type | Description |
+| --- | --- | --- |
+| **User** | **API** | HTTP requests. By default, ELITEA records only requests that can change data. ELITEA does not record `GET` requests. |
+| **User** | **Socket.IO** | Socket events. |
+| **User** | **RPC** | Prediction requests, such as chat answers and toolkit tests. |
+| **User** | **Agent** | Agent and pipeline executions. |
+| **User** | **Tool** | Tool calls. |
+| **User** | **LLM** | LLM calls with the model name. Tokens and cost are in the usage data, not in **Audit Trail**. |
+| **User** | **Guardrail** | Guardrail detections in user input. Each event shows the category, the rule and the result of the guardrail, such as **Record** or **Warn**. ELITEA does not store the detected text. |
+| **System** | **Schedule** | Runs of scheduled jobs. |
+| **System** | **Admin Task** | Runs of admin tasks. |
+| **System** | **Lifecycle** | The start of the platform service. This type is unrelated to the lifecycle of projects and users. |
 
-- **API** — HTTP requests. By default, ELITEA records only requests that can change data. It does not record `GET` requests.
-- **Socket.IO** — socket events.
-- **RPC** — prediction requests, such as chat answers and toolkit tests.
-- **Agent** — agent and pipeline executions.
-- **Tool** — tool calls.
-- **LLM** — LLM calls with the model name. Tokens and cost are in the usage data, not here.
-- **Guardrail** — detections of guardrails on the input of users. Each event shows the category, the rule and the result of the guardrail, such as **Record** or **Warn**. ELITEA does not store the detected text.
+<img src="../../img/admin-portal/monitoring-audit/audit-trail/type-filter.png" alt="Type filter list of the User tab with All, API, Socket.IO, RPC, Agent, Tool, LLM and Guardrail."  width="100"/>
 
-The **System** tab shows the activity of the platform:
-
-- **Schedule** — runs of scheduled jobs.
-- **Admin Task** — runs of admin tasks.
-- **Lifecycle** — the start of a pylon. This type has no relation to the lifecycle of projects and users.
-
-For more information about guardrails, see [Guardrails](../security/guardrails).
+The **User** tab shows the activity of users and agents. The **System** tab shows the activity of the platform. The **Type** filter lists the types of the active tab.
 
 ## Filters
 
-To narrow the result, use the filter bar:
+To narrow the results, use the filter bar. The following table describes the filters.
 
-- **Period** — select **30m**, **1h**, **Today**, **Yesterday**, **7d** or **30d**, or enter a range in **From** and **To**. The default is **Today**.
-- **Type** — an event type of the active tab.
-- **Project** and **User** — enter an ID.
-- **Errors** — turn on to show only failed events.
-- Search field — enter text to find actions, tool names, user emails and model names.
+| Filter | Description | Default |
+| --- | --- | --- |
+| **Period** | Select **30m**, **1h**, **Today**, **Yesterday**, **7d** or **30d**, or enter a range in **From** and **To**. | **Today** |
+| **Type** | An event type of the active tab. | **All** |
+| **Project** | Enter a project ID. | None |
+| **User** | Enter a user ID. | None |
+| **Errors** | Turn on to show only failed events. | Off |
+| Search field | Enter text to find actions, tool names, user emails and model names. | None |
+
+<img src="../../img/admin-portal/monitoring-audit/audit-trail/filters.png" alt="Audit Trail filter bar with the User and System tabs, the period buttons, From and To fields, Apply, Refresh, the Type, Project and User filters, the Errors switch and the search field." width="750"/>
 
 To apply the filters, select **Apply**. To reload the data, select **Refresh**.
 
-## Latency Heatmap
+## Latency Heatmap & Views
 
 A heatmap shows when events happened and how long they took. The vertical axis shows the duration: less than 10 ms, 10-100 ms, 100 ms-1 s, 1-10 s and more than 10 s. The horizontal axis shows time intervals. ELITEA selects the interval by the length of the period.
 
-To filter the table by a time interval and a duration, select a cell. To remove the filter, remove its chip in the page header. ELITEA hides the heatmap in the **Detections** view and when the period has no data.
+To filter the table by a time interval and a duration, select a cell. To remove the filter, clear the filter label in the page header. ELITEA hides the heatmap in the **Detections** view and when the period has no data.
 
-## Traces, Spans & Detections
+<img src="../../img/admin-portal/monitoring-audit/audit-trail/latency-heatmap.png" alt="Latency heatmap with the duration on the vertical axis, the time on the horizontal axis, a tooltip with the event count of a cell and the Traces, Spans and Detections views." />
 
-Under the heatmap, you can switch between these views:
+In the heatmap section, you can switch between the views described in the following table.
 
-- **Traces** — the default view. A trace is one operation, such as an agent run, with all its steps. The table shows the time, type, action, user, duration, number of spans and project. To see the steps, expand a row. To filter the table by a trace, select its action.
-- **Spans** — all single events, one per row, with the status and duration. A span is one step of an operation, such as a tool call or an LLM call.
-- **Detections** — guardrail detections on the **User** tab only. The table groups detections by **Category**, **Rule** and **Action**, and shows the **Count**. To see the events of a rule, select it.
+| View | Description |
+| --- | --- |
+| **Traces** | The default view. A trace is one operation, such as an agent run, with all its steps. The table shows the time, type, action, user, duration, number of spans and project. To see the steps, expand a row. To filter the table by a trace, select its action. |
+| **Spans** | All single events, one per row, with the status and duration. A span is one step of an operation, such as a tool call or an LLM call. |
+| **Detections** | Guardrail detections on the **User** tab only. The table groups detections by **Category**, **Rule** and **Action**, and shows the **Count**. To see the events of a rule, select it. |
 
 <Callout icon="book" color="#C9B896" title="See Also">
 - [System Tasks](../administration/system-tasks)
