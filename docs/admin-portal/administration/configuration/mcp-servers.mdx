@@ -1,41 +1,45 @@
 ---
 title: "MCP Servers"
-description: "Define the Model Context Protocol servers that users can select as toolkits in ELITEA, using the MCP Server Definitions field in ELITEA Admin Portal."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-16 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
 ---
 
-In **MCP Servers**, you can define the Model Context Protocol (MCP) servers that ELITEA offers to users as selectable toolkits.
+In **MCP Servers**, you can define the Model Context Protocol (MCP) servers that ELITEA offers to users as selectable toolkits. You define the servers in the **MCP Server Definitions** field.
 
-To open **MCP Servers**, in **Administration**, select **Configuration**, and then select **MCP Servers**. Requires **Super Admin** by default.
+To open **MCP Servers**, go to **Administration** > **Configuration** > **MCP Servers**. By default, only users with the **Super Admin** role can open **MCP Servers**.
 
-{/* SCREENSHOT: ../../../img/admin-portal/administration/configuration/mcp-servers/mcp-servers.png | alt: MCP Servers section with the MCP Server Definitions JSON editor and the Save and Discard buttons. */}
+<img src="../../../img/admin-portal/administration/configuration/mcp-servers/mcp-servers.png" alt="MCP Servers section with the MCP Server Definitions JSON editor and the Save and Discard buttons." />
 
 **MCP Servers** appears only while the indexer pylon runs. For more information, see [Configuration Overview](./configuration-overview#sections-that-depend-on-running-pylons).
 
 ## MCP Server Definitions
 
-The **MCP Server Definitions** field is a JSON editor. The value is a JSON object. Each key is the name of an MCP server, and the value describes the server. By default, the object is empty.
+The **MCP Server Definitions** field is a JSON editor. The field contains a JSON object. Each key is the name of an MCP server, and its value describes that server. By default, the object is empty.
 
 ELITEA supports two server types:
 
-- `stdio` — a local server that ELITEA starts as a subprocess.
-- `http` — a remote server that ELITEA reaches by URL.
+| Type | Description |
+| --- | --- |
+| `stdio` | A local server that ELITEA starts as a subprocess. |
+| `http` | A remote server that ELITEA reaches by URL. |
 
 Each server definition can include these properties:
 
-- `type` — required. `http` or `stdio`.
-- `url` — required for `http`. Must start with `http://` or `https://`.
-- `command` — required for `stdio`.
-- `args` — a list of command arguments.
-- `runtime` and `package` — for servers that start from an `npm` or `python` package.
-- `display_name`, `description` and `icon_url` — how the server appears in the toolkit picker.
-- `group` — `Elitea`, `EPAM` or `Other`. ELITEA places the server under this group in the toolkit picker and in the **Types** filter. Servers without a group go to `Other`.
-- `headers`, `env` and `env_mapping` — maps of text values.
-- `timeout` — a number greater than zero.
-- `ssl_verify` and `stateful` — `true` or `false`.
-- `config_schema` — an object that describes the fields that users complete.
-- `tools`, `selected_tools` and `excluded_tools` — the tools of the server.
+| Property | Description |
+| --- | --- |
+| `type` | Required. `http` or `stdio`. |
+| `url` | Required for `http`. Must start with `http://` or `https://`. |
+| `command` | Required for `stdio`. |
+| `args` | A list of command arguments. |
+| `runtime` and `package` | For servers that start from an `npm` or `python` package. |
+| `display_name`, `description` and `icon_url` | How the server appears in the toolkit picker. |
+| `group` | `Elitea`, `EPAM` or `Other`. ELITEA places the server under this group in the toolkit picker and in the **Types** filter. Servers without a group go to `Other`. |
+| `headers`, `env` and `env_mapping` | Maps of text values. |
+| `timeout` | A number greater than zero. |
+| `ssl_verify` and `stateful` | `true` or `false`. |
+| `config_schema` | An object that describes the fields that users complete. |
+| `tools`, `selected_tools` and `excluded_tools` | The tools of the server. |
 
-ELITEA Admin Portal checks the JSON against these rules when you save.
+When you select **Save**, ELITEA Admin Portal validates the JSON against the preceding property requirements.
 
 ## Define an MCP Server
 

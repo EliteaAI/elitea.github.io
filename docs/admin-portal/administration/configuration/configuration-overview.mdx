@@ -1,31 +1,32 @@
 ---
 title: "Configuration Overview"
 sidebarTitle: "Overview"
-description: "Configure ELITEA platform-wide: pylons and plugins, maintenance, banners, MCP servers, OAuth apps, runtime settings, Help Center, surveys and the custom theme."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-16 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
 ---
 
-In **Configuration**, you can manage the technical and platform-wide settings of ELITEA: pylons and plugins, maintenance mode, banners, MCP servers, OAuth apps, runtime settings, the Support Assistant, the Help Center, surveys and the custom theme.
+In **Configuration**, you can manage the technical and platform-wide settings of ELITEA, such as pylons and plugins, maintenance mode, banners and the theme of the interface.
 
-To open **Configuration**, in **Administration**, select **Configuration**. Requires **Super Admin** by default.
+To open **Configuration**, go to **Administration** > **Configuration**. By default, only users with the **Super Admin** role can open **Configuration**.
 
-{/* SCREENSHOT: ../../../img/admin-portal/administration/configuration/configuration-overview/configuration.png | alt: Configuration page with the section menu on the left and the Pylons & Plugins section on the right. */}
+   <img src="../../..//img/admin-portal/administration/configuration/configuration-overview/configuration.png" alt="Configuration page with the section menu on the left and the Pylons & Plugins section on the right." width="300"/>
 
-## Configuration Menu
+## Configuration Sections
 
-**Configuration** has a menu of sections on the left. Select a section to open it. The menu lists the sections in this order:
+**Configuration** has a menu of sections on the left. Select a section to open it. The following table lists the sections in the order of the menu:
 
-1. **Pylons & Plugins** — review pylons and plugins, update them, restart pylons and view logs.
-2. **Maintenance** — turn maintenance mode on or off and edit the maintenance page.
-3. **Banner** — manage the banners that ELITEA shows to all users.
-4. **MCP Servers** — define the MCP servers that users can select as toolkits.
-5. **OAuth Apps** — register the OAuth apps that credentials use to sign in to external services.
-6. **Service Descriptors** — manage service descriptors.
-7. **Runtime** — set runtime options of each pylon.
-8. **Observability** — set tracing and monitoring options of each pylon.
-9. **Support Assistant** — configure the Support Assistant.
-10. **Help Center** — manage the resources that users find in the Help Center.
-11. **Surveys** — create and manage surveys for users.
-12. **Custom Theme** — change the colors and branding of the ELITEA interface.
+| Section | Saving | Description |
+| --- | --- | --- |
+| [**Pylons & Plugins**](./pylons-plugins) | In the section | Review pylons and plugins, update them, restart pylons and view logs. |
+| [**Maintenance**](./maintenance) | In the section | Turn maintenance mode on or off and edit the maintenance page. |
+| [**Banner**](./banner) | In the section | Show banners to all users in a set order. |
+| [**MCP Servers**](./mcp-servers) | **Save** and **Discard** | Define the MCP servers that users can select as toolkits. |
+| [**OAuth Apps**](./oauth-apps) | In the section | Register the OAuth apps that credentials use to sign in to external services. |
+| [**Service Descriptors**](./service-descriptors) | In the section | Review and delete the service descriptors of external provider integrations. |
+| [**Runtime**](./runtime-observability) and **Observability** | **Save** and **Discard** | Set how pylons process tasks, tool results and sub-agents, and turn tracing and the audit trail on or off. The menu has a separate entry for **Runtime** and for **Observability**. |
+| [**Support Assistant**](./support-assistant) | **Save** and **Discard** | Turn on the in-app AI assistant for all users, connect it to an agent and set its welcome message. |
+| [**Help Center**](./help-center) | **Save** and **Discard** | Turn on and customize the cards of the Help Center page. |
+| [**Surveys**](./surveys) | In the section | Create, edit and delete surveys and view the results. |
+| [**Custom Theme**](./custom-theme) | In the section | Change the colors and branding of the ELITEA interface. |
 
 When you open **Configuration**, ELITEA Admin Portal selects **Pylons & Plugins**. The address of the page includes the selected section, for example `/admin/app/configuration#maintenance`. You can bookmark a section or share the address with another administrator.
 
@@ -35,54 +36,15 @@ Authentication, SCIM provisioning and guardrails are also platform settings, but
 
 ELITEA Admin Portal shows a settings section only when a running pylon provides it. If a pylon is stopped, its sections disappear from the menu. For example, **MCP Servers** appears only while the indexer pylon runs. **Runtime** and **Observability** appear only when a running pylon provides settings for them.
 
-For more information about pylons and how ELITEA Admin Portal knows them, see [How Admin Settings Apply](../../overview#how-admin-settings-apply).
+For more information about pylons and how ELITEA Admin Portal detects them, see [How Admin Settings Apply](../../overview#how-admin-settings-apply).
 
 ## Save & Discard
 
-Sections save changes in one of two ways:
+The **Saving** column of the table shows how a section saves changes:
 
-- Shared Save and Discard — **MCP Servers**, **Runtime**, **Observability**, **Support Assistant** and **Help Center** use the **Save** and **Discard** buttons at the bottom of the page. The buttons become available after you change a value. If a saved setting needs a plugin reload, ELITEA Admin Portal shows a **Reload required** bar. For more information, see [How Admin Settings Apply](../../overview#settings-that-need-a-reload).
-- Own save — **Pylons & Plugins**, **Maintenance**, **Banner**, **OAuth Apps**, **Service Descriptors**, **Surveys** and **Custom Theme** save inside the section, with their own buttons. Some controls, such as the maintenance mode toggle, save at once.
+- **Save** and **Discard** — the buttons at the bottom of the page. They become available after you change a value. If a saved setting needs a plugin reload, ELITEA Admin Portal shows a **Reload required** bar.- In the section — the section has its own buttons. Some controls, such as the maintenance mode toggle, save immediately.
 
-If you select another section while a value is unsaved, ELITEA Admin Portal asks you to confirm that you want to discard the changes.
-
-## Open a Section
-
-<CardGroup cols={2}>
-   <Card title="Pylons & Plugins" icon="server" href="./pylons-plugins">
-      Review pylons and plugins, update them, restart pylons and view logs.
-   </Card>
-   <Card title="Maintenance" icon="screwdriver-wrench" href="./maintenance">
-      Turn maintenance mode on or off and edit the maintenance page.
-   </Card>
-   <Card title="Banner" icon="flag" href="./banner">
-      Show ordered banners to all users.
-   </Card>
-   <Card title="MCP Servers" icon="plug" href="./mcp-servers">
-      Define MCP servers that users can select as toolkits.
-   </Card>
-   <Card title="OAuth Apps" icon="key" href="./oauth-apps">
-      Register OAuth apps for credentials of external services.
-   </Card>
-   <Card title="Service Descriptors" icon="file-code" href="./service-descriptors">
-      Review and delete the service descriptors of external provider integrations.
-   </Card>
-   <Card title="Runtime & Observability" icon="gauge" href="./runtime-observability">
-      Set how pylons process tasks, tool results and sub-agents, and turn tracing and the audit trail on or off.
-   </Card>
-   <Card title="Support Assistant" icon="headset" href="./support-assistant">
-      Turn on the in-app AI assistant for all users, connect it to an agent and set its welcome message.
-   </Card>
-   <Card title="Help Center" icon="circle-question" href="./help-center">
-      Manage the resources that users find in the Help Center.
-   </Card>
-   <Card title="Surveys" icon="square-poll-vertical" href="./surveys">
-      Create surveys and review their status.
-   </Card>
-   <Card title="Custom Theme" icon="palette" href="./custom-theme">
-      Change the colors and branding of the ELITEA interface.
-   </Card>
-</CardGroup>
+If you select another section while a value is unsaved, ELITEA Admin Portal asks you to confirm the discard.
 
 <Callout icon="book" color="#C9B896" title="See Also">
 - [Admin Portal Overview](../../overview)
