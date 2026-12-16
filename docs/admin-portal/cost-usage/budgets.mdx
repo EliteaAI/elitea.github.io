@@ -1,19 +1,27 @@
 ---
 title: "Budgets"
-description: "Set and monitor monthly USD limits for shared-model usage of team projects, private projects and project members, and manage tool spend limits in ELITEA Admin Portal."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-16 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
 ---
 
-In **Budgets**, you can set monthly spend limits in US dollars (USD) for team projects, private projects and project members, review the spend of the current and previous months, and export the data to Excel.
+**Budgets** helps you control the spend on the shared LLM models of the platform. A budget is a monthly limit in U.S. dollars (USD) that ELITEA compares with the spend of a project or a project member.
 
-To open **Budgets**, in **Cost & Usage**, select **Budgets**. Requires **Admin** by default.
+In **Budgets**, you can:
 
-{/* SCREENSHOT: ../../img/admin-portal/cost-usage/budgets/budgets.png | alt: Budgets page with the Team Projects tab, the month picker and the table of limits, spend and usage. */}
+- Set limits for team projects, private projects and project members.
+- Review the spend and usage of the current and previous months.
+- Export the data to Excel.
+
+To open **Budgets**, in **Cost & Usage**, select **Budgets**. By default, only users with the **Admin** role can open **Budgets**.
+
+The page lists the projects in two tabs, **Team Projects** and **Personal Projects**, in a table with the limit, the spend, the share of the limit used and the source of the limit. Use the search field to find a project, and the **Actions** column to edit a budget.
+
+<img src="../../img/admin-portal/cost-usage/budgets/budgets.png" alt="Budgets page with the Team Projects and Personal Projects tabs, the month picker and the table with the limit, spend, usage and source of each project." />
 
 ## How Budgets Work
 
 A budget limits the spend on *shared models*, which are the models that the platform provides. Models that belong to a project, such as the project's own LLM configurations, are not part of any budget. For more information, see [LiteLLM](./litellm).
 
-ELITEA calculates the cost of each call from the token counts and the prices in [Model Prices](./model-prices). A model without a price is free for budgets: it does not add to the spend and is never blocked.
+ELITEA calculates the cost of each call from the token counts and the prices in [Model Prices](./model-prices). A model without a price is free for budgets: the model does not increase the spend and is never blocked.
 
 Budgets use the UTC calendar month. At the start of each month, the spend counters start at zero. Limits stay the same from month to month.
 
@@ -35,95 +43,71 @@ A private project has one member, so its project budget is the budget of that me
 
 ### Budget Reached
 
-In **Enforce** mode, ELITEA rejects a call to a shared model when the limit is reached. The user sees this message: *The budget for shared models has been reached. Requests are unavailable until the budget resets or an administrator raises the limit.* Agents and pipelines do not start when the budget is already used up.
+In **Enforce** mode, ELITEA rejects a call to a shared model when the limit is reached. The user sees this message: *The budget for shared models has been reached. Requests are unavailable until the budget resets or an administrator raises the limit.* Agents and pipelines do not start when the budget is exhausted.
 
-ELITEA checks the estimated cost of a call before the call. A call can be refused a little before the spend reaches the limit. In **Observe** mode, ELITEA serves the call and only records it.
+ELITEA checks the estimated cost of a call before the call. ELITEA can refuse a call shortly before the spend reaches the limit. In **Observe** mode, ELITEA serves the call and only records it.
 
 Users get these messages:
 
 - Banner — from 80% of the limit by default, users see a banner that they can dismiss. You can change the thresholds, and whether users can dismiss the banner, in **Features** > **Cost & Usage**. A dismissed banner returns at 90% and 95%. Banners appear in **Enforce** mode.
-- Notification — when a scope reaches the limit for the first time in a month, ELITEA sends a notification. Project admins get a notification for a project. A member gets a notification for the member budget. The owner gets it for a private project. ELITEA also sends it in **Observe** mode.
+- Notification — when a scope reaches the limit for the first time in a month, ELITEA sends a notification. Project admins get a notification for a project. A member gets a notification for the member budget. The owner gets a notification for a private project. ELITEA also sends notifications in **Observe** mode.
 
-When you save a new limit, ELITEA can send the notification again.
+When you save a limit, ELITEA can send the notification again.
 
-## Budgets Tabs
+## Page Controls
 
-**Budgets** has two tabs:
+<img src="../../img/admin-portal/cost-usage/budgets/month-picker.png" alt="Month picker list with the current month and the three months before it." width="200" />
 
-- **Team Projects** — shared projects.
-- **Personal Projects** — private projects, one for each user.
+The header of the page has controls for the month and the data. The following table describes them.
 
-The number in each tab title is the number of projects. To find a project, use the search field. In **Team Projects**, search by name or ID. In **Personal Projects**, search also by owner or email address.
+| Control | Description |
+| --- | --- |
+| **Month picker** | Shows the current month and the three months before it. Past months are read-only: the table shows only the spend, and the edit actions are unavailable. To change limits, select the current month. |
+| **Info icon** | Shows a note about the selected month. For the current month, the note says that the data is month to date and ELITEA updates the data within a minute of each call. For a past month, the note says that the table shows only the spend, because ELITEA does not keep limits per month. |
+| **Reload budget data** | Select the reload icon to load the budgets again. |
+| **Export to Excel** | Downloads the file *elitea-budgets-YYYY-MM.xlsx* for the selected month. It has the sheets *Team Projects* and *Personal Projects*, with the limit, spend, usage and source of each project and the reporting month. For a past month, the sheets show only the spend. |
 
-## Budgets Table
+## Manage Budgets
 
-The table includes these columns:
+To change a budget, use the icons in the **Actions** column of the table. A team project has **Manage member budgets** (people icon) and **Edit budget** (pencil icon). A private project has only **Edit budget**.
 
-- **Name** and **ID** — the project name and ID.
-- **Owner** and **Email** — the owner of a private project.
-- **Limit** — the monthly limit in USD, or **Unlimited**.
-- **Spent** — the spend of the month so far. **Not available** means that ELITEA could not read the spend. It does not mean zero.
-- **Used** — the share of the limit that ELITEA used. The bar is green below 80%, orange from 80% and red from 100%. A project without a limit shows no bar.
-- **Source** — where the limit comes from: **Explicit** for a limit set for this project, **Default** for the platform default and **Unlimited** for no limit.
-- **Actions** — **Manage member budgets** (team projects only) and **Edit budget**.
+### Edit a Team Project Budget
 
-You can sort the table by **Name** and **ID**. The default page size is 20.
+<img src="../../img/admin-portal/cost-usage/budgets/edit-team-project-budget.png" alt="Edit project budget dialog of a team project with the spend, the current limit, the Unlimited switch, the Monthly limit field and the Member default limit field." width="350" />
 
-## Month Picker
+To set or remove the limit, use the following actions.
 
-The month picker shows the current month and the three months before it. Past months are read-only. For a past month, the table shows only the spend, and the edit actions are unavailable. To change limits, select the current month.
+| Action | Steps | Result |
+| --- | --- | --- |
+| Set a limit | 1. Select **Edit budget** for the project.<br />2. In the **Edit project budget** dialog, in **Monthly limit (USD)**, enter the limit. To block all shared-model usage, enter `0`.<br />3. Optional: In **Member default limit (USD)**, enter the limit for every member who has no limit of their own. Leave it empty for no member default.<br />4. Select **Save**. | ELITEA saves the limit. If the limit is below the spend of the month, ELITEA warns you that calls are blocked immediately. |
+| Remove the limit | 1. Select **Edit budget** for the project.<br />2. Turn on **Unlimited (exempt from platform defaults)**.<br />3. Select **Save**. | The project has no limit, and no platform default applies. The member default of the project still applies. |
 
-## Edit a Project Budget
+### Edit a Private Project Budget
 
-To edit the budget of a project:
+<img src="../../img/admin-portal/cost-usage/budgets/edit-personal-project-budget.png" alt="Edit project budget dialog of a private project with the spend, the current limit, the Unlimited switch and the Monthly limit field." width="350"/>
 
-1. In the **Actions** column of the project, select **Edit budget**.
-2. In the **Edit project budget** dialog, in **Monthly limit (USD)**, enter the limit. To block all shared-model usage, enter `0`.
-3. Optional: In **Member default limit (USD)**, enter the limit for every member who has no limit of their own. This field is available for team projects. Leave it empty for no member default.
-4. Select **Save**.
+A private project has one member, so its budget is the budget of its owner. The **Edit project budget** dialog has no **Member default limit (USD)** field. To set or remove the limit, use the following actions.
 
-   {/* SCREENSHOT: ../../img/admin-portal/cost-usage/budgets/edit-project-budget.png | alt: Edit project budget dialog with the Unlimited switch, the monthly limit and the member default limit. */}
+| Action | Steps | Result |
+| --- | --- | --- |
+| Set a limit | 1. Select **Edit budget** for the project.<br />2. In **Monthly limit (USD)**, enter the limit. To block all shared-model usage, enter `0`.<br />3. Select **Save**. | ELITEA saves the limit. If the limit is below the spend of the month, ELITEA warns you that calls are blocked immediately. |
+| Remove the limit | 1. Select **Edit budget** for the project.<br />2. Turn on **Unlimited (exempt from platform defaults)**.<br />3. Select **Save**. | The project has no limit, and no platform default applies. |
 
-To remove the limit, turn on **Unlimited (exempt from platform defaults)**. The project then has no limit, and no platform default applies. If you enter a limit below the spend of the month, ELITEA warns you that calls are blocked at once.
+### Manage Member Budgets
 
-## Manage Member Budgets
+To change the budget of a member of a team project:
 
-To change the budget of a member:
+| Action | Steps | Result |
+| --- | --- | --- |
+| Edit a member budget | 1. Select **Manage member budgets** for the team project.<br />2. In the **Member budgets** drawer, find the member. To search, enter a name or email address.<br />3. Select **Edit member budget** for the member.<br />4. Enter the limit. To remove the limit of the member, turn on **Unlimited**.<br />5. Select **Save**. | ELITEA saves the limit of the member. A member with **Unlimited** is exempt only from the platform default. The member default of the project still applies. To override the member default, enter a limit for the member. |
 
-1. In the **Actions** column of the team project, select **Manage member budgets**.
-2. In the **Member budgets** drawer, find the member. To search, enter a name or email address.
-3. Select **Edit member budget** for the member.
-4. Enter the limit or turn on **Unlimited**.
-5. Select **Save**.
+The **Member budgets** drawer lists the members with their spend and limit, for example *$0.0016 of Unlimited*, and a note that a call is blocked when the project budget or the member budget is exceeded. Inherited limits have the **Default** or **Project default** label. A last row shows the spend that no member caused, so that the rows match the project total. The member default of a project applies even when the project is unlimited.
 
-The drawer lists members by spend, with the **Default** or **Project default** label for inherited limits. A last row shows the spend that no member caused, so that the rows add up to the project total. A member with **Unlimited** is exempt only from the platform default. The member default of the project still applies. To override it, enter a limit for the member.
-
-The member default of a project applies even when the project is unlimited.
-
-## Export Budgets
-
-To export the budgets of the selected month:
-
-- Select **Export to Excel**.
-
-ELITEA downloads the file *elitea-budgets-YYYY-MM.xlsx*. It has the sheets *Team Projects* and *Personal Projects*, with the limit, spend, usage and source of each project and the reporting month. For a past month, the sheets show only the spend.
+<img src="../../img/admin-portal/cost-usage/budgets/member-budgets-drawer.png" alt="Member budgets drawer with the search field, the list of members with their spend and limit, and the note that a call is blocked when a budget is exceeded." width="350" />
 
 ## Tool Spend Limits
 
-Some tools use paid services, such as a web search provider. ELITEA tracks the spend of such a tool separately from the LLM spend. For each such tool, the sidebar adds an entry after **Budgets**, for example **Web search**. The page title is **Web search limits**. The entry appears only when the tool is available on the platform. Requires **Admin** by default.
-
-The page works like **Budgets**, with these differences:
-
-- The table has an **Enabled** column. **On** and **Off** are set for the project. **Default** follows the platform setting.
-- The edit dialog has a setting to turn the tool on or off for the project, with the options **Default**, **On** and **Off**.
-- A limit of 0 blocks the tool for the project or member.
-- **Reset to default** removes the limit of the project or member. The platform setting applies again.
-- The limits are monthly amounts in USD and follow the UTC calendar month.
-- The export file includes the **Enabled** column.
-
-You turn the tool spend on and set the platform defaults in **Features** > **Cost & Usage**.
-
-For more information about the usage that users see, see [Usage](../../settings/project/usage).
+Some tools use paid services, such as a web search provider. ELITEA tracks the spend of such a tool separately from the LLM spend. For each such tool, the sidebar adds an entry after **Budgets**, for example **Web search**. The entry appears only when the tool is available on the platform. By default, only users with the **Admin** role can open the entry. For more information, see [Web Search](./web-search).
 
 <Callout icon="book" color="#C9B896" title="See Also">
 - [Access & Roles](../overview#admin-roles--project-roles)

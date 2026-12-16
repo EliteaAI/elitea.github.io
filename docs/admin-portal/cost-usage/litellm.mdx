@@ -1,60 +1,71 @@
 ---
 title: "LiteLLM"
-description: "Configure the LiteLLM proxy, the gateway for LLM provider calls, and run its synchronization tasks in ELITEA Admin Portal."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-16 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
 ---
 
-In **LiteLLM**, you can configure the LiteLLM proxy that connects ELITEA to LLM providers, decide whether projects can bring their own LLMs, and run tasks that synchronize the proxy with all projects.
+**LiteLLM** is the gateway that ELITEA uses to call LLM providers. This page controls how ELITEA connects to LiteLLM and which models projects can use.
 
-To open **LiteLLM**, in **Cost & Usage**, select **LiteLLM**. Requires **Editor** by default.
+In **LiteLLM**, you can:
 
-{/* SCREENSHOT: ../../img/admin-portal/cost-usage/litellm/litellm.png | alt: LiteLLM page with the mode and database settings, the Save button and the Run actions. */}
+- Choose the built-in proxy or connect your own LiteLLM instance.
+- Set the database, the master key and the logging options.
+- Decide whether projects can bring their own LLMs.
+- Run tasks that synchronize the proxy with all projects.
+
+To open **LiteLLM**, go to **Cost & Usage** > **LiteLLM**. By default, only users with the **Editor** role can open **LiteLLM**.
+
+<img src="../../img/admin-portal/cost-usage/litellm/litellm.png" alt="LiteLLM page with the LiteLLM Mode, Database, LiteLLM Database Name and Master Key fields, the logging and projects switches, and the Discard and Save buttons." />
 
 ## Role of LiteLLM
 
-LiteLLM is the gateway between ELITEA and the LLM providers. For each project, ELITEA keeps a LiteLLM team and an API key, and links them to the models of the project.
+LiteLLM is the gateway between ELITEA and the LLM providers. For each project, ELITEA keeps a LiteLLM team and an API key, and links the team and the key to the models of the project.
 
-LiteLLM does not meter spend or apply budgets. ELITEA does this. For more information, see [Budgets](./budgets).
+LiteLLM does not meter spend or apply budgets. ELITEA meters spend and applies budgets. For more information, see [Budgets](./budgets).
 
 ## Settings
 
 To change the settings:
 
 1. Change the fields.
-2. Select **Save**. To undo your changes, select **Discard**.
+2. Select **Save**.
+
+To undo your changes before you save, select **Discard**.
 
 Most settings need a reload of the affected plugin. After you save, ELITEA shows a **Reload required** bar with a button for each affected plugin. For more information, see [How Admin Settings Apply](../overview#how-admin-settings-apply).
 
-The form includes these fields:
+The following table describes the fields.
 
-- **LiteLLM Mode** — **built-in** uses the LiteLLM proxy of ELITEA. **external** connects to your own LiteLLM instance. Default: **built-in**.
-- **Database** — **elitea** uses the shared ELITEA database. **custom** uses a PostgreSQL connection string. Available in **built-in** mode.
-- **LiteLLM Database Name** — the database name on the shared server. Default: `litellm`. Available for the **elitea** database.
-- **Custom Database URL** — the PostgreSQL connection string for the **custom** database. Available for the **custom** database.
-- **External LiteLLM URL** — the base URL of the external instance. Available in **external** mode.
-- **Master Key** — the API key for requests to the LiteLLM proxy.
-- **Log Request/Response Data** — turn on to store full prompts and completions in the LiteLLM spend logs. Default: off. Available in **built-in** mode.
-- **Debug: Capture Raw Provider Requests** — turn on for additional debug logging of the LiteLLM process. Default: off. Available in **built-in** mode. To see these lines in the container logs, set the log level of the indexer worker to `DEBUG`.
-- **Allow Projects to Bring Own LLMs** — when turned off, only the public project models are available to all projects. Default: on. This setting needs no reload.
+| Field | Description | Default | Available |
+| --- | --- | --- | --- |
+| **LiteLLM Mode** | **built-in** uses the LiteLLM proxy of ELITEA. **external** connects to your own LiteLLM instance. | **built-in** | All modes |
+| **Database** | **elitea** uses the shared ELITEA database. **custom** uses a PostgreSQL connection string. | None | **built-in** mode |
+| **LiteLLM Database Name** | The database name on the shared server. | `litellm` | **elitea** database |
+| **Custom Database URL** | The PostgreSQL connection string for the **custom** database. | None | **custom** database |
+| **External LiteLLM URL** | The base URL of the external instance. | None | **external** mode |
+| **Master Key** | The API key for requests to the LiteLLM proxy. | None | All modes |
+| **Log Request/Response Data** | Stores full prompts and completions in the LiteLLM spend logs. | Off | **built-in** mode |
+| **Debug: Capture Raw Provider Requests** | Adds debug logging of the LiteLLM process. To see the debug logs in the container logs, set the log level of the indexer worker to `DEBUG`. | Off | **built-in** mode |
+| **Allow Projects to Bring Own LLMs** | When turned off, only the public project models are available to all projects. This setting needs no reload. | On | All modes |
 
 ## Run Actions
 
 The **Run** actions start long-running tasks. You can find their results in the task logs of **System Tasks**.
 
-<Warning>
-The **Run** actions apply to all projects at once. ELITEA offers no dry run and no way to select a project. Run an action only when you need it, for example after the initial setup.
-</Warning>
+<Note>
+The **Run** actions apply to all projects at once. ELITEA offers no dry run and no way to select a project. Run an action only when you need it, for example after you first configure LiteLLM.
+</Note>
 
-The actions are:
+<img src="../../img/admin-portal/cost-usage/litellm/run-actions.png" alt="Run actions with the Run button for Sync LLM Entities, Import Models from LiteLLM and Seed Project Keys." />
 
-- **Sync LLM Entities** — reconciles all teams, keys and models across all projects. Available in **built-in** mode.
-- **Import Models from LiteLLM** — finds models that exist only in LiteLLM, creates configuration records for them and updates the team access of all projects.
-- **Seed Project Keys** — creates the missing LiteLLM teams and API keys for all projects. Use it after the initial setup or when projects miss access.
+To run an action, in the card of the action, select **Run**. The following table describes the actions.
 
-To run an action:
+| Action | Description | Available |
+| --- | --- | --- |
+| **Sync LLM Entities** | Reconciles all teams, keys and models across all projects. | **built-in** mode |
+| **Import Models from LiteLLM** | Finds models that exist only in LiteLLM, creates configuration records for them and updates the team access of all projects. | All modes |
+| **Seed Project Keys** | Creates the missing LiteLLM teams and API keys for all projects. Run this action after you first configure LiteLLM or when projects lack access. | All modes |
 
-- In the card of the action, select **Run**.
-
-ELITEA shows that the task started. For more information, see [System Tasks](../administration/system-tasks).
+ELITEA shows a message that the task has started. For more information, see [System Tasks](../administration/system-tasks).
 
 <Callout icon="book" color="#C9B896" title="See Also">
 - [Model Prices](./model-prices)
