@@ -605,12 +605,15 @@ Your agent can now interact with SharePoint using the configured toolkit and ena
 
 #### In Pipelines:
 
-1. **Go to Pipelines:** Open the sidebar and select **[Pipelines](../../menus/pipelines)**.
+In a pipeline, you select a toolkit inside a node on the flow canvas, not in a separate **Tools** panel.
+
+1. **Go to Pipelines:** Open the sidebar and select **[Pipelines](../../pipelines/pipelines)**.
 2. **Create or Edit Pipeline:** Either create a new pipeline or select an existing pipeline to edit.
-3. **Add SharePoint Toolkit:**
-     * In the **TOOLS** section of the pipeline configuration, select the **+Toolkit** icon.
-     * Select your configured SharePoint toolkit from the dropdown list.
-     * The toolkit will be added to your pipeline with the previously configured tools enabled.
+3. **Add a Node that Uses a Toolkit:** On the flow canvas, add or select a **Toolkit** node. To let the model choose the tools, add or select an **LLM** node instead.
+4. **Select the SharePoint Toolkit:**
+     * On a **Toolkit** node, select your SharePoint toolkit in the **Toolkit** field, and then select the tool to run in the **Tool** field.
+     * On an **LLM** node, select your SharePoint toolkit in the **Toolkits & MCPs** field. ELITEA adds it with all the tools that are enabled on the toolkit. To limit the tools that the node can call, use the tool selector below the field.
+5. **Review Attached Tools:** The **Tools** panel of the pipeline lists each toolkit, MCP server and agent that the nodes use, and the nodes that use it. ELITEA attaches the toolkit to the pipeline automatically, so you do not need a separate save step.
 
      ![Pipelines](../../img/toolkits/office/sharepoint_toolkit/sharepoint-pipeline-add.png)
 
