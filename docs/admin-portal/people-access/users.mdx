@@ -1,40 +1,22 @@
 ---
 title: "Users"
-description: "Review all ELITEA accounts, assign admin roles, suspend and delete users, and review user activity in ELITEA Admin Portal."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | created 2026-12-15 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
 ---
 
 In **Users**, you can review all accounts on the platform, assign admin roles, suspend and delete users, export the user list and review the activity of each user.
 
-To open **Users**, in **People & Access**, select **Users**. Requires **Admin** by default.
+To open **Users**, go to **People & Access** > **Users**. Requires **Admin** by default.
 
-{/* SCREENSHOT: ../../img/admin-portal/people-access/users/users.png | alt: Users page with the Platform Users tab, the search field and the users table. */}
+<img src="../../img/admin-portal/people-access/users/users.png" alt="Users page with the Platform Users tab, the search field and the users table." />
 
-**Users** does not create accounts. ELITEA creates an account when a person signs in for the first time, when an administrator adds the email address of the person to a project, or when your identity provider provisions the person through SCIM. For more information, see [SCIM Provisioning](../security/scim-provisioning).
+**Users** does not create accounts. ELITEA creates an account when a person signs in for the first time, when an administrator adds the email address of the person to a project, or when your identity provider provisions the person through System for Cross-domain Identity Management (SCIM). For more information, see [SCIM Provisioning](../security/scim-provisioning).
 
-## Users Tabs
+## Find a User
 
-**Users** has two tabs:
+To find a user:
 
-- **Platform Users** — the accounts of people.
-- **System Users** — the technical accounts that ELITEA creates for each project. This tab is read-only.
-
-The number in each tab title is the total number of accounts. The number does not depend on the search text.
-
-## Users Table
-
-The **Platform Users** table includes these columns:
-
-- **Name** and **Email** — the account name and email address.
-- **Last login** — the date and time of the latest sign-in. *Never* means that the account exists but the user has never signed in, for example because an administrator added the user to a project.
-- **Status** — **Active** or **Suspended**.
-- **Admin Role** — the admin role of the user: **None**, **Viewer**, **Editor**, **Admin** or **Super Admin**.
-- **Actions** — suspend, user activity and delete.
-
-The **System Users** table shows only **Name**, **Email** and **Last login**.
-
-To find a user, enter a name or email address in the **Search by name or email** field. You can sort the table by **Name**, **Email** and **Last login**.
-
-A user provisioned from Microsoft Entra ID shows a sync icon instead of the delete icon. Manage such users in Microsoft Entra ID.
+1. On the **Platform Users** tab, enter a name or email address in the **Search by name or email** field.
+2. To sort the results, select the **Name**, **Email** or **Last login** column header.
 
 ## Change an Admin Role
 
@@ -45,9 +27,9 @@ To change an admin role:
 1. On the **Platform Users** tab, find the user.
 2. In the **Admin Role** column, select the role.
 
-   {/* SCREENSHOT: ../../img/admin-portal/people-access/users/admin-role.png | alt: Admin Role list of a user with the None, Viewer, Editor, Admin and Super Admin roles. */}
+   <img src="../../img/admin-portal/people-access/users/admin-role.png" alt="Admin Role list of a user with the None, Viewer, Editor, Admin and Super Admin roles." />
 
-ELITEA Admin Portal applies the role at once and reloads the page. To remove all admin access, select **None**.
+ELITEA Admin Portal applies the role immediately and reloads the page. To remove all admin access, select **None**.
 
 Only a **Super Admin** can assign the **Super Admin** role, or change the role of a user who has it.
 
@@ -64,9 +46,11 @@ To suspend a user:
 1. On the **Platform Users** tab, find the user.
 2. In the **Actions** column, select **Suspend user**.
 
-The **Status** column shows **Suspended**, and the row is highlighted. To unsuspend the user, select **Unsuspend user**.
+   <img src="../../img/admin-portal/people-access/users/suspend-user.png" alt="Suspend user icon in the Actions column of a user row." />
 
-Suspension takes effect at once, without a confirmation dialog.
+The **Status** column shows **Suspended**, and ELITEA highlights the row. To unsuspend the user, select **Unsuspend user**.
+
+Suspension takes effect immediately, without a confirmation dialog.
 
 ## Delete Users
 
@@ -81,35 +65,39 @@ To delete users:
    - To delete several users, select the checkboxes of the users, and then select **Delete (N)**, where N is the number of selected users.
 2. In the **Delete User** dialog, select **Delete**.
 
-   {/* SCREENSHOT: ../../img/admin-portal/people-access/users/delete-user.png | alt: Delete User dialog with the confirmation message and the Delete button. */}
+   <img src="../../img/admin-portal/people-access/users/delete-user.png" alt="Delete User dialog with the confirmation message and the Delete button." />
 
 The header checkbox selects all users on the current page of the table.
 
+A user provisioned from Microsoft Entra ID shows a sync icon instead of the delete icon. Manage such users in Microsoft Entra ID.
+
 ## Review User Activity
 
-You can review the technical activity of a user, for example API calls, agent runs, tool calls and LLM calls.
+You can review the technical activity of a user, for example Application Programming Interface (API) calls, agent runs, tool calls and large language model (LLM) calls.
 
 To review user activity:
 
 1. On the **Platform Users** tab, find the user.
 2. In the **Actions** column, select **User activity**.
 
-The **User Activity** panel opens. By default, it shows the activity of today.
+   <img src="../../img/admin-portal/people-access/users/user-activity.png" alt="User activity icon in the Actions column of a user row." />
 
-{/* SCREENSHOT: ../../img/admin-portal/people-access/users/user-activity.png | alt: User Activity panel with the time presets, the Event Duration Heatmap and the Traces tab. */}
-
-The **User Activity** panel includes these elements:
+The **User Activity** panel opens. By default, the panel shows today's activity and includes these elements:
 
 - *Search actions, tools, projects* field — filters events by action, tool or project.
 - **Time presets** — **30m**, **1h**, **Today**, **Yesterday**, **7d** and **30d**. To set a custom period, select **From** and **To**, and then select **Apply**.
 - **Event Duration Heatmap** — shows how many events took how long. Select a cell to filter the table by that time and duration.
-- **Traces** and **Spans** tabs — a trace is one complete operation, for example one chat message with its tool calls. A span is one step of a trace.
+- **Traces** and **Spans** tabs — a *trace* is one complete operation, for example one chat message with its tool calls. A *span* is one step of a trace.
+
+<img src="../../img/admin-portal/people-access/users/user-activity-panel.png" alt="User Activity panel with the time presets, the Event Duration Heatmap and the Traces tab." />
 
 The **User Activity** panel shows the same data as **Audit Trail**, filtered by the user. For more information, see [Audit Trail](../monitoring-audit/audit-trail).
 
 ## Export Users
 
 To export the user list, select **Export to Excel**.
+
+<img src="../../img/admin-portal/people-access/users/export-user.png" alt="Export to Excel button next to the Search by name or email field." />
 
 ELITEA Admin Portal downloads the file *Users.xlsx* with two sheets: **Platform Users** and **System Users**. The file includes all users, regardless of the search text and the sort order.
 

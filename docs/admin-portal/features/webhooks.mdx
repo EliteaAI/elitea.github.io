@@ -1,23 +1,23 @@
 ---
 title: "Webhooks Features"
 sidebarTitle: "Webhooks"
-description: "Set platform-wide limits for the runs that webhooks start in ELITEA Admin Portal."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-16 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
 ---
 
-In **Webhooks**, you can limit how many runs webhooks start at the same time on the platform.
+In **Webhooks**, you can limit the number of simultaneous runs for one webhook and for one project. You can also limit the number of runs of a webhook that wait for the approval of a sensitive tool. Each setting applies to every user and project on the platform.
 
-To open **Webhooks**, go to **Features** and select **Webhooks** in the list on the left. Requires **Super Admin** by default. For more information about webhooks for users, see [Webhooks](../../settings/project/webhooks).
+To open **Webhooks**, go to **Features** > **Webhooks**. By default, only users with the **Super Admin** role can open **Webhooks**. For more information about webhooks for users, see [Webhooks](../../settings/project/webhooks).
 
-{/* SCREENSHOT: ../../img/admin-portal/features/webhooks/webhooks.png | alt: Webhooks page of Features with the expanded Webhooks block and four limit settings. */}
+ <img src="../../img/admin-portal/features/webhooks/webhooks.png" alt="Webhooks page of Features with the expanded Webhooks block and four limit settings." />
 
 The **Webhooks** block has four settings. Select **Save** to save your changes.
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| **Webhook Max Running Runs** | 3 | The highest number of runs that one webhook can have at the same time. A delivery over the limit gets the response `429` with a `Retry-After` header. A project admin can set a lower value for a webhook. ELITEA keeps this value no higher than **Webhook Max Running Runs Limit**. Allowed values: 1 to 1000. |
+| **Webhook Max Running Runs** | 3 | The highest number of runs that one webhook can have at the same time. ELITEA responds with `429` and a `Retry-After` header to a request that exceeds the limit. A project admin can set a lower value for a webhook. The value cannot exceed **Webhook Max Running Runs Limit**. Allowed values: 1 to 1000. |
 | **Webhook Max Running Runs Limit** | 20 | The highest per-webhook limit that a project admin can set in the project settings. Allowed values: 1 to 1000. |
 | **Webhook Project Max Running Runs** | 10 | The highest number of webhook runs that one project can have at the same time, across all its webhooks. Allowed values: 1 to 1000. |
-| **Webhook Max Waiting Runs** | 10 | The highest number of runs of one webhook that can wait for the approval of a sensitive tool at the same time. If a run pauses when this number is reached, ELITEA fails the run. A run that the owner already approved once does not count again when it pauses later. Allowed values: 1 to 1000. |
+| **Webhook Max Waiting Runs** | 10 | The highest number of runs of one webhook that can wait for the approval of a sensitive tool at the same time. When a run pauses and the limit is reached, ELITEA fails the run. A run that the owner already approved once does not count again when the run pauses again. Allowed values: 1 to 1000. |
 
 <Callout icon="book" color="#C9B896" title="See Also">
 - [Schedules Features](./schedules)

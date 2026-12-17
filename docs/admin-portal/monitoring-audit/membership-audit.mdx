@@ -1,13 +1,21 @@
 ---
 title: "Membership Audit"
-description: "Review the history of project and user changes, such as creation, renaming, suspension, deletion and role changes, in ELITEA Admin Portal."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-16 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
 ---
 
-In **Membership Audit**, you can review who created, renamed, suspended or deleted projects and users, and who added members to projects, removed them or changed their roles.
+**Membership Audit** is the history of changes to projects, users, memberships and roles. It shows who changed access and when.
 
-To open **Membership Audit**, in **Monitoring & Audit**, select **Membership Audit**. Requires **Admin** by default.
+In **Membership Audit**, you can:
 
-{/* SCREENSHOT: ../../img/admin-portal/monitoring-audit/membership-audit/membership-audit.png | alt: Membership Audit page with the Projects tab, the filters and the table of audit events. */}
+- Review who created, renamed, suspended or deleted projects and users.
+- See who added members to projects, removed them or changed their roles.
+- Find events with filters and export them.
+
+To open **Membership Audit**, in **Monitoring & Audit**, select **Membership Audit**. By default, this page requires the **Admin** role.
+
+The page lists the events in a table, with the latest events first. Each row shows the time, the type of the event, the project or user, who made the change, what changed and the result. Select a row to see all details of the event.
+
+<img src="../../img/admin-portal/monitoring-audit/membership-audit/membership-audit.png" alt="Membership Audit page with the Projects tab, the filters and the table of audit events." />
 
 The history is append-only. Nobody can edit or delete an event in ELITEA Admin Portal. ELITEA records an event in the same step as the change itself.
 
@@ -15,18 +23,20 @@ The history is append-only. Nobody can edit or delete an event in ELITEA Admin P
 
 **Membership Audit** and **Audit Trail** are different logs:
 
-- **Membership Audit** — a business history of projects, users, memberships and roles. It shows who changed access and when.
+- **Membership Audit** — a history of changes to projects, users, memberships and roles. It shows who changed access and when.
 - **Audit Trail** — a technical log of API calls, agent runs, tool calls and other activity. For more information, see [Audit Trail](./audit-trail).
 
-The **Lifecycle** event type in **Audit Trail** means the start of a pylon. It has no relation to **Membership Audit**.
+The **Lifecycle** event type in **Audit Trail** means that a pylon starts. This event type has no relation to **Membership Audit**.
 
 ## Recorded Events
 
-**Membership Audit** records these events:
+**Membership Audit** records the events in the following table.
 
-- **Projects** — a project is created, renamed, suspended, unsuspended or deleted.
-- **Memberships** — a user is added to a project, removed from a project or gets a different project role. ELITEA records one event for each user and project. When ELITEA deletes a project, it also records the removal of each member.
-- **Users** — an account is created, signs in for the first time, changes its name or email address, is suspended, unsuspended or deleted, or gets a different admin role.
+| Event group | Recorded events |
+| --- | --- |
+| **Projects** | A project is created, renamed, suspended, unsuspended or deleted. |
+| **Memberships** | A user is added to a project, removed from a project or gets a different project role. ELITEA records one event for each user and project. When ELITEA deletes a project, it also records the removal of each member. |
+| **Users** | An account is created, signs in for the first time, changes its name or email address, is suspended, unsuspended or deleted, or gets a different admin role. |
 
 ELITEA does not store fields that look like secrets, such as passwords and tokens.
 
@@ -35,7 +45,7 @@ ELITEA does not store fields that look like secrets, such as passwords and token
 The **Source** of an event shows how the change happened:
 
 - **UI** — a signed-in user made the change in ELITEA.
-- **API** — a user made the change with a token, or ran an admin task.
+- **API** — a user made the change with a token or ran an admin task.
 - **Provisioning** — SCIM provisioning made the change. For more information, see [SCIM Provisioning](../security/scim-provisioning).
 - **System** — ELITEA made the change without a user, for example in a scheduled job.
 
@@ -48,38 +58,66 @@ The **Source** of an event shows how the change happened:
 
 A membership event appears on both tabs.
 
-## Events Table
-
-The table shows the latest events first. The columns depend on the tab.
-
-The **Projects** tab includes these columns:
-
-- **Time** — the time of the event in your time zone. The column title shows the time zone.
-- **Event** — the type of the event. A chip shows **Admin granted** or **Admin revoked** when the event gives or removes administrator access.
-- **Project name** and **ID** — the project.
-- **Affected user** — the user whose membership changed.
-- **Performed by** — the person who made the change, or *System* or *SCIM provisioning*. ELITEA shows the technical account of a project as **System user · project** and the project ID.
-- **Changes** — the roles before and after the change, or the old and new value of a field.
-- **Result** — whether the change succeeded or failed.
-
-The **Users** tab has **User name** and **ID** instead of the project columns, and no **Affected user** column. It adds **Project / Scope**, which shows the project name or *Platform*.
-
-To see all details of an event, select its row. The details include the event ID, the exact time, the source, the actor and the data before and after the change.
-
 ## Find Events
 
 To find events:
 
-1. Select a period: **Today**, **Yesterday**, **7d** or **30d**. The default is **30d**. To enter a custom range, use the **From** and **To** fields.
+1. Select **Today**, **Yesterday**, **7d** or **30d**, or enter a range in **From** and **To**. The default is **30d**.
 2. Optional: Enter text in the search field to find names, IDs and email addresses.
-3. Optional: Narrow the result with the **Event**, **Project type**, **Source**, **Result** and **Administrator access only** filters, or with the text fields, such as **Project name**, **Project ID**, **User email**, **Actor** and **Role**. The **Users** tab has **User name** and **User ID** instead of **Project name**, and **Project ID** is also available there.
+3. Optional: Narrow the result with the filters in the following sections. You can also use the text fields **Project name**, **Project ID**, **User email**, **Actor** and **Role**. The **Users** tab has **User name** and **User ID** instead of **Project name**. **Project ID** is also available on the **Users** tab.
 4. Select **Apply**.
 
-The search field applies as you type. Other filters take effect only after you select **Apply** or use the Enter key. To reset all filters, select **Clear filters**. To reload the table, select **Refresh**.
+<img src="../../img/admin-portal/monitoring-audit/membership-audit/filters.png" alt="Membership Audit filters with the period buttons, From and To fields, Apply, Clear filters, Refresh and Export to Excel, and the Event, Project type, Source, Result and Administrator access only filters." />
 
-On the **Projects** tab, **Project type** shows **Team** or **Private** projects. The **Actor** filter finds the person by name, email address or ID. The **Role** filter finds events where the role was before or after the change.
+The search field filters as you enter text. Other filters take effect only after you select **Apply** or use the Enter key. To reset all filters, select **Clear filters**. To reload the table, select **Refresh**. The **Actor** filter finds the person by name, email address or ID. The **Role** filter finds events where the role was before or after the change.
 
 The footer of the page shows **Coverage since** and a date. ELITEA has no events from before that date.
+
+### Event
+
+The **Event** filter shows one type of event. The list depends on the tab. The following table lists the events.
+
+| Event | Tab | Description |
+| --- | --- | --- |
+| **Project created**, **Project renamed**, **Project deleted**, **Project suspended**, **Project unsuspended** | **Projects** | A project is created, renamed, deleted, suspended or unsuspended. |
+| **User added to project**, **User removed from project** | **Projects** and **Users** | A user joins or leaves a project. On the **Users** tab, the events are **Added to project** and **Removed from project**. |
+| **Project role changed** | **Projects** and **Users** | A user gets a different project role. |
+| **User created**, **First successful login** | **Users** | An account is created, or the user signs in for the first time. |
+| **Platform role changed** | **Users** | A user gets a different admin role. |
+| **Name changed**, **Email changed** | **Users** | The name or the email address of a user changes. |
+| **User suspended**, **User unsuspended**, **User deleted** | **Users** | An account is suspended, unsuspended or deleted. |
+
+### Project type
+
+On the **Projects** tab, the **Project type** filter shows the events of one kind of project.
+
+| Option | Events shown |
+| --- | --- |
+| **All** | Events of all projects. |
+| **Team** | Events of team projects. |
+| **Private** | Events of private projects. |
+
+### Source
+
+The **Source** filter shows the events by how the change happened. It uses the same sources as the **Source** of an event.
+
+| Option | Events shown |
+| --- | --- |
+| **All** | Events from all sources. |
+| **UI** | Changes that a signed-in user made in ELITEA. |
+| **API** | Changes that a user made with a token or by running an admin task. |
+| **Provisioning** | Changes that SCIM provisioning made. |
+| **System** | Changes that ELITEA made without a user. |
+
+### Result
+
+The **Result** filter shows the events by whether the change succeeded.
+
+| Option | Events shown |
+| --- | --- |
+| **All** | Events with any result. |
+| **Success** | Changes that succeeded. |
+| **Failure** | Changes that failed. |
 
 ## Export Events
 
@@ -88,13 +126,15 @@ To export events:
 1. Set the filters that you need.
 2. Select **Export to Excel**.
 
+   <img src="../../img/admin-portal/monitoring-audit/membership-audit/export-event.png" alt="Export Events." />
+
 ELITEA exports all rows that match the filters, not only the current page, in the current sort order. The file has one sheet, **Projects** or **Users**, with the time in UTC and in your time zone, and all detail fields of each event.
 
 ## For DevOps
 
 ELITEA does not create the audit tables automatically. A Super Admin must run the admin task `lifecycle_audit_provision` once. Until the task runs, **Membership Audit** has no data. The task is safe to run again. For more information, see [System Tasks](../administration/system-tasks#release-groups).
 
-ELITEA keeps all events unless you limit them. To limit the storage, set `lifecycle_audit.retention_months` in the configuration of the `admin` plugin to the number of months to keep. A monthly schedule then removes whole months that end before the retention period. ELITEA Admin Portal does not show this setting.
+ELITEA keeps all events unless you limit them. To limit the storage, set `lifecycle_audit.retention_months` in the configuration of the `admin` plugin to the number of months to keep. A monthly schedule removes whole months that end before the retention period. ELITEA Admin Portal does not show this setting.
 
 <Callout icon="book" color="#C9B896" title="See Also">
 - [Users](../people-access/users)
