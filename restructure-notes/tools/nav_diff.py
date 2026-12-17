@@ -38,6 +38,47 @@ def places(cfg):
     return found
 
 
+def moved_to(page):
+    """New address of a page moved by hand (content-changes.json), if any."""
+    f = NOTES / "content-changes.json"
+    if not f.exists():
+        return None
+    for c in json.loads(f.read_text(encoding="utf-8")):
+        if c["change"] == "moved" and c["old"].strip("/") == page:
+            return c["new"].strip("/")
+    return None
+
+
+STEPS = [("b44a633", "11 Dec 2026")]   # later snapshots: (commit, label), oldest first
+
+
+def since(_old_cfg, new_cfg):
+    """Per-snapshot section: what changed in the menu since that commit."""
+    L = []
+    for rev, label in reversed(STEPS):
+        prev = places(load_rev(rev))
+        cur = places(new_cfg)
+        tabs_prev = [t["tab"] for t in load_rev(rev)["navigation"]["tabs"]]
+        tabs_cur = [t["tab"] for t in new_cfg["navigation"]["tabs"]]
+        L += ["", f"## Changes since {label}", "",
+              "Archive pages that are out of the menu are still listed on the Legacy Documentation page, "
+              "which links to each of them." if (ROOT / "docs" / "archive" / "legacy-documentation.mdx").exists() else "", "",
+              f"Tabs on {label}: " + ", ".join(tabs_prev) + ".", "",
+              "Tabs now: " + ", ".join(tabs_cur) + ".", "",
+              "| Page | On " + label + " | Now |", "|---|---|---|"]
+        for p in sorted(set(prev) | set(cur)):
+            a, b = prev.get(p), cur.get(p)
+            fa = (" > ".join(a[0]) + (" (hidden)" if a[1] else "")) if a else ""
+            fb = (" > ".join(b[0]) + (" (hidden)" if b[1] else "")) if b else ""
+            if fa != fb:
+                if not b:
+                    moved = moved_to(p)
+                    fb = ("out of the menu" if (ROOT / "docs" / f"{p}.mdx").exists()
+                          else f"page moved to `{moved}`" if moved else "page deleted")
+                L.append(f"| `{p}` | {fa or 'not in the menu'} | {fb} |")
+    return L
+
+
 def main():
     old_cfg = load_rev(BEFORE)
     new_cfg = json.loads((ROOT / "docs" / "docs.json").read_text(encoding="utf-8").lstrip("﻿"))
@@ -87,6 +128,7 @@ def main():
     L += ["", "## Pages that moved in the menu", "", "| Page | Before | After |", "|---|---|---|"]
     L += [f"| `{r['page']}` | {r['old']} | {r['new']} |" for r in rows
           if r["status"] in ("moved", "added") ]
+    L += since(old_cfg, new_cfg)
     (NOTES / "navigation-changes.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"{len(rows)} pages changed: {len(gone)} out of menu, "
           f"{sum(r['hidden'] for r in rows)} hidden -> restructure-notes/navigation-changes.md/.json")

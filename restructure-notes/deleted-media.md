@@ -1,85 +1,30 @@
-# Deleted unused media
+# Deleted media
 
-240 media files that no page used were deleted on 2026-12-11 (52.5 MB). They were checked four ways before deletion (link parser, full-path search of every text file, raw scan of image paths, and the `mintlify` and `main` branches); see `tools/orphan_check.py`.
+Media files deleted from `docs/img/` during the restructure, by batch. Every file can be restored from the commit given for its batch.
 
 ## How to restore a file
 
-Every file below is in the last commit before the deletion, `e01bc6f`. To restore one:
-
 ```
-git checkout e01bc6f -- "docs/img/<path>"
+git checkout <restore-from commit> -- "docs/img/<path>"
 ```
 
 To restore a whole folder, give the folder path instead.
 
-## Summary by folder
+## Summary
 
-| Folder | Files | Size |
-|---|---|---|
-| `docs/img/archive/datasources` | 1 | 124 KB |
-| `docs/img/archive/extensions/chat` | 15 | 1,064 KB |
-| `docs/img/archive/extensions/code` | 20 | 3,070 KB |
-| `docs/img/archive/monitoring` | 1 | 50 KB |
-| `docs/img/archive/pandas` | 3 | 112 KB |
-| `docs/img/getting-started/configure-and-use-mcp` | 1 | 574 KB |
-| `docs/img/getting-started/configure-epam-ai-dial-key` | 4 | 168 KB |
-| `docs/img/getting-started/mcp` | 18 | 5,702 KB |
-| `docs/img/how-tos/agents-pipelines/agent-evaluation` | 1 | 31 KB |
-| `docs/img/how-tos/agents-pipelines/build-agent-ai` | 1 | 52 KB |
-| `docs/img/how-tos/agents-pipelines/forking` | 1 | 649 KB |
-| `docs/img/how-tos/agents-pipelines/pipeline-building-blocks/nodes` | 3 | 331 KB |
-| `docs/img/how-tos/agents-pipelines/pipeline-building-blocks/pipeline-runs` | 7 | 1,272 KB |
-| `docs/img/how-tos/agents-pipelines/pipeline-llm-node-update` | 2 | 59 KB |
-| `docs/img/how-tos/chat-conversations/add-teammates-to-conversation` | 1 | 701 KB |
-| `docs/img/how-tos/chat-conversations/attachments` | 2 | 56 KB |
-| `docs/img/how-tos/chat-conversations/canvas` | 11 | 3,023 KB |
-| `docs/img/how-tos/chat-conversations/canvas-agent` | 5 | 402 KB |
-| `docs/img/how-tos/chat-conversations/canvas-in-conversation` | 4 | 755 KB |
-| `docs/img/how-tos/chat-conversations/canvas-pipeline` | 4 | 1,068 KB |
-| `docs/img/how-tos/chat-conversations/context-management` | 13 | 2,941 KB |
-| `docs/img/how-tos/chat-conversations/internal-tools/agent-&-pipeline-builder` | 1 | 20 KB |
-| `docs/img/how-tos/chat-conversations/internal-tools/ask-user` | 1 | 37 KB |
-| `docs/img/how-tos/chat-conversations/internal-tools/image-generation` | 3 | 1,409 KB |
-| `docs/img/how-tos/chat-conversations/internal-tools/planner` | 4 | 927 KB |
-| `docs/img/how-tos/chat-conversations/internal-tools/project-context-builder` | 1 | 41 KB |
-| `docs/img/how-tos/chat-conversations/internal-tools/python-sandbox` | 2 | 484 KB |
-| `docs/img/how-tos/chat-conversations/internal-tools/skill-builder` | 1 | 33 KB |
-| `docs/img/how-tos/chat-conversations/internal-tools/smart-tools-selection` | 2 | 595 KB |
-| `docs/img/how-tos/chat-conversations/internal-tools/swarm-mode` | 2 | 568 KB |
-| `docs/img/how-tos/chat-conversations/sensitive-action` | 1 | 22 KB |
-| `docs/img/how-tos/credentials-toolkits/jira_automation` | 1 | 24 KB |
-| `docs/img/how-tos/entity-management/organizing-entities` | 7 | 975 KB |
-| `docs/img/how-tos/entity-management/publishing` | 4 | 858 KB |
-| `docs/img/how-tos/entity-management/search-entities` | 2 | 327 KB |
-| `docs/img/how-tos/indexing` | 7 | 4,244 KB |
-| `docs/img/how-tos/indexing/artifacts` | 2 | 373 KB |
-| `docs/img/how-tos/indexing/figma` | 1 | 199 KB |
-| `docs/img/how-tos/indexing/jira` | 1 | 180 KB |
-| `docs/img/how-tos/indexing/testrail` | 1 | 190 KB |
-| `docs/img/integrations/apps/inventory` | 1 | 1,478 KB |
-| `docs/img/integrations/toolkits/figma` | 1 | 29 KB |
-| `docs/img/integrations/toolkits/google_places` | 2 | 130 KB |
-| `docs/img/integrations/toolkits/reportportal` | 1 | 22 KB |
-| `docs/img/integrations/toolkits/sonar` | 1 | 6 KB |
-| `docs/img/integrations/toolkits/testrail` | 1 | 114 KB |
-| `docs/img/menus/agents` | 1 | 50 KB |
-| `docs/img/menus/applications` | 1 | 504 KB |
-| `docs/img/menus/catalog` | 4 | 252 KB |
-| `docs/img/menus/collections` | 5 | 499 KB |
-| `docs/img/menus/profile/personalization` | 12 | 2,838 KB |
-| `docs/img/menus/resources` | 1 | 176 KB |
-| `docs/img/menus/settings/ai-configurations` | 10 | 5,782 KB |
-| `docs/img/menus/settings/project/analytics` | 3 | 66 KB |
-| `docs/img/menus/settings/project/project-context` | 1 | 87 KB |
-| `docs/img/menus/settings/secrets` | 3 | 274 KB |
-| `docs/img/menus/toolkits` | 3 | 930 KB |
-| `docs/img/migration/v2.0.0` | 16 | 4,287 KB |
-| `docs/img/onboarding` | 3 | 195 KB |
-| `docs/img/platform/menus/toolkits` | 8 | 1,059 KB |
+| Date | Files | Size | Reason | Restore from |
+|---|---|---|---|---|
+| 2026-12-11 | 240 | 52.5 MB | unused: no page referenced them | `e01bc6f` |
+| 2026-12-14 | 8 | 4.0 MB | replaced in the SharePoint toolkit update (PR #242) | `b44a633` |
+| 2026-12-17 | 65 | 18.6 MB | removed with the deleted quick start and onboarding pages | `5be1f9a` |
 
-**Total: 240 files, 52.5 MB.**
+**Total: 313 files, 75.1 MB.**
 
-## All deleted files
+## 2026-12-11: unused: no page referenced them
+
+240 files. Restore from `e01bc6f`.
+
+<details><summary>Files</summary>
 
 | File | Size |
 |---|---|
@@ -323,3 +268,100 @@ To restore a whole folder, give the folder path instead.
 | `docs/img/platform/menus/toolkits/select_tool.png` | 48 KB |
 | `docs/img/platform/menus/toolkits/test_interface.png` | 121 KB |
 | `docs/img/platform/menus/toolkits/toolkits_menu.png` | 310 KB |
+
+</details>
+
+## 2026-12-14: replaced in the SharePoint toolkit update (PR #242)
+
+8 files. Restore from `b44a633`.
+
+<details><summary>Files</summary>
+
+| File | Size |
+|---|---|
+| `docs/img/toolkits/office/sharepoint_toolkit/SharePoint-AppInv_Permissions.png` | 118 KB |
+| `docs/img/toolkits/office/sharepoint_toolkit/app-permission-microsoft-graph.gif` | 331 KB |
+| `docs/img/toolkits/office/sharepoint_toolkit/app-permission-navigate.gif` | 393 KB |
+| `docs/img/toolkits/office/sharepoint_toolkit/app-permission-sharepoint.gif` | 688 KB |
+| `docs/img/toolkits/office/sharepoint_toolkit/app-registrations-configs.gif` | 270 KB |
+| `docs/img/toolkits/office/sharepoint_toolkit/application-credentials.png` | 46 KB |
+| `docs/img/toolkits/office/sharepoint_toolkit/new-client-secret.gif` | 308 KB |
+| `docs/img/toolkits/office/sharepoint_toolkit/sharepoint-toolkit-status-bar.gif` | 1,896 KB |
+
+</details>
+
+## 2026-12-17: removed with the deleted quick start and onboarding pages
+
+65 files. Restore from `5be1f9a`.
+
+<details><summary>Files</summary>
+
+| File | Size |
+|---|---|
+| `docs/img/archive/check/chat-quick-start/attach-files.gif` | 1,884 KB |
+| `docs/img/archive/check/chat-quick-start/connect-toolkit.gif` | 4,689 KB |
+| `docs/img/archive/check/chat-quick-start/create-agent.gif` | 1,602 KB |
+| `docs/img/archive/check/chat-quick-start/first-message.gif` | 757 KB |
+| `docs/img/archive/check/chat-quick-start/use-public-agents.gif` | 487 KB |
+| `docs/img/archive/check/connect-toolkits-quick-start/artifact-connect.gif` | 909 KB |
+| `docs/img/archive/check/onboarding-tips/add-assistants.png` | 86 KB |
+| `docs/img/archive/check/onboarding-tips/add-from-panel.png` | 80 KB |
+| `docs/img/archive/check/onboarding-tips/add-teammates.png` | 67 KB |
+| `docs/img/archive/check/onboarding-tips/add-toolkit-to-agent.png` | 109 KB |
+| `docs/img/archive/check/onboarding-tips/agent-created.png` | 66 KB |
+| `docs/img/archive/check/onboarding-tips/agent-first-save.png` | 115 KB |
+| `docs/img/archive/check/onboarding-tips/agent-instructions.png` | 82 KB |
+| `docs/img/archive/check/onboarding-tips/agent-model-settings.png` | 112 KB |
+| `docs/img/archive/check/onboarding-tips/agent-required-fields.png` | 87 KB |
+| `docs/img/archive/check/onboarding-tips/agent-select-model.png` | 131 KB |
+| `docs/img/archive/check/onboarding-tips/agent-starters.png` | 83 KB |
+| `docs/img/archive/check/onboarding-tips/agent-welcome.png` | 81 KB |
+| `docs/img/archive/check/onboarding-tips/attach-files.png` | 120 KB |
+| `docs/img/archive/check/onboarding-tips/attachment-setup.png` | 84 KB |
+| `docs/img/archive/check/onboarding-tips/chat-folders.png` | 73 KB |
+| `docs/img/archive/check/onboarding-tips/create-agent-start.png` | 87 KB |
+| `docs/img/archive/check/onboarding-tips/create-credentials.png` | 226 KB |
+| `docs/img/archive/check/onboarding-tips/create-pipeline-start.png` | 80 KB |
+| `docs/img/archive/check/onboarding-tips/create-toolkit-start.png` | 387 KB |
+| `docs/img/archive/check/onboarding-tips/design-workflow.png` | 109 KB |
+| `docs/img/archive/check/onboarding-tips/edit-agent.png` | 115 KB |
+| `docs/img/archive/check/onboarding-tips/edit-in-canvas.png` | 66 KB |
+| `docs/img/archive/check/onboarding-tips/enable-tools.png` | 385 KB |
+| `docs/img/archive/check/onboarding-tips/first-chat.png` | 86 KB |
+| `docs/img/archive/check/onboarding-tips/first-message.png` | 282 KB |
+| `docs/img/archive/check/onboarding-tips/flow-editor-tab.png` | 72 KB |
+| `docs/img/archive/check/onboarding-tips/mention-teammates.png` | 60 KB |
+| `docs/img/archive/check/onboarding-tips/message-actions.png` | 144 KB |
+| `docs/img/archive/check/onboarding-tips/message-details.png` | 200 KB |
+| `docs/img/archive/check/onboarding-tips/model-selection.png` | 117 KB |
+| `docs/img/archive/check/onboarding-tips/multi-assistant.png` | 73 KB |
+| `docs/img/archive/check/onboarding-tips/participants-panel.png` | 69 KB |
+| `docs/img/archive/check/onboarding-tips/pipeline-config.png` | 91 KB |
+| `docs/img/archive/check/onboarding-tips/pipeline-model-toolkits.png` | 83 KB |
+| `docs/img/archive/check/onboarding-tips/pipeline-nodes.png` | 90 KB |
+| `docs/img/archive/check/onboarding-tips/pipeline-save-first.png` | 78 KB |
+| `docs/img/archive/check/onboarding-tips/project-selector.png` | 68 KB |
+| `docs/img/archive/check/onboarding-tips/search-conversations.png` | 68 KB |
+| `docs/img/archive/check/onboarding-tips/sidebar-navigation.png` | 64 KB |
+| `docs/img/archive/check/onboarding-tips/switch-assistant.png` | 83 KB |
+| `docs/img/archive/check/onboarding-tips/test-agent.png` | 181 KB |
+| `docs/img/archive/check/onboarding-tips/test-pipeline.png` | 56 KB |
+| `docs/img/archive/check/onboarding-tips/toolkit-configuration.png` | 340 KB |
+| `docs/img/archive/check/onboarding-tips/toolkit-in-chat.png` | 434 KB |
+| `docs/img/archive/check/onboarding-tips/toolkit-types.png` | 339 KB |
+| `docs/img/archive/check/onboarding-tips/welcome-interface.png` | 280 KB |
+| `docs/img/archive/check/onboarding-tips/what-are-agents.png` | 80 KB |
+| `docs/img/archive/check/onboarding-tips/what-are-pipelines.png` | 58 KB |
+| `docs/img/getting-started/quick-start/agent.png` | 283 KB |
+| `docs/img/getting-started/quick-start/chat.png` | 246 KB |
+| `docs/img/getting-started/quick-start/credentials.png` | 208 KB |
+| `docs/img/getting-started/quick-start/pipeline.png` | 270 KB |
+| `docs/img/getting-started/quick-start/project.png` | 12 KB |
+| `docs/img/getting-started/quick-start/secret.png` | 95 KB |
+| `docs/img/getting-started/quick-start/token.png` | 98 KB |
+| `docs/img/getting-started/quick-start/toolkit.png` | 187 KB |
+| `docs/img/getting-started/very-quick-start/quick-conversation.png` | 327 KB |
+| `docs/img/getting-started/very-quick-start/quick-cred.png` | 102 KB |
+| `docs/img/getting-started/very-quick-start/quick-toolkit.png` | 95 KB |
+
+</details>
