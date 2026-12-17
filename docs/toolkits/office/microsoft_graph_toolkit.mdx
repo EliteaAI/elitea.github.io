@@ -1,0 +1,555 @@
+---
+title: "Microsoft Graph"
+---
+
+The **Microsoft Graph toolkit** connects ELITEA Agents to the Microsoft Graph API. Agents can call any Graph endpoint, such as mail, calendar, files, users and groups, on behalf of the signed-in user. You control what an Agent can reach with allowed methods, allowed and denied paths and size limits. You connect with the administrator-managed **Default app** or with a **Custom app** that you register in Microsoft Entra ID.
+
+## Overview of Microsoft Graph
+
+Microsoft Graph is the unified API for Microsoft 365 data and services. A single endpoint, `https://graph.microsoft.com`, gives access to the following areas:
+
+- **Mail and calendar:** messages, folders, events and meetings in Outlook.
+- **Files and sites:** OneDrive files and SharePoint sites, lists and libraries.
+- **Teams and chats:** teams, channels and messages.
+- **Users and groups:** profiles, directory objects and group membership.
+
+Unlike the Outlook, Teams and SharePoint toolkits, which expose a fixed set of tools, the Microsoft Graph toolkit has two generic tools. They send any request that your allowed methods and paths permit. Use it for Graph operations that the dedicated toolkits do not cover.
+
+---
+
+## Account Setup & Configuration in Microsoft Graph
+
+The Microsoft Graph credential supports two authentication modes. Both sign in on behalf of a user (delegated OAuth). There is no App-only mode.
+
+- **Default app**—your ELITEA administrator has already configured a Microsoft Entra ID app in the Admin Portal. ELITEA uses it automatically, so no Microsoft Entra ID work is required on your part. Go to Step 1.
+- **Custom app**—you register your own Microsoft Entra ID app and enter its details on the credential.
+
+The credential form shows only the mode that applies to your project, based on the Microsoft Entra ID apps that your administrator configured in the Admin Portal:
+
+| Administrator setup | What the credential form shows |
+|---|---|
+| No Microsoft Entra ID app is available | Only the **Custom app** fields. |
+| An app is marked as the default | Only the **Default app** section. You do not choose an app, and you can skip the registration steps. |
+| Apps exist, but none is the default | Both the **Default app** and **Custom app** tabs. |
+
+To see which applies, open **Credentials** > **Add** > **Microsoft Graph**.
+
+### Register an App in Microsoft Entra ID
+
+This section applies to **Custom app** only. To let ELITEA sign in to Microsoft Graph, register an application in Microsoft Entra ID. The app registration represents ELITEA and holds the permissions that your Agents use.
+
+1. **Open the Microsoft Entra admin center:** Go to the [Microsoft Entra admin center](https://entra.microsoft.com/) and sign in with an account that can register applications, such as one with the Application Developer role.
+2. **Go to App registrations:** Go to **Entra ID** > **App registrations**.
+3. **Start a new registration:** Select **+ New registration**.
+
+     <img src="../../img/toolkits/office/microsoft-entra/entra-id-app-registrations.png" alt="The App registrations page in the Microsoft Entra admin center." />
+4. **Complete the registration fields:**
+
+    | **Field** | **Description** | **Example** |
+    |-----------|-----------------|-------------|
+    | **Name** | A descriptive name that identifies the purpose of the app. | `ELITEA Microsoft Graph Integration` |
+    | **Supported account types** | The accounts that can use the app. For internal use, **Single tenant only** is recommended. | **Single tenant only - Contoso** |
+    | **Redirect URI** | Select **Web** as the platform, and enter the ELITEA callback URL for your deployment from the following table. | Platform: **Web**<br />URI: `https://next.elitea.ai/app/mcp-auth-callback` |
+
+    <img src="../../img/toolkits/office/microsoft-entra/app-registrations-configs.png" alt="The Register an application page with the name, account type and redirect URI fields." Width="600" />
+
+5. **Register the app:** Select **Register**.
+6. **Copy the application IDs:** On the **Overview** page, copy the **Application (client) ID** and the **Directory (tenant) ID**. You need the client ID for the **Client ID** field and the tenant ID for the **OAuth Discovery Endpoint** field.
+
+     <img src="../../img/toolkits/office/microsoft-entra/application-credentials.png" alt="The app registration Overview page with the application (client) ID and directory (tenant) ID." />
+7. **Go to API permissions:** In the left menu, select **API permissions**, and then select **+ Add a permission**.
+
+     <img src="../../img/toolkits/office/microsoft-entra/app-permission-navigate.png" alt="The API permissions page with the Add a permission button." />
+8. **Select Microsoft Graph:** In the **Request API permissions** panel, select the **Microsoft Graph** tile.
+
+     <img src="../../img/toolkits/office/microsoft-entra/microsoft-graph.png" alt="The Request API permissions panel with the Microsoft Graph tile."  width="600" />
+9. **Select Delegated permissions:** Select **Delegated permissions** as the permission type. The toolkit acts on behalf of the signed-in user, so it does not use application permissions.
+
+     <img src="../../img/toolkits/office/microsoft-entra/delegated-type.png" alt="The permission type selection with Delegated permissions."  width="450" />
+10. **Select the scopes:** Search for each scope that your Agents need and select it. Select at least `User.Read`, which the connection test uses. Select the other permissions to match the endpoints that you allow in the toolkit. For example, select `Mail.Read` to read mail or `Calendars.ReadWrite` to change events.
+
+     <img src="../../img/toolkits/office/microsoft-entra/add-permissions-delegated.png" alt="Delegated permissions selected for Microsoft Graph."  width="550" />
+11. **Save the permissions:** Select **Add permissions**.
+12. **Grant admin consent:** If your organization requires administrator approval, select **Grant admin consent for \[Your Organization Name]**, and then select **Yes**. Otherwise, each user consents when they sign in. Without consent, requests return a 403 error.
+
+     <img src="../../img/toolkits/office/microsoft-entra/permissions-sharepoint.png" alt="The API permissions page after admin consent."  width="550" />
+13. **Go to Certificates & secrets:** In the left menu, select **Certificates & secrets**. On the **Client secrets** tab, select **+ New client secret**.
+
+     <img src="../../img/toolkits/office/microsoft-entra/client-secret-add.png" alt="The Certificates & secrets page with the New client secret button." />
+14. **Complete the secret details:** Enter a **Description**, select an **Expires** period, and then select **Add**.
+
+     <img src="../../img/toolkits/office/microsoft-entra/client-secret-details.png" alt="The Add a client secret panel with the description and expiration fields." />
+15. **Copy the secret Value:** Copy the value in the **Value** column immediately. This is the only time that the full value is visible. Copy **Value**, not **Secret ID**. Store it in **[Secrets](../../menus/settings/secrets)**.
+
+     <img src="../../img/toolkits/office/microsoft-entra/client-secret.png" alt="The generated client secret with its Value column." />
+
+The redirect URI that you register depends on your ELITEA deployment:
+
+| Deployment type | Redirect URI |
+|----------------|--------------|
+| **ELITEA Cloud** | **Pattern:** `https://<your-elitea-instance-domain>/app/mcp-auth-callback` <br /> **Example:** `https://next.elitea.ai/app/mcp-auth-callback` |
+| **Self-hosted / standard path** | `https://<your-domain>/mcp-auth-callback` |
+| **Self-hosted / sub-path (for example, `/app`)** | `https://<your-domain>/app/mcp-auth-callback` |
+
+The redirect URI is derived from the domain of your ELITEA instance and is not shown in the ELITEA interface. If you are unsure which value applies, contact your ELITEA administrator.
+
+<Note>
+The token always includes every permission that is already approved for the Entra app. After you add a permission, sign in again to get a new token.
+</Note>
+
+---
+
+## System Integration with ELITEA
+
+To integrate Microsoft Graph with ELITEA, follow a three-step process: **Create Credentials**, **Create Toolkit** and **Use in Agents**.
+
+### Step 1: Create Microsoft Graph Credentials
+
+Before creating a toolkit, create a Microsoft Graph credential in ELITEA.
+
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../menus/credentials)**.
+2. **Create New Credential:** Select **`Add`**.
+3. **Select Microsoft Graph:** On the **Choose the credentials type** page, select the **Microsoft Graph** card. You can use the **Search credentials** field to find it.
+
+     <img src="../../img/toolkits/office/microsoft_graph_toolkit/graph-cred-navigate.png" alt="The credential type selection with the Microsoft Graph card." />
+
+4. **Enter the Display Name:** Enter a descriptive name for this credential, for example `Microsoft Graph - Contoso`.
+5. **Complete the authentication fields:** The form shows the **Default app** section, the **Custom app** fields or both tabs, as described in the earlier table. Complete the fields of the mode that you use:
+
+   <Tabs>
+     <Tab title="Default app">
+       Use the Microsoft Entra ID app that your administrator configured. The client ID, client secret, authority and scopes are managed centrally.
+
+       | **Field** | **Required** | **Description** |
+       |-----------|--------------|-----------------|
+       | **App** | Required | The OAuth app that your administrator configured. Only Microsoft Entra ID apps are listed. |
+       
+       <img src="../../img/toolkits/office/microsoft_graph_toolkit/graph-cred-configs-default.png" alt="The Microsoft Graph credential form with the Default app selected." width="400" />
+
+       <Note>
+       If your administrator has not configured a Microsoft Entra ID app for Microsoft Graph, the **Default app** option is not displayed. Use the **Custom app** fields instead.
+       </Note>
+
+     </Tab>
+     <Tab title="Custom app">
+       Use your own Microsoft Entra ID app registration.
+
+       | **Field** | **Required** | **Default** | **Description** |
+       |-----------|--------------|-------------|-----------------|
+       | **Client Secret** | Required | None | The client secret Value from your app registration.|       
+       | **Auto Refresh Token** | Optional | Turned on | Refreshes the access token automatically with the `offline_access` scope.|       
+       | **Client Id** | Required | None | The Application (client) ID from your app registration.|
+       | **OAuth Discovery Endpoint** | Required | None | The tenant base URL in the format `https://login.microsoftonline.com/{tenant_id}`. Only Microsoft Entra URLs are accepted.|
+       | **Scopes** | Optional | `User.Read` | Microsoft Graph delegated permissions as free text. Separate values with a comma or a space. Use names such as `Mail.Read` or `https://graph.microsoft.com/Mail.Read`. You cannot combine `.default` with other scopes. ELITEA removes `openid`, `profile` and `email`, and adds `offline_access` when needed. An empty field becomes `User.Read`.|
+
+       <img src="../../img/toolkits/office/microsoft_graph_toolkit/graph-cred-configs-custom.png" alt="The Microsoft Graph credential form with the Custom app fields completed." width="500" />
+
+     </Tab>
+   </Tabs>
+
+
+6. **Log in:** Select **Login** to start the OAuth flow. ELITEA redirects you to Microsoft Entra ID. After you authorize, ELITEA stores a refresh token on the credential, so scheduled runs can authenticate without a browser. After a successful login, **Login** changes to **Logout**.
+7. **Test the Connection:** Select **Test Connection**. ELITEA requests your profile from Microsoft Graph (`GET /me`) to verify the login.
+8. **Save Credential:** Select **Save**.
+
+<Warning>
+**Sign in again after scope changes**
+
+If you change **Scopes** after the first login, the existing token does not include the new permissions. Select **Logout** and then **Login** again.
+</Warning>
+
+For secret values such as the **Client Secret**, use **[Secrets](../../menus/settings/secrets)** instead of entering them directly. Create a secret first, then reference it in the credential.
+
+On a team credential, only project members with the required rights can log in or out. Other members see the status as read-only.
+
+### Step 2: Create Microsoft Graph Toolkit
+
+After you save the credential, create the toolkit.
+
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../menus/toolkits)**.
+2. **Create New Toolkit:** Select **`Add`**.
+3. **Select Microsoft Graph:** On the **Choose the toolkit type** page, select the **Microsoft Graph** card.
+
+     <img src="../../img/toolkits/office/microsoft_graph_toolkit/graph-toolkit-navigate.png" alt="The toolkit type selection with the Microsoft Graph card." />
+
+4. **Configure Toolkit Settings:** Complete the fields:
+
+    | **Field** | **Required** | **Default** | **Description** |
+    |-----------|--------------|-------------|-----------------|
+    | **Toolkit Name** | Required | None | A descriptive name, for example `Microsoft Graph - Mail`. |
+    | **Description** | Optional | None | The purpose of the toolkit. |
+    | **Credentials** | Required | None | The Microsoft Graph credential from Step 1. |
+    | **Allowed methods** | Optional | `GET` | The HTTP methods that the toolkit accepts: `GET`, `POST`, `PATCH`, `PUT` and `DELETE`. ELITEA checks each request inside a `$batch` call separately. |
+    | **Allowed paths** | Optional | None (any path) | Path prefixes that requests can use, for example `/me/messages` or `/users/*/events`. A prefix matches whole path segments, and `*` matches one segment. |
+    | **Denied paths** | Optional | None | Path prefixes that requests cannot use, for example `/me/sendMail` or `/users`. Denied paths take priority over allowed paths. |
+    | **Max response characters** | Optional | `20000` | The maximum length of a response, from `1000` to `200000`. ELITEA cuts longer responses. |
+    | **Max upload size (MB)** | Optional | `25` | The maximum size of an uploaded file, from `1` to `250`. |
+    | **Max download size (MB)** | Optional | `50` | The maximum size of a downloaded file, from `1` to `500`. ELITEA saves binary responses to artifact storage. |
+
+5. **Enable Desired Tools:** In the **Tools** section, select the tools your Agents use. If you select none, ELITEA exposes both tools.
+    * **Enable MCP access for selected tools**—(optional) makes the selected tools available through the platform MCP server. For more information, see [Make Tools Available by MCP](../../mcp/make-tools-available-by-mcp).
+6. **Save Toolkit:** Select **Save**.
+
+     <img src="../../img/toolkits/office/microsoft_graph_toolkit/graph-toolkit-configs.png" alt="The Microsoft Graph toolkit form with the credential, rules and limits completed." width="500" />
+
+<Warning>
+**Limit what Agents can reach**
+
+With the default settings, an Agent can read any Graph path that the signed-in user can read. Before you allow `POST`, `PATCH`, `PUT` or `DELETE`, add **Allowed paths** and **Denied paths** that limit the Agent to the data it needs. The tool descriptions list the active rules, so the Agent knows what the toolkit permits.
+</Warning>
+
+**OAuth Status Bar**
+
+A status bar at the top of the toolkit form shows **Connected!** or **Not Connected**, with a **Login** or **Logout** button. Use it to authorize without returning to the credential page. If you changed the credential scopes after the last login, select **Logout** and then **Login** again.
+
+     <img src="../../img/toolkits/office/microsoft_graph_toolkit/graph-toolkit-status-bar.png" alt="The toolkit form status bar with the connection status and the Login button." width="450" />
+
+#### Available Tools
+
+The Microsoft Graph toolkit provides two tools. Both belong to the **Execute** group. 
+
+| **Tool Name** | **Description** |
+|---|---|
+| **Graph Batch** | Sends up to 20 requests in one `$batch` call. ELITEA checks each request against the toolkit rules. |
+| **Graph Request** | Sends one request to any Graph endpoint as the signed-in user. Binary responses are saved to artifact storage and returned as a file reference. |
+
+**Graph Request parameters**
+
+| **Parameter** | **Required** | **Description** |
+|---|---|---|
+| `path` | Required | The Graph path, for example `/me/messages`. |
+| `method` | Optional | The HTTP method. Default: `GET`. |
+| `query` | Optional | OData query options, such as `$top` or `$filter`. |
+| `body` | Optional | The JSON request body. You cannot combine it with `upload_from_artifact`. |
+| `headers` | Optional | Additional request headers. |
+| `api_version` | Optional | `v1.0` (default) or `beta`. |
+| `follow_next_link` | Optional | The number of additional result pages to fetch, from `0` to `20`. Default: `0`. |
+| `max_chars` | Optional | A lower response limit, at least `500`. It cannot exceed **Max response characters**. |
+| `upload_from_artifact` | Optional | An artifact to upload, in the format `/{bucket}/{file}`. |
+| `upload_content_type` | Optional | The content type of the uploaded file. |
+| `download_bucket` | Optional | The artifact bucket for downloaded files. Default: `ms-graph`. |
+| `download_file_name` | Optional | The file name for a downloaded file. |
+
+The tool returns the status, selected response headers and the body. When more pages exist, it adds the next link. When the response is cut, it marks the result as truncated.
+
+**Graph Batch parameters**
+
+| **Parameter** | **Required** | **Description** |
+|---|---|---|
+| `requests` | Required | One to 20 requests. Each request has a unique `id`, a `method`, a relative `url` and optionally `body`, `headers` and `depends_on`. |
+| `api_version` | Optional | `v1.0` (default) or `beta`. |
+| `max_chars` | Optional | A lower response limit, at least `500`. |
+
+The tool returns the status and body for each request `id`. Send `$batch` requests with `graph_batch`. A `graph_request` call to `/$batch` fails.
+
+<Note>
+ELITEA retries requests that return 429 or 503 up to three times and honors the `Retry-After` header for up to 30 seconds. Each request times out after 60 seconds.
+</Note>
+
+#### Testing Toolkit Tools
+
+After you configure the toolkit, test its tools on the toolkit page in the **Test Settings** panel. This verifies the credential and shows real responses before you add the toolkit to workflows.
+
+1. **Select LLM Model:** Choose a model in the **Test Settings** panel.
+2. **Configure Model Settings:** Adjust settings such as **Creativity** and **Max Completion Tokens**.
+3. **Select a Tool:** Choose the tool to test.
+4. **Provide Input:** Enter the parameters, for example `path` set to `/me`.
+5. **Run the Test:** Run the tool and wait for the response.
+6. **Review the Response:** Check that the result matches what you expect.
+
+For more information, see [How to Test Toolkit Tools](../../how-tos/credentials-toolkits/how-to-test-toolkit-tools).
+
+---
+
+### Step 3: Add Microsoft Graph Toolkit to Your Workflows
+
+After you create the toolkit, add it to agents or pipelines, or use it directly in chat.
+
+#### In Agents
+
+1. **Go to Agents:** In the sidebar, select **[Agents](../../menus/agents)**.
+2. **Create or Edit Agent:** Create an agent or select an existing one.
+3. **Add Microsoft Graph Toolkit:** In the **TOOLS** section, select the **+Toolkit** icon, and then select your Microsoft Graph toolkit.
+4. **Log in:** If the connection status shows offline, select **Log in** on the toolkit row and complete the sign-in.
+
+     <img src="../../img/toolkits/office/microsoft_graph_toolkit/graph-add-agent.png" alt="The agent TOOLS section with the Microsoft Graph toolkit added."  width="500" />
+
+#### In Pipelines
+
+In a pipeline, you select a toolkit inside a node on the flow canvas.
+
+1. **Go to Pipelines:** In the sidebar, select **[Pipelines](../../pipelines/pipelines)**.
+2. **Create or Edit Pipeline:** Create a pipeline or select an existing one.
+3. **Add a Node that Uses a Toolkit:** On the flow canvas, add or select a **Toolkit** node. To let the model choose the tools, add or select an **LLM** node instead.
+4. **Select the Microsoft Graph Toolkit:**
+     * On a **Toolkit** node, select your Microsoft Graph toolkit in the **Toolkit** field, and then select the tool to run in the **Tool** field.
+     * On an **LLM** node, select your Microsoft Graph toolkit in the **Toolkits & MCPs** field. ELITEA adds it with all the tools that are enabled on the toolkit. To limit the tools that the node can call, use the tool selector below the field.
+5. **Review Attached Tools:** The **Tools** panel of the pipeline lists each toolkit, MCP server and agent that the nodes use, and the nodes that use it. ELITEA attaches the toolkit to the pipeline automatically, so you do not need a separate save step.
+
+     <img src="../../img/toolkits/office/microsoft_graph_toolkit/graph-add-pipeline.png" alt="The pipeline flow canvas with the Microsoft Graph toolkit selected in a node."  width="500" />
+
+#### In Chat
+
+1. **Go to Chat:** In the sidebar, select **[Chat](../../menus/chat)**.
+2. **Start a Conversation:** Select **+ Conversation** or open an existing conversation.
+3. **Add the Toolkit:** Select the **`+`** icon in the chat input toolbar, hover over **Toolkits**, search for your Microsoft Graph toolkit and turn it on.
+4. **Verify:** The toolkit appears in the **PARTICIPANTS** panel under **Toolkits**. If you are not signed in, a **Log in** link appears. Select it to authorize without leaving the chat.
+
+     <img src="../../img/toolkits/office/microsoft_graph_toolkit/graph-add-chat.png" alt="The Participants panel with the Microsoft Graph toolkit added."  width="500" />
+
+You can also add the toolkit by entering `#` in the chat input box and searching for it.
+
+---
+
+## Instructions & Prompts for Using the Microsoft Graph Toolkit
+
+The toolkit has two generic tools, so the Agent must know which Graph paths to call and with which parameters. In the Agent's **Instructions** field, name the tool, the exact `path`, the `method` and the `query` options, and state what to do with the result.
+
+<Info>
+**Example Agent Instructions**
+
+```markdown
+Goal: List the five most recent unread messages in the user's inbox and summarize them.
+Tool: Use the "graph_request" tool.
+Parameters:
+- path: /me/mailFolders/inbox/messages
+- method: GET
+- query: {"$filter": "isRead eq false", "$top": 5, "$select": "subject,from,receivedDateTime"}
+Outcome: Return a short summary for each message with the sender and subject.
+Conversation starters: "Summarize my unread mail", "Who emailed me today?"
+```
+</Info>
+
+### Read Data from Microsoft 365
+
+Use `graph_request` with `GET` to read data that the signed-in user can access. For example, ask "Show my next five calendar events". The Agent calls `/me/events` with `$top` and `$orderby` and returns the subjects and times. Add `$select` to return only the fields you need, which keeps responses within **Max response characters**.
+
+### Page Through Large Results
+
+Set `follow_next_link` to fetch more result pages in one call. For example, ask "List all members of the Engineering group". The Agent calls `/groups/{id}/members` with `follow_next_link` set to a value from `1` to `20` and returns the combined list. If the result is cut, increase **Max response characters** in the toolkit or narrow the query.
+
+### Combine Several Requests
+
+Use `graph_batch` to fetch related data in one call. For example, ask "Show my profile, my manager and my five latest files". The Agent sends up to 20 requests with unique ids and returns the result for each id. A request that depends on another uses `depends_on`.
+
+### Upload & Download Files
+
+Set `upload_from_artifact` to upload a file from artifact storage, with `PUT` and the target path. Binary responses, such as a file from OneDrive, are saved to the artifact bucket set in `download_bucket` (default `ms-graph`), and the tool returns the file reference. The upload and download size limits in the toolkit apply.
+
+---
+
+## Conversation Starters
+
+### Chat Usage Examples by Tool
+
+<Accordion title="graph_request - Read Calendar Events">
+**Chat Example:**
+```
+User: "What meetings do I have tomorrow?"
+
+Agent Response: I'll check your calendar.
+
+[Agent uses graph_request with path="/me/calendarView", method="GET"]
+
+You have three meetings tomorrow:
+1. 09:30 AM - Sprint planning
+2. 01:00 PM - Design review
+3. 04:00 PM - One-on-one with Sam
+```
+</Accordion>
+
+<Accordion title="graph_request - Read a User Profile">
+**Chat Example:**
+```
+User: "Who is my manager?"
+
+Agent Response: I'll look that up.
+
+[Agent uses graph_request with path="/me/manager", method="GET"]
+
+Your manager is Jordan Lee, Engineering Manager.
+```
+</Accordion>
+
+<Accordion title="graph_batch - Several Requests at Once">
+**Chat Example:**
+```
+User: "Show my profile, my unread mail count and my next meeting."
+
+Agent Response: I'll fetch all three in one call.
+
+[Agent uses graph_batch with three requests: /me, /me/mailFolders/inbox, /me/events]
+
+- Profile: Alex Morgan
+- Unread mail: 12
+- Next meeting: Sprint planning at 09:30 AM
+```
+</Accordion>
+
+---
+
+## Troubleshooting
+
+<Accordion title="Credential Not Appearing in Toolkit Configuration">
+**Problem:** When you create a toolkit, your Microsoft Graph credential does not appear in the credentials list.
+
+**Solution:**
+
+1. **Check the workspace:** Use the same workspace or project where you created the credential. Private credentials appear only in your private workspace.
+2. **Verify the credential:** In the Credentials menu, confirm that the credential was saved.
+3. **Check the type:** Confirm that you selected **Microsoft Graph** as the credential type.
+</Accordion>
+
+<Accordion title="Default App Option Is Not Displayed">
+**Problem:** The Microsoft Graph credential form does not show the **Default app** option.
+
+**Cause:** Your administrator has not configured a Microsoft Entra ID app for Microsoft Graph in the Admin Portal. In this case, the form shows only the **Custom app** fields.
+
+**Solution:** Ask your ELITEA administrator to configure a Microsoft Entra ID app for Microsoft Graph, or register your own app and use the **Custom app** fields.
+</Accordion>
+
+<Accordion title="Microsoft Graph Requires OAuth Authorization">
+**Problem:** The connection test or a tool call returns *Microsoft Graph requires OAuth authorization. Please complete the OAuth flow to obtain an access token.*
+
+**Cause:** No token is stored for the credential.
+
+**Solution:** Select **Login** on the credential, the toolkit form, the agent or the chat, and complete the sign-in. For scheduled runs, check that the status shows **Connected!**.
+</Accordion>
+
+<Accordion title="Access Token Is Invalid or Expired">
+**Problem:** The error says *Microsoft Graph access token is invalid or expired. Please re-authorize.*
+
+**Cause:** The token expired and ELITEA could not refresh it.
+
+**Solution:** Select **Logout** and then **Login**. Check that **Auto Refresh Token** is turned on for a Custom app.
+</Accordion>
+
+<Accordion title="Access Forbidden or Missing Permission">
+**Problem:** The connection test returns *Access forbidden - the token lacks the Microsoft Graph permission User.Read*, or a request returns an HTTP 403 error that mentions a missing permission.
+
+**Cause:** The token does not include a permission that the request needs, or the administrator did not grant consent.
+
+**Solution:**
+
+1. Add the permission to the app registration in Microsoft Entra ID, and grant admin consent if your organization requires it.
+2. For a Custom app, add the permission name to **Scopes**.
+3. Select **Logout** and then **Login** to get a new token. For a Default app, ask your administrator to add the permission.
+</Accordion>
+
+<Accordion title="Invalid Scope Name">
+**Problem:** The credential does not save and the error says *'X' is not a Microsoft Graph permission. Use names like Mail.Read or https://graph.microsoft.com/Mail.Read*.
+
+**Cause:** **Scopes** contains a value that is not a Microsoft Graph permission, or combines `.default` with other scopes.
+
+**Solution:** Enter valid permission names separated by a comma or a space, and remove `.default` if you list other scopes.
+</Accordion>
+
+<Accordion title="OAuth Discovery Endpoint Errors">
+**Problem:** The connection test returns *OAuth discovery endpoint is required for Microsoft Graph*, or the field shows `Must be https://login.microsoftonline.com/<tenant_id>`.
+
+**Cause:** The field is empty or has another format.
+
+**Solution:** Enter `https://login.microsoftonline.com/{tenant_id}` with your Directory (tenant) ID.
+</Accordion>
+
+<Accordion title="Select a Default App or Enter Client ID and Client Secret">
+**Problem:** The credential does not save and the error says *Select a Default app or enter client_id and client_secret for a Custom app*.
+
+**Cause:** The credential has neither an **App** nor a **Client ID** and **Client Secret** pair.
+
+**Solution:** Select an app on the **Default app** tab, or enter both values on the **Custom app** tab.
+</Accordion>
+
+<Accordion title="Request Blocked by Toolkit Rules">
+**Problem:** A tool call returns an error such as *GET is not allowed by this toolkit*, *Path X is denied by this toolkit* or *Path X is not in the toolkit's allowed paths*.
+
+**Cause:** The request does not match **Allowed methods**, **Allowed paths** or **Denied paths** in the toolkit.
+
+**Solution:** Change the request, or update the toolkit rules. Denied paths take priority over allowed paths.
+</Accordion>
+
+<Accordion title="Use graph_batch for $batch Requests">
+**Problem:** `graph_request` returns *Use the graph_batch tool for $batch requests*.
+
+**Cause:** `graph_request` does not accept the `/$batch` path.
+
+**Solution:** Send batch calls with `graph_batch`.
+</Accordion>
+
+<Accordion title="Response Is Cut or Too Large">
+**Problem:** The result is marked as truncated, or the error says *Response is larger than the toolkit limit*.
+
+**Cause:** The response is longer than **Max response characters**, or a file is larger than **Max download size (MB)**.
+
+**Solution:** Narrow the request with `$select`, `$filter` and `$top`, or increase the limit in the toolkit.
+</Accordion>
+
+<Accordion title="Connection Timeout or Connection Error">
+**Problem:** The connection test returns *Connection timeout - Microsoft Graph is not responding* or *Connection error - unable to reach Microsoft Graph*.
+
+**Cause:** ELITEA cannot reach `graph.microsoft.com`.
+
+**Solution:** Check that your ELITEA environment can reach Microsoft Graph and that no firewall or proxy blocks the connection.
+</Accordion>
+
+<Accordion title="OAuth Login Fails with No Reply Address Registered">
+**Problem:** **Login** fails with *AADSTS500113: No reply address is registered for the application.*
+
+**Cause:** The Entra ID app has no redirect URI for ELITEA.
+
+**Solution:** For a Custom app, add the ELITEA callback URL as a **Web** redirect URI in the app registration. Use the redirect URI values from the Microsoft Entra ID registration steps earlier on this page. For a Default app, report the error to your ELITEA administrator.
+</Accordion>
+
+### Support Contact
+
+If you encounter issues that this guide does not cover, see **[Contact Support](../../support/contact-support)** for how to reach the ELITEA Support Team.
+
+---
+
+## FAQ
+
+<Accordion title="What are the required credential fields?">
+Every credential requires a **Display Name**. Then:
+
+* **Default app:** the **App** that your administrator configured.
+* **Custom app:** **Client ID**, **Client Secret** and **OAuth Discovery Endpoint**. **Scopes** and **Auto Refresh Token** are optional.
+
+ELITEA rejects a credential that has neither an app nor a Client ID and Client Secret pair.
+</Accordion>
+
+<Accordion title="Does the toolkit support App-only access?">
+No. The Microsoft Graph credential supports delegated OAuth only. Requests run as the signed-in user, so they can reach only what that user can access.
+</Accordion>
+
+<Accordion title="Can I change the API endpoint?">
+No. The toolkit accepts only `https://graph.microsoft.com` URLs. Use `api_version` to select `v1.0` or `beta`.
+</Accordion>
+
+<Accordion title="How is this toolkit different from the Outlook, Teams and SharePoint toolkits?">
+Those toolkits provide ready-made tools for one service, with checkbox scopes. The Microsoft Graph toolkit has two generic tools and a free-text **Scopes** field, and you limit it with rules. Use the dedicated toolkits when they cover your task, and the Microsoft Graph toolkit for other endpoints.
+</Accordion>
+
+<Accordion title="How do I limit what an Agent can do?">
+Set **Allowed methods** to the methods the Agent needs, list **Allowed paths**, and add **Denied paths** for sensitive endpoints. For example, allow `/me/messages` and deny `/me/sendMail` so the Agent can read mail but not send it. Denied paths always win.
+</Accordion>
+
+<Accordion title="Do scheduled agents and pipelines work with this toolkit?">
+Yes. After you log in, ELITEA stores a refresh token on the credential, so scheduled runs authenticate without a browser. Check that the status shows **Connected!** before you schedule a run.
+</Accordion>
+
+<Accordion title="Does the toolkit have limits or costs?">
+The toolkit limits each response to **Max response characters** (default 20000), uploads to **Max upload size (MB)** (default 25) and downloads to **Max download size (MB)** (default 50). A batch holds up to 20 requests. Microsoft Graph throttling applies, and ELITEA retries throttled requests up to three times.
+</Accordion>
+
+<Accordion title="Can I use the toolkit through MCP?">
+Yes. Turn on **Enable MCP access for selected tools** in the toolkit form. For more information, see [Make Tools Available by MCP](../../mcp/make-tools-available-by-mcp).
+</Accordion>
+
+---
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [SharePoint](./sharepoint_toolkit)
+- [Outlook](./outlook_toolkit)
+- [Teams](./teams_toolkit)
+- [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference)
+</Callout>
