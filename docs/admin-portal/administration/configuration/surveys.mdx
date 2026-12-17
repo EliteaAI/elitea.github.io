@@ -1,54 +1,91 @@
 ---
 title: "Surveys"
-description: "Create, edit and delete surveys with open, radio, checkbox and slider questions, and control which surveys users see in ELITEA Admin Portal."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-16 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
 ---
 
-In **Surveys**, you can create and edit surveys that ELITEA shows to users, and delete surveys.
+In **Surveys**, you can create and edit surveys that ELITEA shows to users, with open, radio, checkbox and slider questions. You can also control which users see a survey, view the results and delete surveys.
 
-To open **Surveys**, in **Administration**, select **Configuration**, and then select **Surveys**. Requires **Super Admin** by default.
+To open **Surveys**, go to **Administration** > **Configuration** > **Surveys**. By default, only users with the **Super Admin** role can open **Surveys**.
 
-{/* SCREENSHOT: ../../../img/admin-portal/administration/configuration/surveys/surveys.png | alt: Surveys section with the table of surveys and the Add survey button. */}
+The section lists the surveys in a table with the name, the internal description, the status (**Enabled** or **Disabled**) and the number of questions. The last column has the delete action. If no survey exists, the section shows *No surveys yet*.
 
-## Surveys Table
-
-The table includes these columns:
-
-- **Name** — the survey name.
-- **Description** — the internal description.
-- **Status** — **Enabled** or **Disabled**.
-- **Questions** — the number of questions.
-- **Actions** — the delete action.
-
-If no survey exists, the section shows *No surveys yet*.
+<img src="../../../img/admin-portal/administration/configuration/surveys/surveys.png" alt="Surveys section with the table of surveys with the name, description, status, number of questions and delete action, and the Add survey button." />
 
 ## Create a Survey
 
 To create a survey:
 
 1. Select **Add survey** (+).
-2. Complete the general settings:
-   - **Survey Name** — required.
-   - **Description (internal)** — a note for administrators. Users do not see it.
-   - **Enabled** — turn on to show the survey to users. Off by default.
-   - **Dismissible** — turn on so that users can close the survey without an answer. ELITEA does not show a closed survey again at the next login. Off by default.
+2. Complete the general settings. The following table describes the fields.
+
+   <img src="../../../img/admin-portal/administration/configuration/surveys/create-survey.png" alt="Survey form with the general settings and a list of questions." width="500" />
+
 3. Select **Add Question** and complete the question.
 4. Repeat the previous step for each question.
 5. Select **Create**. To cancel, select **Discard**.
 
-{/* SCREENSHOT: ../../../img/admin-portal/administration/configuration/surveys/edit-survey.png | alt: Survey form with the general settings and a list of questions. */}
+| Field | Description | Default |
+| --- | --- | --- |
+| **Survey Name** | The name of the survey. This field is required. | None |
+| **Description (internal)** | A note for administrators. Users do not see it. | None |
+| **Enabled** | Turn on to show the survey to users. | Off |
+| **Dismissible** | Turn on so that users can close the survey without an answer. ELITEA does not show a closed survey again at the next login. | Off |
 
 ## Question Types
 
-Each question has a **Question Title** (required), a type and a **Position**. The position must be a unique number that is not negative. It sets the order of the questions.
+Select a question type. The tables in the following subsections list the fields of each type.
 
-Select one of these types:
+### Open (Free Text)
 
-- **Open (free text)** — the user enters a text answer.
-- **Radio (single-select)** — the user selects one choice. Enter the choices in the **Choices** list. Select **Add Choice** to add a choice. At least one choice must have text.
-- **Checkbox (multi-select)** — the user selects one or more choices. Enter the choices as for the radio type.
-- **Slider (numeric scale)** — the user selects a value on a scale. Enter **Min** (default `0`), **Max** (default `10`), **Min Label** and **Max Label**. The labels are required, and **Min** must be less than **Max**.
+The user enters a text answer.
 
-## Who Sees a Survey
+| Field | Description | Default |
+| --- | --- | --- |
+| **Question Title** | The text of the question. This field is required. | None |
+| **Position** | A unique number that is 0 or greater. It sets the order of the questions. | None |
+
+<img src="../../../img/admin-portal/administration/configuration/surveys/question-open.png" alt="Question form of the Open (free text) type with the Question Title, Type and Position fields." width="500" />
+
+### Radio (Single-Select)
+
+The user selects one choice.
+
+| Field | Description | Default |
+| --- | --- | --- |
+| **Question Title** | The text of the question. This field is required. | None |
+| **Position** | A unique number that is 0 or greater. It sets the order of the questions. | None |
+| **Choices** | The choices of the question. Select **Add Choice** to add a choice. At least one choice must have text. | None |
+
+<img src="../../../img/admin-portal/administration/configuration/surveys/question-radio.png" alt="Question form of the Radio (single-select) type with the Question Title, Type, Position and Choices fields and Add Choice." width="500" />
+
+### Checkbox (Multi-Select)
+
+The user selects one or more choices.
+
+| Field | Description | Default |
+| --- | --- | --- |
+| **Question Title** | The text of the question. This field is required. | None |
+| **Position** | A unique number that is 0 or greater. It sets the order of the questions. | None |
+| **Choices** | The choices of the question. Select **Add Choice** to add a choice. At least one choice must have text. | None |
+
+<img src="../../../img/admin-portal/administration/configuration/surveys/question-checkbox.png" alt="Question form of the Checkbox (multi-select) type with the Question Title, Type, Position and Choices fields and Add Choice." width="500" />
+
+### Slider (Numeric Scale)
+
+The user selects a value on a scale.
+
+| Field | Description | Default |
+| --- | --- | --- |
+| **Question Title** | The text of the question. This field is required. | None |
+| **Position** | A unique number that is 0 or greater. It sets the order of the questions. | None |
+| **Min** | The lowest value of the scale. It must be less than **Max**. | `0` |
+| **Max** | The highest value of the scale. | `10` |
+| **Min Label** | The label of the lowest value. This field is required. | None |
+| **Max Label** | The label of the highest value. This field is required. | None |
+
+<img src="../../../img/admin-portal/administration/configuration/surveys/question-slider.png" alt="Question form of the Slider (numeric scale) type with the Min, Max, Min Label and Max Label fields." width="500" />
+
+## Survey Visibility
 
 ELITEA shows a user one survey at a time. The survey must meet these conditions:
 
@@ -78,7 +115,7 @@ ELITEA deletes the survey with all its questions and collected answers.
 
 ## View the Results
 
-To review and export the answers, use **Survey Reports**. For more information, see [Survey Reports](../../monitoring-audit/survey-reports).
+To review and export the answers, see [Survey Reports](../../monitoring-audit/survey-reports).
 
 <Callout icon="book" color="#C9B896" title="See Also">
 - [Configuration Overview](./configuration-overview)

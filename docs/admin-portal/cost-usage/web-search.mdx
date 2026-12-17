@@ -1,0 +1,114 @@
+---
+title: "Web Search"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-16 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
+---
+
+**Web search** helps you control the spend on web search. ELITEA bills each web search call on the platform key. A limit is a monthly amount in US dollars (USD) that ELITEA compares with the web search spend of a project or a project member.
+
+In **Web search**, you can:
+
+- Turn web search on or off for a project.
+- Set limits for team projects, private projects and project members.
+- Review the spend and usage of the current and previous months.
+- Export the data to Excel.
+
+Go to **Cost & Usage** > **Web search**. The entry is after **Budgets** in the sidebar. The page title is **Web search limits**. The entry appears only when web search is available on the platform. By default, only users with the **Admin** role can open this page.
+
+The page lists the projects in two tabs, **Team Projects** and **Personal Projects**, in a table with the **Enabled** setting, the limit, the web search spend, the share of the limit used and the source of the limit. Use the search field to find a project, and the **Actions** column to edit a limit.
+
+<img src="../../img/admin-portal/cost-usage/web-search/web-search.png" alt="Web search limits page with the Team Projects and Personal Projects tabs, the month picker and the table with the enabled setting, limit, spend, usage and source of each project." />
+
+## How Web Search Limits Work
+
+The page works like **Budgets**, with one difference: the spend is the spend on web search, not on LLM models. ELITEA tracks web search spend separately from LLM spend, and web search spend never counts toward LLM budgets.
+
+Credentials that users add themselves are never limited. Web search that uses such a credential is not blocked and does not add to the spend.
+
+Limits use the UTC calendar month. At the start of each month, the spend counters start at zero. Limits stay the same from month to month.
+
+### Platform Settings
+
+In **Features** > **Cost & Usage** > **Tool Settings**, you can turn on web search spend and set the defaults. The platform switch **Enabled** is off by default. While it is off, ELITEA blocks web search on the platform key for every project. In **Tool Settings**, you also set the defaults for team and private projects and the default limits. For more information, see [Cost & Usage Features](../features/cost-usage#tool-settings).
+
+An empty limit means no limit. All limits are empty by default.
+
+### Limit Order
+
+ELITEA applies the limits in the same order as for LLM budgets: the explicit limit, then the platform default, then no limit. For members, the member limit comes first, then the member default of the project, then the platform default for members. For more information, see [Limit Order](./budgets#limit-order).
+
+### Enforcement
+
+The enforcement mode of the platform defines what ELITEA does with the limits. Enforcement works the same way as for LLM budgets.
+
+- **Off** — ELITEA does not meter or limit web search.
+- **Observe (track only)** — ELITEA runs the web search and records the spend.
+- **Enforce (track and block)** — ELITEA blocks web search when the project limit or the member limit is reached.
+
+ELITEA blocks web search in these cases:
+
+- The platform switch **Enabled** is off. The message is `Web search is disabled by your administrator.`
+- Web search is turned off for the project. The message is `Web search is disabled for this project by your administrator.`
+- In **Enforce** mode, a limit is reached. The message is `Web search monthly limit reached for this project ($X). Resets YYYY-MM-DD hh:mm UTC. Answer without web search.` For a member limit, the message says `for you in this project`.
+
+A limit of `0` blocks web search for a project or member in **Enforce** mode.
+
+## Page Controls
+
+The header of the page has controls for the month and the data. The following table describes them.
+
+| Control | Description |
+| --- | --- |
+| **Month picker** | Shows the current month and the three months before it. Past months are read-only: the table shows only the spend, and the edit actions are unavailable. To change limits, select the current month. |
+| **Info icon** | Shows a note about the selected month. For the current month, the note says that the data is month to date and ELITEA updates the data within a minute of each call. For a past month, the note says that the table shows only the spend, because ELITEA does not keep limits or settings per month. |
+| **Reload budget data** | Loads the data again. |
+| **Export to Excel** | Downloads the file *elitea-web-search-YYYY-MM.xlsx* for the selected month. It has the sheets *Team Projects* and *Personal Projects*, with the enabled setting, limit, spend, usage and source of each project and the reporting month. For a past month, the sheets show only the spend. |
+
+<img src="../../img/admin-portal/cost-usage/web-search/month-picker.png" alt="Month picker list with the current month and the three months before it." width="200" />
+
+## Manage Limits
+
+To change a limit, use the icons in the **Actions** column of the table. A team project has **Manage member budgets** (people icon) and **Edit budget** (pencil icon). A private project has only **Edit budget**.
+
+### Edit a Team Project Limit
+
+<img src="../../img/admin-portal/cost-usage/web-search/edit-team-web-search-limit.png" alt="Web search project limit dialog of a team project with the enabled setting, the Unlimited switch, the monthly limit and the member default limit." width="350" />
+
+The dialog shows **Spent this month** and **Current limit**. The following table describes the actions.
+
+| Action | Steps | Result |
+| --- | --- | --- |
+| Set a limit | 1. Select **Edit budget** for the project.<br />2. In the **Web search: project limit** dialog, in **Web search enabled**, select **Default**, **On** or **Off**.<br />3. In **Monthly limit (USD)**, enter the limit. To block web search, enter `0`.<br />4. Optional: In **Member default limit (USD)**, enter the limit for every member who has no limit of their own. Leave it empty for no member default.<br />5. Select **Save**. | ELITEA saves the setting and the limit. If the limit is less than the spend of the month, ELITEA warns you that web search calls are blocked immediately. |
+| Remove the limit | 1. Select **Edit budget** for the project.<br />2. Turn on **Unlimited (exempt from platform defaults)**.<br />3. Select **Save**. | The project has no limit, and no platform default applies. The member default of the project still applies. |
+| Use the platform defaults | 1. Select **Edit budget** for the project.<br />2. Select **Reset to default**. | ELITEA removes the limit of the project. The platform defaults apply again. |
+
+### Edit a Private Project Limit
+
+<img src="../../img/admin-portal/cost-usage/web-search/edit-personal-web-search-limit.png" alt="Web search project limit dialog of a private project with the enabled setting, the Unlimited switch and the monthly limit." width="350" />
+
+A private project has one member, so its limit is the limit of its owner. The dialog has no **Member default limit (USD)** field. The following table describes the actions.
+
+| Action | Steps | Result |
+| --- | --- | --- |
+| Set a limit | 1. Select **Edit budget** for the project.<br />2. In the **Web search: project limit** dialog, in **Web search enabled**, select **Default**, **On** or **Off**.<br />3. In **Monthly limit (USD)**, enter the limit. To block web search, enter `0`.<br />4. Select **Save**. | ELITEA saves the setting and the limit. If the limit is less than the spend of the month, ELITEA warns you that web search calls are blocked immediately. |
+| Remove the limit | 1. Select **Edit budget** for the project.<br />2. Turn on **Unlimited (exempt from platform defaults)**.<br />3. Select **Save**. | The project has no limit, and no platform default applies. |
+| Use the platform defaults | 1. Select **Edit budget** for the project.<br />2. Select **Reset to default**. | ELITEA removes the limit of the project. The platform defaults apply again. |
+
+### Manage Member Limits
+
+To change the web search limit of a member of a team project:
+
+| Action | Steps | Result |
+| --- | --- | --- |
+| Set a member limit | 1. Select **Manage member budgets** for the team project.<br />2. In the **Web search: member limits** drawer, find the member. To search, enter a name or email address.<br />3. Select **Edit member budget** for the member.<br />4. In the **Web search: member limit** dialog, enter the limit or turn on **Unlimited**.<br />5. Select **Save**. | ELITEA saves the limit of the member. A member with **Unlimited** is exempt only from the platform default. The member default of the project still applies. To override it, enter a limit for the member. |
+| Use the defaults | In the **Web search: member limit** dialog, select **Reset to default**. | ELITEA removes the limit of the member. |
+
+The drawer lists members by spend, with the **Default** or **Project default** label for inherited limits. The member default of a project applies even when the project is unlimited.
+
+<img src="../../img/admin-portal/cost-usage/web-search/member-limits-drawer.png" alt="Web search member limits drawer with the search field, the list of members with their spend and limit, and the note that a call is blocked when a budget is exceeded." width="350" />
+
+For more information, see [Usage](../../settings/project/usage).
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Budgets](./budgets)
+- [Cost & Usage Features](../features/cost-usage)
+</Callout>

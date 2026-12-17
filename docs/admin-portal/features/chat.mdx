@@ -1,16 +1,16 @@
 ---
 title: "Chat Features"
 sidebarTitle: "Chat"
-description: "Set platform-wide chat features in ELITEA Admin Portal: Auto Model Selection, voice, mentions, sharing, mid-turn input, suggestions, chat starters and Code Mode."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | updated 2026-12-16 | admin release/2.0.9@2e0dae3 | admin_ui release/2.0.9@1617580*/}
 ---
 
-In **Chat**, you can turn chat features on or off and set their defaults and limits for all projects.
+In **Chat**, you can turn chat features on or off and set their defaults and limits for all projects. The settings cover Auto Model Selection, voice, chat mentions, chat sharing, summarization testing, mid-turn input, next-input suggestions, chat starters and Code Mode. A setting applies to every user and project on the platform.
 
-To open **Chat**, go to **Features** and select **Chat** in the list on the left. Requires **Super Admin** by default.
+To open **Chat**, go to **Features** and select **Chat**. By default, only users with the **Super Admin** role can open **Chat**.
 
-{/* SCREENSHOT: ../../img/admin-portal/features/chat/chat.png | alt: Chat page of Features with the blocks Auto Model Selection, Voice Features, Chat Mentions, Chat Sharing, Summarization Testing and Mid-turn Input. */}
+<img src="../../img/admin-portal/features/chat/chat.png" alt="Chat page of Features with the list of Features pages on the left and the collapsed blocks of chat settings, with the Discard and Save buttons." />
 
-**Chat** has nine blocks. Select the title of a block to expand it. Use **Save** to save your changes, except in **Auto Model Selection** and **Summarization Testing**, which save at once. For more information, see [Features Overview](./features-overview).
+**Chat** has nine blocks. To expand a block, select its title. To save your changes, use **Save**. **Auto Model Selection** and **Summarization Testing** save at once. For more information, see [Features Overview](./features-overview).
 
 ## Auto Model Selection
 
@@ -20,7 +20,9 @@ In **Auto Model Selection**, you control the *Auto* option in the model selector
 | --- | --- | --- |
 | **Make Auto available on this platform** | Off | Makes Auto available in chats and standard agents. Pipeline model selectors keep the models that users select. When you turn it off, ELITEA blocks new Auto requests in all projects. Requests in progress finish, and model selections that users made earlier stay. |
 | **Enable Auto by default for projects** | Off | Uses Auto as the default model of projects. Projects can override it. Available only while **Make Auto available on this platform** is on. |
-| **Fallback classifier** | Not set | The model that classifies Auto requests for projects that neither chose a classifier nor set a Low-tier model in AI Providers. Select a low-tier model, for example a small or flash model. The classifier runs on every Auto request and only chooses the answering model, so a larger model adds cost and delay. Available only while **Make Auto available on this platform** is on. |
+| **Fallback classifier** | Not set | The model that classifies Auto requests for projects that neither chose a classifier nor set a low-tier model in AI Providers. Select a low-tier model, for example a small or flash model. The classifier runs on every Auto request and only chooses the answering model, so a larger model adds cost and delay. Available only while **Make Auto available on this platform** is on. |
+
+<img src="../../img/admin-portal/features/chat/auto-model-selection.png" alt="Auto Model Selection block with the switches Make Auto available on this platform and Enable Auto by default for projects and the Fallback classifier list." />
 
 If a saved classifier is no longer available, the list marks it *(unavailable)* and asks you to choose a replacement.
 
@@ -33,11 +35,13 @@ In **Voice Features**, you control voice input and output in chats and agents fo
 | **Voice Features Enabled** | On | When you turn it off, ELITEA hides all voice buttons and icons for all users. |
 | **Temporarily Disable Voice Features** | Off | When you turn it on, voice buttons stay visible but do not respond. Users see the tooltip *Temporarily disabled by admin*. Available only while **Voice Features Enabled** is on. |
 
+<img src="../../img/admin-portal/features/chat/voice-features.png" alt="Voice Features block with the switches Voice Features Enabled and Temporarily Disable Voice Features." />
+
 For more information about voice for users, see [Voice Capabilities](../../chat/voice).
 
 ## Chat Mentions
 
-In **Chat Mentions**, you set the characters that open a mention list when users enter them in a chat or in agent instructions. Each trigger must be a single character that is not a letter or a digit. Each trigger must be unique. Users see the change after they refresh the browser.
+In **Chat Mentions**, you set the characters that open a mention list when users enter one of these characters in a chat or in agent instructions. Each trigger must be a single character that is not a letter or a digit. Each trigger must be unique. Users see the change after they refresh the browser.
 
 | Setting | Default | Description |
 | --- | --- | --- |
@@ -47,15 +51,19 @@ In **Chat Mentions**, you set the characters that open a mention list when users
 | **Private Participant Trigger** | `&` | Opens the list of participants without public agents. |
 | **User Mention Trigger** | `@` | Opens the list of users. |
 
-A field shows *Must be a single non-alphanumeric character* or *Trigger must be unique* when the value is not valid. Correct such values before you save.
+<img src="../../img/admin-portal/features/chat/chat-mentions.png" alt="Chat Mentions block with five trigger fields: toolkit and tool, skill, participant, private participant and user mention." />
+
+A field shows `Must be a single non-alphanumeric character` or `Trigger must be unique` when the value is not valid. Correct such values before you save.
 
 ## Chat Sharing
 
-In **Chat Sharing**, you control how users share chats. Sharing with members of the same project stays available whatever you set here.
+In **Chat Sharing**, you control how users share chats. Sharing with members of the same project stays available regardless of these settings.
 
 | Setting | Default | Description |
 | --- | --- | --- |
 | **Enable External Chat Sharing** | On | When you turn it off, ELITEA hides the **Externally** tab of the **Share Chat** dialog and users cannot create new external links, in team and private projects. Links created earlier keep working. |
+
+<img src="../../img/admin-portal/features/chat/chat-sharing.png" alt="Chat Sharing block with the switch Enable External Chat Sharing." />
 
 For more information about sharing for users, see [Chat](../../chat/chat).
 
@@ -66,6 +74,8 @@ In **Summarization Testing**, you turn on a manual summarization trigger for pla
 | Setting | Default | Description |
 | --- | --- | --- |
 | **Allow manual Max Context Tokens (summarization testing)** | Off | When you turn it on, platform administrators see a **Max Context Tokens** input in the context management settings of a chat. The value replaces the summarization trigger of the context window mode for that chat. Other users are not affected. |
+
+<img src="../../img/admin-portal/features/chat/summarization-testing.png" alt="Summarization Testing block with the switch Allow manual Max Context Tokens." />
 
 For more information about context management, see [Managing Context and Budgets](../../chat/ctxt-bdgt).
 
@@ -78,6 +88,8 @@ In **Mid-turn Input**, you control whether users can send an extra message while
 | **Block Mid-turn Input** | Off | When you turn it on, ELITEA blocks mid-turn input on the whole platform, except in the projects that you list. |
 | **Mid-turn Input Allowed Projects** | None | The projects where mid-turn input stays allowed while the block is on. If the list is empty, ELITEA blocks mid-turn input in all projects. Appears only while **Block Mid-turn Input** is on. |
 
+<img src="../../img/admin-portal/features/chat/mid-turn-input.png" alt="Mid-turn Input block with the switch Block Mid-turn Input." />
+
 ## Next-input Suggestions
 
 In **Next-input Suggestions**, you control suggestions for the next message of the user. After an answer, ELITEA uses a low-tier model to suggest what the user can send next.
@@ -89,6 +101,8 @@ In **Next-input Suggestions**, you control suggestions for the next message of t
 | **Minimum Response Length (chars)** | 150 | ELITEA does not suggest a next input for an answer shorter than this. This avoids a second model call for short answers. |
 | **Generation Timeout (seconds)** | 15 | The longest time ELITEA waits for a suggestion. After this time, ELITEA skips the suggestion without an error. |
 
+<img src="../../img/admin-portal/features/chat/next-input-suggestions.png" alt="Next-input Suggestions block with the switch, the disallowed projects field and the minimum response length and timeout fields." />
+
 The last three settings appear only while **Enable Next-Input Suggestions** is on.
 
 ## Chat Starters
@@ -97,9 +111,11 @@ In **Chat Starters**, you limit the number of starters that an agent or pipeline
 
 | Setting | Default | Description |
 | --- | --- | --- |
-| **Max Chat Starters per Version** | 4 | The highest number of chat starters of one version. Allowed values: 1 to 10. If you lower the limit, versions that already exceed the lower limit keep their starters but cannot get more. |
+| **Max Chat Starters per Version** | 4 | The highest number of chat starters of one version. Allowed values: one to 10. If you lower the limit, versions that already exceed the lower limit keep their starters but cannot get more. |
 
-The setting has a restore icon. Select it to set the default value.
+<img src="../../img/admin-portal/features/chat/chat-starters.png" alt="Chat Starters block with the Max Chat Starters per Version field and its restore icon." />
+
+The setting has a restore icon. To set the default value, select the restore icon.
 
 ## Code Mode (beta)
 
@@ -109,6 +125,8 @@ In **Code Mode (beta)**, you control who can use Code Mode. In Code Mode, an age
 | --- | --- | --- |
 | **Enable Code Mode (beta)** | Off | Shows the **Code Mode (beta)** switch to agent authors. |
 | **Code Mode Projects** | None | The projects where Code Mode is available. If the list is empty, Code Mode is available in every project. Appears only while **Enable Code Mode (beta)** is on. |
+
+<img src="../../img/admin-portal/features/chat/code-mode.png" alt="Code Mode (beta) block with the switch Enable Code Mode and the Code Mode Projects field." />
 
 <Callout icon="book" color="#C9B896" title="See Also">
 - [Skills Features](./skills)
