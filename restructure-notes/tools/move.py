@@ -375,24 +375,29 @@ DELETED_JSON = NOTES / "deleted.json"   # [{"url": live URL, "last_file": file i
 def render_log(log):
     deleted = json.loads(DELETED_JSON.read_text(encoding="utf-8")) if DELETED_JSON.exists() else []
     gone = {d["last_file"] for d in deleted}
+    changes = json.loads((NOTES / "content-changes.json").read_text(encoding="utf-8")) if (NOTES / "content-changes.json").exists() else []
+    later = {c["old"]: c["new"] for c in changes if c["change"] == "moved"}     # moves made by hand after a batch
     L = ["# ELITEA docs restructure: change log", "",
          "Pages that moved, with their old and new addresses. Old addresses keep working: they redirect to the new ones.",
          "Pages that were deleted are listed in the last section; their old addresses no longer work.", ""]
     for b in log:
         L += [f"## {b['date']}: {b['batch']}", "", f"{len(b['pages'])} pages, {len(b['media'])} media files moved.", "",
               "| Old URL | New URL |", "|---|---|"]
-        L += [f"| `{p['old']}` | " + ("deleted later (see Deleted pages)" if p["new_file"] in gone else f"`{p['new']}`") + " |"
+        L += [f"| `{p['old']}` | " + ("deleted later (see Deleted pages)" if p["new_file"] in gone
+                                      else f"`{later.get(p['new'], p['new'])}` (moved later)" if p["new"] in later
+                                      else f"`{p['new']}`") + " |"
               for p in b["pages"]]
         L += ["", MEDIA_START, "<details><summary>Media files moved</summary>", "", "| Old | New |", "|---|---|"]
         L += [f"| `{m['old']}` | `{m['new']}` |" for m in b["media"]] + ["", "</details>", MEDIA_END, ""]
     if deleted:
-        L += ["## Deleted pages", "", "These pages no longer exist. Their old addresses show \"page not found\".", "",
-              "| Old URL | Deleted on |", "|---|---|"]
-        L += [f"| `{d['url']}` | {d['date']} |" for d in deleted] + [""]
-    changes = json.loads((NOTES / "content-changes.json").read_text(encoding="utf-8")) if (NOTES / "content-changes.json").exists() else []
+        L += ["## Deleted pages", "", "These pages no longer exist. Where a redirect is listed, the old address "
+              "opens that page; otherwise it shows \"page not found\".", "",
+              "| Old URL | Deleted on | Redirects to |", "|---|---|---|"]
+        L += [f"| `{d['url']}` | {d['date']} | " + (f"`{d['redirect']}`" if d.get("redirect") else "None") + " |"
+              for d in deleted] + [""]
     if changes:
-        L += ["## Merged, added and rewritten pages", "",
-              "Changes to page content and fixed redirects, not moves. Admin Portal pages were never published, so they need no redirects.", "",
+        L += ["## Merged, added, moved and rewritten pages", "",
+              "Changes made by hand, outside the move batches: page content, moves, new pages and fixed redirects. Admin Portal pages were never published, so they need no redirects.", "",
               "| Date | Change | Old URL | New URL | Note | Commit |", "|---|---|---|---|---|---|"]
         L += [f"| {c['date']} | {c['change']} | " + (f"`{c['old']}`" if c["old"] else "") + f" | `{c['new']}` | {c['note']} | `{c['commit']}` |"
               for c in changes] + [""]
@@ -402,8 +407,8 @@ def render_log(log):
               "and which pages are hidden or out of the menu, is in [Navigation changes](./navigation-changes.md).", ""]
     if (NOTES / "deleted-media.md").exists():
         L += ["## Deleted media", "",
-              "Media files that no page used were deleted. The full list, and how to restore a file, "
-              "is in [Deleted unused media](./deleted-media.md).", ""]
+              "Media files deleted during the restructure: unused files, and files removed with deleted or updated pages. "
+              "The full list, and how to restore a file, is in [Deleted media](./deleted-media.md).", ""]
     full = "\n".join(L)
     LOG_MD.write_text(full.replace(MEDIA_START + "\n", "").replace(MEDIA_END + "\n", ""), encoding="utf-8")
     LOG_PAGES_MD.write_text(pages_only(full, log), encoding="utf-8")

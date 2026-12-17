@@ -432,7 +432,7 @@ Pages that were deleted are listed in the last section; their old addresses no l
 | `/how-tos/pipelines/nodes/control-flow-nodes` | `/pipelines/nodes/control-flow-nodes` |
 | `/how-tos/pipelines/nodes/execution-nodes` | `/pipelines/nodes/execution-nodes` |
 | `/how-tos/pipelines/nodes/interaction-nodes` | `/pipelines/nodes/interaction-nodes` |
-| `/how-tos/pipelines/nodes/iteration-nodes` | `/pipelines/nodes/iteration-nodes` |
+| `/how-tos/pipelines/nodes/iteration-nodes` | `/archive/iteration-nodes` (moved later) |
 | `/how-tos/pipelines/nodes/overview` | `/pipelines/nodes/overview` |
 | `/how-tos/pipelines/nodes/utility-nodes` | `/pipelines/nodes/utility-nodes` |
 
@@ -1587,10 +1587,10 @@ Pages that were deleted are listed in the last section; their old addresses no l
 
 | Old URL | New URL |
 |---|---|
-| `/getting-started/chat-quick-start` | `/archive/check/chat-quick-start` |
+| `/getting-started/chat-quick-start` | deleted later (see Deleted pages) |
 | `/getting-started/connect-toolkits-quick-start` | `/archive/check/connect-toolkits-quick-start` |
 | `/getting-started/create-artifact` | `/archive/check/create-artifact` |
-| `/home/onboarding-tips` | `/archive/check/onboarding-tips` |
+| `/home/onboarding-tips` | deleted later (see Deleted pages) |
 | `/support/faqs` | deleted later (see Deleted pages) |
 
 <details><summary>Media files moved</summary>
@@ -2011,16 +2011,21 @@ Pages that were deleted are listed in the last section; their old addresses no l
 
 ## Deleted pages
 
-These pages no longer exist. Their old addresses show "page not found".
+These pages no longer exist. Where a redirect is listed, the old address opens that page; otherwise it shows "page not found".
 
-| Old URL | Deleted on |
-|---|---|
-| `/support/faqs` | 2026-12-10 |
-| `/support/additional-resources` | 2026-12-10 |
+| Old URL | Deleted on | Redirects to |
+|---|---|---|
+| `/support/faqs` | 2026-12-10 | None |
+| `/support/additional-resources` | 2026-12-10 | None |
+| `/archive/check/chat-quick-start` | 2026-12-17 | `/getting-started/basic-scenarios` |
+| `/archive/check/onboarding-tips` | 2026-12-17 | `/getting-started/basic-scenarios` |
+| `/archive/quick-start` | 2026-12-17 | None |
+| `/archive/very-quick-start` | 2026-12-17 | None |
+| `/getting-started/create-personal-access-token` | 2026-12-16 | `/settings/personal/personal-tokens` |
 
-## Merged, added and rewritten pages
+## Merged, added, moved and rewritten pages
 
-Changes to page content and fixed redirects, not moves. Admin Portal pages were never published, so they need no redirects.
+Changes made by hand, outside the move batches: page content, moves, new pages and fixed redirects. Admin Portal pages were never published, so they need no redirects.
 
 | Date | Change | Old URL | New URL | Note | Commit |
 |---|---|---|---|---|---|
@@ -2031,7 +2036,15 @@ Changes to page content and fixed redirects, not moves. Admin Portal pages were 
 | 2026-12-11 | rewritten | `/admin-portal/glossary` | `/admin-portal/glossary` | Restructured | `cd210b9` |
 | 2026-12-11 | rewritten | `/index` | `/index` | Section cards rewritten for the 7 new tabs; the Support card link to /archive/check/onboarding-tips replaced | `a6d7822` |
 | 2026-12-11 | rewritten | `/glossary` | `/glossary` | Title changed to ELITEA Glossary | `a6d7822` |
-| 2026-12-11 | redirect fixed | `/release-notes//rn-2-0-6` | `/release-notes/rn-2-0-6` | Redirect source had a double slash and never matched; it now leads to /release-notes/archived/rn-2-0-6 | `not committed` |
+| 2026-12-11 | redirect fixed | `/release-notes//rn-2-0-6` | `/release-notes/rn-2-0-6` | Redirect source had a double slash and never matched; it now leads to /release-notes/archived/rn-2-0-6 | `0450562` |
+| 2026-12-14 | rewritten | `/toolkits/office/sharepoint_toolkit` | `/toolkits/office/sharepoint_toolkit` | Updated by Hrach Sargsyan (PR #242): new SharePoint app registration flow, 18 new images, 8 old images deleted | `a6208ec` |
+| 2026-12-15 | rewritten | `/getting-started/contact-support` | `/getting-started/contact-support` | Rewritten | `431764e` |
+| 2026-12-16 | added |  | `/getting-started/quick-start` | New page: Your first 5 steps in ELITEA | `2088881` |
+| 2026-12-16 | added |  | `/getting-started/basic-scenarios` | New page: Basic Scenarios for ELITEA Newcomers; replaces the chat quick start and onboarding tips (their old addresses redirect here) | `5be1f9a` |
+| 2026-12-17 | rewritten | `/glossary` | `/glossary` | Glossary rewritten; removed legacy entries moved to Legacy Glossary | `dee124b` |
+| 2026-12-17 | moved | `/pipelines/nodes/iteration-nodes` | `/archive/iteration-nodes` | Moved to archive by hand; redirects added for both old addresses; 2 links in pipelines/nodes/overview now point to control-flow-nodes#router-node | `78c967b` |
+| 2026-12-17 | added |  | `/archive/legacy-documentation` | New page: Legacy Documentation | `78c967b` |
+| 2026-12-17 | added |  | `/archive/legacy-glossary` | New page: Legacy Glossary | `78c967b` |
 
 ## Navigation changes
 
@@ -2039,4 +2052,4 @@ The menu was rebuilt into 7 tabs. Addresses did not change. Where each page now 
 
 ## Deleted media
 
-Media files that no page used were deleted. The full list, and how to restore a file, is in [Deleted unused media](./deleted-media.md).
+Media files deleted during the restructure: unused files, and files removed with deleted or updated pages. The full list, and how to restore a file, is in [Deleted media](./deleted-media.md).
