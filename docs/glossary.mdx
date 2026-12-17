@@ -2,409 +2,568 @@
 title: "ELITEA Glossary"
 ---
 
-This glossary provides definitions for key terms, components, and features used across the ELITEA platform.
+This glossary defines key terms, components, and features used across the ELITEA platform.
 
 ## A
 
-**AI Configuration**
-: A project-level settings page where you configure models and storage used by ELITEA features (for example, LLM providers, embedding models, and vector storage such as PgVector).
+<AccordionGroup>
+<Accordion title="Agent">
+A customizable virtual assistant or bot within ELITEA that automates specific tasks or sets of tasks. Agents combine external toolkits to make informed decisions and perform action.
+</Accordion>
 
-**Agent**
-: A customizable virtual assistant or bot within ELITEA that automates specific tasks or sets of tasks. Agents combine external toolkits to make informed decisions and perform actions. They can integrate with external services like GitHub, Jira, or Salesforce to create powerful automation workflows.
+<Accordion title="Agent Evaluation">
+A feature that measures how well an agent performs against a repeatable set of test cases. You create a dataset of inputs, define dimensions that describe a good response and run the test cases as a suite against an agent version. Responses are scored by an AI judge model, a custom validation script, a human reviewer or a combination of these. ELITEA keeps every run in a history.
+</Accordion>
 
-**Agent HUB**
-: A dedicated shared library menu in ELITEA that provides centralized access to community-published agents. Similar to a marketplace, Agent HUB serves as a discovery hub where users can browse, search, and instantly use pre-built AI agents created by the ELITEA community. All agents undergo moderation review before publication, and users can like, fork, and add agents to conversations with one click.
+<Accordion title="AI Configurations">
+A section in the project settings that shows the connection details of the project. External tools use these details to call project models through ELITEA.
+</Accordion>
 
-**Agent Studio**
-: **Legacy / alternate term:** An older or alternate name used in some documentation for **Agent HUB**.
+<Accordion title="AI Personality">
+A personal settings tab where you choose the default persona of your chat assistant and add custom instructions for each persona. For more information, see [Persona](#persona).
+</Accordion>
 
-**Analytics**
-: A project-scoped settings section that provides real-time visibility into platform usage, including AI model calls, tool executions, user activity, agent runs, and health metrics for the currently selected project.
+<Accordion title="AI Providers">
+The project settings page where you set up and choose the default models and storage for ELITEA features: large language models (LLMs), embedding models, vector storage (for example, PgVector), image generation, speech recognition (ASR) and text-to-speech (TTS).
+</Accordion>
 
-**Application**
-: A purpose-built, application-level integration in ELITEA that delivers a focused workflow or interface for a specific domain, such as documentation generation or codebase exploration. Applications are complete solutions rather than general-purpose toolkits.
+<Accordion title="Analytics">
+A project-scoped settings section that provides real-time visibility into platform usage, including AI model calls, tool executions, user activity, agent runs and health metrics for the selected project.
+</Accordion>
 
-**Artifact**
-: A temporary file storage system in ELITEA that allows sharing and storing text-based files between agents and workflows. Artifacts are organized in buckets and provide temporary storage for data and context during agent operations, enabling create, read, update, and delete operations.
+<Accordion title="Application">
+A purpose-built, application-level integration in ELITEA that delivers a focused workflow or interface for a specific domain, such as documentation generation or codebase exploration. Applications are complete solutions rather than general-purpose toolkits.
+</Accordion>
 
-**Authentication**
-: The security process used to verify access to external platforms and services. ELITEA supports various authentication methods including Basic, Bearer tokens, API keys, passwords, and private keys, often managed through the Secrets feature.
+<Accordion title="Artifact">
+A file storage system in ELITEA. Files are kept in buckets, can be of any type and are deleted automatically according to the retention policy of the bucket. Agents and pipelines can create, read, update and delete artifact files.
+</Accordion>
+
+<Accordion title="Ask User">
+A built-in module with which an agent can ask you clarifying questions during a conversation.
+</Accordion>
+
+<Accordion title="Authentication">
+The security process used to verify access to external platforms and services. ELITEA supports various authentication methods including Basic, Bearer tokens, API keys, passwords and private keys, often managed through the Secrets feature.
+</Accordion>
+
+<Accordion title="Auto">
+An automatic model selection option. When *Auto* is turned on, ELITEA selects a model for each task.
+</Accordion>
+</AccordionGroup>
 
 ## B
 
-**Bucket**
-: A container or organizational unit within ELITEA's Artifacts system used to group and store related files. Buckets provide temporary file storage for agents and workflows, allowing users to create, manage, and organize files by project or purpose. Each bucket can contain multiple files and supports operations like upload, download, and deletion.
+<AccordionGroup>
+<Accordion title="Back Up & Restore" id="back-up-restore">
+A section in settings where you download the project data as an encrypted backup file or restore the project from such a file. A backup always includes agents, skills, pipelines, toolkits and Model Context Protocol (MCP) servers. You can also include chats, with or without their attachments, and skill attachments. Credentials, tokens and other secrets are never included, so they are not restored. Unlike [Export](#export), which saves single entities, a backup covers the whole project.
+</Accordion>
+
+<Accordion title="Bucket">
+A container in the Artifacts system that groups related files. Each bucket has a unique name and a retention policy that deletes files automatically after a set period. Buckets can contain nested folders, up to 10 levels deep, and support upload, download and deletion.
+</Accordion>
+</AccordionGroup>
 
 ## C
 
-**Canvas**
-: An interactive editing workspace within ELITEA Chat that appears automatically when AI generates code, tables, or Mermaid diagrams. Canvas provides instant editing capabilities with syntax highlighting, version control through undo/redo, and flexible exporting options. It supports three content types: code blocks (for programming languages), tables (for structured data), and Mermaid diagrams (for visual flowcharts and diagrams), eliminating the need for external editing tools.
+<AccordionGroup>
+<Accordion title="Canvas">
+An interactive editing workspace in ELITEA Chat. Canvas offers syntax highlighting, undo, redo, copy and download. Chat also uses canvas editors to create and edit agents, pipelines, toolkits and MCPs.
+</Accordion>
 
-**Chat**
-: The conversational interface in ELITEA where users interact with AI models, agents, and pipelines. Chat brings together all ELITEA components in a natural interface for human-AI collaboration.
+<Accordion title="Chat">
+The conversational interface in ELITEA where users interact with AI models, agents and pipelines. Chat brings together all ELITEA components in a natural interface for human-AI collaboration.
+</Accordion>
 
-**Collection**
-: **Legacy:** A curated group of related entities organized for access and sharing. This term is kept for older documentation and may not be available in the current ELITEA UI.
+<Accordion title="Chat Starter">
+A predefined prompt or question configured in an agent or pipeline that helps users start a conversation. Chat starters show what the agent or pipeline can do and how to interact with it. Chat starters were earlier called *conversation starters*.
+</Accordion>
 
-**Configuration**
-: The setup and customization settings for various ELITEA components. This includes defining parameters for integrations, toolkits, agents, pipelines, and other platform features to match specific requirements and use cases.
+<Accordion title="Code Mode">
+A built-in module that changes how an agent uses its toolkits. Instead of calling tools one by one, the agent writes one Python program that calls the tools it needs and processes the results. The program runs in an isolated sandbox, and only the printed result returns to the agent. Code Mode is available for agents only, not in chat, and only when a platform administrator turns on Code Mode.
+</Accordion>
 
-**Context Budget**
-: A real-time widget displaying token usage metrics across Chat conversations, Agent runs, Pipeline executions, and Application configurations. The Context Budget provides immediate visibility into context consumption, showing how many tokens have been used and how many remain available within the current model's context window.
+<Accordion title="Complexity">
+A project settings tab that shows how much context, reasoning and tool use each run of an agent or pipeline needs. Each run gets a score in complexity units and a label.
+</Accordion>
 
-**Context Management**
-: An intelligent feature that automatically controls conversation token usage through message pruning and summarization. When enabled via a project-level secret, context management helps maintain conversation continuity while staying within model token limits by automatically managing message history, generating summaries of older conversations, and preserving important messages.
+<Accordion title="Configuration">
+The setup and customization settings for various ELITEA components. This includes defining parameters for integrations, toolkits, agents, pipelines and other platform features to match specific requirements and use cases.
+</Accordion>
 
-**Context Window**
-: The maximum amount of text (measured in tokens) that an AI model can process in a single request, including both input and output. The context window represents the model's "memory capacity" for a conversation or task. Different models have different context window sizes, ranging from thousands to hundreds of thousands of tokens. Managing context window usage is crucial for maintaining effective conversations and preventing errors when processing large documents or long discussions.
+<Accordion title="Context Management">
+A feature that controls the token usage of a conversation through message pruning and summarization. It is turned on by default. The **Context management** indicator in Chat and in the agent and pipeline test panels shows the tokens, messages and summaries used, the window mode and the approximate cost.
+</Accordion>
 
-**Conversation Starter**
-: Pre-defined prompts or questions configured in agents or pipelines that help users initiate interactions. Conversation starters provide suggested entry points for engaging with AI components, making it easier for users to understand what the component can do and how to interact with it effectively.
+<Accordion title="Context Window">
+The maximum amount of text (measured in tokens) that an AI model can process in a single request, including both input and output. The context window limits how much of a conversation the model can process. Different models have different context window sizes. Managing context window usage is crucial for maintaining effective conversations and preventing errors when processing large documents or long discussions.
+</Accordion>
 
-**Credential**
-: Secure authentication information (API keys, OAuth tokens, usernames, passwords) used to connect ELITEA agents and toolkits to external platforms. Credentials are managed centrally through the Credentials menu for security and convenience.
+<Accordion title="Creativity">
+A setting for standard AI models that controls response randomness and diversity. It is a slider with five levels that map to the model temperature. Lower levels produce more focused outputs, and higher levels produce more diverse outputs. Reasoning models show the **Reasoning** setting instead.
+</Accordion>
 
-**Creativity (1-5)**
-: A parameter available for standard AI models (such as GPT-4o) that controls response randomness and diversity. Lower values (1-2) produce more focused and deterministic outputs, while higher values (4-5) generate more diverse and creative responses. Level 3 provides a balanced approach between focus and creativity. This setting is distinct from the Reasoning parameter used in reasoning models.
+<Accordion title="Credential">
+Secure authentication information (API keys, OAuth tokens, usernames, passwords) used to connect ELITEA agents and toolkits to external platforms. Credentials can be private or shared.
+</Accordion>
+</AccordionGroup>
 
 ## D
 
-**Data Analysis (Module)**
-: A built-in module that enables Pandas-style data analysis in Chat and agents without creating a separate toolkit.
+<AccordionGroup>
+<Accordion title="Data Analysis">
+A built-in module that enables Pandas-style data analysis in Chat and agents without creating a separate toolkit.
+</Accordion>
 
-**Datasource**
-: **Legacy:** A repository concept used in older ELITEA versions for connecting external or project data to AI workflows. This term is kept for older documentation and may not be available in the current ELITEA UI.
+<Accordion title="Default Modules">
+A section in the project settings where you set the modules that are turned on by default in the project.
+</Accordion>
+
+<Accordion title="Discover">
+The tab of **Agents** and **Skills** that lists published entities shared by the community. On **Discover**, you can like, fork and export a published agent or start a chat with it. Before publication, every entity passes automatic validation: rule checks and an AI quality check. Earlier called *Agent HUB* and *ELITEA Catalog*.
+</Accordion>
+</AccordionGroup>
 
 ## E
 
-**ELITEA**
-: The comprehensive platform for working with Generative AI and managing data-driven projects. ELITEA provides tools for creating, organizing, and collaborating on agents, pipelines, and collections.
+<AccordionGroup>
+<Accordion title="Edge">
+A connection between two nodes in a pipeline. Edges define the flow of execution. Earlier called *transition*.
+</Accordion>
 
-**ELITEA Code**
-: AI-powered IDE extensions for VS Code and IntelliJ that integrate with the ELITEA platform. These extensions provide intelligent code suggestions, automated test generation, code commenting, and access to ELITEA's agents directly within development environments.
+<Accordion title="Elitea Builder">
+A built-in module for creating and editing agents, pipelines and skills from a chat.
+</Accordion>
 
-**Elitea MCP Client**
-: A local client that connects ELITEA to STDIO-based MCP servers running on your machine, so MCP tools can be used in Chat, agents, and pipelines.
+<Accordion title="ELITEA Code">
+AI-powered IDE extensions for VS Code and JetBrains IDEs that integrate with the ELITEA platform. These extensions provide intelligent code suggestions, automated test generation, code commenting and access to ELITEA agents directly within development environments.
+</Accordion>
 
-**Embedding Model**
-: AI models used to convert text and documents into vector representations that can be searched and retrieved to provide context to LLMs.
+<Accordion title="Elitea MCP Client">
+A local client that connects ELITEA to STDIO-based MCP servers running on your machine, so MCP tools can be used in chats, agents and pipelines.
+</Accordion>
 
-**Entity**
-: A general term for the main components in ELITEA: Agents, Pipelines, Collections, and Artifacts. Entities can be organized, shared, and managed within projects.
+<Accordion title="Embedding Model">
+AI models used to convert text and documents into vector representations that can be searched and retrieved to provide context to LLMs.
+</Accordion>
 
-**Entrypoint**
-: The initial configuration or starting point for agents and pipelines that defines how they begin execution. Entrypoints specify the entry conditions, parameters, and initial state when an agent or pipeline is triggered, providing the foundation for automated workflows and interactions.
+<Accordion title="Entity">
+A general term for the main components in ELITEA: agents, pipelines, skills, toolkits, MCPs, applications and credentials. Entities can be organized, shared and managed within projects.
+</Accordion>
 
-**Export**
-: A feature that allows users to download and save ELITEA entities (agents, pipelines, collections) as files for backup, sharing, or migration purposes. Exported entities can be imported into other ELITEA projects or instances, enabling portability and collaboration across different environments.
+<Accordion title="Entrypoint">
+The pipeline node where execution starts. To set it, select **Make entrypoint** on a node. Condition and decision nodes cannot be the entrypoint.
+</Accordion>
+
+<Accordion title="Export" id="export">
+A feature for downloading and saving ELITEA entities (agents, pipelines, toolkits, chats and schedules) as files for backup, sharing or migration. Exported entities can be imported into other ELITEA projects or instances. For a backup of the whole project, see [Back Up & Restore](#back-up-restore).
+</Accordion>
+</AccordionGroup>
 
 ## F
 
-**Flow Designer**
-: A visual interface for creating and managing pipelines in ELITEA. The Flow Designer allows users to drag and drop nodes, connect workflows, and design complex automation processes without requiring code.
+<AccordionGroup>
+<Accordion title="Flow Designer">
+A visual interface for creating and managing pipelines in ELITEA. In the Flow Designer, you can drag and drop nodes, connect workflows and design complex automation processes without code.
+</Accordion>
 
-**Feedback**
-: A user interface feature that allows users to provide ratings, comments, and suggestions about the ELITEA platform. The Feedback icon, typically located in the bottom left of the screen, enables users to share their experiences, report issues, and contribute to platform improvement by submitting structured feedback to the development team.
+<Accordion title="Folder">
+A group for chats, agents, pipelines, skills, toolkits, MCPs or credentials. When a project has many items, folders keep related items together, for example by team, task or customer, so you can find them faster. You can filter a list by folder and pin the folders you use most often. In team projects, folders also help control access: you can restrict who can use the items in a folder.
+</Accordion>
 
-**Fork**
-: The process of creating a personal copy of an existing entity (agent, pipeline, or collection) from another user's shared work from the "Team" project. Forking allows users to customize and modify the copied entity without affecting the original, enabling experimentation and personalization while building upon existing work.
+<Accordion title="Fork">
+The process of creating your own copy of a published agent, pipeline, skill or toolkit in the current project. You can change the copy without affecting the original.
+</Accordion>
+</AccordionGroup>
 
 ## H
 
-**Help Center**
-: A central hub for ELITEA learning and reference materials, including documentation, release notes, video walkthroughs, tutorials, and interactive tours. Its content is configured by the platform administrator.
+<AccordionGroup>
+<Accordion title="Help Center">
+A central hub for ELITEA learning and reference materials, including documentation, release notes, video walkthroughs, tutorials and interactive tours.
+</Accordion>
 
-**High-tier**
-: A model tier label in AI Configuration used for more capable, more expensive models intended for complex workflows such as multi-step reasoning or heavy tool usage.
+<Accordion title="High-tier">
+A model tier for models used on complex tasks that require stronger reasoning or higher-quality responses.
+</Accordion>
 
-**HITL Node**
-: A pipeline control-flow node that introduces a human-in-the-loop review or decision point, allowing a pipeline to pause, present a message to a user, and continue based on the selected outcome or route.
+<Accordion title="Human-in-the-loop (HITL) Node">
+A pipeline node that pauses the flow for human input or approval. It shows a message to the user and continues along the approve, edit or reject route. By default, the reject route goes to the end of the pipeline.
+</Accordion>
+</AccordionGroup>
 
 ## I
 
-**Import**
-: A feature that allows users to upload and restore ELITEA entities (agents, pipelines, collections) from previously exported files. Import functionality enables users to migrate content between projects, restore backups, or share work across different ELITEA instances, maintaining the original configurations and relationships.
+<AccordionGroup>
+<Accordion title="Image Creation">
+A built-in module that creates images in Chat and agents. It uses the models set in **AI Providers** > **Image Generation**.
+</Accordion>
 
-**Indexing**
-: The process of extracting content from files, toolkits, and other sources and storing it in vector storage so it can be retrieved with semantic search tools.
+<Accordion title="Import">
+A feature for uploading and restoring ELITEA entities (agents, pipelines and skills) and chats from previously exported files. With import, you can migrate content between projects, restore backups or share work across ELITEA instances. Imported entities keep their original configurations and relationships.
+</Accordion>
 
-**Inventory**
-: An ELITEA Application that helps teams inspect a code estate, map key components, and understand service relationships and ownership before planning changes.
+<Accordion title="Indexing">
+The process of extracting content from files, toolkits and other sources and storing it in vector storage so it can be retrieved with semantic search tools.
+</Accordion>
 
-**Instruction**
-: The core directive or guidance text that defines how an AI component (agent or pipeline) should behave and respond. Instructions serve as the primary programming mechanism for AI entities, specifying their purpose, behavior patterns, constraints, and objectives. Well-crafted instructions are crucial for achieving desired AI performance and outcomes.
+<Accordion title="Instruction">
+The core directive or guidance text that defines how an AI component (agent or pipeline) should behave and respond. Instructions serve as the primary programming mechanism for AI entities, specifying their purpose, behavior patterns, constraints and objectives. Well-crafted instructions are crucial for achieving desired AI performance and outcomes.
+</Accordion>
 
-**Integration**
-: A configuration that establishes connections between ELITEA and external platforms such as Jira, Confluence, GitHub, GitLab, QTest, TestRail, Salesforce, and others. Integrations make external services available for use within agents and pipelines.
+<Accordion title="Integration">
+A configuration that establishes connections between ELITEA and external platforms such as Jira, Confluence, GitHub, GitLab, QTest, TestRail, Salesforce and others. Integrations make external services available for use within agents and pipelines.
+</Accordion>
 
-**Modules**
-: Built-in capabilities you can enable in Chat or agent configuration (for example, Planner, Python Sandbox, Data Analysis, Swarm Mode, and Smart Tools Selection) without setting up external integrations.
-
-**Interrupt (Pipeline)**
-: A pipeline execution pause point (Interrupt Before/After) that stops a run for review or intervention at specific nodes.
+<Accordion title="Inventory">
+An ELITEA application that helps teams inspect a code estate, map key components and understand service relationships and ownership before planning changes.
+</Accordion>
+</AccordionGroup>
 
 ## L
 
-**Langfuse**
-: A third-party observability platform that can be integrated with ELITEA to capture tracing and execution telemetry for agents and pipelines.
+<AccordionGroup>
+<Accordion title="Langfuse">
+A third-party observability platform that can be integrated with ELITEA to capture tracing and execution telemetry for agents and pipelines.
+</Accordion>
 
-**Likes**
-: A social engagement feature that allows users to express approval or appreciation for entities (agents, pipelines, collections) in the ELITEA platform. Likes help identify popular and useful content within the community, providing feedback to creators and helping other users discover valuable resources.
+<Accordion title="Large Language Model (LLM)">
+A type of AI model that processes and generates human-like text. ELITEA supports various LLM providers and models. You can select a model for each task and configure parameters such as creativity and token limits.
+</Accordion>
 
-**LLM (Large Language Model)**
-: AI models that process and generate human-like text. ELITEA supports various LLM providers and models, allowing users to select appropriate models for different tasks and configure parameters like temperature and token limits.
+<Accordion title="Local MCP">
+An MCP connection that uses a locally running MCP server (STDIO transport) connected through the Elitea MCP Client.
+</Accordion>
 
-**Local MCP**
-: An MCP connection that uses a locally running MCP server (STDIO transport) connected through the Elitea MCP Client.
-
-**Low-tier**
-: A model tier label in AI Configuration used for cheaper, faster models intended for routine tasks such as formatting, simple edits, or lightweight automation.
+<Accordion title="Low-tier">
+A model tier for fast, low-cost models used on routine background tasks.
+</Accordion>
+</AccordionGroup>
 
 ## M
 
-**Max Completion Tokens**
-: A parameter that sets the maximum number of tokens (words, punctuation, or parts of words) that an AI model can generate in a single response. This setting helps control response length and manage computational costs by preventing excessively long outputs.
+<AccordionGroup>
+<Accordion title="Max Completion Tokens">
+A parameter that sets the maximum number of tokens (words, punctuation, or parts of words) that an AI model can generate in a single response. This setting helps control response length and manage computational costs by preventing excessively long outputs.
+</Accordion>
 
-**MCP (Model Context Protocol)**
-: A standardized protocol that enables ELITEA to integrate with external MCP servers, extending the platform's capabilities by accessing tools and services from third-party implementations. MCPs can be Local (connected through STDIO transport via the Elitea MCP Client) or Remote (HTTP/HTTPS-based servers). Once configured, MCP tools become available to agents, pipelines, and conversations for browser automation, repository operations, API integrations, and other domain-specific tasks.
+<Accordion title="Max Output Tokens">
+A field in the model configuration in **AI Providers** that sets the maximum number of tokens the model can generate in one response. The value must be less than or equal to the context window of the model.
+</Accordion>
 
-**MCP Node**
-: A pipeline node type used to execute tools from a connected MCP server (instead of executing toolkit tools). 
+<Accordion title="MCP Node">
+A pipeline node, shown as **MCP**, that runs tools from a connected MCP server instead of toolkit tools.
+</Accordion>
 
-**MCP Server**
-: An external service or local process that implements the Model Context Protocol and exposes tools that ELITEA can discover and use through MCP connections.
+<Accordion title="MCP Server">
+An external service or local process that implements the Model Context Protocol and exposes tools that ELITEA can discover and use through MCP connections.
+</Accordion>
 
-**Make Tools Available by MCP**
-: An optional toolkit setting that exposes selected toolkit tools to external MCP clients, allowing those tools to be discovered and used through Model Context Protocol connections.
+<Accordion title="Memory">
+A personal settings tab where you set your default context window and automatic summarization for new chats.
+</Accordion>
 
-**Model Selector**
-: A user interface dropdown component in ELITEA Chat that allows users to choose which AI model to use for their conversations. The model selector displays available LLM models from various providers and enables quick switching between models during a conversation. It typically appears at the top of the chat interface and may include additional model settings configuration options.
+<Accordion title="Model Context Protocol (MCP)">
+A standardized protocol that enables ELITEA to integrate with external MCP servers, so agents and pipelines can use tools and services from third-party servers. MCPs can be Local (connected through STDIO transport via the Elitea MCP Client) or Remote (HTTP or HTTPS servers). Once configured, MCP tools become available to agents, pipelines and conversations for browser automation, repository operations, API integrations and other domain-specific tasks.
+</Accordion>
 
-**Moderator**
-: A designated user role in ELITEA with special permissions to review, approve, or reject content submissions for publication to shared spaces. Moderators are typically QA professionals or experienced users who evaluate the quality, security, and appropriateness of agents, pipelines, and collections before they become publicly available, ensuring that shared resources meet community standards and best practices.
+<Accordion title="Model Selector">
+A dropdown in ELITEA Chat for choosing the AI model of a conversation. The model selector displays available LLM models from various providers, and you can switch between models during a conversation. It appears under the message input and can include additional model settings.
+</Accordion>
 
-**Monitoring**
-: **Legacy / broader term:** An older or broader term used for analytics and tracking capabilities in ELITEA, including usage patterns, performance metrics, token consumption, engagement rates, and system health across agents, pipelines, and the overall platform.
+<Accordion title="Modules">
+Built-in capabilities you can turn on in Chat or in an agent configuration without setting up external integrations: for example, Planner, Python Sandbox, Data Analysis, Image Creation, Ask User, Elitea Builder, Swarm Mode, Smart Tools Selection, Web Search and Code Mode (beta). Web Search and Code Mode are available only when an administrator turns them on.
+</Accordion>
+</AccordionGroup>
 
 ## N
 
-**Nested Agent**
-: An agent that is integrated as a component within another agent's toolkit or pipeline configuration. Nested agents enable modular design by allowing specialized agents to be reused as building blocks within larger workflows. They inherit the parent context and can perform specific sub-tasks while maintaining their own configurations and capabilities.
+<AccordionGroup>
+<Accordion title="Nested Pipeline">
+A pipeline that is added as a component within another pipeline. With nested pipelines, you can break complex processes into reusable sub-pipelines.
+</Accordion>
 
-**Nested Pipeline**
-: A pipeline that is incorporated as a component within another pipeline workflow. Nested pipelines enable hierarchical workflow design, allowing complex processes to be broken down into reusable sub-workflows. They can be configured through SubGraph nodes in the Flow Designer and help maintain clean, modular pipeline architectures.
-
-**Node**
-: Individual components or steps within a pipeline workflow. Nodes can be LLM interactions, tool calls, functions, loops, conditions, or decisions that connect to form automated processes.
+<Accordion title="Node">
+A step within a pipeline workflow. Nodes connect to form automated processes. Node types include LLM, Agent, Toolkit, MCP, Code, Function, Tool, Router, Condition, Decision, Loop, Loop from tool, State modifier, Printer, Human-in-the-loop and Custom.
+</Accordion>
+</AccordionGroup>
 
 ## O
 
-**OAuth 2.0**
-: A common authentication method that allows ELITEA to access third-party services without storing user passwords, often used by remote MCP servers and enterprise integrations.
+<AccordionGroup>
+<Accordion title="OAuth 2.0">
+A common authentication method with which ELITEA can access third-party services without storing user passwords, often used by remote MCP servers and enterprise integrations.
+</Accordion>
 
-**OpenAI-BaseURL**
-: A configuration parameter that specifies the base API endpoint URL for OpenAI-compatible services. This setting allows ELITEA to connect to alternative LLM providers that implement OpenAI's API specification, enabling flexibility in model provider selection while maintaining compatibility with OpenAI's interface standards. Custom BaseURL configurations are useful for connecting to self-hosted models, proxy services, or alternative AI providers.
+<Accordion title="OpenAI-Project">
+A read-only field in **Settings** > **General** > **AI Configurations**. It shows the project identifier used in OpenAI-compatible configurations when a model project is available. External tools use it together with **OpenAI-BaseURL** to call project models through ELITEA.
+</Accordion>
+</AccordionGroup>
 
 ## P
 
-**Participant**
-: An active entity in an ELITEA conversation, including AI models, agents, pipelines, toolkits, and human team members. Participants can be added to conversations to provide specific capabilities, expertise, or functionality. The Participants panel in Chat allows users to manage which entities are available during a conversation, enabling multi-participant collaboration and access to diverse capabilities.
+<AccordionGroup>
+<Accordion title="Participant">
+An active entity in ELITEA chats. Chat participants can be AI participants (AI models, agents, pipelines and toolkits) or human participants (team members). Participants provide specific capabilities and expertise and enable collaboration in one chat.
+</Accordion>
 
-**Personal Access Token (PAT)**
-: A secure authentication credential used to access external platforms and services programmatically. In ELITEA, Personal Access Tokens are commonly used for integrations with platforms like GitHub, GitLab, Jira, and other external services, providing a more secure alternative to using passwords for API authentication.
+<Accordion title="Persona" id="persona">
+A personality style that shapes how the ELITEA assistant talks to you in chats: its tone, level of detail and approach. For example, a persona can make the assistant balanced and professional, precise and testing-focused or skeptical and challenging your assumptions. You can also turn the personality off or add your own instructions to a persona.
+</Accordion>
 
-**Persona**
-: A predefined character or role configuration that shapes an agent's behavior, communication style, and domain expertise. Personas help customize agent responses to match specific professional roles (such as QA engineer, business analyst, or developer) or behavioral patterns, ensuring that agent interactions are contextually appropriate and aligned with user expectations.
+<Accordion title="Personal Access Token (PAT)">
+A secure authentication credential used to access external platforms and services programmatically. In ELITEA, personal access tokens are commonly used for integrations with platforms such as GitHub, GitLab, Jira and other external services, providing a more secure alternative to using passwords for API authentication.
+</Accordion>
 
-**PgVector**
-: A Postgres-based vector storage option used by ELITEA to store embeddings for indexing and semantic search features.
+<Accordion title="Personal Tokens">
+A personal settings tab where you create ELITEA personal access tokens, for example for IDE extensions in VS Code and JetBrains IDEs.
+</Accordion>
 
-**Pipeline**
-: Automated workflows that connect sequences of states, actions, and decisions to streamline complex processes. Pipelines can integrate with toolkits and external APIs, and are designed using either the visual Flow Designer or programmatic YAML configuration.
+<Accordion title="PgVector">
+A Postgres-based vector storage option used by ELITEA to store embeddings for indexing and semantic search features.
+</Accordion>
 
-**Planner (Module)**
-: A built-in module that helps you break work into steps (a plan) and track progress within Chat or an agent conversation. Also called: Internal Planner.
+<Accordion title="Pipeline">
+An automated workflow that connects sequences of states, actions and decisions to streamline complex processes. Pipelines can integrate with toolkits and external APIs and are designed using either the visual Flow Designer or programmatic YAML configuration.
+</Accordion>
 
-**Private Project**
-: A personal workspace in ELITEA accessible only to the individual user. Private projects allow users to create and manage their own agents, pipelines, and collections without sharing access.
+<Accordion title="Pipeline Interrupt">
+A pause point in a pipeline, set with the YAML keys `interrupt_before` and `interrupt_after`. The run stops before or after the named nodes for review. Edges that lead into such nodes show the label **Interrupt**.
+</Accordion>
 
-**Project Selector**
-: A user interface component that allows users to switch between different projects (Private Project, Team Projects, and Public Project) within the ELITEA platform. The project selector is typically located in the sidebar and provides quick access to navigate between different workspace environments and their associated entities.
+<Accordion title="Planner">
+A built-in module that helps you break work into steps (a plan) and track progress within Chat or an agent conversation.
+</Accordion>
 
-**Project ID**
-: A unique numerical identifier assigned to each project in ELITEA. The Project ID is used for API authentication, integration configurations, CLI operations, and programmatic access to project resources. It serves as a reference key for accessing project-specific data, managing permissions, and connecting external tools and services to the correct workspace environment.
+<Accordion title="Private Project">
+A workspace in ELITEA accessible only to the individual user, shown as **Private** in the project selector. In a private project, users create and manage their own agents, pipelines, skills and toolkits without sharing access.
+</Accordion>
 
-**Project Background**
-: The Markdown document inside **Project Context** where you write shared domain information, terminology, workflows, constraints, and other background details that ELITEA should apply across AI interactions in the project.
+<Accordion title="Project Background">
+The Markdown document inside **Project Context** where you write shared domain information, terminology, workflows, constraints, and other background details that ELITEA should apply across AI interactions in the project.
+</Accordion>
 
-**Project Context**
-: A project-level background document and feature that automatically injects shared project information into AI interactions so responses remain consistent, accurate, and aware of the team's domain, terminology, and constraints.
+<Accordion title="Project Context">
+A project-level background document and feature that automatically injects shared project information into AI interactions so responses remain consistent, accurate, and aware of the team's domain, terminology, and constraints.
+</Accordion>
 
-**Public Project**
-: **Legacy:** A community-shared workspace concept used in older ELITEA versions for publishing content to a shared area. This term is kept for older documentation and may not be available in the current ELITEA UI.
+<Accordion title="Project ID">
+A unique numerical identifier assigned to each project in ELITEA. The Project ID is used for API authentication, integration configurations, CLI operations, and programmatic access to project resources. It serves as a reference key for accessing project-specific data, managing permissions, and connecting external tools and services to the correct workspace environment.
+</Accordion>
 
-**Python Sandbox (Module)**
-: A built-in module that enables secure Python code execution (via Pyodide) in Chat and agents, useful for calculations, data processing, and prototyping.
+<Accordion title="Project Selector">
+A dropdown with which you can switch between projects. Use it to move quickly between workspace environments and their entities.
+</Accordion>
 
-**Prompt**
-: Instructions, questions, or statements given to AI models to elicit specific responses or outputs. In ELITEA, prompts can include context, variables, welcome messages, conversation starters, and various configuration settings to guide AI behavior.
+<Accordion title="Prompt">
+An instruction, question or statement given to an AI model to get a specific response or output.
+</Accordion>
+
+<Accordion title="Python Sandbox">
+A built-in module that enables secure Python code execution (via Pyodide) in Chat and agents, useful for calculations, data processing, and prototyping.
+</Accordion>
+</AccordionGroup>
 
 ## R
 
-**Remote MCP**
-: An MCP connection to an HTTP/HTTPS-based MCP server accessible over the network (for example, a hosted service that provides tools like Web Search).
+<AccordionGroup>
+<Accordion title="Reasoning">
+A setting for models that support reasoning. It controls how deeply the model thinks before it answers. The levels offered depend on the model. For the *Auto* model, the setting is **Reasoning effort**. Reasoning models show this setting instead of **Creativity**.
+</Accordion>
 
-**Reasoning (Low/Medium/High)**
-: A parameter available for reasoning models (such as GPT-5.1) that controls the depth of logical thinking and problem-solving in AI responses. Low provides fast, surface-level reasoning with concise answers and minimal steps. Medium offers balanced reasoning with clear explanations and moderate multi-step thinking (default setting). High delivers deep, thorough reasoning with detailed step-by-step analysis, though it may be slower. This setting is distinct from the Creativity parameter used in standard models.
+<Accordion title="Regenerate">
+A feature in ELITEA Chat for getting a new response to the same input without retyping it. ELITEA produces an alternative answer with the same context.
+</Accordion>
 
-**ReAct**
-: **Legacy:** An application type used in older ELITEA versions for JSON-based tool interactions. This term is kept for older documentation and may not be available in the current ELITEA UI.
+<Accordion title="Reindex">
+The operation that refreshes an index using its original configuration so that updated source content is added to vector storage again. Reindexing keeps indexed data current without creating a separate index. It replaces all current index data and cannot be undone once started. You can run a reindex manually or on a schedule.
+</Accordion>
 
-**Regenerate**
-: A feature in ELITEA Chat that allows users to request a new response to the same input prompt without retyping it. Accessed through a regenerate icon (🔄) after an AI generates a response, this function produces an alternative answer using the same context, enabling users to explore different perspectives, improve response quality, or recover from unsatisfactory outputs.
+<Accordion title="Remote MCP">
+An MCP connection to an HTTP or HTTPS MCP server accessible over the network (for example, a hosted MCP server reached by URL).
+</Accordion>
 
-**Reindex**
-: The operation that refreshes an existing index using its original configuration so updated source content is pulled into vector storage again. Reindexing is used to keep indexed data current without creating a brand-new index.
+<Accordion title="Retention Policy">
+The setting that controls how long ELITEA keeps data before it deletes the data automatically. For example, an artifact bucket keeps files for a set number of days, weeks, months or years. An administrator sets how many days ELITEA keeps recorded API and MCP runs.
+</Accordion>
 
-**Remaining Tokens**
-: The count of available tokens left for use in the current AI model context window or session. This indicator helps users understand how much input capacity remains before reaching the model's token limit, which is important for managing long conversations or processing large documents.
+<Accordion title="Role">
+A role controls what a user can do in ELITEA. Each role includes a set of permissions that control access to different features and capabilities.
+</Accordion>
 
-**Retention Policy**
-: Configuration settings that define how long data, files, conversations, and session information are stored within ELITEA before automatic deletion or archiving. Retention policies help manage storage resources, comply with data governance requirements, and maintain system performance by controlling the lifecycle of temporary files, conversation histories, and session metadata.
+<Accordion title="Router Node">
+A pipeline node that directs the flow to different paths based on conditions. It reads `input` and chooses the next node through its routes instead of writing `output`.
+</Accordion>
 
-**Role**
-: User permission levels within ELITEA that control access to different features and capabilities. Roles can be customized and assigned to manage collaboration and security in team projects.
+<Accordion title="Run History">
+A panel that lists all past runs of an agent or pipeline, with the full conversation, execution details and metadata of each run. You can filter runs by trigger: Scheduled, Manual, Webhook, Test, Chat, API and MCP. In team projects, users see only their own runs, and administrators see all runs.
+</Accordion>
+</AccordionGroup>
 
 ## S
 
-**Secret**
-: Sensitive information (passwords, tokens, API keys) stored securely in ELITEA's vault system. Secrets can be configured once and reused across multiple components like credentials and toolkits, enhancing security by avoiding hardcoded sensitive information.
+<AccordionGroup>
+<Accordion title="S3 Storage">
+A storage type shown in the Artifacts storage selector for artifact buckets backed by Amazon S3-compatible object storage.
+</Accordion>
 
-**S3 Storage**
-: A storage type shown in the Artifacts storage selector for artifact buckets backed by Amazon S3-compatible object storage.
+<Accordion title="Schedule">
+A cron-based configuration that runs an agent, a pipeline or a reindex of a toolkit index at set times. A pipeline can run from its entrypoint or with a prompt. A toolkit index can run at most once a day.
+</Accordion>
 
-**Skill**
-: A reusable, Markdown-based instruction set that you attach to agents to give them focused, named capabilities that can be invoked on demand during a conversation.
+<Accordion title="Secret">
+Sensitive information (passwords, tokens, API keys) stored securely in the ELITEA vault. Secrets can be configured once and reused across multiple components such as credentials and toolkits, which keeps sensitive information out of component configurations.
+</Accordion>
 
-**Speech Recognition (ASR)**
-: AI models and configuration used to convert spoken audio into text for ELITEA voice input features in Chat, Agents, and Pipelines. ELITEA can use server-side ASR models or fall back to browser speech recognition when available.
+<Accordion title="Skill">
+A reusable, Markdown-based instruction set that gives agents focused, named capabilities, which agents can call during a conversation. A skill is a *SKILL.md* file plus optional files. You can attach skills to agents or use them directly in a chat. Pipelines do not use skills.
+</Accordion>
 
-**Summarization**
-: A context-management feature that automatically condenses older conversation content into shorter summaries to preserve continuity while reducing token usage and staying within model limits.
+<Accordion title="Smart Tools Selection">
+A built-in module that loads toolkit tools only when the agent needs them, instead of loading all tools at the start. It helps reduce token overhead when many toolkits are configured.
+</Accordion>
 
-**Support Assistant**
-: An AI-powered, context-aware help widget embedded in ELITEA that lets users ask questions, attach files, and get guidance without leaving the page they are working on.
+<Accordion title="Socket Connection">
+The real-time communication link between the ELITEA client interface and the server. A green or red dot on the ELITEA logo at the top of the sidebar shows whether you are connected. An expired session counts as disconnected.
+</Accordion>
 
-**Smart Tools Selection (Module)**
-: An optimization tool that loads and invokes toolkit tools on-demand (instead of binding every tool definition up front), helping reduce token overhead when many toolkits are configured.
+<Accordion title="Speech Recognition (ASR)">
+AI models and configuration used to convert spoken audio into text for ELITEA voice input features in Chat, agents and pipelines. ELITEA can use server-side ASR models or, when they are not available, browser speech recognition.
+</Accordion>
 
-**Socket Connection**
-: The real-time communication link between the ELITEA client interface and the server. The socket connection status indicator, displayed at the bottom of the sidebar, shows whether the user has an active connection to ELITEA servers. This connection enables real-time features like live collaboration, instant notifications, and immediate response updates during AI interactions.
+<Accordion title="State">
+The memory system of a pipeline that serves as a dynamic repository for all information gathered, processed, and passed between workflow steps. State maintains context and data throughout pipeline execution.
+</Accordion>
 
-**State**
-: The memory system of a pipeline that serves as a dynamic repository for all information gathered, processed, and passed between workflow steps. State maintains context and data throughout pipeline execution.
+<Accordion title="State Modifier Node">
+A pipeline node, shown as **State modifier**, that updates or enriches the pipeline state.
+</Accordion>
 
-**Step Limit**
-: A configuration parameter that defines the maximum number of reasoning or action steps an agent can take while processing a request. The step limit prevents infinite loops and controls computational resource usage by capping how many iterations an agent can perform. When an agent reaches its step limit, it must conclude its response with the information gathered up to that point.
+<Accordion title="STDIO Transport">
+A local MCP connection method where ELITEA communicates with an MCP server process through standard input and output (stdin and stdout), typically via the Elitea MCP Client. In the ELITEA UI, these connections are shown as *Local* MCPs.
+</Accordion>
 
-**Storage**
-: The data persistence infrastructure in ELITEA that manages files, artifacts, conversation histories, vector embeddings, and system data. Storage encompasses various systems including temporary artifact buckets, vector databases (PgVector) for datasources, file attachments, and persistent configurations. Different storage types serve specific purposes: artifact storage for temporary file sharing, vector storage for semantic search and retrieval, and database storage for entities and metadata.
+<Accordion title="Step Limit">
+The maximum number of steps (tool calls) that an agent or pipeline run can take. The default is 25. When a run reaches the limit, it stops. To continue, send another message.
+</Accordion>
 
-**STDIO Transport**
-: A local MCP connection method where ELITEA communicates with an MCP server process through standard input/output (stdin/stdout), typically via the Elitea MCP Client.
+<Accordion title="Storage">
+The data persistence infrastructure in ELITEA that manages files, artifacts, conversation histories, vector embeddings and system data. Storage includes artifact buckets with a retention policy, vector databases (PgVector) for toolkit indexes, file attachments and persistent configurations. Artifact storage keeps files. Vector storage serves semantic search and retrieval. Database storage keeps entities and metadata.
+</Accordion>
 
-**SubGraph**
-: A modular pipeline feature that allows entire pipelines to be included as components within other pipelines, enabling reusable and scalable workflow building.
+<Accordion title="Sub-agent">
+An agent that is added as a component to another agent or a pipeline. With sub-agents, you can reuse specialized agents as building blocks within larger workflows. Each sub-agent keeps its own configuration. Also called *nested agent*.
+</Accordion>
 
-**Swarm Mode (Module)**
-: A module that enables multi-agent collaboration by allowing a parent agent to delegate tasks to child agents while sharing the same conversation context.
+<Accordion title="Summarization">
+A context-management feature that automatically condenses earlier conversation content into shorter summaries to preserve continuity while reducing token usage and staying within model limits.
+</Accordion>
 
-**Schedule**
-: A time-based execution configuration used to run automated operations at defined intervals, such as scheduled pipeline entry-point runs or periodic index reindexing based on cron expressions.
+<Accordion title="Support Assistant">
+An AI-powered, context-aware help widget embedded in ELITEA. It allows users to ask questions, attach files, and get guidance without leaving the page they are working on.
+</Accordion>
+
+<Accordion title="Swarm Mode">
+A built-in module that enables multi-agent collaboration: a parent agent can delegate tasks to sub-agents that share its conversation context.
+</Accordion>
+</AccordionGroup>
 
 ## T
 
-**Tag**
-: Organizational labels used to categorize and filter agents, pipelines, and collections. Tags enable efficient searching and grouping of related content within ELITEA.
+<AccordionGroup>
+<Accordion title="Tag">
+A label used to categorize and filter agents, pipelines and skills, for example on **Discover**. With tags, you can find and group related content.
+</Accordion>
 
-**Team Project**
-: Collaborative workspaces in ELITEA where multiple users can work together, share entities, and manage resources based on assigned roles and permissions.
+<Accordion title="Team Project">
+A collaborative workspace in ELITEA where multiple users can work together, share entities and manage resources based on assigned roles and permissions.
+</Accordion>
 
-**Theme Toggle**
-: A user interface control in ELITEA that allows users to switch between dark and light display modes. Located in the sidebar, the theme toggle enables users to customize the visual appearance of the platform to match their preferences or lighting conditions, providing optimal viewing comfort for extended usage.
+<Accordion title="Test Settings">
+A panel on toolkit and MCP pages where you run a tool with selected parameters and validate authentication and configuration before using the toolkit in agents or pipelines.
+</Accordion>
 
-**Tips**
-: A help feature accessible through a button in the sidebar that provides helpful guidance, onboarding information, and best practices for using ELITEA effectively. Tips offer contextual suggestions and educational content to help users discover features, learn workflows, and maximize their productivity on the platform.
+<Accordion title="Text to Speech (TTS)">
+AI models and playback features that synthesize spoken audio from text so ELITEA can read responses aloud in Chat, agents and pipelines. When no server-side TTS model is configured, ELITEA can use the browser speech synthesis API.
+</Accordion>
 
-**Temperature (0.1 - 1.0)**
-: A parameter that controls the randomness and creativity of AI model responses. Lower values (0.1-0.3) produce more focused, deterministic, and predictable outputs, while higher values (0.7-1.0) generate more creative, diverse, and unpredictable responses. A value of 0.0 makes the model completely deterministic.
+<Accordion title="Theme">
+A personal preference setting that switches the display between different ELITEA themes.
+</Accordion>
 
-**Test Settings**
-: A panel on toolkit pages that lets you run a tool with selected parameters and validate authentication/configuration before using the toolkit in agents or pipelines. 
+<Accordion title="Token">
+A unit of text that AI models use to measure input and output size. Token counts limit the context window and the maximum completion length, and ELITEA uses them to track usage.
+</Accordion>
 
-**Toolkit**
-: Sets of tools and integrations that extend the capabilities of agents and pipelines. Toolkits can include internal ELITEA components (other agents) or external service integrations (Jira, GitHub, Confluence, etc.).
+<Accordion title="Tool">
+A function or capability within a toolkit that performs a specific action or operation. Tools are the building blocks that make up toolkits, providing discrete functionality such as creating tickets, reading files, sending messages or executing API calls. Each tool typically corresponds to a specific operation that can be performed on an external service or within ELITEA.
+</Accordion>
 
-**Tool**
-: Individual functions or capabilities within a toolkit that perform specific actions or operations. Tools are the building blocks that make up toolkits, providing discrete functionality such as creating tickets, reading files, sending messages, or executing API calls. Each tool typically corresponds to a specific operation that can be performed on an external service or within ELITEA.
+<Accordion title="Toolkit">
+A configured set of tools for an external service, for example Jira, GitHub or Confluence, that you can add to agents and pipelines. Agents, pipelines and MCPs are added separately, not as toolkits.
+</Accordion>
 
-**Text to Speech (TTS)**
-: AI models and playback features that synthesize spoken audio from text so ELITEA can read responses aloud in Chat, Agents, and Pipelines. When no server-side TTS model is configured, ELITEA can fall back to the browser speech synthesis API.
-
-**Token**
-: A unit of text used by AI models to measure input and output size. Tokens are used for context windows, max completion limits, usage tracking, and personal access authentication tokens depending on context.
-
-**Trigger**
-: The mechanism that starts a workflow or action in ELITEA. In pipelines, the entry point can be triggered by a chat message, a schedule, or a webhook depending on the configured trigger type.
-
-**Top K**
-: **Legacy:** A sampling parameter used in some model configurations that limits token selection to the K most likely next tokens. This term is kept for older documentation and may not be available in the current ELITEA UI.
-
-**Top P (0.1 - 1.0)**
-: **Legacy:** Also called nucleus sampling, a sampling parameter used in some model configurations that controls diversity by limiting token selection to a cumulative probability threshold. This term is kept for older documentation and may not be available in the current ELITEA UI.
-
-**Transition**
-: The connections between nodes in a pipeline that define the flow of execution and how steps connect to each other in automated workflows.
-
-**Trending**
-: A content discovery feature that highlights popular entities, authors, and resources within ELITEA based on user engagement metrics such as likes, usage frequency, and community activity. Trending sections help users identify valuable and widely-adopted resources, showcasing highly-rated agents, pipelines, and collections that have gained significant traction within the community.
+<Accordion title="Trigger">
+An event that starts a run of an agent or pipeline, such as a chat message, a schedule, a webhook, a manual or test run or an API or MCP call.
+</Accordion>
+</AccordionGroup>
 
 ## U
 
-**Users**
-: Individuals who have access to the ELITEA platform and can create, manage, and interact with various entities such as agents, pipelines, collections, and artifacts. Users can participate in private projects (personal workspaces), team projects (collaborative environments), or public projects (community spaces). Each user has specific roles and permissions that determine their access levels and capabilities within different project contexts.
+<AccordionGroup>
+<Accordion title="Usage">
+A project settings tab that shows the budget consumption of platform-shared models, broken down by model, source, agent, pipeline and skill, and by member in team projects. You can export the data to Microsoft Excel.
+</Accordion>
+
+<Accordion title="User">
+An individual who has access to the ELITEA platform and can create, manage and interact with entities such as agents, pipelines, skills and artifacts. A user can work in private projects, team projects and, if they have access, the Public project. Each user has a role in a project, and each role includes a set of permissions.
+</Accordion>
+</AccordionGroup>
 
 ## V
 
-**Vector Storage**
-: The storage layer used for embeddings and semantic retrieval in ELITEA (for example, PgVector configured at the project level).
+<AccordionGroup>
+<Accordion title="Variable">
+A dynamic placeholder in a component that can be filled with different values during execution, allowing for flexible and reusable AI interactions.
+</Accordion>
 
-**Variable**
-: Dynamic placeholders in components that can be filled with different values during execution, allowing for flexible and reusable AI interactions.
+<Accordion title="Vector Storage">
+The storage layer used for embeddings and semantic retrieval in ELITEA (for example, PgVector configured at the project level).
+</Accordion>
 
-**Version**
-: A snapshot or iteration of an entity (agent, pipeline, skills) that tracks changes and modifications over time. ELITEA maintains version history for entities, allowing users to compare different versions, revert to previous states, and track the evolution of their AI assets. Each version preserves the configuration and settings at the time it was created.
+<Accordion title="Version">
+A snapshot of an agent, pipeline or skill that tracks changes over time. Each save updates the *base* version. You can switch versions from a dropdown, compare versions, restore an earlier version, export a version as a *.zip* or *.md* file and fork a version. Each version preserves the configuration and settings at the time the version was created.
+</Accordion>
+</AccordionGroup>
 
 ## W
 
-**Welcome Message**
-: An introductory text displayed when users first interact with an agent or pipeline. Welcome messages provide context about the component's purpose, capabilities, and how to use it effectively. They serve as user-friendly introductions that help set expectations and guide user interactions.
+<AccordionGroup>
+<Accordion title="Web Search">
+A built-in module with which the LLM can search the internet, read web pages and cite its sources as links. The LLM decides when a search is needed. A platform administrator must configure the web-search toolkit.
+</Accordion>
 
-**Webhook**
-: A callback-based integration mechanism used by some ELITEA features and external services to send event-driven HTTP notifications or trigger automated workflows when specific actions occur.
+<Accordion title="Webhook">
+An HTTP endpoint that starts an agent or pipeline run when an external service sends an event. Webhook types are GitHub, GitLab and Custom.
+</Accordion>
 
-**Wikis**
-: An ELITEA Application that turns a code repository into navigable documentation with architecture summaries, source-linked explanations, and project Q&A support.
+<Accordion title="Welcome Message">
+An introductory message that appears when users first interact with an agent or pipeline. Welcome messages describe the purpose, capabilities and usage of the component, which helps set expectations and guide interactions.
+</Accordion>
 
-**Workspace**
-: The environment within ELITEA where users access and manage their projects. Workspaces can be private (individual) or team-based (collaborative), each providing different levels of access and sharing capabilities.
+<Accordion title="Wiki">
+An ELITEA application that turns a code repository into navigable documentation with architecture summaries, source-linked explanations and project Q&A support.
+</Accordion>
 
-## X
-
-**XMLChat**
-: **Legacy:** An application type used in older ELITEA versions that uses XML format for tool interactions instead of JSON. This term is kept for older documentation and may not be available in the current ELITEA UI.
+<Accordion title="Workspace">
+The environment within ELITEA where users access and manage their projects. A workspace can be private or shared with a team.
+</Accordion>
+</AccordionGroup>
 
 ## Y
 
-**YAML Editor**
-: A programmatic interface for configuring pipelines using YAML syntax, providing advanced users with precise control over workflow definitions and settings beyond what's available in the visual Flow Designer.
+<AccordionGroup>
+<Accordion title="YAML Editor">
+A programmatic interface for configuring pipelines using YAML syntax. It gives advanced users precise control over workflow definitions and settings beyond what is available in the visual Flow Designer.
+</Accordion>
+</AccordionGroup>
