@@ -1,0 +1,4032 @@
+---
+title: "Command Reference"
+---
+
+A *command group* holds the commands for one kind of item, for example `chats`. A command takes *arguments*, values in a fixed order, and *options*, named settings that start with `-` or `--`.
+
+<CardGroup cols={3}>
+  <Card title="Account" href="#account" />
+  <Card title="Agents" href="#agents" />
+  <Card title="API" href="#api" />
+  <Card title="Artifacts" href="#artifacts" />
+  <Card title="Chats" href="#chats" />
+  <Card title="Completion" href="#completion" />
+  <Card title="Credentials" href="#credentials" />
+  <Card title="Environments" href="#environments" />
+  <Card title="Folders" href="#folders" />
+  <Card title="Indexes" href="#indexes" />
+  <Card title="Launch" href="#launch" />
+  <Card title="Pipelines" href="#pipelines" />
+  <Card title="Schedules" href="#schedules" />
+  <Card title="Settings" href="#settings" />
+  <Card title="Skills" href="#skills" />
+  <Card title="Toolkits" href="#toolkits" />
+  <Card title="Version" href="#version" />
+  <Card title="Webhooks" href="#webhooks" />
+</CardGroup>
+
+## Global Options
+
+Every command takes these options, before or after the command name:
+
+| Option | Default | Description |
+|---|---|---|
+| `--env <name>` | The active environment | Use this saved environment for this command only |
+| `-q, --quiet` | None | Print only the primary ID: of a created or deleted item, or of a run with `--no-wait` |
+| `--yes` | None | Do not ask before deleting, removing or overwriting |
+| `--no-color` | None | No ANSI colors. The `NO_COLOR` environment variable has the same effect |
+| `--debug` | None | Log each request and, on failure, the stack trace to stderr. Secrets are masked. The `ELITEA_CLI_DEBUG` environment variable has the same effect |
+| `-V, --version` | None | Print the elitea-cli version |
+| `-h, --help` | None | Print the options and examples of a command |
+
+## Account
+
+The account commands log you in to an ELITEA server, show your login state and manage the project and the models you work with.
+
+Every account command also takes this option:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+
+<AccordionGroup>
+<Accordion title="login">
+
+Logs in to an ELITEA server with a personal access token and saves the token, the environment and the active project. In a terminal, the command asks for the missing server, environment name, token and project.
+
+```bash
+elitea-cli login [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--url <url>` | None | The ELITEA server URL, for example `https://<your-server>` |
+| `--token-stdin` | None | Read the token from stdin |
+| `-p, --project <id\|name>` | None | The project to use. Without it, the command asks in a terminal when you have several projects, and otherwise uses your private project |
+| `--no-browser` | None | Do not open the token page in a browser |
+| `--allow-http` | None | Allow a server that does not use HTTPS outside a terminal |
+
+Outside a terminal, set the `ELITEA_CLI_TOKEN` environment variable or use `--token-stdin`, and pass `--url` or `--env`. A server on `localhost` needs no `--allow-http`.
+</Accordion>
+
+<Accordion title="logout">
+
+Deletes the stored token of the active environment, or of the environment that `--env` names. The environment entry stays.
+
+```bash
+elitea-cli logout [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--all` | None | Delete the tokens of all environments |
+</Accordion>
+
+<Accordion title="status">
+
+Shows the environment, the server, the login state, the user, the project and the saved model choices. The command exits with code 1 when you are not logged in, when no environment is active or when ELITEA rejects the token.
+
+```bash
+elitea-cli status [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` or `json` |
+</Accordion>
+
+<Accordion title="projects">
+
+Lists your projects, with your private project first. The active project is marked with `*`.
+
+```bash
+elitea-cli projects [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="project">
+
+Switches the active project of the environment. Without an argument, the command asks you to choose a project in a terminal.
+
+```bash
+elitea-cli project [id|name]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[id\|name]` | The project to switch to, by ID or name |
+</Accordion>
+
+<Accordion title="models">
+
+Lists the models of the active project with their context size, output size and features. The default model of the project is marked `[default]`, the high tier default `[high tier]` and the low tier default `[low tier]`.
+
+```bash
+elitea-cli models [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+</AccordionGroup>
+
+## Agents
+
+The `agents` commands list, read, run, create, change, delete, export, import, fork, move and chat with your ELITEA agents. Name an agent by its ID, its exact name, its name in any case or a unique part of its name. A name that matches several agents is refused with exit code 5. Use the ID in that case.
+
+Every `agents` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+
+<AccordionGroup>
+<Accordion title="agents">
+
+Lists agents and pipelines in the project, the same as `agents list`, with the same options.
+
+```bash
+elitea-cli agents [options]
+```
+</Accordion>
+
+<Accordion title="agents list">
+
+Lists agents and pipelines in the project, newest first.
+
+```bash
+elitea-cli agents list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-s, --search <text>` | None | Only agents whose name matches this text |
+| `--tag <name>` | None | Only agents with this tag. Repeatable: an agent must have all the tags |
+| `--status <status>` | None | Only agents with a version in this status: `draft`, `published`, `on_moderation`, `rejected`, `user_approval` or `unpublished`. Repeatable |
+| `--mine` | None | Only agents that you authored |
+| `--limit <n>` | None | Show at most this number of agents. Must be a whole number from 1 |
+| `--in-folder <folder>` | None | Only agents in this ELITEA folder, by name or ID. `none` shows agents that are in no folder |
+| `--type <type>` | Agents and pipelines | `agent` or `pipeline` |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `NAME`, `TYPE`, `STATUS`, `DESCRIPTION` and `FOLDER`.
+</Accordion>
+
+<Accordion title="agents get">
+
+Shows an agent and one of its versions.
+
+```bash
+elitea-cli agents get <agent> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name\|id>` | The default version | The version to show |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the version object as ELITEA returns it, with an added `cli` field. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The text view shows the first 20 lines of the instructions. Use `-o yaml` for the full text.
+</Accordion>
+
+<Accordion title="agents versions">
+
+Lists the versions of an agent. The default version is marked with `*`.
+
+```bash
+elitea-cli agents versions <agent> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `NAME`, `STATUS`, `DEFAULT`, `AUTHOR` and `CREATED`.
+</Accordion>
+
+<Accordion title="agents run">
+
+Runs an agent once in a private conversation that the command creates, and prints the answer.
+
+```bash
+elitea-cli agents run <agent> [message] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name |
+| `[message]` | The message. Use `-f` to read the message from a file or stdin instead |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Read the message from a file. `-` reads stdin |
+| `--agent-version <name\|id>` | The default version | The version to run |
+| `--var <key=value>` | None | Set a variable of the version for this run. Repeatable |
+| `--timeout <minutes>` | `30` | Stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
+| `--no-wait` | None | Print the conversation ID right after ELITEA accepts the message |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print `status`, `answer`, `conversation_id`, `conversation_url`, `agent` and `version`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | The run finished, or ELITEA accepted the message with `--no-wait` |
+| 1 | The run failed |
+| 2 | Bad usage |
+| 3 | Not logged in |
+| 4 | Forbidden |
+| 5 | Unknown name |
+| 7 | A limit or budget was reached |
+| 8 | The run is still running or waits for input. The run continues in ELITEA |
+| 130 | Ctrl+C. The command stops waiting and the run continues in ELITEA |
+</Accordion>
+
+<Accordion title="agents chat">
+
+Chats with an agent. With a message, the command sends it, prints the answer and exits. Without a message, the command starts an interactive chat.
+
+```bash
+elitea-cli agents chat [agent] [message] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[agent]` | Agent ID or name. In a terminal, a picker opens when you leave it out |
+| `[message]` | One message to send. The command prints the answer and exits |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name>` | The default version | The version to chat with. A version ID also works |
+| `-c, --conversation <id>` | None | Continue an existing conversation. Must be a numeric conversation ID |
+| `--json` | None | Print `answer`, `conversation_id` and `agent`. Works with a message only |
+| `-o, --output <format>` | None | `json` is the same as `--json`. Works with a message only |
+
+The interactive chat needs a terminal. These commands work inside it:
+
+| Command | Description |
+|---|---|
+| `/new` | Start a new conversation with the same agent |
+| `/agent` | Switch to another agent in a new conversation |
+| `/help` | Show the commands |
+| `/exit` | Quit. `/quit` and Ctrl+C also quit |
+</Accordion>
+
+<Accordion title="agents create">
+
+Creates an agent from a JSON or YAML file.
+
+```bash
+elitea-cli agents create -f <path> [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The agent as a JSON or YAML file. Required. `-` reads stdin |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the object that ELITEA returns |
+
+The file has `name`, `description` and `versions`. A file without `versions` gets one base version from its top-level `instructions`, `llm_settings`, `agent_type` and the other version fields.
+</Accordion>
+
+<Accordion title="agents update">
+
+Changes a version of an agent from a file. Fields that the file leaves out keep their value.
+
+```bash
+elitea-cli agents update <agent> -f <path> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The version file, in the form that `agents get -o json` prints. Required. `-` reads stdin |
+| `--agent-version <name\|id>` | The default version | The version to change |
+| `--dry-run` | None | Print a diff of what would change and send nothing |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the object that ELITEA returns |
+
+If the version changed on the server after the command read it, the command asks you to confirm the overwrite. With `--yes`, it overwrites without asking. Outside a terminal and without `--yes`, it sends nothing and exits with code 6.
+</Accordion>
+
+<Accordion title="agents edit">
+
+Opens a version as YAML in the editor that `$VISUAL` or `$EDITOR` names, and saves it when you close the editor.
+
+```bash
+elitea-cli agents edit <agent> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name\|id>` | The default version | The version to edit |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the object that ELITEA returns |
+
+The command needs a terminal. Outside a terminal, use `agents update -f <file>`. The editor does not show toolkits. Use `agents toolkits add` and `agents toolkits remove` instead.
+</Accordion>
+
+<Accordion title="agents version create">
+
+Creates a version as a copy of another version.
+
+```bash
+elitea-cli agents version create <agent> <name> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name |
+| `<name>` | Name of the new version. The agent must not have a version with this name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--from <name\|id>` | The default version | The version to copy |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the object that ELITEA returns |
+</Accordion>
+
+<Accordion title="agents version default">
+
+Makes a version the default version of an agent.
+
+```bash
+elitea-cli agents version default <agent> <version> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name |
+| `<version>` | Version name or ID |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the object that ELITEA returns |
+</Accordion>
+
+<Accordion title="agents delete">
+
+Deletes an agent with all its versions, or one version.
+
+```bash
+elitea-cli agents delete <agent> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name\|id>` | None | Delete only this version. ELITEA turns off its schedules |
+| `--replace-with <name\|id>` | None | Move the agents and pipelines that use the deleted version to this version first. Requires `--agent-version` |
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal |
+</Accordion>
+
+<Accordion title="agents export">
+
+Saves agents with their toolkits, nested agents and skills to one file. ELITEA never exports credentials. The toolkits name them, and the target project needs its own.
+
+```bash
+elitea-cli agents export [agent...] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[agent...]` | One or more agent IDs or names. In a terminal, a picker opens when you leave them out. A pipeline is refused |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--format <format>` | `json` | `json`, which `agents import` reads, or `md` for Markdown. `md` gives a *.zip* file when the agents have dependencies |
+| `--agent-version <name\|id>` | Every version | Export only this version. Works with one agent only |
+| `-O, --out <path>` | The file name that ELITEA sends, in the current folder | The file or folder to save to. `-` writes to stdout |
+| `--force` | None | Replace an existing local file |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print a summary of the export: the path, the size and the number of agents, toolkits and skills |
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Done |
+| 2 | Bad usage |
+| 4 | No rights |
+| 5 | Unknown name or version |
+| 6 | The file exists. Use `--force` |
+</Accordion>
+
+<Accordion title="agents import">
+
+Creates agents, pipelines, toolkits and skills from an export file. The file decides what the command creates.
+
+```bash
+elitea-cli agents import <file> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<file>` | A *.json*, *.md* or *.zip* export file. `-` reads JSON or Markdown from stdin |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--dry-run` | None | List what the import would create or reuse and send nothing |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the result that ELITEA returns |
+
+Toolkits that exist in the project with the same type and name are reused. A toolkit with a missing credential is created and needs configuration. A name that exists already creates another item. A model that the project does not have becomes the default model of the project. With `-q`, the command prints the IDs of the created agents.
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Done |
+| 2 | Bad usage, or the file is not an export file |
+| 4 | No rights. You must be an editor in the project |
+| 5 | Unknown name or version |
+| 6 | Something was not imported |
+</Accordion>
+
+<Accordion title="agents fork">
+
+Copies an agent with its toolkits, nested agents and skills into another project.
+
+```bash
+elitea-cli agents fork [agent] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[agent]` | Agent ID or name. In a terminal, a picker opens when you leave it out. A pipeline is refused |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--to-project <id\|name>` | None | The project to fork into. In a terminal, a picker opens when you leave it out |
+| `--agent-version <name\|id>` | Every version | Fork only this version |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the result and the errors that ELITEA returns |
+
+The source is the active project or the project of `-p`. To fork a published agent, use the public project as the source. The target must be a team or private project where you are an editor. It cannot be the public project.
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Done |
+| 2 | Bad usage |
+| 4 | No rights. You must be an editor in the target project |
+| 5 | Unknown name or version |
+| 6 | Something was not forked |
+</Accordion>
+
+<Accordion title="agents move">
+
+Moves agents into an ELITEA folder, or out of their folder.
+
+```bash
+elitea-cli agents move <agent...> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent...>` | One or more agent IDs or names |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--to-folder <folder>` | None | The agent folder to move the agents into, by ID or by exact name in any case |
+| `--no-folder` | None | Take the agents out of their folder. The agents stay. Use either `--to-folder` or `--no-folder` |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The command moves each agent on its own, and a failure does not stop the others. The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | All agents are moved |
+| 2 | Bad usage |
+| 4 | Every failure is read-only or forbidden |
+| 5 | Every failure is not found |
+| 6 | Other failures |
+</Accordion>
+
+<Accordion title="agents skills add">
+
+Attaches a skill version to an agent version.
+
+```bash
+elitea-cli agents skills add <agent> <skill> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name. A pipeline is refused |
+| `<skill>` | Skill ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--skill-version <name\|id>` | The default version of the skill | The skill version to attach |
+| `--agent-version <name\|id>` | The default version | The agent version to change |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
+
+If the skill is already attached, the command changes nothing and exits with code 0. If the agent has reached the skill limit of the project, the command exits with code 7.
+</Accordion>
+
+<Accordion title="agents skills remove">
+
+Detaches a skill from an agent version.
+
+```bash
+elitea-cli agents skills remove <agent> <skill> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name. A pipeline is refused |
+| `<skill>` | Skill ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name\|id>` | The default version | The agent version to change |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
+</Accordion>
+
+<Accordion title="agents toolkits add">
+
+Attaches a toolkit to an agent version, with all its tools or only the tools that you name.
+
+```bash
+elitea-cli agents toolkits add <agent> <toolkit> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name |
+| `<toolkit>` | Toolkit ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--tools <a,b>` | All the selected tools of the toolkit | Attach only these tools, as a comma-separated list |
+| `--agent-version <name\|id>` | The default version | The agent version to change |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
+
+To change the tools of an attached toolkit, remove the toolkit and add it again with `--tools`.
+</Accordion>
+
+<Accordion title="agents toolkits remove">
+
+Detaches a toolkit from an agent version.
+
+```bash
+elitea-cli agents toolkits remove <agent> <toolkit> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name |
+| `<toolkit>` | Toolkit ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name\|id>` | The default version | The agent version to change |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
+</Accordion>
+
+<Accordion title="agents subagents list">
+
+Lists the sub-agents of an agent version.
+
+```bash
+elitea-cli agents subagents list <agent> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | Agent ID or name. A pipeline is refused |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name\|id>` | The default version | The agent version to list |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `TYPE`, `VERSION` and `NAME`.
+</Accordion>
+
+<Accordion title="agents subagents add">
+
+Adds an agent or a pipeline as a sub-agent of an agent version.
+
+```bash
+elitea-cli agents subagents add <agent> <subagent> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | The parent agent, by ID or name. A pipeline is refused |
+| `<subagent>` | The agent or pipeline to add, by ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--subagent-version <name\|id>` | The default version of the sub-agent | The version of the sub-agent to use |
+| `--agent-version <name\|id>` | The default version | The version of the parent agent to change |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
+
+ELITEA refuses an agent as its own sub-agent, a sub-agent that leads back to the agent and a nesting that is deeper than ELITEA allows. The exit code is 6. If the sub-agent is already linked with that version, nothing changes. If it is linked with another version, the link moves to the version that you give.
+</Accordion>
+
+<Accordion title="agents subagents remove">
+
+Removes a sub-agent from an agent version.
+
+```bash
+elitea-cli agents subagents remove <agent> <subagent> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<agent>` | The parent agent, by ID or name. A pipeline is refused |
+| `<subagent>` | The sub-agent, by ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name\|id>` | The default version | The version of the parent agent to change |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
+
+If the agent is not a sub-agent of this version, the exit code is 5.
+</Accordion>
+</AccordionGroup>
+
+## API
+
+<AccordionGroup>
+<Accordion title="api">
+
+Calls any ELITEA API endpoint with the stored token and prints the raw response. The command calls only the active environment.
+
+```bash
+elitea-cli api <method> <path> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<method>` | `GET`, `POST`, `PUT`, `PATCH` or `DELETE` |
+| `<path>` | The path on the active environment, for example `/api/v2/auth/user/`. `{project}` becomes the project ID. A full URL of the active environment also works |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--env <name>` | None | Use this saved environment for this command only |
+| `-f, --file <path>` | None | Read the request body from a file. `-` reads stdin. Cannot be combined with `--field`, and a `GET` request takes no body |
+| `-F, --field <key=value>` | None | A JSON body field for `POST`, `PUT` and `PATCH`, or a query parameter for `GET` and `DELETE`. Repeatable. The values `true`, `false`, `null` and numbers are typed, and all others are strings |
+| `-H, --header <'Name: value'>` | None | An extra request header. Repeatable. The `Authorization` header is refused |
+| `-i, --include` | None | Also print the status line and the response headers, to stderr |
+| `-O, --output-file <path>` | None | Write the response body to a file |
+| `-p, --project <id\|name>` | The active project | Use this project instead of the active one |
+
+An error status prints the raw error body to stderr and exits with the code for that status.
+
+| Exit code | Description |
+|---|---|
+| 0 | Success |
+| 1 | Other error |
+| 2 | Usage error |
+| 3 | Not logged in, or ELITEA rejected the token |
+| 4 | Forbidden (403) |
+| 5 | Not found (404) |
+| 6 | Validation or conflict (400, 409, 422) |
+| 7 | Limit or budget reached (429) |
+| 130 | Canceled with Ctrl+C |
+</Accordion>
+</AccordionGroup>
+
+## Artifacts
+
+The `artifacts` commands manage the artifact buckets of a project and the files in them. Run `artifacts buckets` without a subcommand to list the buckets.
+
+Every `artifacts` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+
+<AccordionGroup>
+<Accordion title="artifacts buckets list">
+
+Lists the buckets of the project.
+
+```bash
+elitea-cli artifacts buckets list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `NAME`, `SIZE`, `EXPIRES` and `SIZE UPDATED`. `SIZE` is the size as the platform stores it, and a dash means it is not measured yet. The platform recalculates sizes from time to time, so a newly created bucket shows 0.
+</Accordion>
+
+<Accordion title="artifacts buckets create">
+
+Creates a bucket.
+
+```bash
+elitea-cli artifacts buckets create <name> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<name>` | The bucket name: lowercase letters, digits and hyphens, starting with a letter |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--retention <period>` | `1y` | How long ELITEA keeps the files: a number and `d`, `w`, `m` or `y`, for example `30d`, `2w`, `6m` or `1y` |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+With `-o json` or `-o yaml`, the output is `{name, id, retention}`.
+</Accordion>
+
+<Accordion title="artifacts buckets retention">
+
+Changes how long ELITEA keeps the files of a bucket.
+
+```bash
+elitea-cli artifacts buckets retention <bucket> <period> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<bucket>` | The bucket name |
+| `<period>` | A number and `d`, `w`, `m` or `y`, for example `30d`, `2w`, `6m` or `1y` |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The platform deletes the files when their age exceeds the period.
+</Accordion>
+
+<Accordion title="artifacts buckets delete">
+
+Deletes a bucket and all its files.
+
+```bash
+elitea-cli artifacts buckets delete <bucket> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<bucket>` | The bucket name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal |
+
+The command asks first and shows the number of files.
+</Accordion>
+
+<Accordion title="artifacts ls">
+
+Lists the files of a bucket, sorted by name.
+
+```bash
+elitea-cli artifacts ls <bucket> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<bucket>` | The bucket name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `NAME`, `SIZE` and `MODIFIED`. With `-o json` or `-o yaml`, each row is `{name, size, modified}`.
+</Accordion>
+
+<Accordion title="artifacts upload">
+
+Uploads files to a bucket. Each file is stored under its base name.
+
+```bash
+elitea-cli artifacts upload <bucket> <file...> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<bucket>` | The bucket name |
+| `<file...>` | One or more local files. The command does not upload folders |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--overwrite` | None | Replace the files that are already in the bucket, without asking |
+| `--create` | None | Create the bucket with retention `1y` when it does not exist |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+A file that is already in the bucket is not replaced without `--overwrite`. A terminal asks, and a script fails with exit code 6. The command uploads several files one by one, and a failure does not stop the others. The exit code is 0 when all files are uploaded. Otherwise, the exit code is the code of the first failure. With `-o json` or `-o yaml`, each row is `{name, status, size, error}`.
+</Accordion>
+
+<Accordion title="artifacts download">
+
+Downloads a file from a bucket, byte for byte.
+
+```bash
+elitea-cli artifacts download <bucket> <name> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<bucket>` | The bucket name |
+| `<name>` | The file name in the bucket |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-O, --out <path>` | `./<name>` | The file or folder to save to. `-` writes to stdout. Cannot be combined with `-o json` or `-o yaml` |
+| `--force` | None | Replace a local file that already exists |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+With `-o json` or `-o yaml`, the output is `{bucket, name, path, bytes}`.
+</Accordion>
+
+<Accordion title="artifacts rm">
+
+Deletes files from a bucket. The command never deletes the bucket.
+
+```bash
+elitea-cli artifacts rm <bucket> <name...> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<bucket>` | The bucket name |
+| `<name...>` | One or more file names in the bucket. At least one is required |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The command asks once for all files. A name that is not in the bucket fails with exit code 5, and the command deletes the other files. To delete a bucket, use `artifacts buckets delete`.
+</Accordion>
+
+<Accordion title="artifacts mv">
+
+Renames a file in a bucket.
+
+```bash
+elitea-cli artifacts mv <bucket> <old> <new> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<bucket>` | The bucket name |
+| `<old>` | The current file name |
+| `<new>` | The new file name, in the same folder |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+With `-o json` or `-o yaml`, the output is `{bucket, old_name, new_name}`.
+</Accordion>
+</AccordionGroup>
+
+## Chats
+
+The `chats` commands list, read, continue, delete, export and import your ELITEA chats. Each command takes the numeric chat ID that `chats list` shows. A chat UUID is refused before any request is sent.
+
+Every `chats` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+
+<AccordionGroup>
+<Accordion title="chats list">
+
+Lists your chats in the project, most recently updated first, as the chat list in the ELITEA web UI shows them.
+
+```bash
+elitea-cli chats list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-s, --search <text>` | None | Only chats whose name contains this text |
+| `--limit <n>` | `20` | Show at most this number of chats |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `NAME`, `PARTICIPANTS`, `UPDATED` and `RUNNING`. `PARTICIPANTS` lists the agents in the chat, and `UPDATED` is in local time.
+</Accordion>
+
+<Accordion title="chats show">
+
+Prints the messages of a chat in full, oldest first. A reply that is still being written is marked `(still running)`.
+
+```bash
+elitea-cli chats show <id> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<id>` | Numeric chat ID |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--last <n>` | `20` | Show the last n messages |
+| `--all` | None | Show every message. Cannot be combined with `--last` |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="chats send">
+
+Sends a message to an existing chat and prints the answer of the agent, as `agents run` does.
+
+```bash
+elitea-cli chats send <id> [message] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<id>` | Numeric chat ID |
+| `[message]` | The message. Use `-f` to read the message from a file or stdin instead |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Read the message from a file. `-` reads stdin |
+| `--to <agent>` | None | The agent that answers, by ID or name. Required when the chat has several agents |
+| `--timeout <minutes>` | `30` | Stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
+| `--no-wait` | None | Print the conversation ID right after ELITEA accepts the message |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+
+The command refuses a chat with a reply that is still being written (exit code 6) and a chat that waits for an approval or a sign-in (exit code 8). In both cases, the command sends nothing.
+</Accordion>
+
+<Accordion title="chats delete">
+
+Deletes one or more chats, with the files that skill scripts created in them.
+
+```bash
+elitea-cli chats delete <id...> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<id...>` | One or more numeric chat IDs |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal |
+
+The command asks for one confirmation for all chats. A failure on one chat does not stop the others. The exit code is 0 when all chats are deleted. Otherwise, the exit code is the code of the first failure.
+</Accordion>
+
+<Accordion title="chats export">
+
+Saves a chat to an encrypted file that ELITEA can import: *.json.enc*, or *.zip.enc* with attachments. A private chat can be exported only by its owner or a project manager.
+
+```bash
+elitea-cli chats export <id> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<id>` | Numeric chat ID |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--attachments` | None | Include attachments and canvases in a *.zip.enc* file |
+| `--summary` | None | Print the number of messages and attachments and the size, without saving a file. Available to anyone who can read the chat |
+| `-O, --out <path>` | The file name that ELITEA sends, in the current folder. Without one: `<chat name>.json.enc` or `<chat name>.zip.enc` | The file or folder to save to. `-` writes to stdout |
+| `--force` | None | Replace an existing local file |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` |
+</Accordion>
+
+<Accordion title="chats import">
+
+Creates a chat from an exported chat file. The command uploads the file and shows a preview: messages, attachments and each participant as `same`, `name only` or `not found`. If you decline, select Ctrl+C or run the command outside a terminal without `--yes`, the command discards the upload.
+
+```bash
+elitea-cli chats import <file> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<file>` | A *.json.enc* or *.zip.enc* chat export |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-y, --yes` | None | Import without a confirmation. Required outside a terminal |
+| `--no-attachments` | None | Import the messages without attachments |
+| `--skip-participant <name\|id>` | None | Leave this participant out. Repeatable |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` |
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | The chat is imported, or you declined the import |
+| 1 | The upload failed |
+| 2 | Bad usage, or no `--yes` outside a terminal |
+| 6 | ELITEA refused the file, or some attachments were not imported |
+| 130 | Ctrl+C |
+</Accordion>
+</AccordionGroup>
+
+## Completion
+
+<AccordionGroup>
+<Accordion title="completion">
+
+Prints a shell completion script.
+
+```bash
+elitea-cli completion <shell>
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<shell>` | `bash`, `zsh`, `fish` or `powershell` |
+
+To install the script, save the output where your shell reads completions:
+
+```bash
+elitea-cli completion zsh > "${fpath[1]}/_elitea-cli"
+elitea-cli completion bash > ~/.local/share/bash-completion/completions/elitea-cli
+```
+</Accordion>
+</AccordionGroup>
+
+## Credentials
+
+The `credentials` commands list, read, create, change, test, delete and move credentials. A command never shows a secret value. Secret fields print as `****`. Name a credential by its ID or its title.
+
+Every `credentials` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+
+<AccordionGroup>
+<Accordion title="credentials types">
+
+Lists the credential types that the project can use, with their fields and the fields that are secret.
+
+```bash
+elitea-cli credentials types [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | Show only this type |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. With `json` or `yaml`, each type comes with its full schema. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `TYPE`, `TITLE`, `SECTION` and `FIELDS`. In `FIELDS`, `*` marks a required field and `(secret)` marks a field that you give with `--secret` or `--secret-env`.
+</Accordion>
+
+<Accordion title="credentials list">
+
+Lists the credentials of the project without checking their connections. The list includes your own credentials from your private project when the active project is a team project, and the credentials that the public project shares.
+
+```bash
+elitea-cli credentials list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | Show only credentials of this type |
+| `--in-folder <folder>` | None | Show only credentials in this ELITEA folder, by name or ID. `none` shows credentials in no folder |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `TITLE`, `TYPE`, `SCOPE`, `STATUS`, `NAME` and `FOLDER`. `SCOPE` is `project`, `personal` or `shared`. `STATUS` is the stored status, not a new connection check.
+</Accordion>
+
+<Accordion title="credentials get">
+
+Shows a credential with all its fields. Secret fields print as `****`.
+
+```bash
+elitea-cli credentials get [credential] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[credential]` | Credential ID or title. In a terminal, a picker opens when you leave it out |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. With `json` or `yaml`, the output is the credential as ELITEA returns it, with secrets as `****`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+If the credential needs a sign-in, the command prints where to sign in. The CLI never signs in itself.
+</Accordion>
+
+<Accordion title="credentials create">
+
+Creates a credential from a YAML or JSON file.
+
+```bash
+elitea-cli credentials create -f <path> [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The file with the credential. Required. `-` reads stdin |
+| `--secret <field>` | None | A secret field to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from stdin. Repeatable in a terminal |
+| `--secret-env <field=VAR>` | None | A secret field to read from an environment variable. Repeatable |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml`. Secrets print as `****` |
+
+The file has the shape `{elitea_title, label, type, data: {…}}`. Leave the secret fields out of the file and give them with `--secret` or `--secret-env`. The command never accepts a secret value on the command line. Outside a terminal, `-f -` and `--secret` cannot both read stdin, and only one `--secret` is possible. The setting `shared: true` works only in the public project.
+</Accordion>
+
+<Accordion title="credentials update">
+
+Changes a credential from a YAML or JSON file. Fields and secrets that the file leaves out keep their stored value.
+
+```bash
+elitea-cli credentials update <credential> -f <path> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<credential>` | Credential ID or title |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The fields to change, in the shape of `credentials create`. Required. `-` reads stdin |
+| `--secret <field>` | None | A secret field to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from stdin. Repeatable in a terminal |
+| `--secret-env <field=VAR>` | None | A secret field to read from an environment variable. Repeatable |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml`. Secrets print as `****` |
+
+The type of a credential cannot change. A credential that is shared from another project is changed in its own project: use `-p`. If someone changes the credential while the command runs, the command stops with exit code 6 and sends nothing. If nothing changes, the command prints `No changes`.
+</Accordion>
+
+<Accordion title="credentials test">
+
+Checks the connection of a saved credential.
+
+```bash
+elitea-cli credentials test <credential> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<credential>` | Credential ID or title |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml`. The output has the fields `ok`, `message` and `credential` |
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | The connection works |
+| 1 | The connection failed |
+| 4 | No permission to test credentials |
+</Accordion>
+
+<Accordion title="credentials delete">
+
+Deletes a credential. Toolkits that use it stop working until they get another credential.
+
+```bash
+elitea-cli credentials delete <credential> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<credential>` | Credential ID or title |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal |
+</Accordion>
+
+<Accordion title="credentials move">
+
+Moves credentials into an ELITEA folder, or out of their folder. Give either `--to-folder` or `--no-folder`.
+
+```bash
+elitea-cli credentials move <credential...> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<credential...>` | One or more credential IDs or titles |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--to-folder <folder>` | None | A credential folder, by ID or name |
+| `--no-folder` | None | Take the credentials out of their folder. The credentials stay |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+Each credential moves on its own, and a failure does not stop the others. The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | All credentials moved |
+| 2 | Bad usage |
+| 4 | Every failure is read-only or forbidden |
+| 5 | Every failure is not found |
+| 6 | Other failures |
+</Accordion>
+</AccordionGroup>
+
+## Environments
+
+An environment is a saved ELITEA server with its user, project and model choices. The `env` commands manage them. An environment name has from 1 to 40 letters, digits, `.`, `-` or `_`.
+
+<AccordionGroup>
+<Accordion title="env list">
+
+Lists the saved environments with the server, the user, the project and the token state. The command works offline. The active environment is marked with `*`.
+
+```bash
+elitea-cli env list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
+| `--json` | None | The same as `-o json` |
+
+The `TOKEN` column shows `stored`, `missing` or `from ELITEA_CLI_TOKEN`.
+</Accordion>
+
+<Accordion title="env add">
+
+Saves an environment without logging in. If an environment with this name and server exists, the command changes nothing.
+
+```bash
+elitea-cli env add <name> --url <url> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<name>` | The environment name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--url <url>` | None | The ELITEA server URL. Required |
+| `--allow-http` | None | Allow a server that does not use HTTPS outside a terminal |
+</Accordion>
+
+<Accordion title="env use">
+
+Makes an environment the active one.
+
+```bash
+elitea-cli env use <name>
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<name>` | The environment name |
+</Accordion>
+
+<Accordion title="env remove">
+
+Deletes an environment and its stored token. If it is the active environment, no environment is active afterward.
+
+```bash
+elitea-cli env remove <name> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<name>` | The environment name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal |
+</Accordion>
+</AccordionGroup>
+
+## Folders
+
+The `folders` commands list, show, create, rename, pin, unpin and delete ELITEA folders, and move items into and out of them. These folders group items in the Agents, Pipelines, Skills, Toolkits, MCPs and Credentials menus. They are not folders on your disk.
+
+Folders are shared with the whole project, and so is a pin: a pinned folder is on top for everyone. An item is in at most one folder, and the folder has the type of the item. Deleting a folder or taking an item out of it never deletes the item. Viewers can list and show folders. Editors and admins change them. In a team project, an admin can make a folder read-only or hidden for you. Hidden folders are not listed.
+
+Every `folders` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+
+A folder type is one of `agent`, `pipeline`, `skill`, `toolkit`, `mcp` or `credential`. Credential folders hold credentials.
+
+<AccordionGroup>
+<Accordion title="folders list">
+
+Lists folders, pinned first, then by name.
+
+```bash
+elitea-cli folders list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | All six types | Show only folders of this type |
+| `-s, --search <text>` | None | Show only folders whose name contains this text |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. With `json` or `yaml`, each folder comes with its type. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `NAME`, `ITEMS`, `PINNED` and `ACCESS`. Without `--type`, it starts with a `TYPE` column. `ACCESS` is `full` or `read-only`.
+</Accordion>
+
+<Accordion title="folders show">
+
+Shows a folder and every item in it.
+
+```bash
+elitea-cli folders show <folder> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<folder>` | Folder ID, or its name with `--type`. A name is exact and ignores case |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | The folder type. Required to name a folder by its name |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. With `json` or `yaml`, the output has the fields `folder` and `items`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+An item that the list does not return, for example a hidden or just deleted item, shows as `(not available)`.
+</Accordion>
+
+<Accordion title="folders create">
+
+Creates a folder.
+
+```bash
+elitea-cli folders create <name> --type <type> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<name>` | 1 to 128 characters, unique among the folders of the type. Case is ignored |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | The folder type. Required |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="folders rename">
+
+Renames a folder. Its pin and items stay.
+
+```bash
+elitea-cli folders rename <folder> <new-name> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<folder>` | Folder ID, or its name with `--type`. A name is exact and ignores case |
+| `<new-name>` | 1 to 128 characters, unique among the folders of the type |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | The folder type. Required to name a folder by its name |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="folders pin">
+
+Pins a folder on top of its menu, for everyone in the project.
+
+```bash
+elitea-cli folders pin <folder> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<folder>` | Folder ID, or its name with `--type`. A name is exact and ignores case |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | The folder type. Required to name a folder by its name |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="folders unpin">
+
+Unpins a folder, for everyone in the project.
+
+```bash
+elitea-cli folders unpin <folder> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<folder>` | Folder ID, or its name with `--type`. A name is exact and ignores case |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | The folder type. Required to name a folder by its name |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="folders delete">
+
+Deletes a folder. Its items are not deleted. They go back to the list of their type.
+
+```bash
+elitea-cli folders delete <folder> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<folder>` | Folder ID, or its name with `--type`. A name is exact and ignores case |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | The folder type. Required to name a folder by its name |
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal |
+</Accordion>
+
+<Accordion title="folders move">
+
+Moves items into a folder and out of their old one.
+
+```bash
+elitea-cli folders move <item...> --to <folder> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<item...>` | One or more item IDs or names |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--to <folder>` | None | The target folder, by ID, or by name with `--type`. Required |
+| `--type <type>` | The type of the folder, when `--to` is an ID | The type of the items |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+Each item moves on its own, and a failure does not stop the others. The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | All items moved |
+| 2 | Bad usage |
+| 4 | Every failure is read-only or forbidden |
+| 5 | Every failure is not found |
+| 6 | Other failures |
+</Accordion>
+
+<Accordion title="folders remove">
+
+Takes items out of their folder. The items stay.
+
+```bash
+elitea-cli folders remove <item...> --type <type> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<item...>` | One or more item IDs or names |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | The type of the items. Required |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+Each item is removed on its own, and a failure does not stop the others. The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | All items removed |
+| 2 | Bad usage |
+| 4 | Every failure is read-only or forbidden |
+| 5 | Every failure is not found |
+| 6 | Other failures |
+</Accordion>
+</AccordionGroup>
+
+## Indexes
+
+The `indexes` commands list, create, run, follow, change, stop, search, check and delete the indexes of a toolkit. A run is the `index_data` tool of the toolkit. With `--wait`, the command polls the index every 10 seconds until the run ends.
+
+Every `indexes` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+
+In every command, `<toolkit>` is the toolkit ID, its name in any case or a unique part of the name. `<index>` is the exact index name.
+
+<AccordionGroup>
+<Accordion title="indexes list">
+
+Lists the indexes of a toolkit, or of every toolkit that can index.
+
+```bash
+elitea-cli indexes list [toolkit] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[toolkit]` | The toolkit. Without it, the command lists the indexes of every toolkit that can index |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `NAME`, `STATE`, `INDEXED`, `UPDATED` and `SCHEDULED`, with `TOOLKIT` first when you give no toolkit. `INDEXED` is the number of indexed items out of the total, and `?` while the total is unknown. Without a toolkit, the command names on stderr each toolkit whose indexes it cannot read and ends with exit code 1.
+</Accordion>
+
+<Accordion title="indexes status">
+
+Shows the state, the item counts, the last update and the error of an index.
+
+```bash
+elitea-cli indexes status <toolkit> <index> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | The toolkit |
+| `<index>` | The index name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--check` | None | End with an exit code that depends on the state, for CI. `completed`, `partly_indexed`, `created` and `scheduled_reindex` end with 0. `in_progress` ends with 8, or with 1 when the run is stale. `run_test` ends with 8. Any other state ends with 1 |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="indexes get">
+
+Shows an index with its saved settings, its last successful run, its schedule and its history.
+
+```bash
+elitea-cli indexes get <toolkit> <index> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | The toolkit |
+| `<index>` | The index name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--history <n\|all>` | `10` | Show this number of history entries, or all of them |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The `yaml` output is the file that `indexes update -f` takes.
+</Accordion>
+
+<Accordion title="indexes create">
+
+Creates an index by starting its first run.
+
+```bash
+elitea-cli indexes create <toolkit> <index> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | The toolkit |
+| `<index>` | A name for the index, from 1 to 32 characters |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Read the settings from a YAML or JSON file, such as the output of `indexes get -o yaml`. `-` reads stdin |
+| `--set <key=value>` | None | One setting. The value is read as YAML. Repeatable. `toolkits types <type> -o json` lists the keys of `index_data` |
+| `--wait` | None | Wait until the run ends. `completed` and `partly_indexed` end with exit code 0. `failed` and `cancelled` end with exit code 1 |
+| `--timeout <minutes>` | `30` | With `--wait`: stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The settings are the `index_data` parameters of the toolkit type, such as `chunking_config`, `progress_step` and the parameters of the type itself, for example `space_key` for Confluence. ELITEA saves them for the next runs and the schedule. Without `--wait`, the command ends when the run has started, and the run continues in ELITEA. With `-o json` or `-o yaml`, the output is `{task_id, toolkit, index}`, or the index row with `--wait`.
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | The run started, or it completed or partly indexed with `--wait` |
+| 1 | The run failed, was canceled or stopped without finishing |
+| 2 | Bad usage |
+| 4 | No rights |
+| 5 | Unknown toolkit or index |
+| 6 | ELITEA refused: the index exists, a run is already going or the toolkit cannot index |
+| 8 | The `--timeout` time passed. The run continues |
+| 130 | Ctrl+C. The command stops waiting and the run continues |
+</Accordion>
+
+<Accordion title="indexes run">
+
+Starts a run of an index with its saved settings: the new and changed items, or every item with `--clean`.
+
+```bash
+elitea-cli indexes run <toolkit> <index> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | The toolkit |
+| `<index>` | The index name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--clean` | None | Index every item from the source again. The command asks first |
+| `-f, --file <path>` | None | Read the settings from a YAML or JSON file. They become the saved settings. `-` reads stdin |
+| `--set <key=value>` | None | One setting. The value is read as YAML. Repeatable. It becomes a saved setting |
+| `--wait` | None | Wait until the run ends. `completed` and `partly_indexed` end with exit code 0. `failed` and `cancelled` end with exit code 1 |
+| `--timeout <minutes>` | `30` | With `--wait`: stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
+| `-y, --yes` | None | Do not ask before `--clean`. Required with `--clean` outside a terminal |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+ELITEA saves the settings of every run as the settings of the index, and `--clean` too. With `--wait`, the command sets `clean_index` back to `false` when the run ends, so scheduled runs stay incremental. Without `--wait`, the command prints a reminder to do it with `indexes update`. The exit codes are the same as for `indexes create`.
+</Accordion>
+
+<Accordion title="indexes update">
+
+Saves the settings of an index for the next run and its schedule. The command starts no run.
+
+```bash
+elitea-cli indexes update <toolkit> <index> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | The toolkit |
+| `<index>` | The index name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Required. The settings, as a YAML or JSON file, or the output of `indexes get -o yaml`. `-` reads stdin |
+| `--dry-run` | None | Print the difference and send nothing |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The command sends only a change. Keys left out keep their value, and a key set to `null` is removed. A running index refuses the change (exit code 6).
+</Accordion>
+
+<Accordion title="indexes edit">
+
+Changes the saved settings of an index in the editor that `$VISUAL` or `$EDITOR` names.
+
+```bash
+elitea-cli indexes edit <toolkit> <index> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | The toolkit |
+| `<index>` | The index name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+A key that you delete in the editor is removed. The command needs a terminal. Elsewhere, use `indexes update -f`.
+</Accordion>
+
+<Accordion title="indexes stop">
+
+Stops a run. The items that the run indexed are removed, and earlier data stays.
+
+```bash
+elitea-cli indexes stop <toolkit> <index> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | The toolkit |
+| `<index>` | The index name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-y, --yes` | None | Stop without a confirmation. Required outside a terminal |
+
+An index that is not running is left alone (exit code 0). A stale run is stopped the same way.
+</Accordion>
+
+<Accordion title="indexes delete">
+
+Deletes an index with all its data and its schedule.
+
+```bash
+elitea-cli indexes delete <toolkit> <index> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | The toolkit |
+| `<index>` | The index name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal. A running index is stopped first |
+
+Agents that search the toolkit get no results from the index afterward. If stopping a running index fails, nothing is deleted (exit code 6).
+</Accordion>
+
+<Accordion title="indexes search">
+
+Searches one index of a toolkit, or all of its indexes.
+
+```bash
+elitea-cli indexes search <toolkit> <index-or-query> [query] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | The toolkit |
+| `<index-or-query>` | The index name, or the query to search every index of the toolkit |
+| `[query]` | The query, when you name an index |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--top <n>` | `10` | Return at most this number of hits. A whole number of 1 or more |
+| `--cut-off <0-1>` | `{{TODO: default}}` | The lowest score to keep, from 0 to 1 |
+| `--filter <json>` | None | A metadata filter as a JSON object, for example `'{"space": "EL"}'` |
+| `--full-text` | None | Add full-text (keyword) matching to the vector search |
+| `--fields <f,...>` | None | Return only these output fields: `page_content`, `score`, `metadata` or `metadata.<key>`. Cannot be combined with `--stepback` or `--summary` |
+| `--stepback` | None | The LLM rewrites the query first. Uses tokens. Cannot be combined with `--summary` |
+| `--summary` | None | The LLM answers from the hits, and the command prints only that answer. Uses tokens |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `SCORE`, `SOURCE` and `TEXT`. With `--summary` and `-o json` or `-o yaml`, the output is `{answer}`. The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Hits found, or none |
+| 2 | Bad usage |
+| 4 | No rights. Viewers cannot search |
+| 5 | Unknown toolkit or index |
+| 6 | The tool refused |
+| 8 | No answer in 300 seconds |
+</Accordion>
+
+<Accordion title="indexes check">
+
+Checks whether the source changed since the index was built. The command indexes nothing.
+
+```bash
+elitea-cli indexes check <toolkit> <index> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | The toolkit |
+| `<index>` | The index name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The command prints `Up to date`, `New items only` (run `indexes run`), `Items changed or removed` (run `indexes run --clean`) or `Could not check every item`, with the counts. Only toolkit types that can list their source support the check: Confluence, Jira and SharePoint. Other types end with exit code 6.
+</Accordion>
+</AccordionGroup>
+
+## Launch
+
+<AccordionGroup>
+<Accordion title="launch">
+
+Starts Claude Code, Codex CLI or GitHub Copilot CLI with ELITEA as the model provider, so the agent uses the models and the budget of your project. All three also get ELITEA agents, pipelines and chats through the `elitea` skill. Claude Code and GitHub Copilot CLI also have `/elitea:*` commands. Commands other than reads ask for your approval.
+
+```bash
+elitea-cli launch [integration] [options] [-- args...]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[integration]` | `claude`, `codex` or `copilot`. Without it, the command lists the integrations and exits with code 2 |
+| `[args...]` | Arguments for the agent, after `--` |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--env <name>` | None | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | The active project | Use this project for this launch only. The active project and its saved model choices stay |
+| `-m, --model <name>` | The saved model, else the model that you pick on first use | The model to use. The command saves it for the next launch |
+| `--fast-model <name>` | The saved model, else the model that you pick | The small model for background tasks. Claude Code only. The command saves it for the next launch |
+| `--pick` | None | Choose the models again in a terminal |
+| `--print` | None | Print the environment and the command instead of launching. The token is shortened and nothing is saved |
+| `--check` | None | Check the token, the models and one small model call, then exit without launching |
+
+If you are not logged in, the command starts the login in a terminal. Outside a terminal, or with `--check` or `--print`, it exits with code 3.
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| The agent exit code | The agent started |
+| 1 | The agent is not installed or is earlier than the earliest tested version, the project has no models for it or `--check` failed |
+| 2 | Bad usage |
+| 3 | Not logged in, or the token expired |
+| 4 | Forbidden |
+| 5 | Unknown model or project |
+</Accordion>
+</AccordionGroup>
+
+## Pipelines
+
+The `pipelines` commands list, inspect, run, create, change, validate, export, import, fork, move and delete your ELITEA pipelines. Each command takes a pipeline ID or name. Use the ID when several pipelines have similar names.
+
+Every `pipelines` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+
+<AccordionGroup>
+<Accordion title="pipelines list">
+
+Lists the pipelines in the project, most recent first.
+
+```bash
+elitea-cli pipelines list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-s, --search <text>` | None | Only pipelines whose name matches this text |
+| `--tag <name>` | None | Only pipelines with this tag. Repeatable, and all tags must match |
+| `--status <status>` | None | Only pipelines with a version in this status: `draft`, `published`, `on_moderation`, `rejected`, `user_approval` or `unpublished`. Repeatable, or separate the values with commas |
+| `--mine` | None | Only pipelines that you authored |
+| `--limit <n>` | None | Show at most this number of pipelines. Must be a positive whole number |
+| `--in-folder <folder>` | None | Only pipelines in this ELITEA folder, by name or ID. `none` lists the pipelines that are in no folder |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `NAME`, `TYPE`, `STATUS`, `DESCRIPTION` and `FOLDER`. `FOLDER` shows `?` when ELITEA cannot read the folder names.
+</Accordion>
+
+<Accordion title="pipelines get">
+
+Shows a pipeline, one of its versions and its YAML.
+
+```bash
+elitea-cli pipelines get <pipeline> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<pipeline>` | Pipeline ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name\|id>` | The default version | The version to show |
+| `--yaml-only` | None | Print only the pipeline YAML, so that you can save it as a file. Cannot be combined with `-o` or `--json` |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the version as ELITEA returns it, plus a `cli` object. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="pipelines versions">
+
+Lists the versions of a pipeline.
+
+```bash
+elitea-cli pipelines versions <pipeline> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<pipeline>` | Pipeline ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `NAME`, `STATUS`, `DEFAULT`, `AUTHOR` and `CREATED`. An asterisk (`*`) marks the default version.
+</Accordion>
+
+<Accordion title="pipelines run">
+
+Runs a pipeline once in a private conversation that the command creates, and prints its output.
+
+```bash
+elitea-cli pipelines run <pipeline> [input] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<pipeline>` | Pipeline ID or name |
+| `[input]` | The input for the pipeline. Use `-f` to read the input from a file or stdin instead |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Read the input from a file. `-` reads stdin |
+| `--agent-version <name\|id>` | The default version | The version to run |
+| `--var <key=value>` | None | Set a variable for this run. Repeatable. The version must define the variable |
+| `--timeout <minutes>` | `30` | Stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
+| `--no-wait` | None | Print the conversation ID right after ELITEA accepts the input |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print `status`, `answer`, `conversation_id`, `conversation_url`, `agent` and `version`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | The run finished, or ELITEA accepted it with `--no-wait` |
+| 1 | The run failed |
+| 2 | Bad usage |
+| 3 | Not logged in |
+| 4 | Forbidden |
+| 5 | Unknown name |
+| 7 | Limit or budget reached |
+| 8 | The run is still running or waits for input. The run continues in ELITEA |
+| 130 | Ctrl+C. The command stops waiting and the run continues |
+</Accordion>
+
+<Accordion title="pipelines create">
+
+Creates a pipeline from a JSON or YAML file, or from a name and a pipeline YAML file.
+
+```bash
+elitea-cli pipelines create [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The pipeline as ELITEA accepts it: `name`, `description` and `versions`, or `name`, `instructions`, `llm_settings` and more. `-` reads stdin. Cannot be combined with `--name` and `--yaml` |
+| `--name <name>` | None | The pipeline name. Requires `--yaml` |
+| `--yaml <path>` | None | The pipeline YAML. Requires `--name`. `-` reads stdin |
+| `--model <name>` | The default model of the project | The model of the pipeline. Only with `--name` and `--yaml` |
+| `--description <text>` | None | The pipeline description. Only with `--name` and `--yaml` |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+
+Give the pipeline with `-f`, or with `--name` and `--yaml`. With `--name` and `--yaml`, the pipeline gets one version named `base`.
+</Accordion>
+
+<Accordion title="pipelines update">
+
+Changes a version of a pipeline from a file, or changes only its YAML. Fields that the file leaves out keep their value.
+
+```bash
+elitea-cli pipelines update <pipeline> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<pipeline>` | Pipeline ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The version file, as `pipelines get -o json` prints it. `-` reads stdin |
+| `--yaml <path>` | None | Only the pipeline YAML. `-` reads stdin |
+| `--agent-version <name\|id>` | The default version | The version to change |
+| `--dry-run` | None | Print a diff of what would change and send nothing |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+
+Give exactly one of `-f` and `--yaml`. Before the command saves new pipeline YAML, ELITEA validates it. Errors stop the save with exit code 6 and warnings do not. If the version changed on the server after the command read it, the command asks before it overwrites. `--yes` overwrites without asking. Outside a terminal without `--yes`, the command sends nothing and exits with 6.
+</Accordion>
+
+<Accordion title="pipelines edit">
+
+Opens the pipeline YAML of a version in the editor that `$VISUAL` or `$EDITOR` names, and saves it when you close the editor.
+
+```bash
+elitea-cli pipelines edit <pipeline> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<pipeline>` | Pipeline ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name\|id>` | The default version | The version to edit |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+
+The command needs a terminal. Outside a terminal, use `pipelines update`. ELITEA validates the YAML before the command saves it. If the YAML has errors, the command offers to edit again.
+</Accordion>
+
+<Accordion title="pipelines version create">
+
+Creates a version of a pipeline as a copy of another version.
+
+```bash
+elitea-cli pipelines version create <pipeline> <name> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<pipeline>` | Pipeline ID or name |
+| `<name>` | The name of the version. The pipeline must not have a version with this name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--from <name\|id>` | The default version | The version to copy |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+</Accordion>
+
+<Accordion title="pipelines version default">
+
+Makes a version the default version of a pipeline.
+
+```bash
+elitea-cli pipelines version default <pipeline> <version> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<pipeline>` | Pipeline ID or name |
+| `<version>` | Version name or ID |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+</Accordion>
+
+<Accordion title="pipelines delete">
+
+Deletes a pipeline with all its versions, or one version.
+
+```bash
+elitea-cli pipelines delete <pipeline> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<pipeline>` | Pipeline ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent-version <name\|id>` | None | Delete only this version. The command turns off the schedules of the version |
+| `--replace-with <name\|id>` | None | Move the agents and pipelines that use the deleted version to this version first. Requires `--agent-version` |
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal |
+</Accordion>
+
+<Accordion title="pipelines validate">
+
+Checks pipeline YAML on ELITEA without saving it.
+
+```bash
+elitea-cli pipelines validate [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The pipeline YAML. `-` reads stdin |
+| `--yaml <path>` | None | The same as `-f` |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml`. `json` and `yaml` print `valid`, `errors` and `warnings` |
+
+Give exactly one of `-f` and `--yaml`. The exit code is 0 for valid YAML, with or without warnings, and 6 for YAML that is not valid.
+</Accordion>
+
+<Accordion title="pipelines export">
+
+Saves pipelines with their toolkits, nested agents and skills to one file. ELITEA never exports credentials. Toolkits name their credentials, and the target project needs its own.
+
+```bash
+elitea-cli pipelines export [pipeline...] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[pipeline...]` | One or more pipeline IDs or names. In a terminal, a picker opens when you give none |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--format <format>` | `json` | `json`, for `pipelines import`, or `md` for Markdown. `md` gives a *.zip* file when the pipelines have dependencies |
+| `--pipeline-version <name\|id>` | Every version | Export only this version. Works for one pipeline only |
+| `-O, --out <path>` | The file name that ELITEA sends, in the current folder | The file or folder to save to. `-` writes to stdout |
+| `--force` | None | Replace an existing local file |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml`. `json` and `yaml` print the path, the size and the counts of exported items |
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Done |
+| 2 | Bad usage |
+| 4 | No rights |
+| 5 | Unknown name or version |
+| 6 | The file exists and you did not use `--force` |
+</Accordion>
+
+<Accordion title="pipelines import">
+
+Creates agents, pipelines, toolkits and skills from an export file. The file decides what the command creates, so `agents import` and `pipelines import` do the same.
+
+```bash
+elitea-cli pipelines import <file> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<file>` | A *.json*, *.md* or *.zip* export file. `-` reads JSON or Markdown from stdin |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--dry-run` | None | List what the command would create or reuse and send nothing |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the result that ELITEA returns) |
+
+The command reuses toolkits that exist in the project with the same type and name. It creates a toolkit whose credential is missing, and that toolkit needs configuration. A name that exists already creates another item. A model that the project does not have becomes the default model of the project.
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Done |
+| 2 | Bad usage, or the file is not an export file |
+| 4 | No rights. Import needs the editor role |
+| 6 | Something was not imported |
+</Accordion>
+
+<Accordion title="pipelines fork">
+
+Copies a pipeline with its toolkits, nested agents and skills into another project.
+
+```bash
+elitea-cli pipelines fork [pipeline] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[pipeline]` | Pipeline ID or name. In a terminal, a picker opens when you give none |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--to-project <id\|name>` | None | The project to fork into. In a terminal, a picker opens when you give none |
+| `--pipeline-version <name\|id>` | Every version | Fork only this version |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the result that ELITEA returns) |
+
+The source is the active project or the project that `-p` names. A published pipeline in the public project can be a source. The target is a team or private project where you are an editor. The target cannot be the public project.
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Done |
+| 2 | Bad usage |
+| 4 | No rights. Fork needs the editor role |
+| 5 | Unknown name or version |
+| 6 | Something was not forked |
+</Accordion>
+
+<Accordion title="pipelines move">
+
+Moves pipelines into an ELITEA folder, or out of their folder. The pipelines are not deleted.
+
+```bash
+elitea-cli pipelines move <pipeline...> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<pipeline...>` | One or more pipeline IDs or names |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--to-folder <folder>` | None | The pipeline folder to move into, by ID or by name (exact, any case) |
+| `--no-folder` | None | Take the pipelines out of their folder |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+Give exactly one of `--to-folder` and `--no-folder`. The command moves each pipeline on its own, and a failure does not stop the others. The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | All pipelines moved |
+| 2 | Bad usage |
+| 4 | Every failure is read-only or forbidden |
+| 5 | Every failure is a name that was not found |
+| 6 | Other failures |
+</Accordion>
+</AccordionGroup>
+
+The commands `pipelines subagents` and `pipelines skills` exist only to refuse with exit code 2. A pipeline calls agents from the nodes of its YAML, and skills attach to agents only.
+
+## Schedules
+
+The `schedules` commands create, change, pause, resume, run and delete the schedules of agents, pipelines and toolkit indexes, and show their runs. Run `schedules` without a subcommand to list the schedules. In every command, `<schedule>` is the schedule ID, its exact name, its name in any case or a unique part of the name. A name that belongs to a webhook ends with exit code 5 and points to `webhooks`.
+
+Every `schedules` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+| `-o, --output <format>` | `text` (also `table`), `json` or `yaml`. The default is `text`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | The same as `-o json` |
+
+<AccordionGroup>
+<Accordion title="schedules list">
+
+Lists your schedules, including toolkit index schedules. Admins see the schedules of every owner.
+
+```bash
+elitea-cli schedules list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--agent <name>` | None | Only schedules of this agent. Cannot be combined with `--pipeline` |
+| `--pipeline <name>` | None | Only schedules of this pipeline. Cannot be combined with `--agent` |
+| `-s, --search <text>` | None | Only schedules whose name, target or index matches this text |
+| `--paused` | None | Only schedules that are turned off. Cannot be combined with `--on` |
+| `--on` | None | Only schedules that are turned on. Cannot be combined with `--paused` |
+| `--last-status <status>` | None | Only schedules whose last run has this status: `success`, `failed`, `skipped`, `blocked`, `waiting_for_approval` or `running` |
+| `--limit <n>` | None | Show at most this number of schedules, from 1 to 100000 |
+
+The table has the columns `ID`, `NAME`, `TARGET`, `CRON`, `TIMEZONE`, `NEXT RUN`, `LAST RUN` and `STATE`, with `OWNER` after `NAME` for admins. Times are in the time zone of the schedule.
+</Accordion>
+
+<Accordion title="schedules get">
+
+Shows a schedule. `-o yaml` prints the file that `schedules update -f` takes.
+
+```bash
+elitea-cli schedules get [schedule] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[schedule]` | The schedule. In a terminal, a picker opens when you leave it out |
+</Accordion>
+
+<Accordion title="schedules create">
+
+Creates a schedule from a JSON or YAML file.
+
+```bash
+elitea-cli schedules create [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Required. The create body. `-` reads stdin |
+| `--confirm-name <name>` | None | The schedule name, to confirm `run_without_asking` outside a terminal |
+
+The file holds these fields: `name`, `description`, `cron` (five parts), `timezone` (IANA), `expires_at` (`YYYY-MM-DD`, optional), `agent` or `pipeline` (with an optional `version`, by default the default version) or `toolkit` with `index_name`, `run_mode` (`entry_point` or `prompt`), `prompt`, `variables` (a list of `name` and `value`), `approval_rule` (`pause_and_ask`, the default, or `run_without_asking`) and `enabled` (`true` by default). The `examples/schedule.yaml` file of the CLI shows the format.
+
+ELITEA lists the sensitive tools of the schedule, and the command asks before it saves. The global `--yes` option consents, and the tools are still listed. `run_without_asking` also needs the schedule name: type it in a terminal, or pass `--confirm-name` elsewhere.
+</Accordion>
+
+<Accordion title="schedules update">
+
+Changes a schedule from a file, in the format that `schedules get -o yaml` prints.
+
+```bash
+elitea-cli schedules update <schedule> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<schedule>` | The schedule |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Required. The file. `-` reads stdin |
+| `--dry-run` | None | Print a unified diff and send nothing |
+| `--confirm-name <name>` | None | The schedule name, to confirm `run_without_asking` outside a terminal |
+
+The command sends only the changed fields. Fields left out keep their value. Server fields such as `id`, `owner`, `next_run` and `last_run` are ignored, and variables compare by name. `pause` and `resume` turn a schedule off or on, not the file. If the schedule changed in ELITEA since the file was read, the command asks. The global `--yes` option overwrites, and without it and outside a terminal the command sends nothing (exit code 6).
+</Accordion>
+
+<Accordion title="schedules edit">
+
+Edits a schedule as YAML in the editor that `$VISUAL` or `$EDITOR` names.
+
+```bash
+elitea-cli schedules edit <schedule> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<schedule>` | The schedule |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--confirm-name <name>` | None | The schedule name, to confirm `run_without_asking` outside a terminal |
+
+The command needs a terminal. Elsewhere, use `schedules update -f`.
+</Accordion>
+
+<Accordion title="schedules delete">
+
+Deletes a schedule. The chats of its runs stay.
+
+```bash
+elitea-cli schedules delete <schedule> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<schedule>` | The schedule |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--yes` | None | Delete without a confirmation. Required outside a terminal |
+</Accordion>
+
+<Accordion title="schedules pause">
+
+Turns a schedule off. A run in progress continues.
+
+```bash
+elitea-cli schedules pause <schedule> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<schedule>` | The schedule |
+</Accordion>
+
+<Accordion title="schedules resume">
+
+Turns a schedule on again. If a toolkit of the schedule is not ready, the command lists it and stops.
+
+```bash
+elitea-cli schedules resume <schedule> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<schedule>` | The schedule |
+</Accordion>
+
+<Accordion title="schedules history">
+
+Lists the runs of a schedule, most recent first, or shows one run.
+
+```bash
+elitea-cli schedules history <schedule> [run] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<schedule>` | The schedule |
+| `[run]` | A run ID. The command shows that run |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--status <status>` | None | Only runs with this status: `success`, `failed`, `skipped`, `blocked`, `waiting_for_approval` or `running` |
+| `--trigger <trigger>` | None | Only runs that `cron`, `manual`, `test` or `webhook` started |
+| `--limit <n>` | `20` | Show at most this number of runs, from 1 to 1000 |
+
+The table has the columns `RUN`, `STATUS`, `TRIGGER`, `VERSION`, `STARTED`, `DURATION`, `TOKENS`, `COST` and `REQUESTED BY`.
+</Accordion>
+
+<Accordion title="schedules decide">
+
+Approves or rejects a run that waits for approval. Only the owner decides.
+
+```bash
+elitea-cli schedules decide <schedule> <run> <action> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<schedule>` | The schedule |
+| `<run>` | The ID of a run that waits for approval |
+| `<action>` | `approve` or `reject` |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--yes` | None | Approve without asking. Required to approve outside a terminal |
+
+A run that has a chat is decided in that chat.
+</Accordion>
+
+<Accordion title="schedules run">
+
+Starts a run of a schedule at once.
+
+```bash
+elitea-cli schedules run <schedule> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<schedule>` | The schedule |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--wait` | None | Wait until the run ends. `success` ends with exit code 0. `failed`, `blocked` and `skipped` end with exit code 1. `waiting_for_approval` ends with exit code 8 |
+| `--timeout <minutes>` | `30` | With `--wait`: stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA and the command ends with exit code 8. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
+
+The run acts as you and pauses before sensitive actions. The owner of the schedule approves them. With `-o json` or `-o yaml`, the output is `{run_id}`, or the run with `--wait`.
+</Accordion>
+
+<Accordion title="schedules test-run">
+
+Runs a schedule file once without saving it. The command can also list, show or decide your test runs. Give exactly one of `-f`, `--list`, `--show` or `--decide`.
+
+```bash
+elitea-cli schedules test-run [action] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[action]` | `approve` or `reject`, with `--decide` |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The create body to try. `-` reads stdin |
+| `--wait` | None | Wait until the run ends. `success` ends with exit code 0. `failed`, `blocked` and `skipped` end with exit code 1. `waiting_for_approval` ends with exit code 8 |
+| `--timeout <minutes>` | `30` | With `--wait`: stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA and the command ends with exit code 8. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
+| `--confirm-name <name>` | None | The schedule name, to confirm `run_without_asking` outside a terminal |
+| `--list` | None | List your test runs of `--agent`, `--pipeline` or `--toolkit` with `--index`. ELITEA keeps the 50 most recent |
+| `--show <run>` | None | Show one test run. Name its `--agent`, `--pipeline` or `--toolkit` with `--index` |
+| `--decide <run>` | None | Approve or reject a test run that waits for approval. Give `approve` or `reject` as `[action]` |
+| `--agent <name>` | None | With `--list` or `--show`: the agent |
+| `--pipeline <name>` | None | With `--list` or `--show`: the pipeline |
+| `--toolkit <name>` | None | With `--list` or `--show`: the toolkit. Needs `--index` |
+| `--index <name>` | None | With `--toolkit`: the index |
+| `--status <status>` | None | With `--list`: only runs with this status |
+| `--limit <n>` | `50` | With `--list`: show at most this number of runs, from 1 to 50 |
+| `--yes` | None | Consent to sensitive tools, or approve without asking |
+</Accordion>
+</AccordionGroup>
+
+## Settings
+
+The `config` commands show and change the settings of elitea-cli. The settings apply to all environments. An environment variable wins over the stored value.
+
+| Setting | Values | Default | Environment variable |
+|---|---|---|---|
+| `output` | `table`, `json` or `yaml` | `table` | `ELITEA_CLI_OUTPUT` |
+| `color` | `auto` or `never` | `auto` | `NO_COLOR` |
+| `timeout` | From 1 to 240 minutes | `30` | `ELITEA_CLI_TIMEOUT` |
+
+<AccordionGroup>
+<Accordion title="config list">
+
+Shows every setting, its value and where the value comes from.
+
+```bash
+elitea-cli config list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="config get">
+
+Prints the value of one setting.
+
+```bash
+elitea-cli config get <key>
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<key>` | `output`, `color` or `timeout` |
+</Accordion>
+
+<Accordion title="config set">
+
+Changes a setting.
+
+```bash
+elitea-cli config set <key> <value>
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<key>` | `output`, `color` or `timeout` |
+| `<value>` | The new value |
+
+If the environment variable of the setting is set, the command prints a note that the variable wins.
+</Accordion>
+
+<Accordion title="config unset">
+
+Resets a setting to its default.
+
+```bash
+elitea-cli config unset <key>
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<key>` | `output`, `color` or `timeout` |
+</Accordion>
+</AccordionGroup>
+
+## Skills
+
+The `skills` commands list, inspect, run, create, change, version, export, import, fork, move and delete your ELITEA skills. Each command takes a skill ID or name. A skill is a *SKILL.md* file with its instructions and optional files.
+
+Every `skills` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+
+<AccordionGroup>
+<Accordion title="skills list">
+
+Lists the skills in the project, most recent first. `skills` without a subcommand does the same and takes the same options.
+
+```bash
+elitea-cli skills list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-s, --search <text>` | None | Only skills whose name or description matches this text |
+| `--tag <name>` | None | Only skills with this tag. Repeatable, and all tags must match |
+| `--status <status>` | None | Only skills with a version in this status: `draft`, `published`, `on_moderation`, `rejected`, `user_approval`, `unpublished` or `embedded`. Repeatable, or separate the values with commas |
+| `--mine` | None | Only skills where you authored a version |
+| `--limit <n>` | None | Show at most this number of skills. Must be a positive whole number |
+| `--in-folder <folder>` | None | Only skills in this ELITEA folder, by name or ID. `none` lists the skills that are in no folder |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `NAME`, `PUBLISHED`, `TAGS`, `DESCRIPTION` and `FOLDER`. `FOLDER` shows `?` when ELITEA cannot read the folder names.
+</Accordion>
+
+<Accordion title="skills get">
+
+Shows a skill and one of its versions.
+
+```bash
+elitea-cli skills get [skill] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[skill]` | Skill ID or name. In a terminal, a picker opens when you give none |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--skill-version <name\|id>` | The default version | The version to show |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the skill as ELITEA returns it, plus a `cli` object. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="skills versions">
+
+Lists the versions of a skill.
+
+```bash
+elitea-cli skills versions [skill] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[skill]` | Skill ID or name. In a terminal, a picker opens when you give none |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `NAME`, `STATUS`, `DEFAULT`, `AUTHOR` and `CREATED`. An asterisk (`*`) marks the default version.
+</Accordion>
+
+<Accordion title="skills run">
+
+Runs a skill once and prints its answer. The skill runs alone: its instructions are the system prompt and no tools are available. ELITEA saves the run in the Run History of the skill as an API run.
+
+```bash
+elitea-cli skills run <skill> [message] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill>` | Skill ID or name |
+| `[message]` | The input for the skill. Use `-f` to read the input from a file or stdin instead |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Read the input from a file. `-` reads stdin |
+| `--skill-version <name\|id>` | The default version | The version to run |
+| `--model <name>` | The run model of the version, else the default model of the project | The model for this run. `elitea-cli models` lists the models |
+| `--timeout <minutes>` | `30` | Stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print `status`, `answer`, `skill`, `version`, `model` and `model_fallback`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | The run finished |
+| 1 | The run failed |
+| 2 | Bad usage |
+| 3 | Not logged in |
+| 4 | Forbidden |
+| 5 | Unknown skill or model |
+| 7 | Limit or budget reached |
+| 8 | The run is still running in ELITEA after `--timeout` |
+| 130 | Ctrl+C. The command stops waiting and the run continues |
+</Accordion>
+
+<Accordion title="skills create">
+
+Creates a skill from a folder with *SKILL.md* and its files, or from a JSON or YAML file.
+
+```bash
+elitea-cli skills create [folder] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[folder]` | A folder on your disk with *SKILL.md* (front matter `name` and `description`) and the files of the skill. This is not an ELITEA folder |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The skill as `name`, `description`, `instructions` and optional `tags` and `run_settings`, or as ELITEA accepts it with `name`, `description` and `versions`. `-` reads stdin. Cannot be combined with `[folder]` |
+| `--dry-run` | None | With a folder, list the name, the description and the files that the command would send, and send nothing |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+
+The skill gets one version named `base`. Skill names use lowercase letters, digits and hyphens. From a folder, *SKILL.md* gives the name, the description and the instructions, and every other file becomes a skill file at the same path. The command does not send *.git/*, *.DS_Store*, *\_\_MACOSX/* and the paths in *.eliteaignore*, and it skips symlinks. The command is all or nothing: a refused file leaves no skill behind.
+</Accordion>
+
+<Accordion title="skills update">
+
+Changes a skill and one of its versions from a file. Fields that the file leaves out keep their value.
+
+```bash
+elitea-cli skills update <skill> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill>` | Skill ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The skill file, as `skills get -o yaml` prints it. Required. `-` reads stdin |
+| `--skill-version <name\|id>` | The default version | The version to change |
+| `--dry-run` | None | Print a diff of what would change and send nothing |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+
+`description` changes the skill. `version_details.instructions`, `tags` and `run_settings` change the version. If the skill changed on the server after the command read it, the command asks before it overwrites. `--yes` overwrites without asking. Outside a terminal without `--yes`, the command sends nothing and exits with 6.
+</Accordion>
+
+<Accordion title="skills edit">
+
+Opens a skill version as YAML in the editor that `$VISUAL` or `$EDITOR` names, and saves it when you close the editor.
+
+```bash
+elitea-cli skills edit <skill> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill>` | Skill ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--skill-version <name\|id>` | The default version | The version to edit |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+
+The command needs a terminal. Outside a terminal, use `skills update -f`.
+</Accordion>
+
+<Accordion title="skills version create">
+
+Creates a version of a skill as a copy of another version, with its instructions, tags, run settings and files.
+
+```bash
+elitea-cli skills version create <skill> <name> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill>` | Skill ID or name |
+| `<name>` | The name of the version |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--from <name\|id>` | The default version | The version to copy |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+</Accordion>
+
+<Accordion title="skills version default">
+
+Makes a version the default version of a skill.
+
+```bash
+elitea-cli skills version default <skill> <version> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill>` | Skill ID or name |
+| `<version>` | Version name or ID |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+</Accordion>
+
+<Accordion title="skills delete">
+
+Deletes a skill with all its versions, or one version.
+
+```bash
+elitea-cli skills delete <skill> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill>` | Skill ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--skill-version <name\|id>` | None | Delete only this version |
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal |
+
+ELITEA refuses to delete a version that is attached to agents. Detach it first with `agents skills remove`.
+</Accordion>
+
+<Accordion title="skills files">
+
+Lists the files of a skill version. *SKILL.md* holds the instructions and is not in the list.
+
+```bash
+elitea-cli skills files <skill> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill>` | Skill ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--skill-version <name\|id>` | The default version | The version to list |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print `path`, `size`, `sha256`, `content_type` and `is_text` for each file. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `PATH`, `SIZE` (in bytes), `TEXT` and `SHA256` (the first 12 characters, and the full value in JSON).
+</Accordion>
+
+<Accordion title="skills pull">
+
+Writes a skill version to a folder: *SKILL.md* and every file, byte for byte.
+
+```bash
+elitea-cli skills pull <skill> <folder> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill>` | Skill ID or name |
+| `<folder>` | A folder on your disk to write to. This is not an ELITEA folder |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--skill-version <name\|id>` | The default version | The version to write |
+| `--force` | None | Write into a folder that is not empty. The command replaces *SKILL.md* and the files of the skill and leaves other files in place |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` |
+</Accordion>
+
+<Accordion title="skills push">
+
+Uploads the changes of a folder to a draft skill version: added and changed files, the instructions and the description.
+
+```bash
+elitea-cli skills push <skill> <folder> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill>` | Skill ID or name |
+| `<folder>` | A folder on your disk with *SKILL.md* and the files. This is not an ELITEA folder |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--skill-version <name\|id>` | The default version | The version to change |
+| `--delete` | None | Delete the files that are on ELITEA but not in the folder |
+| `--dry-run` | None | List the added, changed, unchanged and only-on-ELITEA files and send nothing |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` |
+
+The command compares files by sha256. Without `--delete`, it keeps the files that are only on ELITEA and lists them. A published version cannot change. Create a draft with `skills version create`. If a push stops part-way, it prints what it applied. Run the push again to finish the rest.
+</Accordion>
+
+<Accordion title="skills export">
+
+Saves a skill version as ELITEA exports it: an *.md* file, or a *.zip* file with the files of the skill.
+
+```bash
+elitea-cli skills export <skill> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill>` | Skill ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--skill-version <name\|id>` | The default version | The version to export |
+| `-O, --out <path>` | The file name that ELITEA sends, in the current folder | The file or folder to save to |
+| `--force` | None | Replace an existing local file |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` |
+</Accordion>
+
+<Accordion title="skills import">
+
+Creates skills from an *.md*, *.zip* or *.skill* file. A Claude plugin *.zip* file gives several skills.
+
+```bash
+elitea-cli skills import <file> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<file>` | An *.md*, *.zip* or *.skill* file |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
+
+A name that exists already creates another skill, and the command prints a note.
+</Accordion>
+
+<Accordion title="skills fork">
+
+Copies a skill version into another project.
+
+```bash
+elitea-cli skills fork [skill] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[skill]` | Skill ID or name. In a terminal, a picker opens when you give none |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--to-project <id\|name>` | None | The project to fork into. In a terminal, a picker opens when you give none |
+| `--skill-version <name\|id>` | The default version | The version to copy. It becomes `base` in the target project |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the result that ELITEA returns) |
+
+The target is a team or private project where you are an editor. The target cannot be the public project.
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Done |
+| 2 | Bad usage |
+| 4 | No rights. Fork needs the editor role |
+| 5 | Unknown name or version |
+| 6 | Something was not forked |
+</Accordion>
+
+<Accordion title="skills move">
+
+Moves skills into an ELITEA folder, or out of their folder. The skills are not deleted.
+
+```bash
+elitea-cli skills move <skill...> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<skill...>` | One or more skill IDs or names |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--to-folder <folder>` | None | The skill folder to move into, by ID or by name (exact, any case) |
+| `--no-folder` | None | Take the skills out of their folder |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+Give exactly one of `--to-folder` and `--no-folder`. The command moves each skill on its own, and a failure does not stop the others. The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | All skills moved |
+| 2 | Bad usage |
+| 4 | Every failure is read-only or forbidden |
+| 5 | Every failure is a name that was not found |
+| 6 | Other failures |
+</Accordion>
+</AccordionGroup>
+
+## Toolkits
+
+The `toolkits` commands list, read, create, change, test, delete, export, import, fork and move toolkits. A command never shows a secret value. Name a toolkit by its ID or its name.
+
+Every `toolkits` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+
+<AccordionGroup>
+<Accordion title="toolkits types">
+
+Lists the toolkit types that the project can use, or the settings and tools of one type.
+
+```bash
+elitea-cli toolkits types [type] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[type]` | Show the settings and tools of this type |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--mcp` | None | List MCP server types instead |
+| `--all` | None | Include types that the web UI hides |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. With a type, `json` or `yaml` gives its settings schema. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `TYPE`, `TITLE`, `CREDENTIAL` and `TOOLS`.
+</Accordion>
+
+<Accordion title="toolkits list">
+
+Lists the toolkits of the project, newest first.
+
+```bash
+elitea-cli toolkits list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | Show only toolkits of this type. Repeatable |
+| `-s, --search <text>` | None | Show only toolkits whose name or description matches this text |
+| `--mcp` | None | List MCP toolkits instead |
+| `--in-folder <folder>` | None | Show only toolkits in this ELITEA folder, by name or ID. With `--mcp`, an MCP folder. `none` shows toolkits in no folder |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. With `json` or `yaml`, secrets print as `****`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `ID`, `NAME`, `TYPE`, `CREDENTIAL` and `FOLDER`.
+</Accordion>
+
+<Accordion title="toolkits get">
+
+Shows a toolkit with its settings, credential and tools. Secrets print as `****`.
+
+```bash
+elitea-cli toolkits get <toolkit> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | Toolkit ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. With `json` or `yaml`, the output is the toolkit as ELITEA returns it, with secrets as `****`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+</Accordion>
+
+<Accordion title="toolkits tools">
+
+Lists the tools that a toolkit exposes and shows which of them are selected.
+
+```bash
+elitea-cli toolkits tools <toolkit> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | Toolkit ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+The table has the columns `NAME`, `DESCRIPTION` and `SELECTED`.
+</Accordion>
+
+<Accordion title="toolkits create">
+
+Creates a toolkit from a YAML or JSON file.
+
+```bash
+elitea-cli toolkits create -f <path> [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The file with the toolkit. Required. `-` reads stdin |
+| `--secret <setting>` | None | A secret setting to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from stdin. Repeatable in a terminal |
+| `--secret-env <setting=VAR>` | None | A secret setting to read from an environment variable. Repeatable |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml`. Secrets print as `****` |
+
+The file has the shape `{type, name, description, settings: {…}}`. Name the credential with `credential: "<title>"`. The command looks for the title first among the credentials of the project, then among your own credentials, then among the shared ones. Leave the secret settings out of the file and give them with `--secret` or `--secret-env`. `selected_tools` in `settings` picks the tools of the toolkit.
+
+```yaml
+type: jira
+name: Jira EL
+credential: Jira EL
+settings:
+  selected_tools: [search_using_jql, create_issue]
+```
+</Accordion>
+
+<Accordion title="toolkits update">
+
+Changes a toolkit from a YAML or JSON file. Settings and secrets that the file leaves out keep their value.
+
+```bash
+elitea-cli toolkits update <toolkit> -f <path> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | Toolkit ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | The fields to change, in the shape of `toolkits create`. Required. `-` reads stdin |
+| `--secret <setting>` | None | A secret setting to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from stdin. Repeatable in a terminal |
+| `--secret-env <setting=VAR>` | None | A secret setting to read from an environment variable. Repeatable |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml`. Secrets print as `****` |
+
+A setting set to `null` is cleared. The type of a toolkit cannot change. If someone changes the toolkit while the command runs, the command stops with exit code 6 and sends nothing. If nothing changes, the command prints `No changes`.
+</Accordion>
+
+<Accordion title="toolkits test">
+
+Runs one tool of a toolkit once and prints its result. The tool acts on the real service, so a terminal asks for a confirmation first.
+
+```bash
+elitea-cli toolkits test <toolkit> <tool> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | Toolkit ID or name |
+| `<tool>` | Tool name. `toolkits tools` lists the names |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--args <json>` | None | The arguments of the tool as a JSON object. Cannot be combined with `--args-file` |
+| `--args-file <path>` | None | The arguments of the tool from a JSON file. `-` reads stdin. Cannot be combined with `--args` |
+| `--timeout <seconds>` | `300` | Stop waiting after this time, from 1 to 900 seconds |
+| `-y, --yes` | None | Run without a confirmation. Required outside a terminal |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml`. The output has the fields `ok`, `result`, `error`, `tool` and `toolkit` |
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | The tool answered |
+| 1 | The tool failed |
+| 2 | No `--yes` outside a terminal |
+| 6 | Unknown tool |
+| 8 | Timed out |
+</Accordion>
+
+<Accordion title="toolkits delete">
+
+Deletes a toolkit. Agents and pipelines that use it lose it. ELITEA removes the toolkit from every version, published ones too.
+
+```bash
+elitea-cli toolkits delete <toolkit> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit>` | Toolkit ID or name |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-y, --yes` | None | Delete without a confirmation. Required outside a terminal |
+</Accordion>
+
+<Accordion title="toolkits export">
+
+Saves one or more toolkits to a JSON file. The file names the credentials and never contains them.
+
+```bash
+elitea-cli toolkits export <toolkit...> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit...>` | One or more toolkit IDs or names |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--format <format>` | `json` | `json` is the only format for toolkits |
+| `-O, --out <path>` | The file name that ELITEA sends, otherwise *elitea_toolkits_\<date\>.json*, in the current folder | The file or folder to save to. `-` writes to stdout |
+| `--force` | None | Replace an existing local file |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml`. The output has the fields `path`, `bytes` and `toolkits` |
+
+The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Done |
+| 2 | Bad usage |
+| 4 | No rights |
+| 5 | Unknown name |
+| 6 | A file exists. Use `--force` |
+</Accordion>
+
+<Accordion title="toolkits import">
+
+Creates the toolkits of an export file in the project. The same command also creates agents, pipelines and skills from their export files, because the file decides what is created.
+
+```bash
+elitea-cli toolkits import <file> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<file>` | A *.json*, *.md* or *.zip* export file. `-` reads JSON or Markdown from stdin |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--dry-run` | None | List what the command would create or reuse and send nothing |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml` |
+
+A toolkit with the same type and name in the project is reused. A toolkit whose credential is missing is created and needs configuration. The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Done |
+| 2 | Bad usage, or the file is not an export file |
+| 4 | No rights. Import needs the editor role |
+| 5 | Unknown name or version |
+| 6 | Something was not imported |
+</Accordion>
+
+<Accordion title="toolkits fork">
+
+Copies one or more toolkits into another project.
+
+```bash
+elitea-cli toolkits fork <toolkit...> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit...>` | One or more toolkit IDs or names |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--to-project <id\|name>` | None | The project to fork into. In a terminal, a picker opens when you leave it out. The public project is refused |
+| `-o, --output <format>` | `text` | `text`, `json` or `yaml`. The output has the fields `result`, `already_exists` and `errors` |
+
+A toolkit that was forked before is reported as already in the target. A toolkit whose credential the target lacks is created and needs configuration. The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | Done |
+| 2 | Bad usage |
+| 4 | No rights. Fork needs the editor role |
+| 5 | Unknown name |
+| 6 | Something was not forked |
+</Accordion>
+
+<Accordion title="toolkits move">
+
+Moves toolkits into an ELITEA folder, or out of their folder. Use `--mcp` for MCP toolkits. Give either `--to-folder` or `--no-folder`.
+
+```bash
+elitea-cli toolkits move <toolkit...> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<toolkit...>` | One or more toolkit IDs or names |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--to-folder <folder>` | None | A toolkit folder, by ID or name |
+| `--no-folder` | None | Take the toolkits out of their folder. The toolkits stay |
+| `--mcp` | None | The items are MCPs and the folder is an MCP folder |
+| `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | None | The same as `-o json` |
+
+Each toolkit moves on its own, and a failure does not stop the others. The command ends with one of these exit codes:
+
+| Exit code | Description |
+|---|---|
+| 0 | All toolkits moved |
+| 2 | Bad usage |
+| 4 | Every failure is read-only or forbidden |
+| 5 | Every failure is not found |
+| 6 | Other failures |
+</Accordion>
+</AccordionGroup>
+
+## Version
+
+Prints the versions of elitea-cli and Node.js.
+
+```bash
+elitea-cli version [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-o, --output <format>` | `text` | `text` or `json` |
+
+## Webhooks
+
+The `webhooks` commands create, change, pause, resume, try and delete the webhooks that run agents and pipelines, and rotate their secrets. Run `webhooks` without a subcommand to list the webhooks. In every command, `<webhook>` is the webhook ID, its exact name, its name in any case or a unique part of the name. A name that belongs to a schedule ends with exit code 5 and points to `schedules`.
+
+Every `webhooks` command also takes these options:
+
+| Option | Description |
+|---|---|
+| `--env <name>` | Use this saved environment for this command only |
+| `-p, --project <id\|name>` | Use this project instead of the active one |
+| `-o, --output <format>` | `text` (also `table`), `json` or `yaml`. The default is `text`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
+| `--json` | The same as `-o json` |
+
+A webhook secret is shown once, on its own line, with the note "Save this secret now". With `--secret-file`, the command writes the secret to a file that only you can read (mode 0600) instead. The file must not exist yet. Never paste a secret into a chat. Every toolkit of a webhook must run without a person signed in.
+
+<AccordionGroup>
+<Accordion title="webhooks list">
+
+Lists your webhooks. Admins see the webhooks of every owner.
+
+```bash
+elitea-cli webhooks list [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--type <type>` | None | Only webhooks from this sender: `github`, `gitlab` or `custom` |
+| `-s, --search <text>` | None | Only webhooks whose name, target or index matches this text |
+| `--paused` | None | Only webhooks that are turned off. Cannot be combined with `--on` |
+| `--on` | None | Only webhooks that are turned on. Cannot be combined with `--paused` |
+| `--last-status <status>` | None | Only webhooks whose last run has this status: `success`, `failed`, `skipped`, `blocked`, `waiting_for_approval` or `running` |
+| `--limit <n>` | None | Show at most this number of webhooks, from 1 to 100000 |
+
+The table has the columns `ID`, `NAME`, `TARGET`, `TYPE`, `LAST DELIVERY`, `RUNNING`, `STATE` and `URL`, with `OWNER` after `NAME` for admins.
+</Accordion>
+
+<Accordion title="webhooks get">
+
+Shows a webhook. `-o yaml` prints the file that `webhooks update -f` takes. The command never shows a secret.
+
+```bash
+elitea-cli webhooks get [webhook] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `[webhook]` | The webhook. In a terminal, a picker opens when you leave it out |
+</Accordion>
+
+<Accordion title="webhooks create">
+
+Creates a webhook from a JSON or YAML file.
+
+```bash
+elitea-cli webhooks create [options]
+```
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Required. The create body. `-` reads stdin |
+| `--confirm-name <name>` | None | The webhook name, to confirm `run_without_asking` outside a terminal |
+| `--secret-file <path>` | None | Write the secret to this file (mode 0600) instead of printing it. The file must not exist |
+
+The file holds these fields: `name`, `description`, `type` (`github`, `gitlab` or `custom`), `agent` or `pipeline` (with an optional `version`), `prompt`, `variables` and `approval_rule`. For GitLab, add `gitlab_auth_method` (`secret_token` or `signing_token`), and `signing_secret_value` (`whsec_…`) for `signing_token`. The `examples/webhook.yaml` file of the CLI shows the format.
+
+With `-o json` or `-o yaml`, the output is the object that ELITEA returns, plus `secret` (unless `--secret-file` took it) and `cli: {kind, url, webhook_url}`. ELITEA lists the sensitive tools of the webhook, and the command asks before it saves. The global `--yes` option consents, and the tools are still listed.
+</Accordion>
+
+<Accordion title="webhooks update">
+
+Changes a webhook from a file, in the format that `webhooks get -o yaml` prints.
+
+```bash
+elitea-cli webhooks update <webhook> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<webhook>` | The webhook |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Required. The file. `-` reads stdin |
+| `--dry-run` | None | Print a unified diff and send nothing |
+| `--confirm-name <name>` | None | The webhook name, to confirm `run_without_asking` outside a terminal |
+
+The command sends only the changed fields. Fields left out keep their value. Server fields such as `id`, `owner`, `webhook_url` and `cli` are ignored, and variables compare by name. `pause` and `resume` turn a webhook off or on, not the file. If the webhook changed in ELITEA since the file was read, the command asks. The global `--yes` option overwrites, and without it and outside a terminal the command sends nothing (exit code 6).
+</Accordion>
+
+<Accordion title="webhooks edit">
+
+Edits a webhook as YAML in the editor that `$VISUAL` or `$EDITOR` names.
+
+```bash
+elitea-cli webhooks edit <webhook> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<webhook>` | The webhook |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--confirm-name <name>` | None | The webhook name, to confirm `run_without_asking` outside a terminal |
+
+The command needs a terminal. Elsewhere, use `webhooks update -f`.
+</Accordion>
+
+<Accordion title="webhooks delete">
+
+Deletes a webhook. Deliveries to its URL fail afterward.
+
+```bash
+elitea-cli webhooks delete <webhook> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<webhook>` | The webhook |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--yes` | None | Delete without a confirmation. Required outside a terminal |
+</Accordion>
+
+<Accordion title="webhooks pause">
+
+Turns a webhook off. A run in progress continues.
+
+```bash
+elitea-cli webhooks pause <webhook> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<webhook>` | The webhook |
+</Accordion>
+
+<Accordion title="webhooks resume">
+
+Turns a webhook on again. If a toolkit of the webhook is not ready, the command lists it and stops.
+
+```bash
+elitea-cli webhooks resume <webhook> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<webhook>` | The webhook |
+</Accordion>
+
+<Accordion title="webhooks history">
+
+Lists the runs of a webhook, most recent first, or shows one run.
+
+```bash
+elitea-cli webhooks history <webhook> [run] [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<webhook>` | The webhook |
+| `[run]` | A run ID. The command shows that run |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--status <status>` | None | Only runs with this status: `success`, `failed`, `skipped`, `blocked`, `waiting_for_approval` or `running` |
+| `--trigger <trigger>` | None | Only runs that `cron`, `manual`, `test` or `webhook` started |
+| `--limit <n>` | `20` | Show at most this number of runs, from 1 to 1000 |
+
+The table has the columns `RUN`, `STATUS`, `TRIGGER`, `VERSION`, `STARTED`, `DURATION`, `TOKENS`, `COST` and `REQUESTED BY`.
+</Accordion>
+
+<Accordion title="webhooks decide">
+
+Approves or rejects a run that waits for approval. Only the owner decides.
+
+```bash
+elitea-cli webhooks decide <webhook> <run> <action> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<webhook>` | The webhook |
+| `<run>` | The ID of a run that waits for approval |
+| `<action>` | `approve` or `reject` |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--yes` | None | Approve without asking. Required to approve outside a terminal |
+
+A run that has a chat is decided in that chat.
+</Accordion>
+
+<Accordion title="webhooks test">
+
+Tries a webhook with a sample body, as a test delivery.
+
+```bash
+elitea-cli webhooks test <webhook> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<webhook>` | The webhook |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `-f, --file <path>` | None | Required. The sample body, at most 512 KB. `-` reads stdin |
+| `--wait` | None | Wait until the run ends. `success` ends with exit code 0. `failed`, `blocked` and `skipped` end with exit code 1. `waiting_for_approval` ends with exit code 8 |
+| `--timeout <minutes>` | `30` | With `--wait`: stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA and the command ends with exit code 8. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
+
+ELITEA does not store the sample body. The run acts as you, and the owner approves its pauses. With `-o json` or `-o yaml`, the output is `{run_id}`, or the run with `--wait`.
+</Accordion>
+
+<Accordion title="webhooks rotate-secret">
+
+Replaces the secret of a webhook. The replaced secret keeps working for 24 hours, unless you use `--now`.
+
+```bash
+elitea-cli webhooks rotate-secret <webhook> [options]
+```
+
+**Arguments**
+
+| Argument | Description |
+|---|---|
+| `<webhook>` | The webhook |
+
+**Options**
+
+| Option | Default | Description |
+|---|---|---|
+| `--now` | None | Replace the secret at once. Senders with the old secret fail |
+| `--secret-file <path>` | None | Write the replacement secret to this file (mode 0600) instead of printing it. The file must not exist |
+| `--signing-secret <whsec>` | None | For GitLab webhooks with a signing token: the replacement token that GitLab issued. Required for such a webhook |
+| `--signing-secret-file <path>` | None | The same as `--signing-secret`, read from a file. `-` reads stdin. Cannot be combined with `--signing-secret` |
+| `--yes` | None | Rotate without a confirmation. Required outside a terminal |
+
+The command prints the replacement secret once on its own line, unless `--secret-file` takes it. With `-o json` or `-o yaml`, the output is the object that ELITEA returns, plus `secret`. Use the signing options only for a GitLab webhook with a signing token.
+</Accordion>
+</AccordionGroup>
