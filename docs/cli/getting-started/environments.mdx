@@ -1,0 +1,87 @@
+---
+title: "Environments"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-21 | elitea-cli main@2b4cd3e*/}
+---
+
+An *environment* is a saved ELITEA server. Each environment keeps its own user, active project and model choices. The token is stored separately for each server. With several environments, you can work with more than one ELITEA server, for example, a test server and a production server.
+
+**elitea-cli** saves one environment per server address (host and port). A stored token is never sent to another server.
+
+## Add an Environment
+
+The first `elitea-cli login` creates an environment. To add one more, run `elitea-cli login`, select `Add a new environment…` and log in. 
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more information, see [Install & Log In](./install-login#log-in).
+</Callout>
+
+To save a server without logging in, run this command:
+
+```bash
+elitea-cli env add <name> --url https://<your-server>
+```
+
+The name has from 1 to 40 characters: letters, digits, `.`, `-` and `_`. To log in to the saved environment later, run `elitea-cli login --env <name>`.
+
+## List Environments
+
+To list the saved environments, run this command:
+
+```bash
+elitea-cli env list
+```
+
+The table has the columns `NAME`, `URL`, `USER`, `PROJECT` and `TOKEN`. The active environment is marked with `*`. `TOKEN` is `stored`, `missing` or `from ELITEA_CLI_TOKEN`. Only the environment that the command would use shows `from ELITEA_CLI_TOKEN`. The command does not contact the servers.
+
+## Switch Environments
+
+To make another environment the active one, run this command:
+
+```bash
+elitea-cli env use <name>
+```
+
+To run one command against another environment, add `--env <name>` to that command:
+
+```bash
+elitea-cli --env <name> agents
+```
+
+For each command, **elitea-cli** uses the first of these that is set:
+
+1. The `--env` option.
+2. The `ELITEA_CLI_ENV` environment variable.
+3. The `ELITEA_CLI_URL` environment variable.
+4. The active environment.
+
+A name that is not saved is an error. `login` has its own rules.
+
+## Use a Server Without Saving It
+
+In continuous integration (CI) and scripts, you can work without a saved login. Set the server and the token in environment variables:
+
+```bash
+export ELITEA_CLI_URL=https://<your-server>
+export ELITEA_CLI_TOKEN=<your_elitea_token>
+elitea-cli agents
+```
+
+The result depends on whether an environment for this server is saved:
+
+- If an environment for this server is saved, **elitea-cli** uses it with the token from `ELITEA_CLI_TOKEN`.
+- Otherwise, **elitea-cli** uses a temporary environment and saves nothing.
+- A temporary environment uses your private project. To use another project, set its ID in `ELITEA_CLI_PROJECT`. `elitea-cli project` does not work with a temporary environment.
+
+## Remove an Environment
+
+To remove an environment and its stored token, run this command:
+
+```bash
+elitea-cli env remove <name>
+```
+
+In a terminal, the command asks for a confirmation. Outside a terminal, it stops unless you add `--yes`.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Exit Codes & Environment Variables](../exit-codes-vars)
+</Callout>

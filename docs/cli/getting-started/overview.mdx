@@ -1,0 +1,76 @@
+---
+title: "ELITEA CLI Overview"
+sidebarTitle: "Overview"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-21 | elitea-cli main@2b4cd3e*/}
+---
+
+**elitea-cli** is the command-line client of ELITEA. With **elitea-cli**, you can:
+
+- Start Claude Code, Codex or GitHub Copilot CLI on the models of your ELITEA project. The models and the budget of your project apply, so you do not need an API key of your own.
+- Work with your ELITEA project from the terminal: agents, pipelines, skills, credentials, toolkits, indexes, chats, artifacts, folders, schedules and webhooks.
+- Run agents and pipelines from scripts and continuous integration (CI) pipelines, with machine-readable output and exit codes.
+
+## Requirements
+
+To use **elitea-cli**, you must have:
+
+- Node.js 22.21 or a later 22.x version, or Node.js 24 or later. **Node.js 23 is not supported**.
+- An ELITEA account and the URL of your ELITEA server.
+- A [personal token](../../settings/personal/personal-tokens).
+
+To start a coding agent, you must also install it. **elitea-cli** works with these versions or later:
+
+| Coding agent | Minimum version |
+|---|---|
+| [Claude Code](../coding-agents/claude-code) | 2.1.284 |
+| [Codex CLI](../coding-agents/codex) | 0.150.0 |
+| [GitHub Copilot CLI](../coding-agents/copilot) | 1.0.122 |
+
+## Command Groups
+
+The commands of **elitea-cli** fall into these groups:
+
+| Group | Description |
+|---|---|
+| `login`, `logout`, `status`, `projects`, `project`, `models` | Log in and out, show the login state, choose a project and list its models |
+| `env` | Save, list, switch and remove ELITEA servers |
+| `launch` | Start a coding agent on ELITEA models |
+| `agents`, `pipelines`, `skills` | List, run, create, change and delete agents, pipelines and skills |
+| `credentials`, `toolkits`, `indexes` | Prepare credentials and toolkits, and build search indexes |
+| `chats`, `artifacts` | Read, continue, delete, export and import chats, and manage buckets and their files |
+| `folders` | Group items in ELITEA folders |
+| `schedules`, `webhooks` | Run agents, pipelines or toolkit index updates on a schedule, and agents and pipelines from a webhook |
+| `api`, `config`, `completion`, `version` | Call the ELITEA API, change settings, set up shell completion and print the version |
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For every command and its options, see [Command Reference](../command-reference).
+</Callout>
+
+## Get Started
+
+In the diagram, gray steps are optional.
+
+```mermaid
+%%{init: {"flowchart": {"curve": "step"}}}%%
+flowchart LR
+    A["Install<br/>elitea-cli"] --> B["Log in"]
+    B --> C["Learn the<br/>command basics"]
+    C --> D["Save more<br/>ELITEA servers"]
+    classDef optional fill:#e5e7eb,stroke:#9ca3af,color:#6b7280,stroke-dasharray: 4 4
+    class D optional
+```
+
+<Steps>
+  <Step title="Install elitea-cli">
+    <a href="./install-login#install-elitea-cli" className="details-btn not-prose"><Icon icon="book" size={14} color="#C9B896" />Install elitea-cli</a>
+  </Step>
+  <Step title="Log in">
+    <a href="./install-login#log-in" className="details-btn not-prose"><Icon icon="book" size={14} color="#C9B896" />Log in</a>
+  </Step>
+  <Step title="Learn how commands name items, format output and ask for confirmation">
+    <a href="./command-basics" className="details-btn not-prose"><Icon icon="book" size={14} color="#C9B896" />Command basics</a>
+  </Step>
+  <Step title="(optional) Save more ELITEA servers">
+    <a href="./environments" className="details-btn not-prose"><Icon icon="book" size={14} color="#C9B896" />Environments</a>
+  </Step>
+</Steps>

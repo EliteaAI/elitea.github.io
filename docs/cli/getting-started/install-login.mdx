@@ -1,0 +1,136 @@
+---
+title: "Install & Log In"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-21 | elitea-cli main@2b4cd3e*/}
+---
+
+Before you work with ELITEA from the terminal, install **elitea-cli**, log in to your ELITEA server and choose a project. 
+
+<Note>
+For the requirements, see [ELITEA CLI Overview](./overview#requirements).
+</Note>
+
+## Install elitea-cli
+
+To install **elitea-cli**, run this command:
+
+```bash
+npm install -g @eliteaai/elitea-cli
+```
+
+To check the installation, run `elitea-cli version`. The command prints the versions of **elitea-cli** and Node.js.
+
+## Log In
+
+**elitea-cli** logs in with a personal token. In a terminal, **elitea-cli** opens the token page of your server when it asks for the token. 
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more information on tokens, see [Personal Tokens](../../settings/personal/personal-tokens).
+</Callout>
+
+To log in, run this command:
+
+```bash
+elitea-cli login
+```
+
+To log in to a saved environment, follow these steps:
+
+1. Select the environment from the list.
+2. In the browser, create a personal token on the token page. **elitea-cli** also prints the URL of the token page. To skip opening the browser, add `--no-browser` to the command.
+3. Copy the token and paste it into the terminal.
+4. Select a project. If you have only one project, **elitea-cli** uses your private project and does not ask. To skip the question, add `-p <id|name>` to the command.
+
+To log in to a new environment, or when none is saved, follow these steps:
+
+1. If saved environments exist, select `Add a new environment…`.
+2. Enter the URL of your ELITEA server, for example `https://<your-server>`.
+3. Enter a name or keep the suggested name. **elitea-cli** suggests the host name and port of the server.
+4. In the browser, create a personal token on the token page. **elitea-cli** also prints the URL of the token page. To skip opening the browser, add `--no-browser` to the command.
+5. Copy the token and paste it into the terminal.
+6. Select a project. If you have only one project, **elitea-cli** uses your private project and does not ask. To skip the question, add `-p <id|name>` to the command.
+
+**elitea-cli** prints the server, your name and email, the environment and the project, and saves the token. Later commands use the same environment and project.
+
+<Note>
+In a terminal, `elitea-cli launch` also logs you in when you are not logged in, except with `--check` or `--print`. For more information, see [Launch Coding Agents](../coding-agents/launch).
+</Note>
+
+### Optional: Log In from a Script
+
+Outside a terminal, **elitea-cli** does not ask questions. Give the server and the token as options. The project is optional:
+
+```bash
+echo "$TOKEN" | elitea-cli login --url https://<your-server> --token-stdin -p "<project name>"
+```
+
+- Outside a terminal, give the server with `--url`, `--env` or the `ELITEA_CLI_URL` environment variable. `--env` alone works for a saved environment. To create one, add `--url`.
+- `--token-stdin` reads the token from stdin. Instead, you can set the token in the `ELITEA_CLI_TOKEN` environment variable.
+- `-p` sets the project. Outside a terminal, without `-p`, **elitea-cli** uses your private project.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+To run commands in continuous integration (CI) without a saved login, see [Environments](./environments#use-a-server-without-saving-it).
+</Callout>
+
+### Non-HTTPS Servers
+
+For a server with a plain `http://` URL, **elitea-cli** warns that the token is sent unencrypted and asks for a confirmation. Outside a terminal, add `--allow-http` to the command. Servers on `localhost`, `127.0.0.1` and `[::1]` do not need a confirmation.
+
+### Where the Token Is Stored
+
+**elitea-cli** stores the token in the keychain of the operating system. When the keychain is not available or fails, **elitea-cli** stores the token in the *~/.elitea-cli/credentials.json* file, with permissions limited to your user (on Unix systems). To always use the file, set the `ELITEA_CLI_NO_KEYCHAIN` environment variable.
+
+## Check the Login
+
+To see the environment, the server, your user, the project and the saved model choices, if any, run this command:
+
+```bash
+elitea-cli status
+```
+
+When you are not logged in, no environment is active or ELITEA rejects the token, the command prints how to log in (as text) and exits with code 1. To get the result as JSON, add `-o json`.
+
+## Choose a Project
+
+The project sets the models that you can use and is billed for their usage. To list your projects, run this command:
+
+```bash
+elitea-cli projects
+```
+
+The active project is marked with `*`. The list starts with your private project and does not show the public project.
+
+To switch the active project, run `elitea-cli project` in a terminal and select a project. To switch directly, give the project ID or name:
+
+```bash
+elitea-cli project "<project name>"
+```
+
+To use another project for one command only, add `-p <id|name>` to a command that accepts it, for example `agents`.
+
+## List the Models
+
+To list the models that the active project offers, run this command:
+
+```bash
+elitea-cli models
+```
+
+The table has the columns `NAME`, `CONTEXT`, `OUTPUT`, `FEATURES` and `DISPLAY NAME`. The markers `[default]`, `[high tier]` and `[low tier]` show the default models of the project. A model with several roles shows one marker.
+
+## Log Out
+
+To delete the stored token of the active environment, run this command:
+
+```bash
+elitea-cli logout
+```
+
+- To log out of another environment, add `--env <name>`.
+- To log out of all environments, add `--all`.
+
+The environment stays saved, with its server, project and model choices. To log in again, run `elitea-cli login`.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Environments](./environments)
+- [Command Basics](./command-basics)
+</Callout>

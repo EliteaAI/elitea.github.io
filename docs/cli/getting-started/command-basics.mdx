@@ -1,0 +1,114 @@
+---
+title: "Command Basics"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-21 | elitea-cli main@2b4cd3e*/}
+---
+
+Many **elitea-cli** commands follow the same rules for names, projects, output and confirmations.
+
+## Command Structure
+
+A command starts with `elitea-cli`, then the command group and the command, then the arguments and options:
+
+```bash
+elitea-cli <group> <command> [arguments] [options]
+```
+
+For example, `elitea-cli agents run "Code reviewer" "Review this function"` runs the agent `Code reviewer` once with one message.
+
+Some commands have no group, for example `elitea-cli login`.
+
+To see the arguments, options and, for many commands, examples of a command, add `--help`:
+
+```bash
+elitea-cli agents run --help
+```
+
+**Name an Agent or Pipeline**
+
+Where a command takes an agent or a pipeline, you can give one of these:
+
+- The ID, for example `42`.
+- The exact name, for example `"Code reviewer"`. Names with spaces need quotes.
+- The name in any case, for example `"code reviewer"`.
+- A part of the name, if only one item matches, for example `review`.
+
+**elitea-cli** tries these matches in the order of the list and uses the first one that finds an item.
+
+If nothing matches, or several items match, the command exits with code 5. When several items match, the command lists them. In a terminal, some commands open a list to select from when you leave the name out.
+
+**Use Another Project**
+
+Commands use the active project, or the project in the `ELITEA_CLI_PROJECT` environment variable if it is set. To use another project for one command only, add `-p <id|name>` to a command that accepts it:
+
+```bash
+elitea-cli agents -p "<project name>"
+```
+
+## Output Formats
+
+Many commands print a table or plain text. On commands that support it, add `-o json` or `-o yaml` to get machine-readable output. On many commands, `--json` is the same as `-o json`.
+
+**elitea-cli** keeps the result apart from other messages:
+
+- **stdout** holds the result: the table, the JSON document or the answer of the agent.
+- **stderr** holds progress, hints and warnings.
+
+In scripts, you can pass the result to other tools, for example `elitea-cli agents run "Code reviewer" -f diff.txt -o json | jq -r .answer`. With `-o json`, an error is printed to **stderr** as one line of JSON, and **stdout** stays empty:
+
+```json
+{"error":{"status":403,"code":"<error code>","message":"<message>","exit":4}}
+```
+
+A run that fails or times out prints its JSON report to **stdout** and sets the exit code. In that report, `status` and `code` can be `null`.
+
+## Confirmations
+
+Commands that delete or overwrite an item ask for a confirmation first. The default answer is **no**.
+
+- To skip the confirmation, add `--yes`.
+- Outside a terminal, these commands require `--yes`. Delete and remove commands exit with code 2. Overwrite checks exit with code 6. Nothing changes.
+
+**elitea-cli** treats a session as a terminal when both **stdin** and **stdout** are a terminal and the `CI` environment variable is not set or is empty.
+
+## Settings
+
+Settings apply to all environments. To see each setting, its value and where the value comes from, run this command:
+
+```bash
+elitea-cli config list
+```
+
+**elitea-cli** has these settings:
+
+| Setting | Values | Default | Environment variable |
+|---|---|---|---|
+| `output` | `table`, `json` or `yaml` | `table` | `ELITEA_CLI_OUTPUT` |
+| `color` | `auto` or `never` | `auto` | `NO_COLOR` |
+| `timeout` | From 1 to 240 minutes | `30` | `ELITEA_CLI_TIMEOUT` |
+
+- `output` is the default output format of the commands that support it.
+- `timeout` is the default time that run commands wait. `--timeout` overrides it for one run.
+- An environment variable that is set wins over the setting.
+
+To change a setting, run `elitea-cli config set <key> <value>`, for example `elitea-cli config set timeout 60`. To return a setting to its default, run `elitea-cli config unset <key>`.
+
+## Shell Completion
+
+**elitea-cli** can complete commands and options in Bash, Zsh, fish and PowerShell. To print the completion script for your shell, run `elitea-cli completion <shell>`. For example:
+
+```bash
+elitea-cli completion zsh > "${fpath[1]}/_elitea-cli"
+elitea-cli completion bash > ~/.local/share/bash-completion/completions/elitea-cli
+```
+
+In zsh, restart the shell after you save the script.
+
+## Troubleshoot Commands
+
+To see each request and the cause of a failure, add `--debug` to the command. **elitea-cli** logs each request and, on failure, the stack trace to **stderr**. Tokens, passwords, secrets, API keys and private keys are masked.
+
+Every command ends with an [exit code](../exit-codes-vars).
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Command Reference](../command-reference)
+</Callout>
