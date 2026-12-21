@@ -1,3 +1,86 @@
 ---
 title: "Claude Code"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-21 | elitea-cli main@2b4cd3e*/}
 ---
+
+With `elitea-cli launch claude`, Claude Code runs on the models of your ELITEA project and can work with your ELITEA agents, pipelines, chats, toolkits and credentials.
+
+## Requirements
+
+- Claude Code 2.1.284 or later.
+- **elitea-cli**, [logged in](../getting-started/install-login) to your ELITEA server.
+
+## Launch Claude Code
+
+To launch Claude Code, run this command in the folder that you want to work in:
+
+```bash
+elitea-cli launch claude
+```
+
+On the first launch in a terminal, select two models:
+
+1. The main model: Claude Code uses it for your chats, the opus and sonnet slots and the subagents.
+2. The fast model: Claude Code uses it for background tasks and quick steps (the haiku slot). If the main model is an Anthropic model, the default is a Haiku model of the project. Otherwise, the default is the small default model of the project or the main model.
+
+To use other models, add `-m <name>` for the main model or `--fast-model <name>` for the fast model. To select both again, add `--pick`. 
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more launch options, see [Launch Coding Agents](./launch).
+</Callout>
+
+## What You Get
+
+- The models of your project. `/model` lists only them.
+- The ELITEA context: your server, user and active project in the system prompt, and the `elitea` skill.
+- The `/elitea:*` commands.
+
+These Claude Code features do not work with ELITEA:
+
+- claude.ai connectors: Claude Code turns them off while an ELITEA token is in use.
+- Auto mode: ELITEA does not support it.
+
+## Work with ELITEA Agents
+
+Ask Claude Code in plain words, for example:
+
+```text
+> What agents do we have?
+> Ask the Code reviewer agent to review src/payments/refund.ts
+```
+
+Claude Code runs `elitea-cli` commands in its Bash tool and reuses the chat with the ELITEA agent for follow-up questions.
+
+You can also use these commands:
+
+| Command | Description |
+|---|---|
+| `/elitea:agents [search] [--project <id\|name>]` | Lists the agents and pipelines in the project |
+| `/elitea:projects` | Lists your projects and marks the active one |
+| `/elitea:chat <agent> <message>` | Sends a message to an agent or a pipeline and shows the answer |
+| `/elitea:toolkits [toolkit \| type \| search]` | Lists the toolkits in the project, or the tools of one toolkit |
+
+## Approvals
+
+In Claude Code, commands that change ELITEA ask for your permission in every permission mode.
+
+When you ask Claude Code to add a toolkit, it never writes a secret into a file. For a secret setting, Claude Code gives you the command to run yourself. Before `toolkits test`, Claude Code names the tool and its arguments and waits for your approval, because the tool works on the real service.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For the read commands and the commands that ask, see [Launch Coding Agents](./launch#approvals).
+</Callout>
+
+## What elitea-cli Passes to Claude Code
+
+**elitea-cli** writes nothing into *~/.claude*. It passes these settings for the session only:
+
+- Environment variables: the ELITEA server, your token, the project and the models for the opus, sonnet and haiku slots and for the subagents. Telemetry, error reporting and feedback are turned off.
+- `--model`: the main model.
+- `--append-system-prompt`: your server, user and active project.
+- `--plugin-dir`: the `elitea` skill and the `/elitea:*` commands from *~/.elitea-cli/claude-plugin*.
+- `--settings`: the models for `/model` and the permission rules.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Codex](./codex)
+- [GitHub Copilot CLI](./copilot)
+</Callout>

@@ -1,3 +1,170 @@
 ---
 title: "Launch Coding Agents"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-21 | elitea-cli main@2b4cd3e*/}
 ---
+
+`elitea-cli launch` starts a coding agent in the current folder with ELITEA as the model provider. The agent uses the models and the budget of your ELITEA project, so you do not need an API key of your own.
+
+**elitea-cli** can launch these agents:
+
+| Agent | Name in the command | Other names |
+|---|---|---|
+| [Claude Code](./claude-code) | `claude` | `claude-code` |
+| [Codex CLI](./codex) | `codex` | `codex-cli` |
+| [GitHub Copilot CLI](./copilot) | `copilot` | `github-copilot`, `copilot-cli` |
+
+<Note>
+The agent must be installed on your computer. For the earliest version of each agent that **elitea-cli** works with, see [ELITEA CLI Overview](../getting-started/overview#requirements).
+</Note>
+
+## Launch an Agent
+
+To launch an agent, run this command in the folder that you want to work in:
+
+```bash
+elitea-cli launch claude
+```
+
+Replace `claude` with `codex` or `copilot` to launch another agent. Without a name, the command lists the agents and exits with code 2.
+
+On the first launch, **elitea-cli** works through these steps:
+
+1. If you are not logged in, **elitea-cli** starts the [login](../getting-started/install-login#log-in).
+2. In a terminal, **elitea-cli** asks you to select a model. Claude Code also asks for a fast model. Outside a terminal, **elitea-cli** uses a default model.
+3. The agent starts. **elitea-cli** prints the agent, the model, the environment and the project.
+
+On later launches, **elitea-cli** uses the saved login and models and starts the agent directly. When the agent ends, `elitea-cli launch` exits with the exit code of the agent.
+
+## Choose the Models
+
+**elitea-cli** offers every model of your project. The models of the agent's own provider come first: Anthropic models for Claude Code, OpenAI models for Codex CLI and GitHub Copilot CLI. ELITEA translates the requests, so the other models work with each agent too.
+
+**elitea-cli** saves the models that you select for each agent in the environment. To change the models, use these options:
+
+- To use another model, add `-m <name>`. **elitea-cli** saves it for the next launch.
+- To use another fast model in Claude Code, add `--fast-model <name>`. **elitea-cli** saves it for the next launch.
+- To select the models again from a list, add `--pick`.
+
+The models are saved only for the active project of a saved environment, and not with `--print` or `--check`.
+
+```bash
+elitea-cli launch codex -m <model>
+```
+
+A model name that the project does not have is an error with exit code 5. The message lists the available models.
+
+If a saved model is no longer in the project, **elitea-cli** asks you to select one again in a terminal. Outside a terminal, it uses a default model of the agent's provider.
+
+## Use Another Project or Environment
+
+To use another project for one launch only, add `-p <id|name>`. The active project and its saved models stay. The models that you select for another project are not saved.
+
+```bash
+elitea-cli launch claude -p "Team project"
+```
+
+To use another saved environment for one launch only, add `--env <name>`. 
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more information, see [Environments](../getting-started/environments).
+</Callout>
+
+## Pass Arguments to the Agent
+
+**elitea-cli** passes everything after `--` to the agent unchanged. For example, to run an agent once without a session:
+
+```bash
+elitea-cli launch claude -- -p "Explain this repository"
+elitea-cli launch codex -- exec "Fix the failing test"
+elitea-cli launch copilot -- -p "Explain this repository"
+```
+
+Arguments after `--` win over the settings that **elitea-cli** passes to the agent.
+
+## Check the Setup
+
+To test the setup without starting the agent, add `--check`:
+
+```bash
+elitea-cli launch claude --check
+```
+
+The command checks the token and the models of the project, then sends one small request to each selected model in the format of the agent. For each model, it prints `OK <model> <ms> ms` or `FAIL <model>` and the error. The command exits with code 0 when every model answered and with code 1 otherwise. It saves nothing.
+
+To see the environment variables and the command that **elitea-cli** would run, add `--print`. The token is shortened, and nothing is saved:
+
+```bash
+elitea-cli launch codex --print
+```
+
+## What the Agent Gets
+
+Each agent gets the models of your project and the ELITEA context:
+
+- Your ELITEA server, user and active project.
+- The `elitea` skill: the agent can list, run, create, change and delete your ELITEA agents, pipelines, skills, chats, toolkits, credentials, folders, artifacts, schedules and webhooks. Ask in plain words, for example "What agents do we have?".
+- `elitea-cli` in the shell of the agent. It runs the same **elitea-cli** that launched the agent and uses the same environment.
+
+**elitea-cli** passes the settings to the agent for this session only, so your own setup of the agent works unchanged after the session. The files that the agent needs are in *~/.elitea-cli*.
+
+**elitea-cli** never writes to *~/.claude*, *~/.codex*, *~/.copilot* or your shell profile. Codex itself keeps the files of its network proxy in *~/.codex/proxy/*.
+
+### Approvals
+
+**Read commands run without asking**: `status`, `projects`, `models`, `env list` and the commands that list, show, validate or search items, for example `agents list`, `pipelines validate` and `indexes search`.
+
+**Every other** `elitea-cli` **command asks for your approval** first: running or chatting with an agent, pipeline or skill, creating, changing or deleting anything, `api`, `login`, `logout`, changes to environments and settings and commands that write local files, for example `artifacts download`. Each agent asks in its own way. For more information, see the page of the agent.
+
+The approval rules help the agent ask at the right time. They are not a security boundary.
+
+### Agent Inside the Agent
+
+When you ask the coding agent to work with an ELITEA agent, the ELITEA agent runs on the ELITEA server. It sees only the message that the coding agent sends, not your files. The `elitea` skill tells the coding agent to include in the message the code and the files that the ELITEA agent needs.
+
+## Checks Before the Agent Starts
+
+Before the agent starts, `elitea-cli launch` checks these points in this order. If a check fails, the agent does not start:
+
+| Check | Exit code on failure |
+|---|---|
+| The agent is installed | 1 |
+| The agent is the earliest tested version or later | 1 |
+| You are logged in. In a terminal, **elitea-cli** starts the login and continues | 3 |
+| The project from `-p` exists | 5 |
+| The token still works | 3 |
+| The project has models | 1 |
+| The model from `-m` or `--fast-model` exists | 5 |
+
+`--check` and `--print` do not start the login. Without a login, they exit with code 3.
+
+## Errors During a Session
+
+During a session, the agent shows the errors that ELITEA returns:
+
+| Error | Solution |
+|---|---|
+| The token expired or was revoked (401) | Run `elitea-cli login`, then launch the agent again |
+| The model was removed from the project or is not available to it (403) | Run `elitea-cli launch <agent> --pick` |
+| Your role or the token does not give access to the project (403) | Ask your project admin, or log in with another token |
+| The budget of the project or of the member is used up (429) | Ask your project admin to raise the budget |
+| Rate limit (429) | Wait and try again. The agent often tries again by itself |
+
+To find out which of these errors you get, run `elitea-cli launch <agent> --check`. It prints the HTTP status and the message that ELITEA returns.
+
+## Launch in CI
+
+In Continuous Integration (CI), you can launch an agent without a saved login. Set the server, the token and the project in environment variables, name the model and pass the agent arguments for a run without questions after `--`:
+
+```bash
+export ELITEA_CLI_URL=https://<your-server>
+export ELITEA_CLI_TOKEN=<your_elitea_token>
+export ELITEA_CLI_PROJECT=<project_id>
+elitea-cli launch claude --check -m <model>
+elitea-cli launch claude -m <model> -- -p "Summarize the changes in this pull request"
+```
+
+Without `ELITEA_CLI_PROJECT`, **elitea-cli** uses your private project. Nothing is asked, and no login or model choice is saved.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Command Reference](../command-reference#launch)
+</Callout>

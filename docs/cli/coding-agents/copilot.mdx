@@ -1,3 +1,86 @@
 ---
 title: "GitHub Copilot CLI"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-21 | elitea-cli main@2b4cd3e*/}
 ---
+
+With `elitea-cli launch copilot`, GitHub Copilot CLI runs on the models of your ELITEA project and can work with your ELITEA agents, pipelines, chats, toolkits and credentials. You do not need a GitHub sign-in or a Copilot license.
+
+## Requirements
+
+- GitHub Copilot CLI 1.0.122 or later.
+- **elitea-cli**, [logged in](../getting-started/install-login) to your ELITEA server.
+
+## Launch GitHub Copilot CLI
+
+To launch GitHub Copilot CLI, run this command in the folder that you want to work in:
+
+```bash
+elitea-cli launch copilot
+```
+
+`github-copilot` and `copilot-cli` work too. On the first launch, select the model. Copilot uses it for every request of the session. To use another model, add `-m <name>`. To select it again, add `--pick`.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more launch options, see [Launch Coding Agents](./launch).
+</Callout>
+
+If the folder has its own `elitea` skill in *.github/skills/elitea/*, *.claude/skills/elitea/* or *.agents/skills/elitea/*, Copilot uses that skill instead of the skill of **elitea-cli**. **elitea-cli** says so before Copilot starts.
+
+## What You Get
+
+- The models of your project. `/model` lists only them. Copilot works through the responses API of ELITEA. The tools and the file edits of Copilot work as usual.
+- The ELITEA context: your server, user and active project, and the `elitea` skill.
+- The `/elitea:*` commands, the same as in [Claude Code](./claude-code#work-with-elitea-agents).
+- Offline mode: no request goes to GitHub.
+
+These Copilot features do not work with ELITEA:
+
+- GitHub-hosted models. `/model` shows them as unavailable.
+- The automatic model selection.
+- Everything that offline mode turns off: the GitHub sign-in, telemetry, the GitHub MCP server, web tools, delegating to the Copilot cloud agent, sharing to GitHub and automatic updates.
+
+The **folder trust question** of Copilot stays. **Answer it yourself**.
+
+## Work with ELITEA Agents
+
+Ask Copilot in plain words, for example:
+
+```text
+> Which ELITEA project are we in?
+> Ask the Code reviewer agent to review src/payments/refund.ts
+> /elitea:chat "Code reviewer" Now check the tests too
+```
+
+## Approvals
+
+Read commands run at once, also when Copilot passes their output to filters like `head`, `grep` or `jq`.
+
+In an interactive session, every other `elitea-cli` command shows the approval prompt of Copilot with the exact command, every time. The prompt has no option for the whole session, so one approval never lets the next command run. If you decline, the command does not run and nothing changes in ELITEA.
+
+In `copilot -p` after `--`, Copilot cannot ask. Read commands run, and every other `elitea-cli` command is denied. With `--allow-all-tools`, `--allow-all` or `--yolo` after `--`, these commands run without asking. Use these options only for prompts that you trust:
+
+```bash
+elitea-cli launch copilot -- -p "What agents do we have?"
+elitea-cli launch copilot -- -p "Create the agent in agent.json" --allow-all-tools
+```
+
+The first command only reads. The second command can also run and change items.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For the read commands and the commands that ask, see [Launch Coding Agents](./launch#approvals).
+</Callout>
+
+## What elitea-cli Passes to GitHub Copilot CLI
+
+**elitea-cli** writes nothing into *~/.copilot*, *.github/* or the repository. It passes these settings for the session only:
+
+- The ELITEA provider with the models of your project, in *~/.elitea-cli/copilot-providers.json*. The file does not contain the token.
+- The token in an environment variable that Copilot does not pass to its shell.
+- `--plugin-dir`: the `elitea` skill, the `/elitea:*` commands, the approval check and the session context, from *~/.elitea-cli/copilot-plugin*.
+
+Your own Copilot provider and model settings, for example `COPILOT_MODEL` or `COPILOT_PROVIDERS_CONFIG`, are not used for the session. `--print` shows each of them.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Claude Code](./claude-code)
+- [Codex](./codex)
+</Callout>

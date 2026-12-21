@@ -1,3 +1,77 @@
 ---
 title: "Codex"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-21 | elitea-cli main@2b4cd3e*/}
 ---
+
+With `elitea-cli launch codex`, Codex CLI runs on the models of your ELITEA project and can work with your ELITEA agents, pipelines, chats, toolkits and credentials.
+
+## Requirements
+
+- Codex CLI 0.150.0 or later. Earlier versions stop responding in the sandbox.
+- Node.js 22.21 or later, but not Node.js 23. With earlier versions and with Node.js 23, **elitea-cli** cannot reach ELITEA from the Codex sandbox.
+- **elitea-cli**, [logged in](../getting-started/install-login) to your ELITEA server.
+
+## Launch Codex
+
+To launch Codex, run this command in the folder that you want to work in:
+
+```bash
+elitea-cli launch codex
+```
+
+On the first launch, select the model. Codex uses it for every request of the session. To use another model, add `-m <name>`. To select it again, add `--pick`.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more launch options, see [Launch Coding Agents](./launch).
+</Callout>
+
+## What You Get
+
+- The models of your project. Codex works through the responses API of ELITEA. The tools and the file edits of Codex work as usual. The sandbox gets network access to your ELITEA server.
+- The ELITEA context: your server, user and active project, and the `elitea` skill. The skill is part of the developer instructions of the session, so Codex uses it without being named.
+
+These Codex features do not work with ELITEA:
+
+- Slash commands. `/elitea:*` commands are not available in Codex. Ask in plain words instead.
+- Image generation. **elitea-cli** turns it off because ELITEA does not support it.
+
+## Work with ELITEA Agents
+
+Ask Codex in plain words, for example:
+
+```text
+> Which ELITEA project are we in?
+> Ask the Code reviewer agent to review src/payments/refund.ts
+> Delete the ELITEA chat "Release notes"
+```
+
+## Approvals
+
+Read commands run at once, inside the Codex sandbox. For any other `elitea-cli` command, Codex shows the command and the reason, and nothing happens until you approve it. Inside the sandbox, such a command stops with exit code 10 before it does anything. Codex then asks you to run the command outside the sandbox.
+
+In `codex exec`, Codex cannot ask, so only read commands run. For any other command, Codex says that the command did not run. To run and change items, use an interactive session or run `elitea-cli` yourself.
+
+Your own sandbox options after `--` win:
+
+- `-s` or `--sandbox` replaces the sandbox settings of **elitea-cli** and closes the network. Read commands then fail with `Cannot reach <server>`.
+- With `--dangerously-bypass-approvals-and-sandbox`, every command runs without asking.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For the read commands and the commands that ask, see [Launch Coding Agents](./launch#approvals).
+</Callout>
+
+## What elitea-cli Passes to Codex
+
+**elitea-cli** never changes *~/.codex/config.toml*. It reads the file only to keep your own `developer_instructions`, which come first. **elitea-cli** passes these settings for the session only, with `-c`:
+
+- The model provider: ELITEA, with your token and the project.
+- A list of the models of your project, saved in *~/.elitea-cli/codex-models.json*.
+- The developer instructions: your server, user and project, and the `elitea` skill. `--print` shows only their size.
+- A sandbox profile: the usual workspace sandbox, plus network access to your ELITEA server for read requests only. On a server without HTTPS, every request to the server is allowed. Other hosts stay blocked.
+- Image generation turned off.
+- The token is hidden from the Codex shell.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Claude Code](./claude-code)
+- [GitHub Copilot CLI](./copilot)
+</Callout>
