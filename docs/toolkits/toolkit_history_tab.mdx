@@ -1,15 +1,13 @@
 ---
 title: "Toolkit Run History"
 sidebarTitle: "Toolkit History"
-description: "The Run History panel is a feature within the Toolkit detail page that provides a comprehensive record of all toolkit execution runs. It allows users to review past executions, including input parameters, tool outputs, error messages, and execution timestamps. This feature is essential for auditing, troubleshooting, and optimizing toolkit performance."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | rewritten 2026-12-22 | EliteaUI release/2.0.9@a40da9b | elitea-sdk release/2.0.9@63b5146 | elitea_core release/2.0.9@ac66da0*/}
 ---
 
-## Overview
-
-The Run History panel serves as a valuable auditing and troubleshooting tool, allowing teams to:
+The Run History page lists the test runs and index runs of a toolkit, including input parameters, tool outputs and error messages. It is an auditing and troubleshooting tool that helps teams to:
 
 - Monitor toolkit usage patterns and frequency
-- Review past executions with full input/output details
+- Review past executions with full input and output details
 - Troubleshoot failures by examining error messages
 - Verify successful operations and their results
 - Track toolkit performance over time
@@ -18,60 +16,67 @@ The Run History panel serves as a valuable auditing and troubleshooting tool, al
 
 ## Access Run History
 
-1. Open the toolkit detail page.
-2. Select **Run History** in the top-right corner of the **left panel**.
+1. Open the detail page of a saved toolkit.
+2. In the toolkit action bar, select **Run History** (clock icon) next to **Test**.
 3. The dedicated **Run History** page for this toolkit opens. To return, use the breadcrumb at the top of the page.
 
-     <img src="../img/toolkits/toolkit_history_tab/run-history-button.png" alt="Run History button location in the toolkit detail page left panel." />
+     <img src="../img/toolkits/toolkit_history_tab/run-history-button.png" alt="Run History button in the toolkit detail page action bar." />
+
+The **Run History** button is not available while you create a toolkit.
 
 ---
 
 ## Run History View
 
-The Run History page is a dedicated full-page view. At the top, it shows a breadcrumb—**Toolkits & Indexes / [toolkit name] / Run History**—where the "Toolkits & Indexes" and toolkit name links are clickable for navigation back. Below the breadcrumb is a **two-panel layout**: a left panel listing all past runs, and a right panel showing the selected conversation replay.
+The Run History page is a dedicated full-page view. At the top, it shows the breadcrumb **Toolkits & Indexes / [toolkit name] / Run History**. Select a crumb to go back. The page has a filter bar and a list of all runs of the toolkit. For MCPs, the same page opens from the MCP detail page, and its breadcrumb starts with **MCPs**.
 
-<img src="../img/toolkits/toolkit_history_tab/toolkit-history-page.png" alt="Run History page with a two-panel layout showing the run list and conversation replay." />
+<img src="../img/toolkits/toolkit_history_tab/toolkit-history-page.png" alt="Run History page with a filter bar and a list of runs with the Date, Event, Index, Status and Duration columns." />
 
-### Left Panel
+The page lists:
 
-The left panel displays a sortable list of all toolkit runs with the following columns:
+- **Test runs**: Tool executions that you start with **Test** on the toolkit page.
+- **Index runs**: Index operations from the **Indexes** tab, such as indexing, reindexing and scheduled reindexing.
+
+The page does not list toolkit usage in regular chats or by agents and pipelines.
+
+### Filters
+
+Use the filter bar at the top of the page to narrow the runs. Each filter is a multi-select list with an **All** option.
+
+<img src="../img/toolkits/toolkit_history_tab/filters.png" alt="Filter bar in the Run History page." />
+
+| Filter | Options |
+|--------|---------|
+| **Event** | Indexing, Reindex, Scheduled reindex |
+| **Index** | The indexes of the toolkit. Shown only when the toolkit has more than one index. |
+| **Status** | Running, Success, Partial, Failed, Stopped |
+
+Select **Clear filters** to reset all filters. The selected filters are kept in the page URL.
+
+For MCPs, the page has only the **Event** and **Status** filters. The **Event** options are the tools used in the loaded runs, and the **Status** options are Running, Success and Failed.
+
+### Run List
+
+The list shows all runs of the toolkit with the following columns:
 
 | Column | Description |
 |--------|-------------|
 | **Date** | Execution date and time (format: `dd-MM-yyyy, hh:mm AM/PM`) |
-| **Duration** | Cumulative time for all toolkit tools used in the conversation (e.g., `2m 34s`, `45s`) |
+| **Event** | The tool that started the run, for example *Get me* or *Index data*, or an index event such as *Scheduled reindex*. When several index runs belong to one conversation, the label adds the number of runs, for example *Index data (2 runs)*. For an MCP run, the label shows the first tool and "+N" for the others. |
+| **Index** | A link to the index page of the run, or `-` when the run does not belong to an index. Not shown for MCPs. |
+| **Status** | The status of the run: Running, Success, Partial, Failed or Stopped. |
+| **Duration** | Length of the run (for example, `11.4 s`, `2 m 34 s`). Shows `—` when the duration is not available. |
 
+The list has the following features:
 
-<Info title="Duration Calculation">
-Duration represents the **cumulative time** for all toolkit tool executions within a single conversation. If multiple tools from the same toolkit were used (e.g., Index Data, Search Index, List Collections), the duration shows the total time for all of them.
-</Info>
+| Feature | Description |
+|---------|-------------|
+| **Sorting** | Select the **Date**, **Event**, **Status** or **Duration** column header to sort by it. Select the same header again to switch between ascending ↑ and descending ↓ order. The default is **Date**, descending (newest first). The **Index** column is not sortable. |
+| **Open a run** | Select any row to open the run on its own page. |
+| **Infinite scroll** | Scroll to the bottom to automatically load more entries. |
+| **Three-dot menu (⋮)** | Each row has a context menu available on hover with [run actions](#run-actions). |
 
-<Info title="No Version column">
-The Version column is not shown for toolkits. Only Date and Duration are displayed.
-</Info>
-
-**Features:**
-
-- **Sorting**: Select any column header to toggle sort order (ascending ↑ or descending ↓). Default: Date descending (most recent first)
-- **Selection**: Select any row to view details in the right panel. The selected row is highlighted
-- **Infinite scroll**: Scroll to the bottom to automatically load more entries
-- **Three-dot menu (⋮)**: Each row has a context menu available on hover with [run actions](#run-actions)
-
-### Right Panel
-
-The right panel displays comprehensive execution details for the selected run in **read-only format**. You cannot interact with or modify the displayed conversation.
-
-**Displayed Information:**
-
-- **User Input**: Original queries or commands
-- **Tool Execution**: Tool names and parameters passed
-- **Tool Output**: Results and data returned
-- **Error Messages**: Detailed error information with stack traces
-- **Timestamps**: Timing information for each step
-
-<Info title="Empty State">
-When no run is selected, the right panel remains empty. Select a run from the left panel to view its details.
-</Info>
+If the list fails to load, the page shows the message "Failed to load the run history." with a **Retry** link.
 
 ### Run Actions
 
@@ -79,38 +84,34 @@ Each run row includes a **three-dot menu (⋮)** that appears on hover, with the
 
 | Action | Description |
 |--------|-------------|
-| **Sort** | Select the **Date** or **Duration** column header to toggle ascending and descending order. |
-| **Share link** | Copies a direct URL to this specific run to the clipboard. Opening the link automatically navigates to the Run History panel and selects that run. |
-| **Delete** | Permanently removes this run record. A confirmation dialog titled "Remove run?" appears before deletion. |
+| **Share link** | Copies a direct URL of the run to the clipboard. The toast "The link has been copied to the clipboard." confirms the copy. The link opens the run on its own page. If the run no longer exists, a toast says "That run is no longer available." and the Run History page opens. |
+| **Delete** | Removes the run from the list. The **Remove run?** dialog asks "Are you sure you want to remove this run?" Select **Remove** to confirm. Not available for runs without a conversation, such as a scheduled reindex. |
 
-<img src="../img/toolkits/toolkit_history_tab/run-actions.png" alt="Three-dot context menu on a run row showing Sort, Share link, and Delete options." />
+<img src="../img/toolkits/toolkit_history_tab/run-actions.png" alt="Three-dot context menu on a run row with the Share link and Delete options." />
 
-<Warning title="Permanent Deletion">
-Deleting a run is permanent and cannot be undone. Confirm carefully before removing any run record.
-</Warning>
+You cannot restore a removed run in the UI. Confirm carefully before removing any run.
 
-<Info title="No Restore conversation">
-The **Restore conversation** option is not available for Toolkits. It is only available for Agents and Pipelines.
-</Info>
+The **Restore chat** option is not available for toolkits.
 
 ---
 
 ## View Run Details
 
-Open Run History as described in [Access Run History](#access-run-history), then select any row in the left panel. The right panel loads the preserved conversation in read-only format, where you can scroll through the full execution flow, including the toolkit tools used in that run, the parameters passed to each tool, the returned results, and any errors with stack traces.
+To open a run, select any row in the list. The run opens on its own page, and the breadcrumb adds the date of the run: **Toolkits & Indexes / [toolkit name] / Run History / [run date]**.
 
-     <video src="../img/toolkits/toolkit_history_tab/run-history-view.mp4" controls></video>
-<Info title="Tracked Executions">
-The Run History panel tracks toolkit runs from:
+The run page has the following parts:
 
-- **Test Settings** (right panel on the Configuration page): Tool executions performed interactively
-- **Indexes Tab**: Index Data, Search Index, and other indexing operations
+| Part | Description |
+|------|-------------|
+| **Header** | The date of the run, and the previous and next arrows with a counter such as "2 of 6". The arrows follow the order of the list. They are available only when you open the run from the list, not from a shared link. |
+| **Three-dot menu (⋮)** | The **Share link** and **Delete** actions. After you remove the run, the list opens again. |
+| **Close button (X)** | Returns to the list. The Esc key also returns to the list, unless a menu or dialog is open. |
+| **Run information** | The status, the event and the duration in seconds. |
+| **Conversation** | The preserved conversation in **read-only format**. You can scroll through the full execution flow, including the user input, the toolkit tools used in that run, the parameters passed to each tool, the returned results and the error messages of failed tool calls. You cannot interact with or modify the conversation. |
 
-It does **not** track toolkit usage from:
+A run that has no conversation, such as a scheduled reindex, shows the index run details instead of the conversation.
 
-- Chat conversations (when you use a toolkit in a regular chat)
-- Agent or Pipeline executions (when a toolkit is used by an agent or pipeline)
-</Info>
+<img src="../img/toolkits/toolkit_history_tab/run-history-details.png" alt="Run page with the header, run information and the read-only conversation." />
 
 ---
 
@@ -122,12 +123,12 @@ It does **not** track toolkit usage from:
 **Steps**:
 
 1. Open the **Run History** page.
-2. Find the failed run by date.
-3. Select the run to view the execution details.
+2. In the **Status** filter, select **Failed**.
+3. Select the run to open its execution details.
 4. Review the details to identify:
    - What input triggered the issue
    - Which tool or tools failed
-   - Any error messages or stack traces
+   - Any error messages
    - Parameters that were passed
 5. Use this information to fix the toolkit configuration or input parameters.
 </Accordion>
@@ -138,10 +139,10 @@ It does **not** track toolkit usage from:
 **Steps**:
 
 1. Open the **Run History** page.
-2. Review the Duration column across multiple runs.
+2. Review the **Duration** column across multiple runs.
 3. Select the **Duration** column header to sort by execution time.
-4. Select the longest-running runs to see what operations were performed.
-5. Optimize the toolkit based on the longest-running operations.
+4. Select the runs with the longest duration to see what operations were performed.
+5. Optimize the toolkit based on the operations that take the most time.
 </Accordion>
 
 <Accordion title="Verify Toolkit Changes">
@@ -150,10 +151,10 @@ It does **not** track toolkit usage from:
 **Steps**:
 
 1. Make changes to your toolkit configuration.
-2. Run the same test inputs before and after the changes using Test Settings.
+2. Run the same test inputs before and after the changes using **Test**.
 3. Open the **Run History** page.
 4. Compare runs before and after the changes.
-5. Verify that the new configuration produces better results.
+5. Verify that the changed configuration produces better results.
 </Accordion>
 
 <Accordion title="Audit & Compliance">
@@ -184,13 +185,13 @@ It does **not** track toolkit usage from:
 ## Best Practices
 
 <Accordion title="Regular Review">
-- **Check history periodically**: Select the **Run History** button in the top-right of the left panel regularly to review toolkit runs and catch issues early.
+- **Check history periodically**: Open the **Run History** page regularly to review toolkit runs and catch issues early.
 - **Monitor trends**: Track execution duration and frequency patterns over time.
 - **Performance baseline**: Establish expected duration ranges for different toolkit operations.
 </Accordion>
 
 <Accordion title="Debugging Workflow">
-1. **Reproduce issues**: When a problem is reported, select the **Run History** button and find the specific run first.
+1. **Reproduce issues**: When a problem is reported, open the **Run History** page and find the specific run first.
 2. **Analyze context**: Review input parameters and error messages in detail.
 3. **Test fixes**: After fixing, execute the toolkit and compare results in Run History.
 4. **Document findings**: Use **Share link** from the ⋮ menu to save a direct URL to key runs as documentation.
@@ -199,11 +200,11 @@ It does **not** track toolkit usage from:
 <Accordion title="Data Management">
 - **Clean old runs**: Periodically delete runs that are no longer needed.
 - **Keep important runs**: Do not delete runs that serve as examples or reference cases.
-- **Share critical runs**: Use the copy link feature to share important findings with your team.
+- **Share critical runs**: Use **Share link** to share important findings with your team.
 </Accordion>
 
 <Accordion title="Performance Monitoring">
-- **Track duration trends**: Monitor if toolkit operations are getting slower over time.
+- **Track duration trends**: Monitor whether toolkit operations become slower over time.
 - **Identify bottlenecks**: Use duration data to identify which tools need optimization.
 - **Compare executions**: Review multiple runs to understand performance variations.
 </Accordion>
@@ -211,94 +212,93 @@ It does **not** track toolkit usage from:
 <Accordion title="Security Considerations">
 - **Sensitive data**: Be aware that all input parameters and results are stored in run history.
 - **Access control**: Ensure only authorized users can access toolkits with sensitive data.
-- **Retention policy**: Consider establishing a policy for how long to retain run history.
+- **Retention policy**: Establish a policy for how long to retain run history.
 </Accordion>
 
 ---
 
 ## Troubleshooting
 
-<Accordion title="Run History Panel Shows No Entries">
-**Possible Causes:**
+You can find answers to common questions or solutions to known issues in the broader ELITEA documentation.
 
-- No toolkit executions have been performed yet
-- All previous runs have been deleted
-- You are viewing a newly created toolkit
+<Accordion title="Run History Page Shows No Entries">
+**Cause**:
 
-**Solution:**
+- You have not run the toolkit
+- You removed all previous runs. You cannot restore a removed run.
+- A filter hides all runs
 
-1. Execute the toolkit from the **Test Settings** area (right panel on the Configuration page).
-2. Go back to the toolkit detail page and re-open **Run History** to refresh.
-3. If runs were deleted, they cannot be restored in the UI.
+**Solution**:
+
+1. Select **Clear filters** if any filter is on.
+2. Save the toolkit. **Test** is unavailable while the toolkit has unsaved changes.
+3. Select **Test** on the toolkit detail page and run a tool.
+4. Go back to the toolkit detail page and reopen **Run History** to refresh.
 </Accordion>
 
-<Accordion title="Cannot See Run Details in Right Panel">
-**Possible Causes:**
+<Accordion title="Cannot See Run Details">
+**Cause**:
 
-- No run is selected
 - Run data failed to load due to network issues
 - Run details are still loading
+- The run no longer exists
 
-**Solution:**
+**Solution**:
 
-1. Select a run in the left panel.
-2. Wait a moment for details to load.
-3. If details do not appear, go back and re-open **Run History**.
-4. Check your network connection.
-5. Select a different run to verify functionality.
+1. Wait a moment for details to load.
+2. If the page shows "Failed to load the run history.", select **Retry**.
+3. If the toast "That run is no longer available." appears, the run was removed. Select another run in the list.
+4. If details still do not appear, go back and reopen **Run History**, and check your network connection.
+5. Open a different run to verify functionality.
 </Accordion>
 
 <Accordion title="Copy Link Feature Not Working">
-**Possible Causes:**
+**Cause**:
 
 - Clipboard permissions not granted
 - Browser security restrictions
 
-**Solution:**
+**Solution**:
 
-1. Ensure your browser has clipboard access permissions.
+1. Ensure your browser has clipboard access permissions, also in private or incognito mode.
 2. Hover over the run row to reveal the **⋮ (three-dot menu)** icon.
 3. Select the icon and select **Share link**.
-4. Check for the success toast notification confirming the link was copied.
-5. If using private or incognito mode, check browser clipboard permissions.
+4. Check for the toast "The link has been copied to the clipboard." If the toast says "Failed to copy the link to the clipboard.", the browser blocked the copy.
 </Accordion>
 
 <Accordion title="Delete Option Not Appearing">
-**Possible Causes:**
+**Cause**:
 
 - Not hovering over the run row
-- Insufficient permissions
+- The run has no conversation, such as a scheduled reindex, and has only **Share link**
 - UI not fully loaded
 
-**Solution:**
+**Solution**:
 
 1. Hover your mouse over the run row to reveal the **⋮ (three-dot menu)** icon.
-2. Wait briefly for the icon to appear on the right side of the row.
-3. Select the icon and look for **Delete** in the menu.
-4. Verify you have the necessary permissions to delete runs.
-5. Refresh the page if the menu does not appear.
+2. Wait briefly for the icon to appear in the row.
+3. Select the icon and look for **Delete** in the menu. Runs without a conversation do not have **Delete**.
+4. Refresh the page if the menu does not appear.
 </Accordion>
 
 <Accordion title="Runs Not Sorted Correctly">
-**Possible Causes:**
+**Cause**:
 
 - Unexpected sort direction after multiple selections
-- Cached data display issue
+- The **Index** column cannot be sorted
 
-**Solution:**
+**Solution**:
 
-1. Select the column header once to sort ascending.
-2. Select again to sort descending.
-3. Look for the arrow indicator (↑/↓) showing the current sort direction.
-4. Go back and re-open **Run History** if sorting appears broken.
+1. Select the **Date**, **Event**, **Status** or **Duration** column header once to sort in one direction.
+2. Select it again to reverse the direction.
+3. Look for the arrow indicator (↑ or ↓) showing the current sort direction.
+4. Go back and reopen **Run History** if sorting appears broken.
 5. Sort by a different column first, then switch back.
 </Accordion>
 
 ---
 
-<Info>
-**Guides & References**
-
-- [Creating & Managing Toolkits](./toolkits) - Learn how to create and configure toolkits
-- [Testing Toolkits](./how-to-test-toolkit-tools) - Execute toolkit operations using Test Settings
-</Info>
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Creating & Managing Toolkits](./toolkits)
+- [Testing Toolkits](./how-to-test-toolkit-tools)
+</Callout>
