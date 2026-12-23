@@ -1,0 +1,105 @@
+---
+title: "Chats"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+The `chats` commands list, read, continue and delete your ELITEA chats in the project. With **elitea-cli**, you can continue a chat from a script, for example to ask a follow-up question after `agents run`.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+To chat with an agent in the terminal, see [Chat with an Agent](./agents#chat-with-an-agent).
+</Callout>
+
+## File Chats
+
+Find a chat and read its messages:
+
+<CardGroup cols={3}>
+  <Card title="Call a Chat" href="#call-a-chat" />
+  <Card title="List Chats" href="#list-chats" />
+  <Card title="Show a Chat" href="#show-a-chat" />
+</CardGroup>
+
+### Call a Chat
+
+In commands that take `<id>`, you call a chat by its numeric ID, for example `1234`. To find the ID, see [List Chats](#list-chats). A UUID or a name exits with code 2.
+
+### List Chats
+
+To list your chats in the project, with the latest updated chat first, run this command:
+
+```bash
+elitea-cli chats list
+```
+
+The table has the columns `ID`, `NAME`, `PARTICIPANTS`, `UPDATED` and `RUNNING`. `PARTICIPANTS` shows the agents of the chat, `UPDATED` shows your local time and `RUNNING` shows `yes` while a reply is being written. These rules apply:
+
+- The command shows 20 chats. To show more, add `--limit <n>`.
+- To show only chats whose name has a text, add `-s <text>`.
+- If the project has more chats than the list shows, the command prints the number on **stderr**.
+
+### Show a Chat
+
+To print the messages of a chat, oldest first, run this command:
+
+```bash
+elitea-cli chats show <id>
+```
+
+Each message starts with the author and the time, `<author> (<YYYY-MM-DD HH:MM>):`, followed by the full text. These rules apply:
+
+- The command shows the last 20 messages. To show another number, add `--last <n>`. To show every message, add `--all`. You cannot give both options.
+- A reply that is still being written is marked `(still running)`. A reply that never finished is marked `(never finished)`. A failed reply shows the last line of its error.
+- A chat that does not exist exits with code 5.
+
+## Work with Chats
+
+Send messages to your chats and delete them:
+
+<CardGroup cols={2}>
+  <Card title="Send a Message" href="#send-a-message" />
+  <Card title="Delete a Chat" href="#delete-a-chat" />
+</CardGroup>
+
+### Send a Message
+
+To send a message to a chat and print the answer of the agent, run one of these commands:
+
+```bash
+elitea-cli chats send <id> "<message>"
+elitea-cli chats send <id> -f <file> --to <agent>
+```
+
+You can change a run with `-f`, `--timeout`, `--no-wait` and `-o`. 
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more information, see [Run an Agent](./agents#run-an-agent). 
+</Callout>
+
+These rules apply:
+
+- If the chat has several agents, add `--to <agent>` to choose the agent that answers.
+- A chat without an agent exits with code 2.
+- While a reply is still being written, the command sends nothing and exits with code 6.
+- If the chat waits for an approval or a sign-in, the command exits with code 8. Answer it in ELITEA first.
+
+To continue a chat that `agents run` started, take the ID from `--no-wait -q`:
+
+```bash
+id=$(elitea-cli agents run <agent> -f <file> --no-wait -q)
+elitea-cli chats send "$id" "<message>"
+```
+
+### Delete a Chat
+
+To delete one or more chats, run this command:
+
+```bash
+elitea-cli chats delete <id...>
+```
+
+The command asks for a confirmation first, once for all the chats. To skip the question, add `--yes`. Outside a terminal and without `--yes`, the command exits with code 2. These rules apply:
+
+- The files that skill scripts created in the chat are deleted too.
+- If a reply is still being written, the command asks whether to delete the chat anyway.
+- A failure on one chat does not stop the others. The command prints which chats it deleted and which failed, and why.
+- The command exits with code 0 when it deleted every chat. Otherwise, it exits with the code of the first failure.

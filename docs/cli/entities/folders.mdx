@@ -1,0 +1,177 @@
+---
+title: "Folders"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+The `folders` commands list, show, create, rename, pin and delete ELITEA folders and move items in and out of them. Folders group the items in the **Agents**, **Pipelines**, **Skills**, **Toolkits**, **MCPs** and **Credentials** menus. They are not folders on your disk.
+
+These rules apply to every folder:
+
+- A folder has one type: `agent`, `pipeline`, `skill`, `toolkit`, `mcp` or `credential`. It holds only items of its type.
+- An item is in one folder at most.
+- Folders are shared with the whole project, and so is a pin.
+- Deleting a folder or taking an item out of it never deletes the item.
+
+## File Folders
+
+Find a folder and see its items:
+
+<CardGroup cols={3}>
+  <Card title="Call a Folder" href="#call-a-folder" />
+  <Card title="List Folders" href="#list-folders" />
+  <Card title="Show a Folder" href="#show-a-folder" />
+</CardGroup>
+
+### Call a Folder
+
+In commands that take `<folder>`, you can call a folder by one of these:
+
+- The ID, for example `12`.
+- The exact name with `--type <type>`, for example `"Release tools" --type skill`. The name works in any case.
+
+A number is tried as an ID first, then as a name. Without `--type`, a name exits with code 2. If nothing matches, the command exits with code 5 and lists the folders of the type. If several folders match, the command exits with code 5 and lists them: use the ID. A folder of another type than `--type` exits with code 6.
+
+### List Folders
+
+To list the folders of the project, pinned folders first and then by name, run this command:
+
+```bash
+elitea-cli folders list --type <type>
+```
+
+`--type` takes one of these values:
+
+| Type | Menu | Description |
+|---|---|---|
+| `agent` | **Agents** | Folders of agents |
+| `pipeline` | **Pipelines** | Folders of pipelines |
+| `skill` | **Skills** | Folders of skills |
+| `toolkit` | **Toolkits** | Folders of toolkits |
+| `mcp` | **MCPs** | Folders of MCPs |
+| `credential` | **Credentials** | Folders of credentials of the project |
+
+The table has the columns `ID`, `NAME`, `ITEMS`, `PINNED` and `ACCESS`. `ACCESS` is `full` or `read-only`.
+
+Without `--type`, the command lists the folders of all six types, with the `TYPE` column first.
+
+To show only folders whose name has a text, add `-s <text>`. Without `--type`, if the command cannot read the folders of a type, it names the type on **stderr** and exits with code 1.
+
+The list commands of agents, pipelines, skills, toolkits and credentials show the folder of each item in the `FOLDER` column. To list only the items of one folder, add `--in-folder <folder>`. To list the items that are in no folder, add `--in-folder none`.
+
+### Show a Folder
+
+To show a folder and every item in it, run this command:
+
+```bash
+elitea-cli folders show <folder>
+```
+
+The command prints the name, the type, the pin, the access and the number of items, then a table of items with the columns `ID` and `NAME`. An item that the list does not return, for example a hidden one, shows as `(not available)`.
+
+## Manage Folders
+
+Create, rename, pin and delete your folders:
+
+<CardGroup cols={2}>
+  <Card title="Create a Folder" href="#create-a-folder" />
+  <Card title="Rename a Folder" href="#rename-a-folder" />
+  <Card title="Pin a Folder" href="#pin-a-folder" />
+  <Card title="Delete a Folder" href="#delete-a-folder" />
+</CardGroup>
+
+### Create a Folder
+
+To create a folder, run this command:
+
+```bash
+elitea-cli folders create "<name>" --type <type>
+```
+
+`--type` is required. The name has from 1 to 128 characters. If a folder of the type already has the name, in any case, the command exits with code 6.
+
+### Rename a Folder
+
+To rename a folder, run this command:
+
+```bash
+elitea-cli folders rename <folder> "<name>"
+```
+
+The pin and the items stay. The name has from 1 to 128 characters. If another folder of the type already has the name, in any case, the command exits with code 6. If the name does not change, the command prints `No changes`.
+
+### Pin a Folder
+
+To pin a folder on top of its menu, or to unpin it, run one of these commands:
+
+```bash
+elitea-cli folders pin <folder>
+elitea-cli folders unpin <folder>
+```
+
+The pin is for everyone in the project. If the folder is already pinned or unpinned, the command prints that and changes nothing.
+
+### Delete a Folder
+
+To delete a folder, run this command:
+
+```bash
+elitea-cli folders delete <folder>
+```
+
+The command asks for a confirmation first and shows the number of items. To skip the question, add `--yes`. Outside a terminal and without `--yes`, the command exits with code 2. The items are not deleted: they go back to the list of their menu.
+
+## Move Items
+
+Put items into folders, take them out and read the exit codes of a move:
+
+<CardGroup cols={3}>
+  <Card title="Move Items into a Folder" href="#move-items-into-a-folder" />
+  <Card title="Take Items out of a Folder" href="#take-items-out-of-a-folder" />
+  <Card title="Exit Codes for Moves" href="#exit-codes-for-moves" />
+</CardGroup>
+
+### Move Items into a Folder
+
+To move one or more items into a folder, run one of these commands:
+
+```bash
+elitea-cli folders move <item...> --to <folder> --type <type>
+elitea-cli skills move <skill...> --to-folder <folder>
+```
+
+The items leave their earlier folder. You can call an item by its ID or name. 
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For the rules, see the Call section of its type, for example [Call a Skill](./skills#call-a-skill).
+</Callout>
+
+These rules apply:
+
+- With `folders move`, `--type` is the type of the items. If `--to` is an ID, `--type` defaults to the type of the folder.
+- `agents`, `pipelines`, `skills`, `toolkits` and `credentials` each have a `move` command. To move MCPs, use `toolkits move` with `--mcp`.
+- An item of another type exits with code 2 and says which option or command to use. Nothing moves.
+- A folder of another type than the items exits with code 6.
+- An item that is already in the folder stays there, and the command says so.
+
+### Take Items out of a Folder
+
+To take one or more items out of their folder, run one of these commands:
+
+```bash
+elitea-cli folders remove <item...> --type <type>
+elitea-cli skills move <skill...> --no-folder
+```
+
+The items stay and go back to the list of their menu. With `folders remove`, `--type` is required.
+
+### Exit Codes for Moves
+
+The commands move or take out each item separately. A failure on one item does not stop the others, and the command prints how many items moved and which failed. The command exits with one of these codes:
+
+- `0`: Every item moved.
+- `2`: The command has a usage error.
+- `4`: Every failure was a read-only folder or a missing permission.
+- `5`: Every failure was an item or a folder that does not exist.
+- `6`: Other failures.
+
+In a read-only folder, every change exits with code 4.

@@ -1,0 +1,124 @@
+---
+title: "Scripts & CI"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+With **elitea-cli**, you can run agents and pipelines from scripts and continuous integration (CI). Every command reads its input from options, files or **stdin**, prints data to **stdout** and notes to **stderr**, and ends with an exit code.
+
+## Log In Without a Saved Login
+
+In CI, set the server, the token and the project in environment variables:
+
+```bash
+export ELITEA_CLI_URL=https://<your-server>
+export ELITEA_CLI_TOKEN=<your_elitea_token>
+export ELITEA_CLI_PROJECT=<id>
+```
+
+**elitea-cli** saves nothing and asks no questions. Without `ELITEA_CLI_PROJECT`, the commands use your private project. 
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more information, see [Use a Server Without Saving It](../getting-started/environments#use-a-server-without-saving-it).
+</Callout>
+
+## Run Agents & Pipelines
+
+To send one message to an agent or one input to a pipeline and print the answer, run one of these commands:
+
+```bash
+elitea-cli agents run <agent> "<message>"
+elitea-cli pipelines run <pipeline> -f <file>
+git diff | elitea-cli agents run <agent> -f - --timeout <minutes>
+```
+
+Each run starts a new private chat. The answer goes to **stdout**. The notes for people, for example the link to the chat and errors, go to **stderr**. So a pipe or `$(…)` gets only the answer.
+
+To start a run and return at once, add `--no-wait`. The command prints the conversation ID. To continue the conversation, just [send a new message](../entities/chats#send-a-message):
+
+```bash
+id=$(elitea-cli agents run <agent> "<message>" --no-wait)
+```
+
+### Read the Result as JSON
+
+To get the result as JSON, add `-o json`:
+
+```bash
+elitea-cli pipelines run <pipeline> -f <file> -o json | jq -r .answer
+```
+
+The command prints this object:
+
+```json
+{
+  "status": "finished",
+  "answer": "<answer>",
+  "conversation_id": 1234,
+  "conversation_url": "https://<your-server>/<path>",
+  "agent": { "id": 42, "name": "<agent>", "type": "openai" },
+  "version": { "id": 7, "name": "base" }
+}
+```
+
+`status` has one of these values:
+
+| Status | Meaning | Exit code |
+|---|---|---|
+| `finished` | The agent answered. | `0` |
+| `running` | ELITEA accepted the message, and the command did not wait (`--no-wait`). | `0` |
+| `failed` | The run failed in ELITEA. | `1` |
+| `timeout` | The timeout passed. The run goes on in ELITEA. | `8` |
+| `waiting_for_input` | The agent waits for an approval or a sign-in in ELITEA. | `8` |
+
+### Timeouts
+
+The command waits for 30 minutes by default. To change it for one run, add `--timeout <minutes>`, from 1 to 240. To change the default, set `ELITEA_CLI_TIMEOUT` or run `elitea-cli config set timeout <minutes>`.
+
+When the command stops waiting because of a timeout, an approval or Ctrl+C, the run goes on in ELITEA. To see how it ends, open `conversation_url`.
+
+## Write Scripts
+
+These rules help scripts get predictable output:
+
+- **Data and notes**: Data goes to **stdout** and notes go to **stderr**. With `-o json` or `-o yaml`, **stdout** has only the data.
+- **IDs only**: `-q` prints only the main ID, for example of a created item, a deleted item or a run started with `--no-wait`.
+- **Confirmations**: Commands that delete, remove, revoke or overwrite ask a question in a terminal. Outside a terminal, add `--yes`. Without `--yes`, the command exits with code 2 and changes nothing. `-q` never skips the question.
+- **No terminal**: Outside a terminal, or with the `CI` variable set, commands open no lists to select from. Name each item.
+- **Errors**: With `-o json`, an error is one JSON line on **stderr**.
+  <Callout icon="book" color="#C9B896" title="See Also">
+  For more information, see [Error Output](../references/exit-codes-vars#error-output).
+  </Callout>
+
+## Call the API Directly
+
+For an action that has no command, call the ELITEA API with the stored token:
+
+```bash
+elitea-cli api GET /api/v2/auth/user/
+elitea-cli api GET '/api/v2/elitea_core/applications/prompt_lib/{project}' -F limit=5
+elitea-cli api POST '/api/v2/elitea_core/conversations/prompt_lib/{project}' -f <file>
+```
+
+The command prints the response as it is, with JSON formatted. `{project}` in the path stands for the project ID. These options change a call:
+
+- `-f <file>` sends the request body from a file. `-` reads it from **stdin**. `-f` does not work with `-F` or with `GET`: the command exits with code 2.
+- `-F <key=value>` adds a query parameter to `GET` and `DELETE`, or a JSON body field to `POST`, `PUT` and `PATCH`. Numbers, `true`, `false` and `null` keep their type. Repeat it for more fields.
+- `-H '<Name>: <value>'` adds a header. Repeat it for more headers. The command refuses `Authorization`.
+- `-i` also prints the status line and the response headers to **stderr**.
+- `-O <path>` writes the response body to a file.
+- `-p <id|name>` sets the project for `{project}`.
+
+The path starts with `/`. A full URL works only on the server of the environment, so the token never goes to another server. The command does not follow redirects. For an error status, the command prints the raw error body to **stderr** and exits with the code for that status.
+
+## Launch Coding Agents in CI
+
+To run Claude Code, Codex or GitHub Copilot CLI in CI, set the environment variables, name the model and pass the arguments of the agent after `--`:
+
+```bash
+elitea-cli launch claude --check -m <model>
+elitea-cli launch claude -m <model> -- -p "<prompt>"
+```
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For more information, see [Launch in CI](../coding-agents/launch#launch-in-ci).
+</Callout>

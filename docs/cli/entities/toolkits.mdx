@@ -1,0 +1,171 @@
+---
+title: "Toolkits"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+The `toolkits` commands list, inspect, create, change, test and delete your ELITEA toolkits. **elitea-cli** never shows the secret settings of a toolkit and never takes them from a file or the command line.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+To attach a toolkit to an agent, see [Attach Toolkits](./agents#attach-toolkits).
+</Callout>
+
+## File Toolkits
+
+Find a toolkit type or a toolkit and see its settings and tools:
+
+<CardGroup cols={2}>
+  <Card title="Call a Toolkit" href="#call-a-toolkit" />
+  <Card title="List Toolkit Types" href="#list-toolkit-types" />
+  <Card title="List Toolkits" href="#list-toolkits" />
+  <Card title="Show a Toolkit" href="#show-a-toolkit" />
+</CardGroup>
+
+### Call a Toolkit
+
+In commands that take `<toolkit>`, you can call a toolkit by one of these:
+
+- The ID, for example `115`.
+- The exact name, for example `"Jira EL"`. Names with spaces need quotes.
+- The name in any case, for example `"jira el"`.
+- A part of the name, if only one toolkit matches, for example `jira`. The command tries the matches in this order and uses the first kind that finds a toolkit.
+
+If nothing matches, or several toolkits match, the command exits with code 5. If several toolkits match, the command lists them. If nothing matches, it suggests `toolkits list`. To name one of several toolkits with the same name, use its ID.
+
+### List Toolkit Types
+
+To list the toolkit types that the project can use, run this command:
+
+```bash
+elitea-cli toolkits types
+```
+
+The table has the columns `TYPE`, `TITLE`, `CREDENTIAL` and `TOOLS`. `CREDENTIAL` shows the credential type that the toolkit needs. To list the MCP server types, add `--mcp`. To also list the types that the UI hides, add `--all`.
+
+To see the settings and the tools of one type, run this command:
+
+```bash
+elitea-cli toolkits types <type>
+```
+
+The output shows the credential field, the settings and the tools. `*` marks a required setting, and `secret` marks a secret setting. A type that the project cannot use exits with code 5.
+
+### List Toolkits
+
+To list the toolkits in the project, newest first, run this command:
+
+```bash
+elitea-cli toolkits list
+```
+
+The table has the columns `ID`, `NAME`, `TYPE`, `CREDENTIAL` and `FOLDER`. To narrow the list, add options:
+
+- `--type <type>` shows the toolkits of this type. Repeat the option for several types.
+- `-s <text>` shows the toolkits whose name or description matches the text.
+- `--mcp` shows the MCP toolkits instead.
+- `--in-folder <folder>` shows the toolkits in one ELITEA folder. With `--mcp`, it takes an MCP folder.
+
+### Show a Toolkit
+
+To show a toolkit, run this command:
+
+```bash
+elitea-cli toolkits get <toolkit>
+```
+
+The output shows the settings, the credential and the tools. Secret settings show as `****`. For each tool, `SELECTED` shows `yes` or `no`. To list only the tools with their descriptions, run this command:
+
+```bash
+elitea-cli toolkits tools <toolkit>
+```
+
+## Create a Toolkit
+
+To create a toolkit, write a YAML or JSON file:
+
+```yaml
+type: jira
+name: Jira EL
+credential: Jira EL
+settings:
+  limit: 10
+  selected_tools: [search_using_jql, create_issue]
+```
+
+`type` and `name` are required. `selected_tools` picks the tools of the toolkit. Without it, or with `[]`, the toolkit has all its tools. To create the toolkit, run this command:
+
+```bash
+elitea-cli toolkits create -f <file>
+```
+
+To print only the ID of the new toolkit, add `-q`. These rules apply:
+
+- `credential` takes the title or the name of a credential. The command looks for it in the project first, then in your private credentials and then in the credentials shared from the public project. Only credentials of the type that the toolkit needs count. If nothing matches, or two credentials match at the same level, the command exits with code 5 and creates nothing.
+- Secret settings come from `--secret <setting>` or `--secret-env <setting>=<VAR>`. A secret value in the file or `****` exits with code 2.
+
+  <Callout icon="book" color="#C9B896" title="See Also">
+  For more information about these options, see [Credentials](./credentials#create-credentials).
+  </Callout>
+- A type that the project cannot use exits with code 5.
+- A tool in `selected_tools` that the type does not have exits with code 6, and the command sends nothing.
+- If ELITEA refuses the toolkit, for example because of a missing required setting, the command prints the reason and exits with code 6.
+- If another toolkit of the same type has the same name, the command creates the toolkit and prints a note.
+
+## Work with Toolkits
+
+Change, test and delete your toolkits:
+
+<CardGroup cols={3}>
+  <Card title="Change a Toolkit" href="#change-a-toolkit" />
+  <Card title="Test a Tool" href="#test-a-tool" />
+  <Card title="Delete a Toolkit" href="#delete-a-toolkit" />
+</CardGroup>
+
+### Change a Toolkit
+
+To change a toolkit, run this command with a file that has the settings to change:
+
+```bash
+elitea-cli toolkits update <toolkit> -f <file>
+```
+
+These rules apply:
+
+- Settings that the file leaves out keep their value, the secrets too. A setting set to `null` is cleared.
+- The type of a toolkit cannot change. A file with another type exits with code 2.
+- If the toolkit changed after the command read it, the command sends nothing and exits with code 6. Run the command again.
+
+### Test a Tool
+
+To run one tool of a toolkit once and print its result, run this command:
+
+```bash
+elitea-cli toolkits test <toolkit> <tool> --args '<json>'
+```
+
+For example, `--args '{"jql": "project = EL", "limit": 5}'` gives the `search_using_jql` tool of a Jira toolkit a query and a limit.
+
+The tool runs in ELITEA against the real service and can change data there. In a terminal, the command asks first. To skip the question, add `--yes`. Outside a terminal, `--yes` is required. Without it, the command exits with code 2.
+
+You can change a test with these options:
+
+- `--args <json>` gives the arguments of the tool as a JSON object.
+- `--args-file <path>` reads the arguments from a JSON file. `-` reads them from another command.
+- `--timeout <seconds>` sets how long the command waits, from 1 to 900 seconds. The default is 300 seconds.
+- `-o json` prints the result, the error, the tool and the toolkit.
+
+The command exits with code 0 when the tool answers and with code 1 when the tool fails. A tool that the toolkit does not have exits with code 6. When the time is over, the command exits with code 8.
+
+### Delete a Toolkit
+
+To delete a toolkit, run this command:
+
+```bash
+elitea-cli toolkits delete <toolkit>
+```
+
+The command asks for a confirmation first. To skip the question, add `--yes`. Outside a terminal and without `--yes`, the command exits with code 2. ELITEA deletes a toolkit even if agents or pipelines use it. ELITEA removes the toolkit from every version of them, published versions too.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Credentials](./credentials)
+- [Export, Import & Fork](../export-import-fork)
+</Callout>

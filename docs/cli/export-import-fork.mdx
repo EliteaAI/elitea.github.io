@@ -1,3 +1,131 @@
 ---
 title: "Export, Import & Fork"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
 ---
+
+With **elitea-cli**, you can move agents, pipelines, toolkits, skills and chats between projects and environments. Export saves items to a file on your computer. Import and fork create new items: they never overwrite or merge existing ones.
+
+## Export Items
+
+To export agents or pipelines with everything they use to one file, run one of these commands:
+
+```bash
+elitea-cli agents export <agent...> -O <file>
+elitea-cli pipelines export <pipeline...> -O <file>
+```
+
+Without a name, a list to select from opens in a terminal. The file has the agents and pipelines, every toolkit they use, the agents and pipelines that they call and their attached skills. These options change the export:
+
+- `--format json` saves a JSON file, the format to import. This is the default. The file name is *elitea_agents_\<date\>.json*.
+- `--format md` saves a Markdown file, *\<name\>.agent.md* or *\<name\>.pipeline.md*, for one item without dependencies. With dependencies, the command saves a ZIP file of Markdown files.
+- `--agent-version <name|id>` exports one version of one agent. For pipelines, use `--pipeline-version <name|id>`. By default, the command exports every version.
+- `-O <path>` saves the file under another path. A path to a folder saves the file in that folder. `-O -` writes the file to **stdout** and the messages to **stderr**.
+- `--force` replaces a local file that exists. Without it, the command exits with code 6.
+
+If ELITEA sends a ZIP file and the path does not end with *.zip*, the command adds *.zip* to the file name and says so.
+
+To save toolkits to a JSON file, run this command:
+
+```bash
+elitea-cli toolkits export <toolkit...> -O <file>
+```
+
+Toolkits export only as JSON. The default file name is *elitea_toolkits_\<date\>.json*. To export a skill, see [Import a Skill](./entities/skills#import-a-skill).
+
+These rules apply to every export:
+
+- The file never has the values of credentials, connection strings, MCP headers, trigger secrets or index schedules.
+- A toolkit names its credential by its title. The target project needs a credential with that title. If the file names credentials, the command says so on **stderr**.
+- The command prints the warnings of ELITEA on **stderr**, one per line.
+
+## Import Items
+
+To import a file in a project, run one of these commands:
+
+```bash
+elitea-cli agents import <file> --dry-run
+elitea-cli agents import <file> -p <project>
+```
+
+`agents import`, `pipelines import` and `toolkits import` are one command: the file decides what the command creates.
+
+The command takes a JSON export file and the *.agent.md*, *.pipeline.md* and *.zip* Markdown files. `-` reads a JSON or Markdown file from **stdin**. Another file type exits with code 2. The command reads a Markdown file the same way as the ELITEA UI does.
+
+`--dry-run` lists what the import would create or reuse and sends nothing. The list is a preview: the import can differ if the project changes. These rules apply to an import:
+
+- **Toolkits**: A toolkit of the same type and name as one in the project is reused. A toolkit whose credential the project does not have is created and marked `Needs configuration`. Set its credential before you run the agent.
+- **Agents that agents call**: The command links them to the imported copy, each version to the same version. If a link fails, the command names the agent and exits with code 6.
+- **Names**: A name that already exists creates a second item. A note names the existing item.
+- **Versions**: A version named `latest` or without a name becomes `base`. Of two versions with the same name, the first one stays.
+- **Models**: A model that the project does not have becomes the default model of the project, and the command prints each change. If the project has no models, the agents keep their models, with a warning.
+- **Partial imports**: The command lists each item that it did not import, and why, then `Imported <k> of <n> items`, and exits with code 6.
+
+To print only the IDs of the new agents and pipelines, add `-q`.
+
+## Fork Items
+
+A fork copies an item with its toolkits, the agents that it calls and its skills into another project. The copy remembers where it came from: `agents get` shows `Forked from: project <id>, agent <id>`. To fork an item, run one of these commands:
+
+```bash
+elitea-cli agents fork <agent> --to-project <project>
+elitea-cli pipelines fork <pipeline> --to-project <project>
+elitea-cli skills fork <skill> --to-project <project>
+elitea-cli toolkits fork <toolkit...> --to-project <project>
+```
+
+These rules apply:
+
+- The target is a team project or your private project where you are an editor. Without editor rights, the command exits with code 4.
+- The target cannot be the source project. For a copy in the same project, create a version instead. The target also cannot be the public project: to share there, publish the item.
+- Without `--to-project`, a list to select from opens in a terminal. Outside a terminal, the command exits with code 2.
+- The source is the active project, or the project of `-p`. With `-p` and the public project, you can fork a published agent into your project.
+- `--agent-version <name|id>`, `--pipeline-version <name|id>` or `--skill-version <name|id>` forks one version. A forked skill version becomes `base` in the target.
+- `toolkits fork` lists a toolkit forked before as `Already in <project>`. A toolkit whose credential the target does not have is created and needs configuration.
+
+## Export & Import Chats
+
+To save a chat to a file, run this command:
+
+```bash
+elitea-cli chats export <id> -O <file>
+```
+
+The file is encrypted: *.json.enc*, or *.zip.enc* with `--attachments`. With attachments, the file also has the canvases of the chat. These rules apply:
+
+- The owner of a private chat or a project manager can export it.
+- To see the number of messages and attachments and the size without saving a file, add `--summary`. Everyone who can read the chat can use it.
+- `-O -` writes the file to **stdout**. A local file that exists needs `--force`.
+- If the server has no encryption key, ELITEA sends a plain *.json* or *.zip* file. The command saves it with a warning: ELITEA cannot import such a file.
+
+To create a chat from an export file, run this command:
+
+```bash
+elitea-cli chats import <file>
+```
+
+The command uploads the file in parts of 5 MB and retries a failed part once. Then it shows a preview: the title, the messages, the attachments and each participant as `same`, `name only` or `not found`. These rules apply:
+
+- The command asks `Import chat '<title>'?`. To skip the question, add `--yes`. Outside a terminal and without `--yes`, the command exits with code 2.
+- If you answer no or stop the command with Ctrl+C, ELITEA discards the upload.
+- To import only the messages, add `--no-attachments`. To leave out a participant, add `--skip-participant <name|id>`. Repeat it for more participants.
+- If some attachments fail, the command imports the chat, names each attachment and exits with code 6.
+
+You cannot fork a chat.
+
+## Exit Codes
+
+Export, import and fork commands exit with one of these codes:
+
+| Code | Meaning |
+|---|---|
+| `0` | Done. A declined chat import also exits with code 0. |
+| `1` | A chat upload failed twice on the same part, or ELITEA did not answer the upload with a preview. |
+| `2` | Usage error: another file type, a file that is not an export, a version option with several items, the same project or the public project as the target. Outside a terminal, `--to-project` or `--yes` is missing. |
+| `4` | No rights: import and fork need editor rights in the target. |
+| `5` | An unknown name or version, or a pipeline named in an `agents` command or the other way round. |
+| `6` | The local file exists, something was not imported or forked, or ELITEA refused the file. |
+| `130` | You pressed Ctrl+C. A chat upload is discarded. |
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For the exit codes of all commands, see [Exit Codes & Environment Variables](./references/exit-codes-vars).
+</Callout>

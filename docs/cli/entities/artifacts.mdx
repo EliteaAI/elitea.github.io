@@ -1,0 +1,152 @@
+---
+title: "Artifacts"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+The `artifacts` commands list, create and delete buckets in ELITEA and upload, download, rename and delete the files in them. A bucket stores files of the project, for example test data or reports.
+
+## File Buckets
+
+Find a bucket and see its files:
+
+<CardGroup cols={2}>
+  <Card title="List Buckets" href="#list-buckets" />
+  <Card title="List Files" href="#list-files" />
+</CardGroup>
+
+### List Buckets
+
+To list the buckets of the project, run this command:
+
+```bash
+elitea-cli artifacts buckets
+```
+
+The table has the columns `NAME`, `SIZE`, `EXPIRES` and `SIZE UPDATED`. `SIZE` is the size that ELITEA stores, not the live size: a new bucket shows 0. `SIZE UPDATED` shows `—` until ELITEA measures the bucket.
+
+In commands that take `<bucket>`, you call a bucket by its exact name.
+
+### List Files
+
+To list the files of a bucket, sorted by name, run this command:
+
+```bash
+elitea-cli artifacts ls <bucket>
+```
+
+The table has the columns `NAME`, `SIZE` and `MODIFIED`. In commands that take `<name>`, you call a file by its exact name in the bucket.
+
+## Manage Buckets
+
+Create, change and delete buckets, and see which buckets ELITEA uses for its own files:
+
+<CardGroup cols={2}>
+  <Card title="Create a Bucket" href="#create-a-bucket" />
+  <Card title="Change the Retention" href="#change-the-retention" />
+  <Card title="Delete a Bucket" href="#delete-a-bucket" />
+</CardGroup>
+
+
+
+### Create a Bucket
+
+To create a bucket, run this command:
+
+```bash
+elitea-cli artifacts buckets create <name> --retention <period>
+```
+
+These rules apply:
+
+- The name has lowercase letters, digits and hyphens and starts with a letter. If the name has uppercase letters, `_` or spaces, ELITEA stores the name without them, in lowercase, and the command prints the stored name.
+- The retention is how long the bucket keeps files: a positive whole number and `d`, `w`, `m` or `y`. The default is `1y`.
+
+For example, `--retention 30d` keeps files for 30 days, and `--retention 6m` keeps them for six months.
+
+### Change the Retention
+
+To change how long a bucket keeps files, run this command:
+
+```bash
+elitea-cli artifacts buckets retention <bucket> <period>
+```
+
+ELITEA deletes each file when its age passes the period. Another period format exits with code 2.
+
+### Delete a Bucket
+
+To delete a bucket with all its files, run this command:
+
+```bash
+elitea-cli artifacts buckets delete <bucket>
+```
+
+The command asks for a confirmation first and shows the number of files. To skip the question, add `--yes`. Outside a terminal and without `--yes`, the command exits with code 2.
+
+## Work with Files
+
+Upload, download, rename and delete the files in a bucket:
+
+<CardGroup cols={2}>
+  <Card title="Upload a File" href="#upload-a-file" />
+  <Card title="Download a File" href="#download-a-file" />
+  <Card title="Rename a File" href="#rename-a-file" />
+  <Card title="Delete Files" href="#delete-files" />
+</CardGroup>
+
+### Upload a File
+
+To upload one or more files to a bucket, run this command:
+
+```bash
+elitea-cli artifacts upload <bucket> <file...>
+```
+
+The command stores each file under its file name, without the path. These rules apply:
+
+- If a file with that name exists in the bucket, a terminal asks whether to replace it. Outside a terminal, the command exits with code 6. To replace the file without the question, add `--overwrite`.
+- If the bucket does not exist, the command exits with code 5. To create the bucket with the retention `1y`, add `--create`. With `--create`, a name with uppercase letters, `_` or spaces exits with code 2.
+- The command does not upload folders. A path that is not a file exits with code 2.
+- A failure on one file does not stop the others. The command prints which files it uploaded, skipped and failed. It exits with code 0 when it uploaded every file. Otherwise, it exits with the code of the first failure.
+
+### Download a File
+
+To download a file byte for byte, run this command:
+
+```bash
+elitea-cli artifacts download <bucket> <name>
+```
+
+The command saves the file as `./<name>`. These rules apply:
+
+- To save the file under another path, add `-O <path>`. A path to a folder, or a path that ends with `/`, saves the file in that folder.
+- To write the file to **stdout**, add `-O -`. This option does not work with `-o json` or `-o yaml`.
+- If the local file exists, the command exits with code 6. To replace it, add `--force`.
+- A file that is not in the bucket exits with code 5.
+- The command writes to a temporary file first, so a failed download leaves no file.
+
+### Rename a File
+
+To rename a file in a bucket, run this command:
+
+```bash
+elitea-cli artifacts mv <bucket> <old> <new>
+```
+
+The file stays in the same folder of the bucket.
+
+### Delete Files
+
+To delete one or more files from a bucket, run this command:
+
+```bash
+elitea-cli artifacts rm <bucket> <name...>
+```
+
+The command asks for a confirmation first and shows the number of files. To skip the question, add `--yes`. Outside a terminal and without `--yes`, the command exits with code 2. The command never deletes the bucket itself. If a name is not in the bucket, the command deletes the other files and exits with code 5.
+
+
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Chats](./chats)
+</Callout>

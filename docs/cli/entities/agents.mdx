@@ -1,0 +1,290 @@
+---
+title: "Agents"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+The `agents` commands list, inspect, run, create, change and delete your ELITEA agents. They also accept pipelines. The `pipelines` commands accept only pipelines.
+
+## File Agents
+
+Find an agent in the project and see its configuration:
+
+<CardGroup cols={3}>
+  <Card title="Call an Agent" href="#call-an-agent" />
+  <Card title="List Agents" href="#list-agents" />
+  <Card title="Show an Agent" href="#show-an-agent" />
+</CardGroup>
+
+### Call an Agent
+
+In commands that take `<agent>`, you can call an agent by one of these:
+
+- The ID, for example `42`.
+- The exact name, for example `"Code reviewer"`. Names with spaces need quotes.
+- The name in any case, for example `"code reviewer"`.
+- A part of the name, if only one agent matches, for example `review`. The command tries the matches in this order and uses the first kind that finds an agent.
+
+If nothing matches, or several agents match, the command exits with code 5 and lists the candidates. In a terminal, a list to select from opens when you do not give the name.
+
+### List Agents
+
+To list the agents and pipelines in the project, newest first, run this command:
+
+```bash
+elitea-cli agents
+```
+
+The table has the columns `ID`, `NAME`, `TYPE`, `STATUS`, `DESCRIPTION` and `FOLDER`. To narrow the list, add options:
+
+```bash
+elitea-cli agents list --type agent
+elitea-cli agents list -s <text> --status <status>
+elitea-cli agents list --tag <name> --mine --limit <n>
+```
+
+- `--type agent` or `--type pipeline` shows one kind only.
+- `-s <text>` shows the agents whose name matches the text.
+- `--tag <name>` shows the agents with this tag. Repeat the option to filter by several tags. An agent must have all of them.
+- `--status <status>` shows the agents with a version in this status. Repeat the option for several statuses.
+- `--limit <n>` shows at most this number of agents.
+- `--mine` shows the agents that you authored.
+- `--in-folder <folder>` shows the agents in one ELITEA folder. `none` shows the agents that are in no folder.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For every option, see [Command Reference](../references/command-reference#agents).
+</Callout>
+
+### Show an Agent
+
+To show an agent and one of its versions, run this command:
+
+```bash
+elitea-cli agents get <agent>
+```
+
+The output shows the default version, the model, the toolkits, the subagents, the skills, the variables, the conversation starters, the welcome message and the first 20 lines of the instructions.
+* To see another version, add `--agent-version <name|id>`.
+* To get everything, including the full instructions, add `-o yaml` or `-o json`.
+* To list the versions of an agent, run this command:
+
+```bash
+elitea-cli agents versions <agent>
+```
+
+The table has the columns `ID`, `NAME`, `STATUS`, `DEFAULT`, `AUTHOR` and `CREATED`. The default version is marked with `*`.
+
+## Create Agents
+
+Create an agent and give it toolkits and skills:
+
+<CardGroup cols={3}>
+  <Card title="Create an Agent from a File" href="#create-an-agent-from-a-file" />
+  <Card title="Attach Toolkits" href="#attach-toolkits" />
+  <Card title="Attach Skills" href="#attach-skills" />
+</CardGroup>
+
+### Create an Agent from a File
+
+<Note>
+With **elitea-cli**, you can create agents only from a file.
+</Note>
+
+You can keep agents in files, review them as code and apply them to an environment without the UI. A file has the same structure as an agent in ELITEA, in JSON or YAML.
+
+To create an agent, run this command:
+
+```bash
+elitea-cli agents create -f <file>
+```
+
+`agents create` has no options for the name, the instructions or the model. Without `-f`, it exits with code 2.
+
+A file without `versions` gets one version named `base` from its top-level `instructions`, `llm_settings` and the other version fields. `llm_settings: {}` uses the default model of the project. The smallest file looks like this:
+
+```yaml
+name: Code reviewer
+description: Reviews a diff and lists the problems it finds
+instructions: |
+  You review code changes. List bugs first, then risky changes, then style.
+llm_settings: {}
+```
+
+To read the file from another command, use `-f -`. To print only the ID of the new agent, add `-q`.
+
+A file that is not valid JSON or YAML fails with exit code 2 before the command sends anything. If ELITEA refuses the agent, the command prints each reason on its own line and exits with code 6. ELITEA allows two agents with the same name. In that case, the command creates the agent and prints a note about the other agent.
+
+### Attach Toolkits
+
+To attach a toolkit to the default version of an agent, run this command. The agent gets all the tools that the toolkit has selected. To attach only some of them, add `--tools <a,b>`:
+
+```bash
+elitea-cli agents toolkits add <agent> <toolkit> --tools <a,b>
+```
+
+For example, `--tools search_using_jql,create_issue` gives the agent only these two tools of a Jira toolkit.
+
+If the toolkit is already attached, the command changes nothing. To change the tools of an attached toolkit, remove the toolkit and add it again with `--tools`. A tool that the toolkit does not have exits with code 6. To detach a toolkit, run this command:
+
+```bash
+elitea-cli agents toolkits remove <agent> <toolkit>
+```
+
+Both commands take `--agent-version <name|id>` to change another version. You cannot change a published version. `remove` of a toolkit that is not attached exits with code 5. Pipelines name their toolkits in the pipeline YAML.
+
+### Attach Skills
+
+To attach a skill to the default version of an agent, run `agents skills add`. To detach it, run `agents skills remove`:
+
+```bash
+elitea-cli agents skills add <agent> <skill>
+elitea-cli agents skills remove <agent> <skill>
+```
+
+`add` attaches the default version of the skill. To attach another version, add `--skill-version <name|id>`. If the skill is already attached, the command changes nothing. To attach another version of an attached skill, remove the skill and add it again. If the agent reached the skill limit of the project, the command exits with code 7. `remove` of a skill that is not attached exits with code 5. Skills attach to agents only. For more information about skills, see [Skills](./skills).
+
+## Work with Agents
+
+Run, chat with, change and delete your agents, their versions and subagents:
+
+<CardGroup cols={3}>
+  <Card title="Run an Agent" href="#run-an-agent" />
+  <Card title="Chat with an Agent" href="#chat-with-an-agent" />
+  <Card title="Change an Agent" href="#change-an-agent" />
+  <Card title="Manage Versions" href="#manage-versions" />
+  <Card title="Manage Subagents" href="#manage-subagents" />
+  <Card title="Delete an Agent" href="#delete-an-agent" />
+</CardGroup>
+
+### Run an Agent
+
+To send one message to an agent and print the answer, run this command:
+
+```bash
+elitea-cli agents run <agent> "<message>"
+```
+
+The command creates a private conversation, waits for the answer and prints it. You can use this command in scripts.
+
+To read the message from a file or from another command, add `-f`:
+
+```bash
+elitea-cli agents run <agent> -f <file>
+git diff | elitea-cli agents run <agent> -f -
+```
+
+You can change a run with these options:
+
+- `--agent-version <name|id>` runs another version.
+- `--var <key=value>` sets a variable of the version for this run only. Repeat it for more variables. If the version has no variable with that name, the command exits with code 2 and lists the variables.
+- `--timeout <minutes>` sets how long the command waits, from 1 to 240 minutes. The default is 30 minutes. When the time is over, the run continues in ELITEA.
+- `--no-wait` prints the conversation ID right after ELITEA accepts the message.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For the JSON output and the exit codes of a run, see [Scripts & CI](../automation/scripts-ci).
+</Callout>
+
+### Chat with an Agent
+
+To chat with an agent in the terminal, run this command:
+
+```bash
+elitea-cli agents chat <agent>
+```
+
+Without a name, a list to select from opens. The chat needs a terminal. When you quit, the command prints the link to the conversation in ELITEA.
+
+These commands work inside the chat:
+
+| Command | Description |
+|---|---|
+| `/new` | Starts a new conversation with the same agent |
+| `/agent` | Switches to another agent in a new conversation |
+| `/help` | Shows the commands |
+| `/exit` | Quits. `/quit` and Ctrl+C also quit |
+
+To send one message and print the answer, add the message after the agent name. To print the answer, the conversation ID and the agent as JSON, add `--json`. To continue a conversation, add `-c <id>`:
+
+```bash
+elitea-cli agents chat <agent> "<message>" -c <id>
+```
+
+Use `chat` to talk to an agent. Use `run` to call an agent from scripts. `run` starts a new conversation every time and has a timeout, variables and an exit code for every outcome.
+
+### Change an Agent
+
+To change an agent, save a version to a file, edit the file and send it back:
+
+```bash
+elitea-cli agents get <agent> -o yaml > <file>
+elitea-cli agents update <agent> -f <file> --dry-run
+elitea-cli agents update <agent> -f <file>
+```
+
+`--dry-run` prints a diff of what would change and sends nothing. `update` changes one version, the default one unless you add `--agent-version`. These rules apply:
+
+- Fields that the file leaves out keep their value. The command ignores the fields that ELITEA sets, for example `id`, `author` and `status`. A file never renames a version.
+- A `tools` list in the file replaces the toolkits and the subagents of the version. The command detaches the toolkits that are not in the list and attaches the toolkits that are new in the list. `tools: []` detaches all of them. A file without `tools` leaves them as they are.
+- You cannot change a published version. Create a version first.
+- If the version changed on the server after the command read it, the command asks you to confirm the overwrite. With `--yes`, it overwrites without asking. Outside a terminal and without `--yes`, it sends nothing and exits with code 6.
+
+To change a version in your editor, run this command:
+
+```bash
+elitea-cli agents edit <agent>
+```
+
+The command opens the editor that `$VISUAL` or `$EDITOR` names. If neither is set, it opens `vi`, or `notepad` on Windows. The editor does not show the toolkits. To change them, use `agents toolkits add` and `agents toolkits remove`. Saving and closing sends the change. Closing without a change prints `No changes`. The command needs a terminal. Outside a terminal, use `update -f`.
+
+### Manage Versions
+
+To create a version as a copy of another version, run this command:
+
+```bash
+elitea-cli agents version create <agent> <name> --from <version>
+```
+
+Without `--from`, the command copies the default version. The copy has the instructions, the model, the variables, the toolkits and the skills of the original. If the agent already has a version with that name, the command exits with code 6.
+
+To make a version the default version, run this command:
+
+```bash
+elitea-cli agents version default <agent> <version>
+```
+
+### Manage Subagents
+
+An agent can call other agents and pipelines as tools. These are its subagents. To list, add or remove subagents, run these commands:
+
+```bash
+elitea-cli agents subagents list <agent>
+elitea-cli agents subagents add <agent> <subagent>
+elitea-cli agents subagents remove <agent> <subagent>
+```
+
+`add` uses the default version of the subagent. To use another version, add `--subagent-version <name|id>`. To change another version of the parent agent, add `--agent-version <name|id>`. `agents get` lists the subagents separately from the toolkits.
+
+These rules apply:
+
+- ELITEA refuses an agent as its own subagent, a subagent that leads back to the agent and a nesting that is deeper than ELITEA allows. It also refuses a published version. The exit code is 6.
+- If the subagent is already linked with that version, nothing changes. If the subagent is linked with another version, the link moves to the version that you give.
+- If the subagent is not linked, `remove` exits with code 5.
+- Only agents take subagents. A pipeline calls agents from its YAML nodes.
+
+### Delete an Agent
+
+To delete an agent with all its versions, run this command:
+
+```bash
+elitea-cli agents delete <agent>
+```
+
+The command asks for a confirmation first.
+
+To delete one version only, add `--agent-version <name|id>`. ELITEA turns off the schedules of that version. If other agents or pipelines use the version, add `--replace-with <name|id>` to move those agents and pipelines to another version first.
+
+ELITEA refuses to delete the default version, the `base` version and a published version. It also refuses to delete an agent that has a published version. Unpublish the version first. When ELITEA deletes an agent, it also deletes the webhooks of the agent.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Pipelines](./pipelines)
+- [Export, Import & Fork](../export-import-fork)
+</Callout>

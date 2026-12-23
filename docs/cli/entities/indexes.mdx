@@ -1,0 +1,233 @@
+---
+title: "Indexes"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+The `indexes` commands list, create, run, change, stop, search, check and delete the indexes of a toolkit. An index stores the items of the toolkit source, for example the pages of a Confluence space, so that agents can search them.
+
+## File Indexes
+
+Find an index and see its state and settings:
+
+<CardGroup cols={3}>
+  <Card title="Call an Index" href="#call-an-index" />
+  <Card title="List Indexes" href="#list-indexes" />
+  <Card title="Show an Index" href="#show-an-index" />
+</CardGroup>
+
+### Call an Index
+
+Commands that take `<toolkit> <index>` need both names:
+
+- `<toolkit>` is the toolkit that has the index. You can call it by ID, by name in any case or by a part of the name.
+  <Callout icon="book" color="#C9B896" title="See Also">
+  For more information, see [Call a Toolkit](./toolkits#call-a-toolkit).
+  </Callout>
+- `<index>` is the exact name of the index.
+
+If the toolkit has no index with that name, the command exits with code 5 and lists the indexes of the toolkit.
+
+### List Indexes
+
+To list the indexes of one toolkit or of every toolkit that indexes, run one of these commands:
+
+```bash
+elitea-cli indexes list <toolkit>
+elitea-cli indexes list
+```
+
+The table has the columns `NAME`, `STATE`, `INDEXED`, `UPDATED` and `SCHEDULED`. Without a toolkit, the `TOOLKIT` column comes first. These rules apply:
+
+- `INDEXED` shows the indexed items and the total, for example `120/300`. While the total is unknown, the command shows `?`.
+- `(stale)` after the state means that a run made no progress for 5 minutes or more. In this case, you can [stop such a run](#stop-a-run).
+- Without a toolkit, the command names on **stderr** each toolkit whose indexes it cannot read and exits with code 1.
+
+### Show an Index
+
+To show the state of an index, its counts, the last update and the last error, run this command:
+
+```bash
+elitea-cli indexes status <toolkit> <index>
+```
+
+In CI, add `--check` to exit with a code for the state:
+
+- `0`: The index is completed, partly indexed, created or waits for its scheduled run.
+- `8`: A run is going on.
+- `1`: The run failed, was cancelled or is stale.
+
+To show an index with its saved settings, its schedule, the last successful run and the history, run this command:
+
+```bash
+elitea-cli indexes get <toolkit> <index>
+```
+
+The history shows the latest 10 runs, newest first. To show more, add `--history <n>` or `--history all`. With `-o yaml`, the command prints a file that `indexes update -f` takes.
+
+## Create an Index
+
+To create an index and start its first run, run one of these commands:
+
+```bash
+elitea-cli indexes create <toolkit> <index> -f <file>
+elitea-cli indexes create <toolkit> <index> --set <key=value> --wait
+```
+
+The settings file is a YAML or JSON file with the index settings of the toolkit type. To list the settings keys of a type, run `toolkits types <type> -o json`. This file indexes a Confluence space:
+
+```yaml
+space_key: EL
+include_attachments: true
+include_comments: true
+progress_step: 20
+chunking_config:
+  .md:
+    max_tokens: 512
+  .pdf:
+    max_tokens: 512
+    use_llm: false
+```
+
+`--set <key=value>` gives one setting and reads the value as YAML. Repeat it for more settings. These rules apply:
+
+- The index name has from 1 to 32 characters. The name comes from the command, and a file that names another index exits with code 2.
+- An unknown settings key exits with code 2.
+- If the index already exists, the command exits with code 6. In this case, you can [run it again](#run-an-index).
+- The toolkit type must have index tools, and the toolkit must have `pgvector_configuration` and `embedding_model`. Otherwise, the command exits with code 6. Set the two settings with `toolkits update`.
+- If the index tool is not selected in the toolkit, the command exits with code 6. Add the tool to `settings.selected_tools` with `toolkits update`.
+
+## Work with Indexes
+
+Run, change, stop, search, check and delete your indexes:
+
+<CardGroup cols={3}>
+  <Card title="Run an Index" href="#run-an-index" />
+  <Card title="Change the Settings" href="#change-the-settings" />
+  <Card title="Stop a Run" href="#stop-a-run" />
+  <Card title="Search an Index" href="#search-an-index" />
+  <Card title="Check the Source" href="#check-the-source" />
+  <Card title="Delete an Index" href="#delete-an-index" />
+</CardGroup>
+
+### Run an Index
+
+To index the new and changed items with the saved settings, run this command:
+
+```bash
+elitea-cli indexes run <toolkit> <index>
+```
+
+You can change a run with these options:
+
+- `--clean` indexes every item of the source again. The command asks for a confirmation first. To skip the question, add `--yes`.
+- `-f <file>` or `--set <key=value>` gives settings for this run. Keys that you leave out keep their saved value. ELITEA saves the result as the settings of the index.
+- `--wait` waits until the run ends and prints the progress to **stderr** every 10 seconds.
+- `--timeout <minutes>` with `--wait` sets how long the command waits, from 1 to 240 minutes. The default is 30 minutes.
+
+```bash
+elitea-cli indexes run <toolkit> <index> --clean --yes --wait --timeout <minutes>
+```
+
+ELITEA saves `--clean` with the settings too. With `--wait`, the command sets `clean_index` back to `false` when the run ends, so that scheduled runs index only new and changed items. Without `--wait`, the command prints how to set it back.
+
+Without `--wait`, the command returns when the run starts, and with `-q` it prints only the task ID. The run goes on in ELITEA in every case. The command exits with one of these codes:
+
+- `0`: The run started. With `--wait`, the run completed or indexed a part of the items.
+- `1`: The run failed, was cancelled or stopped without finishing.
+- `5`: The toolkit or the index does not exist.
+- `6`: ELITEA refused the run, for example because a run is already going on. In this case, you can [stop that run](#stop-a-run).
+- `8`: The timeout passed. The run goes on.
+- `130`: You pressed Ctrl+C. The command stops waiting, and the run goes on.
+
+If the index has no saved settings and the command gives none, the command exits with code 6. A saved key that the toolkit type no longer has also exits with code 6. 
+
+<Callout icon="book" color="#C9B896" title="See Also">
+To remove the key, see [Change the Settings](#change-the-settings).
+</Callout>
+
+### Change the Settings
+
+To save settings for the next run and for the schedule, without starting a run, get the settings file, change it and send it back:
+
+```bash
+elitea-cli indexes get <toolkit> <index> -o yaml > <file>
+elitea-cli indexes update <toolkit> <index> -f <file> --dry-run
+elitea-cli indexes update <toolkit> <index> -f <file>
+```
+
+`--dry-run` prints the changes and sends nothing. These rules apply:
+
+- The command sends only the changes. Keys that the file leaves out keep their value. A key set to `null` is removed.
+- The name of an index cannot change. A file with another name exits with code 2.
+- While a run is going on, the command exits with code 6.
+- Without changes, the command prints `No changes`.
+
+To change the settings in your editor, run this command:
+
+```bash
+elitea-cli indexes edit <toolkit> <index>
+```
+
+The command opens the settings in the editor from `$VISUAL` or `$EDITOR`. A key that you delete in the editor is removed. The command needs a terminal. In scripts, use `indexes update -f`.
+
+### Stop a Run
+
+To stop a run, run this command:
+
+```bash
+elitea-cli indexes stop <toolkit> <index>
+```
+
+The command asks for a confirmation first. To skip the question, add `--yes`. Outside a terminal and without `--yes`, the command exits with code 2.
+
+The command removes the items that this run indexed. The data of earlier runs stays. If the index is not running, the command prints that and exits with code 0. A stale run stops the same way.
+
+### Search an Index
+
+To search one index or every index of a toolkit, run one of these commands:
+
+```bash
+elitea-cli indexes search <toolkit> <index> "<query>"
+elitea-cli indexes search <toolkit> "<query>"
+```
+
+The table has the columns `SCORE`, `SOURCE` and `TEXT`. Without hits, the command prints `No documents found` and exits with code 0. You can change a search with these options:
+
+- `--top <n>` shows at most n hits. The default is 10.
+- `--cut-off <score>` sets the lowest score to keep, from 0 to 1. The default is 0.1.
+- `--filter <json>` filters the hits by metadata, with a JSON object.
+- `--full-text` adds keyword matching to the search.
+- `--fields <a,b>` shows only these fields: `page_content`, `score`, `metadata` or `metadata.<key>`.
+- `--stepback` lets the model rewrite the query first. The option uses tokens.
+- `--summary` lets the model answer from the hits and prints only the answer. The option uses tokens and does not work with `--stepback`.
+
+For example, `--filter '{"space": "EL"}'` keeps only the hits from the `EL` space. Viewers cannot search, and the command exits with code 4. If the search returns no answer in 300 seconds, the command exits with code 8. If the search tool is not selected in the toolkit, the command exits with code 6.
+
+### Check the Source
+
+To check whether the source changed after the index was built, run this command:
+
+```bash
+elitea-cli indexes check <toolkit> <index>
+```
+
+The command indexes nothing. It prints the counts of added, changed, removed and unchanged items and one of these results:
+
+- `Up to date`: The index has every item.
+- `New items only`: Run `indexes run`.
+- `Items changed or removed`: Run `indexes run --clean`.
+- `Could not check every item`: The command could not compare some items.
+
+Only [Confluence](../../toolkits/documentation/confluence_toolkit), [Jira](../../toolkits/pm/jira_toolkit) and [SharePoint](../../toolkits/office/sharepoint_toolkit) toolkits can check their source. For other types, the command exits with code 6. If the check tool is not selected in the toolkit, the command also exits with code 6.
+
+### Delete an Index
+
+To delete an index with all its data and its schedule, run this command:
+
+```bash
+elitea-cli indexes delete <toolkit> <index>
+```
+
+The command asks for a confirmation first. To skip the question, add `--yes`. Outside a terminal and without `--yes`, the command exits with code 2. A running index is stopped first.
+
+If the stop fails, the command deletes nothing and exits with code 6. After the delete, agents that search this toolkit get no results from the index.

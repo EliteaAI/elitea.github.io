@@ -1,0 +1,302 @@
+---
+title: "Skills"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+The `skills` commands list, inspect, run, create, change and delete your ELITEA skills. A skill version can also hold files, for example templates and scripts.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+To attach a skill to an agent, see [Attach Skills](./agents#attach-skills).
+</Callout>
+
+## File Skills
+
+Find a skill in the project and see its configuration:
+
+<CardGroup cols={3}>
+  <Card title="Call a Skill" href="#call-a-skill" />
+  <Card title="List Skills" href="#list-skills" />
+  <Card title="Show a Skill" href="#show-a-skill" />
+</CardGroup>
+
+### Call a Skill
+
+In commands that take `<skill>`, you can call a skill by one of these:
+
+- The ID, for example `41`.
+- The exact name, for example `release-notes`.
+- The name in any case, for example `Release-Notes`.
+- A part of the name, if only one skill matches, for example `release`. The command tries the matches in this order and uses the first kind that finds a skill.
+
+If nothing matches, or several skills match, the command exits with code 5. If several skills match, the command lists them. If nothing matches, it suggests `skills list`. In a terminal, `skills get` and `skills versions` open a list to select from when you do not give the name.
+
+Commands that show, run or change one version use the default version unless you add `--skill-version <name|id>`.
+
+### List Skills
+
+To list the skills in the project, newest first, run this command:
+
+```bash
+elitea-cli skills
+```
+
+The table has the columns `ID`, `NAME`, `PUBLISHED`, `TAGS`, `DESCRIPTION` and `FOLDER`. `PUBLISHED` is `yes` when the skill has a published version. To narrow the list, add options:
+
+```bash
+elitea-cli skills list --mine
+elitea-cli skills list --tag <name> --status <status>
+```
+
+- `-s <text>` shows the skills whose name or description matches the text.
+- `--tag <name>` shows the skills with this tag. Repeat the option to filter by several tags. A skill must have all of them. A tag that the project does not have exits with code 5.
+- `--status <status>` shows the skills with a version in this status. Repeat the option for several statuses.
+- `--mine` shows the skills where you authored a version.
+- `--limit <n>` shows at most this number of skills.
+- `--in-folder <folder>` shows the skills in one ELITEA folder. `none` shows the skills that are in no folder.
+
+### Show a Skill
+
+To show a skill and one of its versions, run this command:
+
+```bash
+elitea-cli skills get <skill>
+```
+
+The output shows the default version, the status, the author, the run model, the tags and the first 20 lines of the instructions. If the version has no model, the run model is `project default`.
+
+- To see another version, add `--skill-version <name|id>`.
+- To get everything, including the full instructions, add `-o yaml` or `-o json`.
+- To list the versions of a skill, run `skills versions`.
+
+```bash
+elitea-cli skills versions <skill>
+```
+
+The table has the columns `ID`, `NAME`, `STATUS`, `DEFAULT`, `AUTHOR` and `CREATED`. The default version is marked with `*`.
+
+To list the files of a version, run this command:
+
+```bash
+elitea-cli skills files <skill>
+```
+
+The table has the columns `PATH`, `SIZE`, `TEXT` and `SHA256`. The size is in bytes. `SHA256` shows the first 12 characters of the checksum. `-o json` shows the full checksum. *SKILL.md* is not in the list because ELITEA keeps it as the instructions of the version.
+
+## Create Skills
+
+Create a skill from a file, from a folder or from an export file:
+
+<CardGroup cols={3}>
+  <Card title="Create a Skill from a File" href="#create-a-skill-from-a-file" />
+  <Card title="Create a Skill from a Folder" href="#create-a-skill-from-a-folder" />
+  <Card title="Import a Skill" href="#import-a-skill" />
+</CardGroup>
+
+### Create a Skill from a File
+
+To create a skill from a JSON or YAML file, run this command:
+
+```bash
+elitea-cli skills create -f <file>
+```
+
+The file can have one of these structures:
+
+- The short structure with `name`, `description` and `instructions`, and optionally `tags` and `run_settings`.
+- The ELITEA structure with `name`, `description` and a `versions` list with one version.
+- The file that `skills get -o yaml` prints. The version in it becomes the first version of the new skill.
+
+The smallest file looks like this:
+
+```yaml
+name: release-notes
+description: Writes release notes from a diff
+instructions: |
+  Write release notes from the diff. Group the changes by feature.
+```
+
+The skill gets one version, `base`. A skill name has lowercase letters, digits and hyphens. To read the file from another command, use `-f -`. To print only the ID of the new skill, add `-q`.
+
+A file with both `versions` and top-level `instructions` exits with code 2. If ELITEA refuses the skill, the command prints the reason and exits with code 6. ELITEA allows two skills with the same name. In that case, the command creates the skill and prints a note about the other skill.
+
+### Create a Skill from a Folder
+
+You can keep a skill in your repository as a folder on your disk. The folder has a *SKILL.md* file and the other files of the skill:
+
+```text
+skills/release-notes/
+├── SKILL.md
+├── templates/notes.md
+├── scripts/run.py
+└── .eliteaignore
+```
+
+*SKILL.md* starts with a front matter that has `name` and `description`. The text after the front matter is the instructions:
+
+```markdown
+---
+name: release-notes
+description: Writes release notes from merged pull requests
+---
+Write release notes. Use templates/notes.md as the layout.
+```
+
+To check what the command would send, add `--dry-run`. To create the skill, run the command without it:
+
+```bash
+elitea-cli skills create <folder> --dry-run
+elitea-cli skills create <folder>
+```
+
+Every file other than *SKILL.md* becomes a file of the skill at the same path. These rules apply:
+
+- The name has lowercase letters, digits and hyphens, at most 64 characters, and cannot contain `claude` or `anthropic`. Otherwise, the command exits with code 6.
+- The command does not send *.git/*, *.DS_Store*, *\_\_MACOSX/*, the *.eliteaignore* file and the paths that *.eliteaignore* names. *.eliteaignore* uses the gitignore syntax.
+- The command skips symbolic links and prints each one.
+- A file path that ELITEA does not allow exits with code 6 before the command sends anything.
+- A folder with *.claude-plugin/plugin.json* is a Claude plugin. To create its skills, import its ZIP file.
+- ELITEA creates the skill and all its files in one step. If ELITEA refuses a file, for example because of its size, no skill is created and the command exits with code 6.
+
+The command takes a folder or `-f`, not both.
+
+### Import a Skill
+
+To create skills from an export file, run this command:
+
+```bash
+elitea-cli skills import <file>
+```
+
+The command takes *.md*, *.zip* and *.skill* files. A Claude plugin ZIP file creates all the skills of the plugin. Another file name extension exits with code 2. If a skill with the same name already exists, the command creates another skill and prints a note.
+
+To save a skill version as an export file, run this command:
+
+```bash
+elitea-cli skills export <skill> -O <file>
+```
+
+A version without files is saved as a *.md* file, and a version with files as a *.zip* file. If the file already exists, the command exits with code 6. To replace the file, add `--force`.
+
+## Work with Skills
+
+Run, change and delete your skills, their files and versions:
+
+<CardGroup cols={3}>
+  <Card title="Run a Skill" href="#run-a-skill" />
+  <Card title="Change a Skill" href="#change-a-skill" />
+  <Card title="Sync a Skill Folder" href="#sync-a-skill-folder" />
+  <Card title="Manage Versions" href="#manage-versions" />
+  <Card title="Delete a Skill" href="#delete-a-skill" />
+</CardGroup>
+
+### Run a Skill
+
+To run a skill alone and print the answer, run this command:
+
+```bash
+elitea-cli skills run <skill> "<message>"
+```
+
+The instructions of the skill are the system prompt. The run has no tools. ELITEA saves the run to the run history of the skill.
+
+To read the input from a file or from another command, add `-f`:
+
+```bash
+elitea-cli skills run <skill> -f <file>
+git diff | elitea-cli skills run <skill> -f -
+```
+
+The input cannot be empty. You can change a run with these options:
+
+- `--skill-version <name|id>` runs another version.
+- `--model <name>` runs the skill with a model from `elitea-cli models`. A model that the project does not have exits with code 5, and the command sends nothing. Without the option, the skill runs with the model of the version or the default model of the project. If ELITEA runs the default model instead, the command prints a note.
+- `--timeout <minutes>` sets how long the command waits, from 1 to 240 minutes. The default is 30 minutes. When the time is over, the command exits with code 8, and the run continues in ELITEA.
+- `-o json` prints the status, the answer, the skill, the version and the model.
+
+### Change a Skill
+
+To change a skill, save a version to a file, edit the file and send it back:
+
+```bash
+elitea-cli skills get <skill> -o yaml > <file>
+elitea-cli skills update <skill> -f <file> --dry-run
+elitea-cli skills update <skill> -f <file>
+```
+
+`--dry-run` prints a diff of what would change and sends nothing. `update` changes one version, the default one unless you add `--skill-version`. These rules apply:
+
+- `description` changes the skill. `instructions`, `tags` and `run_settings` change the version. `run_settings: null` clears the run settings.
+- Fields that the file leaves out keep their value. The command ignores the fields that ELITEA sets, for example `id`, `status` and `author`.
+- A file of another version exits with code 6. A file never renames a version.
+- You cannot change a published version. Create a version first.
+- If the description and the version both change, the command saves the description first. If ELITEA then refuses the version, the command says that only the description was saved and exits with code 6. Run the command again to save the rest.
+- If the version changed on the server after the command read it, the command asks you to confirm the overwrite. With `--yes`, it overwrites without asking. Outside a terminal and without `--yes`, it sends nothing and exits with code 6.
+
+To change a version in your editor, run this command:
+
+```bash
+elitea-cli skills edit <skill>
+```
+
+The editor shows the description, the instructions, the tags and the run settings. Saving and closing sends the change. If ELITEA refuses the change, the command asks whether to edit the file again. The command needs a terminal. Outside a terminal, use `update -f`.
+
+### Sync a Skill Folder
+
+To write a skill version to a folder on your disk, run this command:
+
+```bash
+elitea-cli skills pull <skill> <folder>
+```
+
+The command writes *SKILL.md* and every file of the version. The folder must be empty or contain only *.git/*. Otherwise, the command exits with code 6. With `--force`, the command replaces *SKILL.md* and the files of the skill, and keeps the other files in the folder.
+
+To send the changes in the folder to a skill version, run this command:
+
+```bash
+elitea-cli skills push <skill> <folder> --dry-run
+elitea-cli skills push <skill> <folder>
+```
+
+The command compares the files by their checksums and sends only the new and changed files, the instructions and the description. If nothing changed, the command prints `No changes`. These rules apply:
+
+- The command keeps the files that are only in ELITEA and lists them. To delete them, add `--delete`.
+- The command refuses a published version, a *SKILL.md* that names another skill and a *SKILL.md* pulled from another version. The exit code is 6, and the command sends nothing.
+- If a push stops partway, the command prints what it applied and what it did not apply, and exits with code 6. Run the command again to send the rest.
+
+### Manage Versions
+
+To create a version as a copy of another version, run this command:
+
+```bash
+elitea-cli skills version create <skill> <name> --from <version>
+```
+
+Without `--from`, the command copies the default version. The copy has the instructions, the tags, the run settings and the files of the original. If ELITEA refuses the name, for example `base` or a name that the skill already has, the command exits with code 6.
+
+To make a version the default version, run this command:
+
+```bash
+elitea-cli skills version default <skill> <version>
+```
+
+### Delete a Skill
+
+To delete a skill with all its versions, run this command:
+
+```bash
+elitea-cli skills delete <skill>
+```
+
+The command asks for a confirmation first. Agents that use the skill lose it. To skip the question, add `--yes`. Outside a terminal and without `--yes`, the command exits with code 2.
+
+To delete one version only, add `--skill-version <name|id>`. If you delete the default version, the command prints the new default version.
+
+If ELITEA refuses to delete, the command prints the reason and exits with code 6:
+
+- For a version attached to agents, detach the version first with `agents skills remove`.
+- For the only version of a skill, delete the whole skill.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Agents](./agents)
+- [Export, Import & Fork](../export-import-fork)
+</Callout>

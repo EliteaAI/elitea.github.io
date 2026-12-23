@@ -35,7 +35,7 @@ Every command takes these options, before or after the command name:
 | `-q, --quiet` | None | Print only the primary ID: of a created or deleted item, or of a run with `--no-wait` |
 | `--yes` | None | Do not ask before deleting, removing or overwriting |
 | `--no-color` | None | No ANSI colors. The `NO_COLOR` environment variable has the same effect |
-| `--debug` | None | Log each request and, on failure, the stack trace to stderr. Secrets are masked. The `ELITEA_CLI_DEBUG` environment variable has the same effect |
+| `--debug` | None | Log each request and, on failure, the stack trace to **stderr**. Secrets are masked. The `ELITEA_CLI_DEBUG` environment variable has the same effect |
 | `-V, --version` | None | Print the **elitea-cli** version |
 | `-h, --help` | None | Print the options and examples of a command |
 
@@ -63,7 +63,7 @@ elitea-cli login [options]
 | Option | Default | Description |
 |---|---|---|
 | `--url <url>` | None | The ELITEA server URL, for example `https://<your-server>` |
-| `--token-stdin` | None | Read the token from stdin |
+| `--token-stdin` | None | Read the token from **stdin** |
 | `-p, --project <id\|name>` | None | The project to use. Without it, the command asks in a terminal when you have several projects, and otherwise uses your private project |
 | `--no-browser` | None | Do not open the token page in a browser |
 | `--allow-http` | None | Allow a server that does not use HTTPS outside a terminal |
@@ -257,13 +257,13 @@ elitea-cli agents run <agent> [message] [options]
 | Argument | Description |
 |---|---|
 | `<agent>` | Agent ID or name |
-| `[message]` | The message. Use `-f` to read the message from a file or stdin instead |
+| `[message]` | The message. Use `-f` to read the message from a file or **stdin** instead |
 
 **Options**
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Read the message from a file. `-` reads stdin |
+| `-f, --file <path>` | None | Read the message from a file. `-` reads **stdin** |
 | `--agent-version <name\|id>` | The default version | The version to run |
 | `--var <key=value>` | None | Set a variable of the version for this run. Repeatable |
 | `--timeout <minutes>` | `30` | Stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
@@ -331,7 +331,7 @@ elitea-cli agents create -f <path> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The agent as a JSON or YAML file. Required. `-` reads stdin |
+| `-f, --file <path>` | None | The agent as a JSON or YAML file. Required. `-` reads **stdin** |
 | `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the object that ELITEA returns |
 
 The file has `name`, `description` and `versions`. A file without `versions` gets one base version from its top-level `instructions`, `llm_settings`, `agent_type` and the other version fields.
@@ -355,7 +355,7 @@ elitea-cli agents update <agent> -f <path> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The version file, in the form that `agents get -o json` prints. Required. `-` reads stdin |
+| `-f, --file <path>` | None | The version file, in the form that `agents get -o json` prints. Required. `-` reads **stdin** |
 | `--agent-version <name\|id>` | The default version | The version to change |
 | `--dry-run` | None | Print a diff of what would change and send nothing |
 | `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print the object that ELITEA returns |
@@ -475,7 +475,7 @@ elitea-cli agents export [agent...] [options]
 |---|---|---|
 | `--format <format>` | `json` | `json`, which `agents import` reads, or `md` for Markdown. `md` gives a *.zip* file when the agents have dependencies |
 | `--agent-version <name\|id>` | Every version | Export only this version. Works with one agent only |
-| `-O, --out <path>` | The file name that ELITEA sends, in the current folder | The file or folder to save to. `-` writes to stdout |
+| `-O, --out <path>` | The file name that ELITEA sends, in the current folder | The file or folder to save to. `-` writes to **stdout** |
 | `--force` | None | Replace an existing local file |
 | `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. `json` and `yaml` print a summary of the export: the path, the size and the number of agents, toolkits and skills |
 
@@ -502,7 +502,7 @@ elitea-cli agents import <file> [options]
 
 | Argument | Description |
 |---|---|
-| `<file>` | A *.json*, *.md* or *.zip* export file. `-` reads JSON or Markdown from stdin |
+| `<file>` | A *.json*, *.md* or *.zip* export file. `-` reads JSON or Markdown from **stdin** |
 
 **Options**
 
@@ -693,7 +693,7 @@ elitea-cli agents toolkits remove <agent> <toolkit> [options]
 
 <Accordion title="agents subagents list">
 
-Lists the sub-agents of an agent version.
+Lists the subagents of an agent version.
 
 ```bash
 elitea-cli agents subagents list <agent> [options]
@@ -718,7 +718,7 @@ The table has the columns `ID`, `TYPE`, `VERSION` and `NAME`.
 
 <Accordion title="agents subagents add">
 
-Adds an agent or a pipeline as a sub-agent of an agent version.
+Adds an agent or a pipeline as a subagent of an agent version.
 
 ```bash
 elitea-cli agents subagents add <agent> <subagent> [options]
@@ -735,16 +735,16 @@ elitea-cli agents subagents add <agent> <subagent> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `--subagent-version <name\|id>` | The default version of the sub-agent | The version of the sub-agent to use |
+| `--subagent-version <name\|id>` | The default version of the subagent | The version of the subagent to use |
 | `--agent-version <name\|id>` | The default version | The version of the parent agent to change |
 | `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
 
-ELITEA refuses an agent as its own sub-agent, a sub-agent that leads back to the agent and a nesting that is deeper than ELITEA allows. The exit code is 6. If the sub-agent is already linked with that version, nothing changes. If it is linked with another version, the link moves to the version that you give.
+ELITEA refuses an agent as its own subagent, a subagent that leads back to the agent and a nesting that is deeper than ELITEA allows. The exit code is 6. If the subagent is already linked with that version, nothing changes. If it is linked with another version, the link moves to the version that you give.
 </Accordion>
 
 <Accordion title="agents subagents remove">
 
-Removes a sub-agent from an agent version.
+Removes a subagent from an agent version.
 
 ```bash
 elitea-cli agents subagents remove <agent> <subagent> [options]
@@ -755,7 +755,7 @@ elitea-cli agents subagents remove <agent> <subagent> [options]
 | Argument | Description |
 |---|---|
 | `<agent>` | The parent agent, by ID or name. A pipeline is refused |
-| `<subagent>` | The sub-agent, by ID or name |
+| `<subagent>` | The subagent, by ID or name |
 
 **Options**
 
@@ -764,7 +764,7 @@ elitea-cli agents subagents remove <agent> <subagent> [options]
 | `--agent-version <name\|id>` | The default version | The version of the parent agent to change |
 | `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml` |
 
-If the agent is not a sub-agent of this version, the exit code is 5.
+If the agent is not a subagent of this version, the exit code is 5.
 </Accordion>
 </AccordionGroup>
 
@@ -791,14 +791,14 @@ elitea-cli api <method> <path> [options]
 | Option | Default | Description |
 |---|---|---|
 | `--env <name>` | None | Use this saved environment for this command only |
-| `-f, --file <path>` | None | Read the request body from a file. `-` reads stdin. Cannot be combined with `--field`, and a `GET` request takes no body |
+| `-f, --file <path>` | None | Read the request body from a file. `-` reads **stdin**. Cannot be combined with `--field`, and a `GET` request takes no body |
 | `-F, --field <key=value>` | None | A JSON body field for `POST`, `PUT` and `PATCH`, or a query parameter for `GET` and `DELETE`. Repeatable. The values `true`, `false`, `null` and numbers are typed, and all others are strings |
 | `-H, --header <'Name: value'>` | None | An extra request header. Repeatable. The `Authorization` header is refused |
-| `-i, --include` | None | Also print the status line and the response headers, to stderr |
+| `-i, --include` | None | Also print the status line and the response headers, to **stderr** |
 | `-O, --output-file <path>` | None | Write the response body to a file |
 | `-p, --project <id\|name>` | The active project | Use this project instead of the active one |
 
-An error status prints the raw error body to stderr and exits with the code for that status.
+An error status prints the raw error body to **stderr** and exits with the code for that status.
 
 | Exit code | Description |
 |---|---|
@@ -987,7 +987,7 @@ elitea-cli artifacts download <bucket> <name> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-O, --out <path>` | `./<name>` | The file or folder to save to. `-` writes to stdout. Cannot be combined with `-o json` or `-o yaml` |
+| `-O, --out <path>` | `./<name>` | The file or folder to save to. `-` writes to **stdout**. Cannot be combined with `-o json` or `-o yaml` |
 | `--force` | None | Replace a local file that already exists |
 | `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
 | `--json` | None | The same as `-o json` |
@@ -1117,13 +1117,13 @@ elitea-cli chats send <id> [message] [options]
 | Argument | Description |
 |---|---|
 | `<id>` | Numeric chat ID |
-| `[message]` | The message. Use `-f` to read the message from a file or stdin instead |
+| `[message]` | The message. Use `-f` to read the message from a file or **stdin** instead |
 
 **Options**
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Read the message from a file. `-` reads stdin |
+| `-f, --file <path>` | None | Read the message from a file. `-` reads **stdin** |
 | `--to <agent>` | None | The agent that answers, by ID or name. Required when the chat has several agents |
 | `--timeout <minutes>` | `30` | Stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
 | `--no-wait` | None | Print the conversation ID right after ELITEA accepts the message |
@@ -1175,7 +1175,7 @@ elitea-cli chats export <id> [options]
 |---|---|---|
 | `--attachments` | None | Include attachments and canvases in a *.zip.enc* file |
 | `--summary` | None | Print the number of messages and attachments and the size, without saving a file. Available to anyone who can read the chat |
-| `-O, --out <path>` | The file name that ELITEA sends, in the current folder. Without one: `<chat name>.json.enc` or `<chat name>.zip.enc` | The file or folder to save to. `-` writes to stdout |
+| `-O, --out <path>` | The file name that ELITEA sends, in the current folder. Without one: `<chat name>.json.enc` or `<chat name>.zip.enc` | The file or folder to save to. `-` writes to **stdout** |
 | `--force` | None | Replace an existing local file |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml` |
 </Accordion>
@@ -1328,12 +1328,12 @@ elitea-cli credentials create -f <path> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The file with the credential. Required. `-` reads stdin |
-| `--secret <field>` | None | A secret field to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from stdin. Repeatable in a terminal |
+| `-f, --file <path>` | None | The file with the credential. Required. `-` reads **stdin** |
+| `--secret <field>` | None | A secret field to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from **stdin**. Repeatable in a terminal |
 | `--secret-env <field=VAR>` | None | A secret field to read from an environment variable. Repeatable |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml`. Secrets print as `****` |
 
-The file has the shape `{elitea_title, label, type, data: {…}}`. Leave the secret fields out of the file and give them with `--secret` or `--secret-env`. The command never accepts a secret value on the command line. Outside a terminal, `-f -` and `--secret` cannot both read stdin, and only one `--secret` is possible. The setting `shared: true` works only in the public project.
+The file has the shape `{elitea_title, label, type, data: {…}}`. Leave the secret fields out of the file and give them with `--secret` or `--secret-env`. The command never accepts a secret value on the command line. Outside a terminal, `-f -` and `--secret` cannot both read **stdin**, and only one `--secret` is possible. The setting `shared: true` works only in the public project.
 </Accordion>
 
 <Accordion title="credentials update">
@@ -1354,8 +1354,8 @@ elitea-cli credentials update <credential> -f <path> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The fields to change, in the shape of `credentials create`. Required. `-` reads stdin |
-| `--secret <field>` | None | A secret field to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from stdin. Repeatable in a terminal |
+| `-f, --file <path>` | None | The fields to change, in the shape of `credentials create`. Required. `-` reads **stdin** |
+| `--secret <field>` | None | A secret field to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from **stdin**. Repeatable in a terminal |
 | `--secret-env <field=VAR>` | None | A secret field to read from an environment variable. Repeatable |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml`. Secrets print as `****` |
 
@@ -1808,7 +1808,7 @@ elitea-cli indexes list [toolkit] [options]
 | `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
 | `--json` | None | The same as `-o json` |
 
-The table has the columns `NAME`, `STATE`, `INDEXED`, `UPDATED` and `SCHEDULED`, with `TOOLKIT` first when you give no toolkit. `INDEXED` is the number of indexed items out of the total, and `?` while the total is unknown. Without a toolkit, the command names on stderr each toolkit whose indexes it cannot read and ends with exit code 1.
+The table has the columns `NAME`, `STATE`, `INDEXED`, `UPDATED` and `SCHEDULED`, with `TOOLKIT` first when you give no toolkit. `INDEXED` is the number of indexed items out of the total, and `?` while the total is unknown. Without a toolkit, the command names on **stderr** each toolkit whose indexes it cannot read and ends with exit code 1.
 </Accordion>
 
 <Accordion title="indexes status">
@@ -1880,7 +1880,7 @@ elitea-cli indexes create <toolkit> <index> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Read the settings from a YAML or JSON file, such as the output of `indexes get -o yaml`. `-` reads stdin |
+| `-f, --file <path>` | None | Read the settings from a YAML or JSON file, such as the output of `indexes get -o yaml`. `-` reads **stdin** |
 | `--set <key=value>` | None | One setting. The value is read as YAML. Repeatable. `toolkits types <type> -o json` lists the keys of `index_data` |
 | `--wait` | None | Wait until the run ends. `completed` and `partly_indexed` end with exit code 0. `failed` and `cancelled` end with exit code 1 |
 | `--timeout <minutes>` | `30` | With `--wait`: stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
@@ -1923,7 +1923,7 @@ elitea-cli indexes run <toolkit> <index> [options]
 | Option | Default | Description |
 |---|---|---|
 | `--clean` | None | Index every item from the source again. The command asks first |
-| `-f, --file <path>` | None | Read the settings from a YAML or JSON file. They become the saved settings. `-` reads stdin |
+| `-f, --file <path>` | None | Read the settings from a YAML or JSON file. They become the saved settings. `-` reads **stdin** |
 | `--set <key=value>` | None | One setting. The value is read as YAML. Repeatable. It becomes a saved setting |
 | `--wait` | None | Wait until the run ends. `completed` and `partly_indexed` end with exit code 0. `failed` and `cancelled` end with exit code 1 |
 | `--timeout <minutes>` | `30` | With `--wait`: stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
@@ -1953,7 +1953,7 @@ elitea-cli indexes update <toolkit> <index> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Required. The settings, as a YAML or JSON file, or the output of `indexes get -o yaml`. `-` reads stdin |
+| `-f, --file <path>` | None | Required. The settings, as a YAML or JSON file, or the output of `indexes get -o yaml`. `-` reads **stdin** |
 | `--dry-run` | None | Print the difference and send nothing |
 | `-o, --output <format>` | `text` | `text` (also `table`), `json` or `yaml`. The `ELITEA_CLI_OUTPUT` environment variable or the `output` setting changes the default |
 | `--json` | None | The same as `-o json` |
@@ -2055,7 +2055,7 @@ elitea-cli indexes search <toolkit> <index-or-query> [query] [options]
 | Option | Default | Description |
 |---|---|---|
 | `--top <n>` | `10` | Return at most this number of hits. A whole number of 1 or more |
-| `--cut-off <0-1>` | `{{TODO: default}}` | The lowest score to keep, from 0 to 1 |
+| `--cut-off <0-1>` | 0.1 | The lowest score to keep, from 0 to 1 |
 | `--filter <json>` | None | A metadata filter as a JSON object, for example `'{"space": "EL"}'` |
 | `--full-text` | None | Add full-text (keyword) matching to the vector search |
 | `--fields <f,...>` | None | Return only these output fields: `page_content`, `score`, `metadata` or `metadata.<key>`. Cannot be combined with `--stepback` or `--summary` |
@@ -2244,13 +2244,13 @@ elitea-cli pipelines run <pipeline> [input] [options]
 | Argument | Description |
 |---|---|
 | `<pipeline>` | Pipeline ID or name |
-| `[input]` | The input for the pipeline. Use `-f` to read the input from a file or stdin instead |
+| `[input]` | The input for the pipeline. Use `-f` to read the input from a file or **stdin** instead |
 
 **Options**
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Read the input from a file. `-` reads stdin |
+| `-f, --file <path>` | None | Read the input from a file. `-` reads **stdin** |
 | `--agent-version <name\|id>` | The default version | The version to run |
 | `--var <key=value>` | None | Set a variable for this run. Repeatable. The version must define the variable |
 | `--timeout <minutes>` | `30` | Stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
@@ -2284,9 +2284,9 @@ elitea-cli pipelines create [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The pipeline as ELITEA accepts it: `name`, `description` and `versions`, or `name`, `instructions`, `llm_settings` and more. `-` reads stdin. Cannot be combined with `--name` and `--yaml` |
+| `-f, --file <path>` | None | The pipeline as ELITEA accepts it: `name`, `description` and `versions`, or `name`, `instructions`, `llm_settings` and more. `-` reads **stdin**. Cannot be combined with `--name` and `--yaml` |
 | `--name <name>` | None | The pipeline name. Requires `--yaml` |
-| `--yaml <path>` | None | The pipeline YAML. Requires `--name`. `-` reads stdin |
+| `--yaml <path>` | None | The pipeline YAML. Requires `--name`. `-` reads **stdin** |
 | `--model <name>` | The default model of the project | The model of the pipeline. Only with `--name` and `--yaml` |
 | `--description <text>` | None | The pipeline description. Only with `--name` and `--yaml` |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
@@ -2312,8 +2312,8 @@ elitea-cli pipelines update <pipeline> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The version file, as `pipelines get -o json` prints it. `-` reads stdin |
-| `--yaml <path>` | None | Only the pipeline YAML. `-` reads stdin |
+| `-f, --file <path>` | None | The version file, as `pipelines get -o json` prints it. `-` reads **stdin** |
+| `--yaml <path>` | None | Only the pipeline YAML. `-` reads **stdin** |
 | `--agent-version <name\|id>` | The default version | The version to change |
 | `--dry-run` | None | Print a diff of what would change and send nothing |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
@@ -2425,7 +2425,7 @@ elitea-cli pipelines validate [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The pipeline YAML. `-` reads stdin |
+| `-f, --file <path>` | None | The pipeline YAML. `-` reads **stdin** |
 | `--yaml <path>` | None | The same as `-f` |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml`. `json` and `yaml` print `valid`, `errors` and `warnings` |
 
@@ -2452,7 +2452,7 @@ elitea-cli pipelines export [pipeline...] [options]
 |---|---|---|
 | `--format <format>` | `json` | `json`, for `pipelines import`, or `md` for Markdown. `md` gives a *.zip* file when the pipelines have dependencies |
 | `--pipeline-version <name\|id>` | Every version | Export only this version. Works for one pipeline only |
-| `-O, --out <path>` | The file name that ELITEA sends, in the current folder | The file or folder to save to. `-` writes to stdout |
+| `-O, --out <path>` | The file name that ELITEA sends, in the current folder | The file or folder to save to. `-` writes to **stdout** |
 | `--force` | None | Replace an existing local file |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml`. `json` and `yaml` print the path, the size and the counts of exported items |
 
@@ -2479,7 +2479,7 @@ elitea-cli pipelines import <file> [options]
 
 | Argument | Description |
 |---|---|
-| `<file>` | A *.json*, *.md* or *.zip* export file. `-` reads JSON or Markdown from stdin |
+| `<file>` | A *.json*, *.md* or *.zip* export file. `-` reads JSON or Markdown from **stdin** |
 
 **Options**
 
@@ -2636,7 +2636,7 @@ elitea-cli schedules create [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Required. The create body. `-` reads stdin |
+| `-f, --file <path>` | None | Required. The create body. `-` reads **stdin** |
 | `--confirm-name <name>` | None | The schedule name, to confirm `run_without_asking` outside a terminal |
 
 The file holds these fields: `name`, `description`, `cron` (five parts), `timezone` (IANA), `expires_at` (`YYYY-MM-DD`, optional), `agent` or `pipeline` (with an optional `version`, by default the default version) or `toolkit` with `index_name`, `run_mode` (`entry_point` or `prompt`), `prompt`, `variables` (a list of `name` and `value`), `approval_rule` (`pause_and_ask`, the default, or `run_without_asking`) and `enabled` (`true` by default). The `examples/schedule.yaml` file of the CLI shows the format.
@@ -2662,7 +2662,7 @@ elitea-cli schedules update <schedule> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Required. The file. `-` reads stdin |
+| `-f, --file <path>` | None | Required. The file. `-` reads **stdin** |
 | `--dry-run` | None | Print a unified diff and send nothing |
 | `--confirm-name <name>` | None | The schedule name, to confirm `run_without_asking` outside a terminal |
 
@@ -2836,7 +2836,7 @@ elitea-cli schedules test-run [action] [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The create body to try. `-` reads stdin |
+| `-f, --file <path>` | None | The create body to try. `-` reads **stdin** |
 | `--wait` | None | Wait until the run ends. `success` ends with exit code 0. `failed`, `blocked` and `skipped` end with exit code 1. `waiting_for_approval` ends with exit code 8 |
 | `--timeout <minutes>` | `30` | With `--wait`: stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA and the command ends with exit code 8. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
 | `--confirm-name <name>` | None | The schedule name, to confirm `run_without_asking` outside a terminal |
@@ -3025,13 +3025,13 @@ elitea-cli skills run <skill> [message] [options]
 | Argument | Description |
 |---|---|
 | `<skill>` | Skill ID or name |
-| `[message]` | The input for the skill. Use `-f` to read the input from a file or stdin instead |
+| `[message]` | The input for the skill. Use `-f` to read the input from a file or **stdin** instead |
 
 **Options**
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Read the input from a file. `-` reads stdin |
+| `-f, --file <path>` | None | Read the input from a file. `-` reads **stdin** |
 | `--skill-version <name\|id>` | The default version | The version to run |
 | `--model <name>` | The run model of the version, else the default model of the project | The model for this run. `elitea-cli models` lists the models |
 | `--timeout <minutes>` | `30` | Stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
@@ -3070,7 +3070,7 @@ elitea-cli skills create [folder] [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The skill as `name`, `description`, `instructions` and optional `tags` and `run_settings`, or as ELITEA accepts it with `name`, `description` and `versions`. `-` reads stdin. Cannot be combined with `[folder]` |
+| `-f, --file <path>` | None | The skill as `name`, `description`, `instructions` and optional `tags` and `run_settings`, or as ELITEA accepts it with `name`, `description` and `versions`. `-` reads **stdin**. Cannot be combined with `[folder]` |
 | `--dry-run` | None | With a folder, list the name, the description and the files that the command would send, and send nothing |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
 
@@ -3095,7 +3095,7 @@ elitea-cli skills update <skill> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The skill file, as `skills get -o yaml` prints it. Required. `-` reads stdin |
+| `-f, --file <path>` | None | The skill file, as `skills get -o yaml` prints it. Required. `-` reads **stdin** |
 | `--skill-version <name\|id>` | The default version | The version to change |
 | `--dry-run` | None | Print a diff of what would change and send nothing |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml` (the object that ELITEA returns) |
@@ -3507,8 +3507,8 @@ elitea-cli toolkits create -f <path> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The file with the toolkit. Required. `-` reads stdin |
-| `--secret <setting>` | None | A secret setting to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from stdin. Repeatable in a terminal |
+| `-f, --file <path>` | None | The file with the toolkit. Required. `-` reads **stdin** |
+| `--secret <setting>` | None | A secret setting to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from **stdin**. Repeatable in a terminal |
 | `--secret-env <setting=VAR>` | None | A secret setting to read from an environment variable. Repeatable |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml`. Secrets print as `****` |
 
@@ -3541,8 +3541,8 @@ elitea-cli toolkits update <toolkit> -f <path> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | The fields to change, in the shape of `toolkits create`. Required. `-` reads stdin |
-| `--secret <setting>` | None | A secret setting to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from stdin. Repeatable in a terminal |
+| `-f, --file <path>` | None | The fields to change, in the shape of `toolkits create`. Required. `-` reads **stdin** |
+| `--secret <setting>` | None | A secret setting to set. In a terminal, a masked prompt asks for the value. Outside a terminal, the value comes from **stdin**. Repeatable in a terminal |
 | `--secret-env <setting=VAR>` | None | A secret setting to read from an environment variable. Repeatable |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml`. Secrets print as `****` |
 
@@ -3569,7 +3569,7 @@ elitea-cli toolkits test <toolkit> <tool> [options]
 | Option | Default | Description |
 |---|---|---|
 | `--args <json>` | None | The arguments of the tool as a JSON object. Cannot be combined with `--args-file` |
-| `--args-file <path>` | None | The arguments of the tool from a JSON file. `-` reads stdin. Cannot be combined with `--args` |
+| `--args-file <path>` | None | The arguments of the tool from a JSON file. `-` reads **stdin**. Cannot be combined with `--args` |
 | `--timeout <seconds>` | `300` | Stop waiting after this time, from 1 to 900 seconds |
 | `-y, --yes` | None | Run without a confirmation. Required outside a terminal |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml`. The output has the fields `ok`, `result`, `error`, `tool` and `toolkit` |
@@ -3625,7 +3625,7 @@ elitea-cli toolkits export <toolkit...> [options]
 | Option | Default | Description |
 |---|---|---|
 | `--format <format>` | `json` | `json` is the only format for toolkits |
-| `-O, --out <path>` | The file name that ELITEA sends, otherwise *elitea_toolkits_\<date\>.json*, in the current folder | The file or folder to save to. `-` writes to stdout |
+| `-O, --out <path>` | The file name that ELITEA sends, otherwise *elitea_toolkits_\<date\>.json*, in the current folder | The file or folder to save to. `-` writes to **stdout** |
 | `--force` | None | Replace an existing local file |
 | `-o, --output <format>` | `text` | `text`, `json` or `yaml`. The output has the fields `path`, `bytes` and `toolkits` |
 
@@ -3652,7 +3652,7 @@ elitea-cli toolkits import <file> [options]
 
 | Argument | Description |
 |---|---|
-| `<file>` | A *.json*, *.md* or *.zip* export file. `-` reads JSON or Markdown from stdin |
+| `<file>` | A *.json*, *.md* or *.zip* export file. `-` reads JSON or Markdown from **stdin** |
 
 **Options**
 
@@ -3819,7 +3819,7 @@ elitea-cli webhooks create [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Required. The create body. `-` reads stdin |
+| `-f, --file <path>` | None | Required. The create body. `-` reads **stdin** |
 | `--confirm-name <name>` | None | The webhook name, to confirm `run_without_asking` outside a terminal |
 | `--secret-file <path>` | None | Write the secret to this file (mode 0600) instead of printing it. The file must not exist |
 
@@ -3846,7 +3846,7 @@ elitea-cli webhooks update <webhook> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Required. The file. `-` reads stdin |
+| `-f, --file <path>` | None | Required. The file. `-` reads **stdin** |
 | `--dry-run` | None | Print a unified diff and send nothing |
 | `--confirm-name <name>` | None | The webhook name, to confirm `run_without_asking` outside a terminal |
 
@@ -3996,7 +3996,7 @@ elitea-cli webhooks test <webhook> [options]
 
 | Option | Default | Description |
 |---|---|---|
-| `-f, --file <path>` | None | Required. The sample body, at most 512 KB. `-` reads stdin |
+| `-f, --file <path>` | None | Required. The sample body, at most 512 KB. `-` reads **stdin** |
 | `--wait` | None | Wait until the run ends. `success` ends with exit code 0. `failed`, `blocked` and `skipped` end with exit code 1. `waiting_for_approval` ends with exit code 8 |
 | `--timeout <minutes>` | `30` | With `--wait`: stop waiting after this time, from 1 to 240 minutes. The run continues in ELITEA and the command ends with exit code 8. The `ELITEA_CLI_TIMEOUT` environment variable or the `timeout` setting changes the default |
 
@@ -4024,7 +4024,7 @@ elitea-cli webhooks rotate-secret <webhook> [options]
 | `--now` | None | Replace the secret at once. Senders with the old secret fail |
 | `--secret-file <path>` | None | Write the replacement secret to this file (mode 0600) instead of printing it. The file must not exist |
 | `--signing-secret <whsec>` | None | For GitLab webhooks with a signing token: the replacement token that GitLab issued. Required for such a webhook |
-| `--signing-secret-file <path>` | None | The same as `--signing-secret`, read from a file. `-` reads stdin. Cannot be combined with `--signing-secret` |
+| `--signing-secret-file <path>` | None | The same as `--signing-secret`, read from a file. `-` reads **stdin**. Cannot be combined with `--signing-secret` |
 | `--yes` | None | Rotate without a confirmation. Required outside a terminal |
 
 The command prints the replacement secret once on its own line, unless `--secret-file` takes it. With `-o json` or `-o yaml`, the output is the object that ELITEA returns, plus `secret`. Use the signing options only for a GitLab webhook with a signing token.

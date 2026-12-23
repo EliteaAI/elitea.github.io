@@ -1,0 +1,202 @@
+---
+title: "Pipelines"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+The `pipelines` commands list, inspect, run, create, change, validate and delete your ELITEA pipelines.
+
+The `pipelines` commands are similar to the `agents` commands. The main difference is that pipelines have no skills or subagents, and they name their toolkits in the pipeline YAML.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+To work with agents, see [Agents](./agents).
+</Callout>
+
+## File Pipelines
+
+Find a pipeline in the project and see its YAML:
+
+<CardGroup cols={3}>
+  <Card title="Call a Pipeline" href="#call-a-pipeline" />
+  <Card title="List Pipelines" href="#list-pipelines" />
+  <Card title="Show a Pipeline" href="#show-a-pipeline" />
+</CardGroup>
+
+### Call a Pipeline
+
+In commands that take `<pipeline>`, you can call a pipeline by one of these:
+
+- The ID, for example `57`.
+- The exact name, for example `"Release notes"`. Names with spaces need quotes.
+- The name in any case, for example `"release notes"`.
+- A part of the name, if only one pipeline matches, for example `release`. The command tries the matches in this order and uses the first kind that finds a pipeline.
+
+If nothing matches, or several pipelines match, the command exits with code 5 and lists the candidates. If the name belongs to an agent, the command also exits with code 5. To work with an agent, use the `agents` commands.
+
+### List Pipelines
+
+To list the pipelines in the project, newest first, run this command:
+
+```bash
+elitea-cli pipelines list
+```
+
+The table has the columns `ID`, `NAME`, `TYPE`, `STATUS`, `DESCRIPTION` and `FOLDER`. To narrow the list, add `-s <text>`, `--tag <name>`, `--status <status>`, `--mine`, `--limit <n>` or `--in-folder <folder>`:
+
+```bash
+elitea-cli pipelines list -s <text> --status <status>
+```
+
+### Show a Pipeline
+
+To show a pipeline, one of its versions and its whole YAML, run this command:
+
+```bash
+elitea-cli pipelines get <pipeline>
+```
+
+To show another version, add `--agent-version <name|id>`. To print only the YAML, for example to save it to a file, add `--yaml-only`:
+
+```bash
+elitea-cli pipelines get <pipeline> --yaml-only > <file>
+```
+
+`--yaml-only` cannot be combined with `-o`. To list the versions of a pipeline, run `elitea-cli pipelines versions <pipeline>`.
+
+## Create Pipelines
+
+Create a pipeline, check its YAML and give it toolkits:
+
+<CardGroup cols={3}>
+  <Card title="Create a Pipeline" href="#create-a-pipeline" />
+  <Card title="Validate a Pipeline" href="#validate-a-pipeline" />
+  <Card title="Attach Toolkits" href="#attach-toolkits" />
+</CardGroup>
+
+### Create a Pipeline
+
+The YAML defines a pipeline. To create a pipeline from a file that contains the whole pipeline, run this command:
+
+```bash
+elitea-cli pipelines create -f <file>
+```
+
+The command sets the type to `pipeline`. The file has the same structure as an agent file. The pipeline YAML goes in the `instructions` field:
+
+```yaml
+name: Release notes
+description: Turns a list of changes into release notes
+llm_settings: {}
+instructions: |
+  entry_point: draft
+  nodes:
+    - id: draft
+      type: llm
+      input: [messages]
+      output: [messages]
+      transition: END
+```
+
+If you have only the pipeline YAML, give the name with `--name`. The model and the description are optional. Without `--model`, the pipeline uses the default model of the project:
+
+```bash
+elitea-cli pipelines create --name "<name>" --yaml <file> --model <model> --description "<description>"
+```
+
+Use either `-f` or `--name` with `--yaml`. A file that is not valid JSON or YAML fails with exit code 2 before the command sends anything. If ELITEA refuses the pipeline, the command prints each reason on its own line and exits with code 6.
+
+### Validate a Pipeline
+
+To check the YAML of a pipeline for errors before you create or change the pipeline, run this command:
+
+```bash
+elitea-cli pipelines validate -f <file>
+```
+
+The command prints one line per problem, then `Valid` or the number of errors and warnings. The command saves nothing, so viewers can run it too. The exit code is 0 for a valid pipeline, also one with warnings, and 6 for a pipeline with errors. With `-o json`, the command prints the result with the fields `valid`, `errors` and `warnings`.
+
+This output shows a pipeline with one error and one warning:
+
+```text
+ERROR draft.transitions [unknown_transition_target]: Node 'draft' has a transition to 'reviw' which does not exist. Check the node id spelling.
+WARN draft.llm_settings.model_name [llm_no_model]: LLM node 'draft' has no model_name in llm_settings. The pipeline's LLM settings will be used as a fallback.
+1 error(s), 1 warning(s)
+```
+
+### Attach Toolkits
+
+Pipelines name their toolkits in the pipeline YAML, not with `agents toolkits add` and `agents toolkits remove`. To change them, update the YAML with `pipelines update --yaml`.
+
+A pipeline calls agents from the nodes of its YAML.
+
+<Note>
+Skills and subagents attach to agents only. The commands `pipelines skills` and `pipelines subagents` exit with code 2.
+</Note>
+
+## Work with Pipelines
+
+Run, change and delete your pipelines and their versions:
+
+<CardGroup cols={2}>
+  <Card title="Run a Pipeline" href="#run-a-pipeline" />
+  <Card title="Change a Pipeline" href="#change-a-pipeline" />
+  <Card title="Manage Versions" href="#manage-versions" />
+  <Card title="Delete a Pipeline" href="#delete-a-pipeline" />
+</CardGroup>
+
+### Run a Pipeline
+
+To run a pipeline once in a private conversation and print its output, give the pipeline an input:
+
+```bash
+elitea-cli pipelines run <pipeline> "<input>"
+elitea-cli pipelines run <pipeline> -f <file> --var <key=value>
+```
+
+A pipeline needs an input. Without one, the command exits with code 2. To change a run, add `-f <path>`, `--agent-version <name|id>`, `--var <key=value>`, `--timeout <minutes>`, `--no-wait` or `-o <format>`.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For the JSON output and the exit codes of a run, see [Scripts & CI](../automation/scripts-ci).
+</Callout>
+
+### Change a Pipeline
+
+To change only the pipeline YAML of a version, give the YAML to `update`. To change the whole version, give a version file with `-f`:
+
+```bash
+elitea-cli pipelines update <pipeline> --yaml <file>
+elitea-cli pipelines update <pipeline> -f <file> --dry-run
+```
+
+`update` changes the default version, unless you add `--agent-version <name|id>`. Before it saves new YAML, the command checks the YAML as `pipelines validate` does. Errors stop the save, and warnings do not. Fields that the file leaves out keep their value.
+
+You cannot change a published version. If the version changed on the server after the command read it, the command asks you to confirm the overwrite. `--yes` overwrites without asking. Outside a terminal and without `--yes`, the command sends nothing and exits with code 6.
+
+To edit only the pipeline YAML in your editor, run this command:
+
+```bash
+elitea-cli pipelines edit <pipeline>
+```
+
+The command checks the YAML before it saves, as `update` does. If ELITEA refuses the change, the command asks `Edit again?`. If you answer no, your edits stay in a temporary file, and the command prints the path of the file.
+
+### Manage Versions
+
+To create a version and make it the default version, run these commands. Without `--from <name|id>`, `version create` copies the default version:
+
+```bash
+elitea-cli pipelines version create <pipeline> <name>
+elitea-cli pipelines version default <pipeline> <version>
+```
+
+### Delete a Pipeline
+
+To delete a pipeline with all its versions, or one version, run `pipelines delete`. To delete one version only, add `--agent-version <name|id>`. To move the agents and pipelines that use that version to another version first, add `--replace-with <name|id>`:
+
+```bash
+elitea-cli pipelines delete <pipeline> --agent-version <version> --replace-with <version>
+```
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Agents](./agents)
+- [Export, Import & Fork](../export-import-fork)
+</Callout>

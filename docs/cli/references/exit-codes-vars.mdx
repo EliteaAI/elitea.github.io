@@ -1,0 +1,106 @@
+---
+title: "Exit Codes & Environment Variables"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+Every **elitea-cli** command ends with an exit code, so that scripts and continuous integration (CI) can react to the result. Environment variables choose the server, the token, the project and the defaults without options on every command.
+
+## Exit Codes
+
+Every command ends with one of these exit codes:
+
+| Code | Meaning |
+|---|---|
+| `0` | Success. With `--no-wait`, ELITEA accepted the request. |
+| `1` | Any other error, for example a failed run, a server that is not reachable or busy, or an unexpected server error. |
+| `2` | Usage error: an unknown option, a missing argument or a wrong value. A confirmation or a terminal is needed outside a terminal. |
+| `3` | Not logged in, or the token was rejected or expired. |
+| `4` | Access denied (HTTP `403`): your role or the scope of the token does not allow the action. |
+| `5` | Not found (HTTP `404`), or a name that matches nothing or several items. |
+| `6` | Validation error or conflict (HTTP `400`, `409`, `413` or `422`). The command prints each field error as `<field>: <message>`. |
+| `7` | A limit or a budget is reached (HTTP `429`). If ELITEA says when to try again, the command prints `Retry after <n> s`. |
+| `8` | The command stopped waiting, and the run goes on in ELITEA: the timeout passed, or the run waits for an approval or a sign-in. |
+| `10` | Inside the Codex sandbox, the command needs your approval. |
+| `130` | You pressed Ctrl+C. |
+
+These rules apply:
+
+- `status` exits with code 1 in every state without a login.
+- When `launch` starts the coding agent, it exits with the exit code of the agent.
+- Some commands use the codes in their own way, for example `indexes status --check`. The page of each command lists such codes.
+
+## Error Output
+
+The command prints an error on **stderr** as `error: <message>`. With `-o json` or `--json`, the command prints the error as one JSON line instead:
+
+```json
+{"error": {"status": 404, "code": null, "message": "<message>", "exit": 5}}
+```
+
+`status` is the HTTP status, or `null` when ELITEA did not answer. The value of `ELITEA_CLI_TOKEN` and the secrets that the command got are masked in the error message.
+
+When ELITEA is busy (HTTP `503`), the command reads again once, after the wait that ELITEA asks for (at most 30 seconds). A command that changes data does not try again, because the change may already be saved. It exits with code 1 and asks you to try again.
+
+## Environment Variables
+
+An environment variable wins over the saved setting with the same purpose. An option on the command wins over the environment variable.
+
+<CardGroup cols={3}>
+  <Card title="Server, Token & Project" href="#server-token-project" />
+  <Card title="Defaults & Output" href="#defaults-output" />
+  <Card title="Storage & Debugging" href="#storage-debugging" />
+</CardGroup>
+
+### Server, Token & Project
+
+Use these variables to choose the server, the token and the project:
+
+| Variable | Description |
+|---|---|
+| `ELITEA_CLI_ENV` | The name of a saved environment. Works as `--env <name>`. |
+| `ELITEA_CLI_URL` | The URL of a server. If an environment for this server is saved, the command uses it. Otherwise, the command uses a temporary environment and saves nothing. A value that is not a full URL exits with code 2. |
+| `ELITEA_CLI_TOKEN` | The token for the selected environment, instead of the stored token. `elitea-cli login` saves this token when it runs outside a terminal. |
+| `ELITEA_CLI_PROJECT` | The project ID, instead of the saved project. `-p` on a command wins over it. The value must be a positive whole number. |
+
+For each command, **elitea-cli** chooses the environment in this order: `--env`, `ELITEA_CLI_ENV`, `ELITEA_CLI_URL`, then the active environment.
+
+To run commands in CI without a saved login, set the server and the token:
+
+```bash
+export ELITEA_CLI_URL=https://<your-server>
+export ELITEA_CLI_TOKEN=<your_elitea_token>
+export ELITEA_CLI_PROJECT=<id>
+elitea-cli agents
+```
+
+A temporary environment uses your private project unless `ELITEA_CLI_PROJECT` names another project.
+
+### Defaults & Output
+
+Use these variables to change the defaults of commands:
+
+| Variable | Description |
+|---|---|
+| `ELITEA_CLI_OUTPUT` | The default output format of the commands that support it: `table`, `json` or `yaml`. Wins over the `output` setting. Another value exits with code 2. |
+| `ELITEA_CLI_TIMEOUT` | How many minutes run commands wait, from 1 to 240. Wins over the `timeout` setting. The default is 30 minutes. A value out of range exits with code 2. |
+| `NO_COLOR` | Any value turns off colors and wins over the `color` setting. Works as `--no-color`. |
+| `CI` | Any value makes **elitea-cli** act as outside a terminal: the command asks no questions and does not open lists to select from. |
+| `VISUAL`, `EDITOR` | The editor that `edit` commands open. **elitea-cli** uses `VISUAL`, then `EDITOR`. Without both, it uses `vi`, or `notepad` on Windows. The value can have arguments, for example `code --wait`. |
+
+To see where each setting comes from, run `elitea-cli config list`.
+
+### Storage & Debugging
+
+Use these variables to change where **elitea-cli** stores its files and to debug commands:
+
+| Variable | Description |
+|---|---|
+| `ELITEA_CLI_HOME` | The folder for the configuration, the token file and the files that `launch` writes for coding agents. The default is *~/.elitea-cli*. |
+| `ELITEA_CLI_NO_KEYCHAIN` | Any value makes **elitea-cli** store the token in the *credentials.json* file instead of the keychain of the operating system. |
+| `ELITEA_CLI_DEBUG` | Any value logs each request, with secrets masked, and the stack trace of a failure to **stderr**. Works as `--debug`. |
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Environments](../getting-started/environments)
+- [Command Basics](../getting-started/command-basics)
+- [Scripts & CI](../automation/scripts-ci)
+</Callout>

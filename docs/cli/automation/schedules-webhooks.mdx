@@ -1,0 +1,276 @@
+---
+title: "Schedules & Webhooks"
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.1.0 | created 2026-12-23 | elitea-cli main@2b4cd3e*/}
+---
+
+A *schedule* runs an agent version or a pipeline version on a cron, or re-indexes a toolkit index. A *webhook* runs an agent or a pipeline when GitHub, GitLab or another sender posts to its URL.
+
+With **elitea-cli**, you keep schedules and webhooks as files next to your agents and change them with `get`, `update` and `edit`.
+
+You see your own schedules and webhooks. A project admin sees the schedules and webhooks of every user, with the `OWNER` column.
+
+## File Schedules & Webhooks
+
+Find a schedule or a webhook and see its settings:
+
+<CardGroup cols={3}>
+  <Card title="Call a Schedule or Webhook" href="#call-a-schedule-or-webhook" />
+  <Card title="List Schedules & Webhooks" href="#list-schedules-webhooks" />
+  <Card title="Show a Schedule or Webhook" href="#show-a-schedule-or-webhook" />
+</CardGroup>
+
+### Call a Schedule or Webhook
+
+In commands that take `<schedule>` or `<webhook>`, you can call it by one of these:
+
+- The ID, for example `42`.
+- The exact name, for example `nightly-report`.
+- The name in any case.
+- A part of the name, if only one schedule or webhook matches. The command tries the matches in this order and uses the first kind that finds one.
+
+If nothing matches, or several match, the command exits with code 5. `schedules` commands find only schedules, and `webhooks` commands find only webhooks. If the name belongs to the other kind, the command names the right group, for example `'pr-review' is a webhook; use elitea-cli webhooks …`.
+
+### List Schedules & Webhooks
+
+To list your schedules or webhooks, run one of these commands:
+
+```bash
+elitea-cli schedules
+elitea-cli webhooks
+```
+
+The schedule list has the columns `ID`, `NAME`, `TARGET`, `CRON`, `TIMEZONE`, `NEXT RUN`, `LAST RUN` and `STATE`. Times are in the time zone of the schedule. The webhook list has the columns `ID`, `NAME`, `TARGET`, `TYPE`, `LAST DELIVERY`, `RUNNING`, `STATE` and `URL`. To narrow the list, add these options:
+
+- `--agent <name>` or `--pipeline <name>`: The schedules of one agent or pipeline.
+- `--type <type>`: The webhooks from one sender: `github`, `gitlab` or `custom`.
+- `-s <text>`: The items whose name, target or index has the text.
+- `--paused` or `--on`: The items that are switched off or on.
+- `--last-status <status>`: The items whose last run has this status: `success`, `failed`, `skipped`, `blocked`, `waiting_for_approval` or `running`.
+- `--limit <n>`: At most n items.
+
+### Show a Schedule or Webhook
+
+To show a schedule or a webhook, run one of these commands:
+
+```bash
+elitea-cli schedules get <schedule>
+elitea-cli webhooks get <webhook>
+```
+
+With `-o yaml`, the command prints the file that `update -f` takes. The command never shows a secret.
+
+## Create Schedules & Webhooks
+
+To create a schedule or a webhook, write a YAML or JSON file and run one of these commands:
+
+```bash
+elitea-cli schedules create -f <file>
+elitea-cli webhooks create -f <file> --secret-file <path>
+```
+
+The file is the create body of ELITEA. Instead of IDs, you can name the target with `agent: <name>`, `pipeline: <name>`, `version: <name>` or `toolkit: <name>` with `index_name: <index>`. Without `version`, the schedule uses the default version. This file creates a schedule:
+
+```yaml
+name: nightly-report
+description: Weekday summary of the open pull requests
+agent: Code reviewer
+cron: "0 2 * * 1-5"
+timezone: Europe/Berlin
+prompt: Summarize the open pull requests of {{ repo }}, at most {{ limit }} of them.
+variables:
+  - name: repo
+    value: elitea-cli
+  - name: limit
+    value: "20"
+approval_rule: pause_and_ask
+```
+
+These rules apply to a schedule:
+
+- `cron` has 5 parts: minute, hour, day, month and weekday. Runs are at least 5 minutes apart. A toolkit index runs at most once a day.
+- `timezone` is an IANA time zone name, for example `Europe/Berlin`.
+- `expires_at: YYYY-MM-DD` is an optional stop date: the last day the schedule runs.
+- `enabled: false` saves the schedule switched off.
+- A project has at most 50 switched-on schedules. Webhooks do not count.
+
+This file creates a webhook:
+
+```yaml
+name: pr-review
+description: Reviews each pull request GitHub sends
+type: github
+agent: Code reviewer
+prompt: Review the pull request in this GitHub event and list the problems you find.
+approval_rule: pause_and_ask
+```
+
+These rules apply to a webhook:
+
+- `type` is the sender: `github`, `gitlab` or `custom`. A webhook has no cron, time zone or stop date.
+- For GitLab, `gitlab_auth_method` is `secret_token` or `signing_token`. With `signing_token`, give the token from GitLab in `signing_secret_value`.
+- Every toolkit of the webhook must run without a person signed in. Otherwise, the command lists each toolkit with its status and exits with code 6. Sign in on these toolkits in ELITEA, then run the command again.
+- The command prints the URL of the webhook. Set this URL in the sender.
+
+If ELITEA refuses the file, the command prints each reason as `<field>: <message>` and exits with code 6.
+
+### Sensitive Tools
+
+If a schedule or a webhook can use sensitive tools without you watching, ELITEA lists the tools, and the command asks `This schedule can use sensitive tools without you watching. Save it?`. These rules apply:
+
+- To agree without the question, add `--yes`. The command still lists the tools on **stderr**.
+- Outside a terminal and without `--yes`, the command exits with code 2 and saves nothing.
+- If you answer no, the command prints `Not saved` and exits with code 6.
+- `approval_rule: run_without_asking` also needs the name of the schedule: type it in a terminal, or add `--confirm-name <name>` in a script.
+- A project can forbid **Run without asking**. Then the command exits with code 6.
+
+### Webhook Secrets
+
+ELITEA shows the secret of a webhook once. `create` prints the secret on its own line and `Save this secret now; EliteA does not show it again` on **stderr**. These rules apply:
+
+- `--secret-file <path>` writes the secret to a new file instead, with permissions limited to your user. The file must not exist, and its folder must be writable. The command checks both before it sends anything.
+- If the file cannot be written after the change, the command prints the secret and exits with code 1.
+- With a GitLab signing token, the token is yours, so the command prints no secret.
+- The secret never shows in `--debug` output.
+
+## Work with Schedules & Webhooks
+
+Change, switch, run and delete your schedules and webhooks:
+
+<CardGroup cols={3}>
+  <Card title="Change a Schedule or Webhook" href="#change-a-schedule-or-webhook" />
+  <Card title="Pause & Resume" href="#pause-resume" />
+  <Card title="Run a Schedule" href="#run-a-schedule" />
+  <Card title="Test a Webhook" href="#test-a-webhook" />
+  <Card title="Rotate a Webhook Secret" href="#rotate-a-webhook-secret" />
+  <Card title="Delete a Schedule or Webhook" href="#delete-a-schedule-or-webhook" />
+</CardGroup>
+
+### Change a Schedule or Webhook
+
+To change a schedule or a webhook, get its file, change it and send it back:
+
+```bash
+elitea-cli schedules get <schedule> -o yaml > <file>
+elitea-cli schedules update <schedule> -f <file> --dry-run
+elitea-cli schedules update <schedule> -f <file>
+```
+
+`--dry-run` prints the changes and sends nothing. To change the file in your editor, run `schedules edit <schedule>`. This command works only in a terminal. In a script, use `update -f`. These rules apply:
+
+- The command sends only the changed fields. Fields that the file leaves out keep their value. Without changes, the command prints `No changes`.
+- The command ignores the fields of the server, for example `id`, `owner`, `next_run` and `webhook_url`. It compares variables by name.
+- `enabled` in the file exits with code 2. You can [switch the item on or off](#pause-resume).
+- The target, the trigger, the webhook type and the owner cannot change. To change them, create a new item.
+- If the item changed in ELITEA after you read it, the command asks whether to overwrite it. Outside a terminal, or if you answer no, the command exits with code 6. To overwrite without the question, add `--yes`.
+- Only the owner can change a webhook.
+
+### Pause & Resume
+
+To switch a schedule or a webhook off or on, run one of these commands:
+
+```bash
+elitea-cli schedules pause <schedule>
+elitea-cli schedules resume <schedule>
+```
+
+A run in progress goes on after a pause. A resumed schedule prints its next run. A webhook with toolkits that need a sign-in cannot resume: the command lists the toolkits and exits with code 6.
+
+### Run a Schedule
+
+To start a run of a schedule now, run this command:
+
+```bash
+elitea-cli schedules run <schedule> --wait
+```
+
+The run acts as you and pauses before sensitive actions. The owner of the schedule approves the pauses. If an admin runs the schedule of another user, the command prints who approves. These rules apply:
+
+- Without `--wait`, the command prints the run ID and exits.
+- `--wait` waits until the run ends and exits with code 0 for success, 1 for a failed, blocked or skipped run, and 8 when the run waits for approval.
+- `--timeout <minutes>` with `--wait` sets how long the command waits, from 1 to 240 minutes. When the time is over, the command exits with code 8, and the run goes on.
+- If a run is already active, the command prints its ID and exits with code 6.
+- A webhook runs from a delivery. You can [test webhooks](#test-a-webhook) before running them.
+
+To run a schedule file once without saving it, run this command:
+
+```bash
+elitea-cli schedules test-run -f <file> --wait
+```
+
+To list your test runs, add `--list` with `--agent <name>`, `--pipeline <name>` or `--toolkit <name> --index <name>`. ELITEA keeps the latest 50 test runs. 
+
+To show one test run, add `--show <run>`. To approve or reject a waiting test run, run `schedules test-run --decide <run> approve` or `reject`.
+
+### Test a Webhook
+
+To try a webhook with a sample body, run this command:
+
+```bash
+elitea-cli webhooks test <webhook> -f <file> --wait
+```
+
+The sample body has at most 512 KB. ELITEA does not store it. The run acts as you, and the owner approves its pauses. `--wait` and `--timeout` work as for a schedule run.
+
+### Rotate a Webhook Secret
+
+To give a webhook a new secret, run this command:
+
+```bash
+elitea-cli webhooks rotate-secret <webhook> --secret-file <path>
+```
+
+The command asks for a confirmation first. To skip the question, add `--yes`. The old secret works for 24 more hours, so that you can update the sender. These rules apply:
+
+- To replace the secret at once, add `--now`. Senders with the old secret fail right away.
+- A second rotation within 24 hours exits with code 6. Add `--now` to replace the secret anyway.
+- For a GitLab signing token, give the new token with `--signing-secret <token>` or `--signing-secret-file <path>`.
+- The command shows the new secret once, by the same rules as `create`.
+  <Callout icon="book" color="#C9B896" title="See Also">
+  For more information, see [Webhook Secrets](#webhook-secrets).
+  </Callout>
+
+### Delete a Schedule or Webhook
+
+To delete a schedule or a webhook, run one of these commands:
+
+```bash
+elitea-cli schedules delete <schedule>
+elitea-cli webhooks delete <webhook>
+```
+
+The command asks for a confirmation first. To skip the question, add `--yes`. Outside a terminal and without `--yes`, the command exits with code 2. The chats of the runs of a schedule stay. After a webhook is deleted, deliveries to its URL fail.
+
+## See Runs & Approvals
+
+To list the runs of a schedule or a webhook, newest first, or to show one run with its events, run one of these commands:
+
+```bash
+elitea-cli schedules history <schedule>
+elitea-cli schedules history <schedule> <run>
+```
+
+The table has the columns `RUN`, `STATUS`, `TRIGGER`, `VERSION`, `STARTED`, `DURATION`, `TOKENS`, `COST` and `REQUESTED BY`. These rules apply:
+
+- To narrow the list, add `--status <status>` or `--trigger <trigger>`. The triggers are `cron`, `manual`, `test` and `webhook`.
+- The command shows 20 runs. To show up to 1000, add `--limit <n>`.
+- Deliveries to a webhook show with the trigger `webhook`. Refused deliveries are not listed.
+
+To approve or reject a run that waits for approval, run this command:
+
+```bash
+elitea-cli schedules decide <schedule> <run> approve
+```
+
+Only the owner decides. Before an approval, the command asks for a confirmation. To skip the question, add `--yes`. A run that has a chat is decided in that chat.
+
+## Access & Exit Codes
+
+These rules apply to every schedule and webhook command:
+
+- Viewers have no access, and the command exits with code 4.
+- With a scoped token, `schedules run` and `webhooks test` need the `run` operation. Every other change, test runs and decisions included, needs `build`.
+- If the server has no Schedules API, the command prints `This EliteA server has no Schedules API` and exits with code 5.
+
+<Callout icon="book" color="#C9B896" title="See Also">
+For the exit codes of all commands, see [Exit Codes & Environment Variables](../references/exit-codes-vars).
+</Callout>
