@@ -1,230 +1,459 @@
 ---
 title: "Zephyr Enterprise"
-description: "Connect ELITEA to Zephyr Enterprise — create and manage test cases, cycles, and executions in your enterprise test management system."
+accuracy: {/*PAGE ACCURACY CONFIRMED for 2.0.9 | rewritten 2026-12-24 | EliteaUI release/2.0.9@a40da9b | elitea-sdk release/2.0.9@63b5146 | elitea_core release/2.0.9@ac66da0*/}
 ---
 
-Integrating Zephyr Enterprise with ELITEA allows your Agents to interact with your test management data, enabling automation of tasks like creating test cases, searching for test assets, and potentially integrating test execution results (depending on the specific tools provided). This document guides you through the process.
+The **Zephyr Enterprise toolkit** connects ELITEA Agents to Zephyr Enterprise, a test management system. Agents can get test cases, search for test cases with Zephyr Query Language (ZQL), create test cases, add steps to them and index test cases for semantic search. You connect with a Zephyr Enterprise API token that you store in an ELITEA credential.
 
-## Prerequisites: Zephyr Enterprise API Key Setup
+## Overview of Zephyr Enterprise
 
-Before you can configure the Zephyr Enterprise toolkit in ELITEA, you need to obtain an API Key from your Zephyr Enterprise instance. This key is used by ELITEA to authenticate with the Zephyr Enterprise API.
+Zephyr Enterprise keeps test cases, their steps and versions in one repository. The toolkit works through the Zephyr Enterprise REST API and covers the following areas:
 
-Follow these steps to get your API Key from Zephyr Enterprise:
+- **Test cases:** get a test case by its ID, create a test case and find test cases with ZQL.
+- **Test steps:** add steps, each with a step description, test data and an expected result, to the last version of a test case.
+- **Search:** search by name or ID with a JSON query, or list test cases that match a ZQL query.
+- **Indexes:** load test cases into an index and search them by meaning.
 
-1.  Log in to your **Zephyr Enterprise** instance using your web browser.
-2.  Click on your **Username** in the top right corner of the page.
-3.  From the dropdown menu, select **Profile**.
-4.  In your User Profile settings, find the section related to **API Key** or **API Token**.
+The toolkit has no tools for releases, cycles or test executions, and no tool that deletes test cases. For other endpoints, use the Zephyr Enterprise web interface.
 
-    ![Zephyr_Enterprise_API_Token](../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/Zephyr_Enterprise_API_Token.png)
-    
-5.  If an API Key already exists, **Copy** the existing key.
-6.  If no API Key exists, there should be an option to **Generate** or **Create API Key**. Click this button to generate a new key.
-    ![Zephyr_Enterprise_Generate_API_Token](../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/Zephyr_Enterprise_Generate_Api_Token.png)
-7.  **Create and Copy** the generated API Key.
-    ![Zephyr_Enterprise_Copy_Key](../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/Zephyr_Enterprise_Token_Name.png)
-    ![Zephyr_Enterprise_Key_Save](../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/Zephyr_Enterprise_Key_Save.png)
-Keep this API Key secure and readily available for the ELITEA configuration steps below. Do **not** share it publicly.
+---
 
-## Agent Creation/Configuration
+## Account Setup & Configuration in Zephyr Enterprise
 
-To integrate Zephyr Enterprise, you'll need to configure it within an ELITEA Agent. You can either create a new Agent or modify an existing one.
+The toolkit authenticates with a Zephyr Enterprise **API token**. ELITEA sends it as a Bearer token. The credential has no other authentication type.
 
-1.  **Navigate to Agents:** In ELITEA, go to the **Agents** menu.
-2.  **Create or Edit Agent:**
-    *   **New Agent:** Click **"+ Agent"** to create a new Agent. Follow the steps to define Agent details like name, description, type, and instructions.
-    *   **Existing Agent:** Select the Agent you want to integrate with Zephyr Enterprise and click on its name to edit.
-3.  **Access Tools Section:** In the Agent configuration, scroll down to the **"Tools"** section.
+### Create an API Token
 
-## Toolkit Configuration
+Create the token with a Zephyr Enterprise user that can access the projects that your Agents need.
 
-This section details how to configure the Zephyr Enterprise toolkit within your ELITEA Agent.
+1. **Log in to Zephyr Enterprise:** Open your Zephyr Enterprise instance in a browser.
+2. **Open the API Token page:** Select your user name in the upper-right corner, and then select **API Token**. Alternatively, go to **Administration** > **System Setup** > **API Token**.
 
-1.  **Add Toolkit:** In the "Tools" section, click the **"+" icon**.
-2.  **Select Zephyr Enterprise:** Choose **"Zephyr Enterprise"** from the dropdown list of available toolkits (the exact name might vary slightly). This opens the "New Zephyr Enterprise tool" configuration panel.
-3.  **Configure Toolkit Details:** Fill in the following fields using the information from your Zephyr Enterprise instance and the API Key you obtained:
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/Zephyr_Enterprise_API_Token.png" alt="The Zephyr Enterprise user menu with the API Token option." />
+3. **Create the token:** Select **Create API Token**.
 
-    *   **Base Url:** Enter the **Base URL** of your Zephyr Enterprise instance (e.g., `https://your-zephyr-instance.com`). Ensure it's the correct URL you use to access the Zephyr web interface.
-    *   **Api Key:**
-        *   Paste the **API Key** you copied from your Zephyr Enterprise profile (Step 7 in the Prerequisites) into the "Api Key" field.
-       ![Zephyr_enterprise_Elitea_Integration](../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/Zephyr_enterprise_Elitea_Integration.png)
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/Zephyr_Enterprise_Generate_Api_Token.png" alt="The API Token page in Zephyr Enterprise with the Create API Token button." />
+4. **Name the token:** In the **Create your API Token** dialog, enter a **Label**, and then select **Create**.
 
-        *   **Enhanced Security with Secrets:** For improved security, it's highly recommended to use **"Secret"**. Select **"Secret"** and choose a pre-configured secret from the dropdown. You must first create and securely store your **API Key** as a Secret in ELITEA's Secrets  feature. Using Secrets prevents hardcoding sensitive credentials directly in the toolkit configuration.
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/Zephyr_Enterprise_Token_Name.png" alt="The Create your API Token dialog with the Label field." />
+5. **Copy the token:** In the **Your new API Token** dialog, select **Copy To Clipboard**. You cannot see the token again after you close the dialog.
 
-    
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/Zephyr_Enterprise_Key_Save.png" alt="The Your new API Token dialog with the masked token and the Copy To Clipboard button." />
+6. **Store the token:** Save it as a secret in ELITEA (see [Step 1](#step-1-create-zephyr-enterprise-credentials)).
 
-4.  **Enable Tools:** In the "Tools" section of the Zephyr Enterprise toolkit configuration, **select the checkboxes next to the Zephyr Enterprise tools** you want to enable for your Agent. **Enable only the tools your Agent will actually use** to adhere to the principle of least privilege and enhance security. Based on your list, you can enable:
-    *   `get test case`
-    *   `search zql`
-    *   `create testcase`
-    *   `add steps`
-    *   `get testcases by zql`
+---
 
-5.  **Complete Configuration:** Click the **arrow icon** (at the top right of the toolkit configuration) to save the Zephyr Enterprise toolkit setup and return to the main Agent configuration.
-6.  Click **Save** to apply configuration and changes.
+## System Integration with ELITEA
 
-## Tool Overview
+To integrate Zephyr Enterprise with ELITEA, follow a three-step process: **Create Credentials**, **Create Toolkit** and **Use in Agents**.
 
-The Zephyr Enterprise toolkit provides various tools for your ELITEA Agents to interact with your test management data. Based on the tools you have enabled, the toolkit offers the following functionalities:
+### Step 1: Create Zephyr Enterprise Credentials
 
-*   **get test case:** Retrieves details for a specific test case, likely by its unique identifier (ID).
-*   **search zql:** Executes a Zephyr Query Language (ZQL) query to find test cases, cycles, folders, or other entities based on criteria.
-*   **create testcase:** Creates a new test case record in Zephyr Enterprise. Requires parameters for test case details like name, project, folder, etc.
-*   **add steps:** Adds steps to an existing test case. Requires the test case identifier and the details of the steps to add.
-*   **get testcases by zql:** A specialized version of the search tool, specifically designed to execute a ZQL query and return test case entities.
+Before creating a toolkit, create a Zephyr Enterprise credential in ELITEA.
 
-## Instructions and Prompts for Using the Toolkit
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../credentials/credentials)**.
+2. **Create New Credential:** Select **`Add`**.
+3. **Select Zephyr Enterprise:** On the **Choose the credentials type** page, select the **Zephyr Enterprise** card. You can use the **Search credentials** field to find it.
 
-To instruct your ELITEA Agent to use the Zephyr Enterprise toolkit, you need to provide clear instructions within the Agent's "Instructions" field. These instructions guide the Agent on *when* and *how* to use the available tools.
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/zephyr-ent-cred-navigate.png" alt="The credential type selection with the Zephyr Enterprise card." />
+4. **Enter the Display Name:** Enter a descriptive name for this credential, for example `Zephyr Enterprise - Demo project`.
+5. **Complete the authentication fields:** Complete the fields:
 
-### Instruction Creation for OpenAI Agents
+    | **Field** | **Required** | **Default** | **Description** |
+    |-----------|--------------|-------------|-----------------|
+    | **Base Url** | Required | None | The root URL of your Zephyr Enterprise instance, for example `https://zephyr.example.com`. It must start with `http://` or `https://`. ELITEA adds `/flex/services/rest/latest` to it, so do not enter that path. |
+    | **Token** | Required for the toolkit to connect | None | The Zephyr Enterprise API token. Store it as a secret. |
 
-When creating instructions for the Zephyr Enterprise toolkit for OpenAI-based Agents, focus on clear, action-oriented language. Break down tasks into simple steps and explicitly state the parameters required for each tool. OpenAI Agents respond best to instructions that are:
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/zephyr-ent-cred-configs.png" alt="The Zephyr Enterprise credential form with the display name, base URL and token fields." width="500" />
 
-*   **Direct and Imperative:** Use action verbs and clear commands (e.g., "Use the 'search zql' tool...", "Create a new test case for...").
-*   **Parameter-Focused:** Clearly list each parameter required by the tool (e.g., Test Case ID, ZQL Query String, Test Case details, Steps details). Explain how the Agent should determine the value for each parameter from the user's input or context.
-*   **Context-Aware:** Provide enough context so the Agent understands the overall goal and when to use specific tools within a workflow (e.g., "If the user wants to find test cases related to feature X, use the 'search zql' tool.").
+6. **Test the Connection:** Select **Test connection**. ELITEA calls the Zephyr Enterprise API with the token to verify it.
+7. **Save Credential:** Select **Save**.
 
+For secret values such as the **Token**, use **[Secrets](../../settings/project/secrets)** instead of entering them directly. Create a secret first, then reference it in the credential.
 
-**Example Agent Instructions for Zephyr Enterprise Toolkit Tools (using the exact tool names you provided):**
+### Step 2: Create Zephyr Enterprise Toolkit
 
-*   **Agent Instructions for Getting a Test Case:**
+After you save the credential, create the toolkit.
 
-    ```
-    1. Goal: Retrieve the details of a specific test case.
-    2. Tool: Use the "get test cse" tool.
-    3. Parameters:
-        - TestCaseId: <Extract the Test Case ID from user input, e.g., "TC-123">
-    4. Outcome: Provide the details of the requested test case to the user.
-    ```
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../toolkits/toolkits)**.
+2. **Create New Toolkit:** Select **`Add`**.
+3. **Select Zephyr Enterprise:** On the **Choose the toolkit type** page, select the **Zephyr Enterprise** card.
 
-*   **Agent Instructions for Searching using ZQL:**
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/zephyr-ent-toolkit-navigate.png" alt="The toolkit type selection with the Zephyr Enterprise card." />
+4. **Configure Toolkit Settings:** Complete the fields:
 
-    ```
-    1. Goal: Find test cases or other items based on a ZQL query provided by the user.
-    2. Tool: Use the "search zql" tool.
-    3. Parameters:
-        - ZqlQuery: <The ZQL query string provided by the user, e.g., "project = 'My Project' AND status = 'Approved'">
-    4. Outcome: Present the results from the ZQL search to the user.
-    ```
+    | **Field** | **Required** | **Default** | **Description** |
+    |-----------|--------------|-------------|-----------------|
+    | **Toolkit Name** | Required | None | A descriptive name, for example `Zephyr Enterprise - Demo project`. |
+    | **Description** | Optional | None | The purpose of the toolkit. |
+    | **Zephyr Configuration** | Required | None | The Zephyr Enterprise credential from Step 1. |
+    | **Pgvector Configuration** | Optional | None | The PgVector database connection that stores the index. Required for the index tools. |
+    | **Embedding Model** | Optional | None | The embedding model for the index. Required for the index tools. |
 
-*   **Agent Instructions for Creating a Test Case:**
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/zephyr-ent-toolkit-configs.png" alt="The Zephyr Enterprise toolkit form with the name and credential selected." width="500" />
 
-    ```
-    1. Goal: Create a new test case in Zephyr Enterprise.
-    2. Tool: Use the "create testcase" tool.
-    3. Parameters:
-        - Name: <Extract the name of the test case from user input>
-        - Project: <Extract the project name or ID>
-        - Folder: <Extract the folder path or ID where it should be created>
-        - (Include other required fields like Priority, Type, etc., as parameters)
-    4. Outcome: Confirm the test case was created and provide its ID.
-    ```
+    The toolkit has no project field. Each tool takes the IDs or the query that it needs as a parameter.
 
-*   **Agent Instructions for Adding Steps:**
+5. **Enable Desired Tools:** In the **Tools** section, select the tools that your Agents use. If you select none, ELITEA exposes all tools. Turn on only the tools that your Agents need, and keep write tools turned off for read-only Agents.
+    * **Enable MCP access for selected tools**—(optional) makes the selected tools available through the platform MCP server. For more information, see [Make Tools Available by MCP](../../mcp/make-tools-available-by-mcp).
 
-    ```
-    1. Goal: Add steps to an existing test case.
-    2. Tool: Use the "add steps" tool.
-    3. Parameters:
-        - TestCaseId: <Extract the Test Case ID from user input>
-        - Steps: <A structured list or text containing the steps to add>
-    4. Outcome: Confirm the steps were added to the test case.
-    ```
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/zephyr-ent-toolkit-tools.png" alt="The Tools section of the Zephyr Enterprise toolkit with the available tools." width="450" />
+6. **Save Toolkit:** Select **Save**.
 
-### Conversation Starters
+#### Available Tools
 
-Use these conversation starters to interact with your Zephyr Enterprise-integrated Agent.
+The Zephyr Enterprise toolkit provides 5 tools for test cases and 6 index tools. In the toolkit configuration form, tools are grouped by the effect they have on your Zephyr Enterprise data:
 
-**1. For Testing and Troubleshooting Connection/Basic Functionality:**
+| **Category** | **Tool Name** | **Description** |
+|---|---|---|
+| **Read** | **Get test case** | Get a test case by its ID |
+| | **Get testcases by zql** | List the test cases that match a ZQL query |
+| | **List indexes** | List the indexes of the toolkit |
+| | **Search index** | Search the indexed test cases |
+| | **Search zql** | Search for test cases, requirements or executions by name or ID with a JSON query |
+| | **Stepback search index** | Search the index with a step-back query |
+| | **Stepback summary index** | Search the index with a step-back query and summarize the results |
+| **Create & update** | **Add steps** | Add steps to the last version of a test case |
+| | **Create testcase** | Create a test case from a JSON body. It cannot add steps, so use **Add steps** |
+| | **Index data** | Load the test cases that match a ZQL query into an index |
+| **Delete** | **Remove index** | Remove an index |
 
-These starters are designed to verify if the Zephyr Enterprise toolkit is correctly configured and connected to your instance.
+In the **Tools** section of the toolkit form, each group (**Read**, **Create & update**, **Delete**) has its own select-all checkbox and a count badge, and the **Search tools** field filters across all groups. **Read** tools only retrieve data. **Create & update** and **Delete** tools change your Zephyr Enterprise data or your indexes.
 
-*   "Get details for test case TC-1." - *Tests the `get test case` tool (replace 'TC-1' with a valid ID).*
-*   "Search Zephyr using ZQL: 'project = "Default" AND status = "Draft"'." - *Tests the `search zql` or `get testcases by zql` tool.*
-*   "Create a test case named 'ConnTest' in project 'Default'." - *Tests the `create testcase` tool.*
+<Note>
+The index tools (**Index data**, **List indexes**, **Search index**, **Stepback search index**, **Stepback summary index** and **Remove index**) are available only when the toolkit has both a **Pgvector Configuration** and an **Embedding Model**.
+</Note>
 
-**2. For General Agent Usage Scenarios:**
+#### Testing Toolkit Tools
 
-These starters demonstrate how to initiate agent execution for common Zephyr-related tasks.
+After you configure the toolkit, test its tools on the toolkit page in the **Test Settings** panel. This verifies the credential and shows real responses before you add the toolkit to workflows.
 
-*   "Please create a new test case for the login feature in the 'WebApp' project, named 'Verify successful user login'." - *This triggers a `create testcase` call.*
-*   "Add the following steps to test case TC-55: 1. Enter username. 2. Enter password. 3. Click Login." - *This triggers an `add steps` call.*
-*   "Find all test cases in the 'Mobile App' project that are marked 'Blocked'." - *This would use the `search zql` or `get testcases by zql` tool with a ZQL query like `project = "Mobile App" AND status = "Blocked"`.*
-*   "What are the steps for test case TC-123?" - *This would use the `get test case` tool and then the Agent would process the steps from the response.*
+1. **Select LLM Model:** Choose a model in the **Test Settings** panel.
+2. **Configure Model Settings:** Adjust settings such as **Creativity** and **Max Completion Tokens**.
+3. **Select a Tool:** Choose the tool to test.
+4. **Provide Input:** Enter the parameters, for example `testcase_id` set to `358380`.
+5. **Run the Test:** Run the tool and wait for the response.
+6. **Review the Response:** Check that the result matches what you expect.
 
-These conversation starters provide a starting point for interacting with your Zephyr Enterprise-integrated ELITEA Agent and can be customized further based on your specific use cases and workflows.
+For more information, see [How to Test Toolkit Tools](../../toolkits/how-to-test-toolkit-tools).
 
-## Use Cases
+---
 
-The Zephyr Enterprise toolkit unlocks numerous automation possibilities for test management workflows within ELITEA. Here are some key use cases, demonstrating how your available tools can be applied:
+### Step 3: Add Zephyr Enterprise Toolkit to Your Workflows
 
-*   **Automated Test Case Creation from Requirements or Bugs:**
-    *   **Scenario:** Automatically create new test cases in Zephyr Enterprise whenever a new requirement is finalized or a bug is logged in another system, based on predefined templates or extracted information.
-    *   **Tools Used:** `create testcase`, `add steps`
-    *   **Example Instruction (Creation):** "When a new bug report is received with status 'Approved', use the 'create testcase' tool to create a test case in the 'Bug Verification' folder, setting the name based on the bug summary."
-    *   **Example Instruction (Adding Steps):** "After creating the verification test case, use the 'add steps' tool to add standard verification steps and steps based on the bug's reproduction steps."
-    *   **Benefit:** Ensures test coverage is created promptly for new development or bug fixes, reducing manual effort.
+After you create the toolkit, add it to agents or pipelines, or use it directly in chat.
 
-*   **Automated Reporting and Test Case Identification:**
-    *   **Scenario:** Quickly find test cases that match specific criteria for reporting, planning, or investigation purposes.
-    *   **Tools Used:** `search zql`, `get testcases by zql`, `get test cse`
-    *   **Example Instruction:** "If a user asks for all test cases planned for the upcoming release, use the 'get testcases by zql' tool with a ZQL query like 'cycle IN ("Release 2.0")'."
-    *   **Benefit:** Provides fast, automated access to structured test data, aiding in decision-making and reporting.
+#### In Agents
 
+1. **Go to Agents:** In the sidebar, select **[Agents](../../agents/agents)**.
+2. **Create or Edit Agent:** Create an agent or select an existing one.
+3. **Add Zephyr Enterprise Toolkit:** In the **TOOLS** section, select the **+Toolkit** icon, and then select your Zephyr Enterprise toolkit.
 
-*   **Integrating with CI/CD or Execution Workflows:**
-    *   **Scenario:** Potentially trigger test execution or update test case status based on external events (this would likely depend on `execute generic rq` or additional toolkit capabilities not listed). Can also be used *after* execution to fetch results or identify test cases that failed.
-    *   **Tools Used:** `search zql`, `get testcases by zql`, `get test cse` (for analysis of results).
-    *   **Example Instruction:** "After a build failure, use the 'get testcases by zql' tool with a query like 'executionStatus = "Fail" AND executedInCycle = "`<LatestBuildCycle>`"' to list the failed tests."
-    *   **Benefit:** Connects test management data to automated build and execution pipelines.
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/zephyr-ent-add-agent.png" alt="The agent TOOLS section with the toolkit search showing the Zephyr Enterprise toolkit." width="450" />
 
-## Troubleshooting and Support
+#### In Pipelines
 
-### Troubleshooting
+In a pipeline, you select a toolkit inside a node on the flow canvas.
 
-*   **Connection Issues:**
-    *   **Problem:** Agent fails to connect to Zephyr Enterprise API, resulting in errors during toolkit execution.
-    *   **Troubleshooting Steps:**
-        1.  **Verify Base URL:** Ensure the Zephyr Enterprise **Base Url** in the toolkit configuration is correct and accessible. It should be the URL you use to access the Zephyr web interface.
-        2.  **Network Access:** Ensure there are no network firewalls or proxy settings preventing ELITEA from reaching your Zephyr Enterprise instance URL.
+1. **Go to Pipelines:** In the sidebar, select **[Pipelines](../../pipelines/pipelines)**.
+2. **Create or Edit Pipeline:** Create a pipeline or select an existing one.
+3. **Add a Node that Uses a Toolkit:** On the flow canvas, add or select a **Toolkit** node. To let the model choose the tools, add or select an **LLM** node instead.
+4. **Select the Zephyr Enterprise Toolkit:**
+     * On a **Toolkit** node, select your Zephyr Enterprise toolkit in the **Toolkit** field, and then select the tool to run in the **Tool** field.
+     * On an **LLM** node, select your Zephyr Enterprise toolkit in the **Toolkits & MCPs** field. To limit the tools that the node can call, use the tool selector under the field.
 
-*   **Authorization Errors (Invalid API Key, Permission Denied):**
-    *   **Problem:** Agent receives errors related to authentication or insufficient permissions.
-    *   **Troubleshooting Steps:**
-        1.  **Verify API Key:** Double-check that the **Api Key** in the ELITEA toolkit configuration is exactly the same as the one generated in your Zephyr Enterprise profile. Ensure you are using Secrets correctly if configured that way.
-        2.  **Check User Permissions:** The API Key is linked to a Zephyr Enterprise user. Ensure this user has the necessary permissions in Zephyr Enterprise to perform the actions the Agent is attempting (e.g., create test cases in a specific project, add steps to a test case, search across projects). Log in as that user in Zephyr to manually confirm their permissions.
-        3.  **API Access Enabled:** Confirm that API access is enabled for the user associated with the API key in Zephyr Enterprise settings, if such a setting exists.
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/zephyr-ent-add-pipeline.png" alt="The Toolkit node panel with the Zephyr Enterprise toolkit and a tool selected." width="450" />
 
-*   **Data/Operation Issues (Not Found, Failed Creation/Update):**
-    *   **Problem:** Agent returns no results for a search or query, or `create`/`add steps`/`update` operations fail.
-    *   **Troubleshooting Steps:**
-        1.  **Check Parameters:** If using `get test cse`, `create testcase`, or `add steps`, verify the parameters provided in the Agent's instructions are correct. Ensure Test Case IDs, Project Names, Folder Paths, etc., are accurate and exist in Zephyr. Ensure all *required* fields are provided for creation/update.
-        2.  **Check ZQL Syntax:** If using `search zql` or `get testcases by zql`, verify the ZQL syntax is correct. Test the ZQL query directly in the Zephyr Enterprise search interface using the user linked to the API key to see if it returns the expected results.
-        3.  **User Permissions (Again):** This is a common cause. The user linked to the API key must have permissions to view/modify the specific projects, folders, test cases, etc., that the Agent is interacting with.
+#### In Chat
+
+1. **Go to Chat:** In the sidebar, select **[Chat](../../chat/chat)**.
+2. **Start a Conversation:** Select **+ Conversation** or open an existing conversation.
+3. **Add the Toolkit:** Select the **`+`** icon in the chat input toolbar, hover over **Toolkits**, search for your Zephyr Enterprise toolkit and turn it on.
+
+    <img src="../../img/toolkits/test-mnmt/zephyr_enterprise_toolkit/zephyr-ent-add-chat.png" alt="The chat toolbar menu with the toolkit search showing the Zephyr Enterprise toolkit." width="450" />
+4. **Verify:** The toolkit appears in the **PARTICIPANTS** panel under **Toolkits**.
+
+You can also add the toolkit by entering `#` in the chat input box and searching for it.
+
+---
+
+## Instructions & Prompts for Using the Zephyr Enterprise Toolkit
+
+The toolkit has no project field, so the Agent must know the test case IDs, the folder names or the ZQL query. In the Agent's **Instructions** field, name the tool, the exact parameters and what to do with the result.
+
+ZQL queries for **Get testcases by zql** and **Index data** can use these fields: `estimatedTime`, `testcaseId`, `creator`, `release`, `project`, `priority`, `altId`, `version`, `versionId`, `automated`, `folder`, `contents`, `name`, `comment` and `tag`. The code examples use the `=` and `~` operators, for example `folder="TestToolkit"` and `name~"TestToolkit5"`.
+
+<Info>
+**Example Agent Instructions**
+
+```markdown
+Goal: Get a test case and show its details.
+Tool: Use the "get_test_case" tool.
+Parameters:
+- testcase_id: the test case ID from the user, for example 358380
+Outcome: Return the name, description and project of the test case.
+Conversation starters: "Show test case 358380", "What is test case 358380 about?"
+```
+</Info>
+
+To list test cases that match a query, use `get_testcases_by_zql`:
+
+<Info>
+**Example: List Test Cases with ZQL**
+
+```markdown
+Goal: List the test cases in the Authentication folder.
+Tool: Use the "get_testcases_by_zql" tool.
+Parameters:
+- zql: folder="Authentication"
+Outcome: Return the ID and name of each test case.
+Conversation starters: "List the Authentication tests", "Which test cases are in the Authentication folder?"
+```
+</Info>
+
+To search by name or ID, use `search_zql`. It takes a JSON string. The `entitytype` value is `testcase`, `requirement` or `execution`:
+
+<Info>
+**Example: Search by Name**
+
+```markdown
+Goal: Find test cases whose name contains Login.
+Tool: Use the "search_zql" tool.
+Parameters:
+- zql_json: {"entitytype": "testcase", "word": "name ~ \"Login\""}
+Outcome: Return the matching test cases.
+Conversation starters: "Find the Login tests", "Search for test cases named Login"
+```
+</Info>
+
+To create a test case, use `create_testcase`. It cannot add steps, so add them with `add_steps` afterward:
+
+<Info>
+**Example: Create a Test Case**
+
+```markdown
+Goal: Create a test case for the password reset flow.
+Tool: Use the "create_testcase" tool.
+Parameters:
+- create_testcase_json: {"tcrCatalogTreeId": 137973, "testcase": {"name": "Reset password", "description": "Verify the password reset flow", "projectId": 75}}
+Outcome: Return the ID of the created test case.
+Conversation starters: "Create a test case for password reset", "Add a test case named Reset password"
+```
+</Info>
+
+To add steps to a test case, use `add_steps`. The steps go to the last version of the test case. The `steps` list must not be empty:
+
+<Info>
+**Example: Add Steps to a Test Case**
+
+```markdown
+Goal: Add two steps to an existing test case.
+Tool: Use the "add_steps" tool.
+Parameters:
+- testcase_tree_id: the test case ID
+- steps: [{"step": "Open the login page", "data": "None", "result": "The login form appears"}, {"step": "Enter valid credentials", "data": "Test user", "result": "The dashboard opens"}]
+Outcome: Confirm that the steps were added.
+Conversation starters: "Add steps to this test case", "Add a login check to test case 358380"
+```
+</Info>
+
+To search test cases by meaning, index them first with `index_data`, and then query the index with `search_index`. The index tools are available only when the toolkit has a **Pgvector Configuration** and an **Embedding Model**:
+
+<Info>
+**Example: Search Indexed Test Cases**
+
+```markdown
+Goal: Index the authentication test cases and answer questions about them.
+Tool: Use the "index_data" tool first, then the "search_index" tool.
+Parameters for index_data:
+- index_name: auth
+- zql: folder="Authentication"
+Parameters for search_index: the user's question.
+Outcome: Answer with the matching test case IDs and names.
+Conversation starters: "Which tests cover two-factor login?", "Find tests about session timeout"
+```
+</Info>
+
+---
+
+## Conversation Starters
+
+### Chat Usage Examples by Tool
+
+<Accordion title="get_test_case - Read a Test Case">
+**Chat Example:**
+```
+User: "Show test case 358380."
+
+Agent Response: I'll read it.
+
+[Agent uses get_test_case with testcase_id="358380"]
+
+Test case 358380 is named Verify user login. It belongs to the Authentication folder.
+```
+</Accordion>
+
+<Accordion title="get_testcases_by_zql - List Test Cases">
+**Chat Example:**
+```
+User: "List the test cases in the Authentication folder."
+
+Agent Response: I'll query Zephyr Enterprise.
+
+[Agent uses get_testcases_by_zql with zql='folder="Authentication"']
+
+I found two test cases:
+1. 358380 - Verify user login
+2. 358391 - Verify password reset
+```
+</Accordion>
+
+<Accordion title="add_steps - Add Steps">
+**Chat Example:**
+```
+User: "Add a logout step to test case 358380."
+
+Agent Response: I'll add the step.
+
+[Agent uses add_steps with testcase_tree_id="358380" and one step]
+
+Step added: Log out, data: None, result: The login page appears.
+```
+</Accordion>
+
+---
+
+## Troubleshooting
+
+<Accordion title="Credential Not Appearing in Toolkit Configuration">
+**Problem:** When you create a toolkit, your Zephyr Enterprise credential does not appear in the credentials list.
+
+**Solution:**
+
+1. **Check the workspace:** Use the same workspace or project where you created the credential. Private credentials appear only in your private workspace.
+2. **Verify the credential:** In the Credentials menu, confirm that the credential was saved.
+3. **Check the type:** Confirm that you selected **Zephyr Enterprise** as the credential type.
+</Accordion>
+
+<Accordion title="URL Is Required or Must Start with http">
+**Problem:** The connection test returns *Zephyr Enterprise URL is required* or *Zephyr Enterprise URL must start with http:// or https://*.
+
+**Cause:** The **Base Url** is empty or has no `http://` or `https://` prefix.
+
+**Solution:** Enter the root URL of your instance, for example `https://zephyr.example.com`.
+</Accordion>
+
+<Accordion title="Authentication Failed or Required">
+**Problem:** The connection test returns *Authentication failed: invalid API token* or *Authentication required: provide API token*.
+
+**Cause:** The token is invalid or missing.
+
+**Solution:** Create a new token in Zephyr Enterprise, and enter it in the credential. Check that the token is not truncated.
+</Accordion>
+
+<Accordion title="Access Forbidden">
+**Problem:** The connection test returns *Access forbidden: check token permissions*.
+
+**Cause:** The Zephyr Enterprise user of the token cannot access the API.
+
+**Solution:** Check the permissions of the user, or create a token with another user.
+</Accordion>
+
+<Accordion title="API Endpoint Not Found">
+**Problem:** The connection test returns *Zephyr Enterprise API endpoint not found: verify the Zephyr URL*.
+
+**Cause:** The **Base Url** does not point to the root of a Zephyr Enterprise instance. ELITEA adds `/flex/services/rest/latest` to it.
+
+**Solution:** Enter the root URL, and remove any path such as `/flex` from it.
+</Accordion>
+
+<Accordion title="SSL or Connection Errors">
+**Problem:** The connection test returns *SSL certificate verification failed*, *Cannot connect to Zephyr Enterprise* or *Connection to Zephyr Enterprise timed out*.
+
+**Cause:** ELITEA cannot reach the instance, or its certificate is not trusted.
+
+**Solution:** Check that your ELITEA environment can reach the instance, that no firewall or proxy blocks the connection and that the certificate is valid.
+</Accordion>
+
+<Accordion title="Token Is Missing at Run Time">
+**Problem:** A tool returns *You have to declare token or username with password for authentication*.
+
+**Cause:** The credential has no **Token**.
+
+**Solution:** Enter the **Token** in the credential. The toolkit connects with the token only.
+</Accordion>
+
+<Accordion title="Steps Cannot Be Empty">
+**Problem:** **Add steps** returns *Steps cannot be empty.*.
+
+**Cause:** The `steps` list is empty.
+
+**Solution:** Pass at least one step with `step`, `data` and `result`.
+</Accordion>
+
+<Accordion title="Unable to Retrieve Zephyr Entities">
+**Problem:** A tool returns *Unable to retrieve Zephyr entities*, followed by details.
+
+**Cause:** Zephyr Enterprise rejected the request. The text after the colon contains the reason.
+
+**Solution:** Read the details. Check the ZQL query, the JSON in `zql_json` or `create_testcase_json`, and the IDs that you passed.
+</Accordion>
+
+<Accordion title="Index Tools Are Not Available">
+**Problem:** **Index data** and the other index tools do not appear in the toolkit.
+
+**Cause:** The toolkit has no **Pgvector Configuration**, no **Embedding Model**, or neither.
+
+**Solution:** Set both fields in the toolkit and save it.
+</Accordion>
+
+You can find answers to common questions or solutions to known issues in the broader ELITEA documentation.
 
 ### Support Contact
 
-For any issues, questions, or further assistance with the Zephyr Enterprise integration or ELITEA Agents, please reach out to our dedicated ELITEA Support Team. We are committed to providing prompt and effective support to ensure your success with ELITEA.
+If you encounter issues that this guide does not cover, see **[Contact Support](../../getting-started/contact-support)** for how to reach the ELITEA Support Team.
 
-**Contact ELITEA Support:**
+---
 
-*   **Email:** **[SupportAlita@epam.com](mailto:SupportAlita@epam.com)**
+## FAQ
 
-**Best Practices for Effective Support Requests:**
+<Accordion title="What are the required credential fields?">
+Every credential requires a **Display Name** and a **Base Url**. The toolkit connects only if the credential has a **Token**.
+</Accordion>
 
-To help us understand and resolve your issue as quickly as possible, please ensure you provide the following information in your support email:
+<Accordion title="Which authentication types does the toolkit support?">
+The toolkit supports an API token only. ELITEA sends it as a Bearer token.
+</Accordion>
 
-*   **ELITEA Environment:** Clearly specify the ELITEA environment you are using (e.g., "Next" or the specific name of your ELITEA instance).
-*   **Project Details:** Indicate the **Project Name** and whether you are working in your **Private** workspace or a **Team** project.
-*   **Detailed Issue Description:** Provide a clear, concise, and detailed description of the problem you are encountering. Explain what you were trying to do, what you expected to happen, and what actually occurred.
-*   **Relevant Configuration Information:** To help us diagnose the issue, please include relevant configuration details, such as:
-    *   **Agent Instructions (Screenshot or Text):** If the issue is with an Agent, provide a screenshot or copy the text of your Agent's "Instructions" field.
-    *   **Toolkit Configurations (Screenshots):** Include screenshots of the Zephyr Enterprise toolkit configuration settings within your Agent, showing **Base Url** and enabled **Tools**. (The API Key does *not* need to be included in the screenshot if using Secrets).
-    *   **Zephyr Enterprise Details:** Mention your Zephyr Enterprise version (if known) and confirm the Zephyr user linked to the API Key has the necessary permissions.
-*   **Error Messages (Full Error Text):** If you are encountering an error message, please provide the **complete error text**. In the Chat window or Agent logs, expand the error details and copy the full error message. This detailed error information is crucial for diagnosis.
-*   **Your Query/Prompt (Exact Text):** If the issue is related to Agent execution, provide the exact query or prompt you used to trigger the issue, as well as any parameters the Agent attempted to use for the Zephyr Enterprise tool call.
+<Accordion title="What is the correct format of the Base Url?">
+The root URL of your Zephyr Enterprise instance, with `http://` or `https://`. Do not add `/flex/services/rest/latest`, because ELITEA adds it.
+</Accordion>
 
-**Before Contacting Support:**
+<Accordion title="Can the toolkit run test executions or manage releases and cycles?">
+No. The toolkit gets, searches and creates test cases, adds steps and indexes test cases. It has no tools for releases, cycles or executions, and no tool that deletes test cases.
+</Accordion>
 
-We encourage you to first explore the resources available within this guide and the broader ELITEA documentation. You may find answers to common questions or solutions to known issues in the documentation.
+<Accordion title="How do I keep an Agent from changing test cases?">
+In the **Tools** section, turn on only the **Read** tools: **Get test case**, **Get testcases by zql** and **Search zql**.
+</Accordion>
+
+<Accordion title="Can I search test cases by meaning?">
+Yes. Set **Pgvector Configuration** and **Embedding Model**, run **Index data** with a ZQL query, and then use **Search index**.
+</Accordion>
+
+<Accordion title="How is this toolkit different from the Zephyr Scale toolkit?">
+They use separate credentials and tools. The Zephyr Scale toolkit works with the Jira app and has more tools. The Zephyr Enterprise toolkit works with a Zephyr Enterprise instance, which you reach by its own URL.
+</Accordion>
+
+<Accordion title="Can I use the toolkit through MCP?">
+Yes. Turn on **Enable MCP access for selected tools** in the toolkit form. For more information, see [Make Tools Available by MCP](../../mcp/make-tools-available-by-mcp).
+</Accordion>
+
+---
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [Zephyr Scale](./zephyr_scale_toolkit)
+- [qTest](./qtest_toolkit)
+- [TestRail](./testrail_toolkit)
+- [Xray](./xray_toolkit)
+</Callout>
