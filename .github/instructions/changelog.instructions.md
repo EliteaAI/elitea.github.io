@@ -1,34 +1,17 @@
 # Specialized Instructions – Release Notes
 
-Pattern:
+- Current notes: `docs/release-notes/rn-X-Y-Z.mdx`.
+- Older notes: `docs/release-notes/archived/rn-X-Y-Z.mdx`.
 
-- Current: docs/release-notes/rn_current.md (nav label = latest version)
-- Archive: docs/release-notes/archived/rn{n}.md mapping to older versions
+For a new release, when the user confirms the version:
 
-Steps for new release (when user confirms):
-
-1. Copy current file to next archive name (increment highest n).
-2. Update nav: move archived file under Archive with label “RN X.Y.Z”.
-3. Replace rn_current.md content with new version template and update nav label.
-
-Template:
-
-```
-# Release X.Y.Z (YYYY-MM-DD)
-
-## Added
-## Changed
-## Fixed
-## Deprecated
-## Security
-## Known Issues
-```
+1. Move the current notes to `archived/` and correct their relative links.
+2. Create the new file in the format of the previous notes.
+3. In `docs/docs.json`, update **Latest Release**, **Recent Releases** and **Older Releases**.
+4. In `docs/docs.json`, add a redirect from the old address of the archived notes, and point `/release-notes/rn_current` to the new notes.
 
 Rules:
 
-- No fabricated versions/CVEs.
-- Categorize user-supplied bullets; ask if ambiguous.
-- Use concise bullet phrasing: “Added support for …”, “Fixed issue where …”.
-- Suggest “Migration” sub-section (under Deprecated) if actionable changes.
-
-If user only supplies raw list, output categorized draft + nav snippet instructions.
+- Do not invent versions, features or CVEs.
+- Categorize the items the user gives you. Ask if a category is unclear.
+- Work on the `release/x.y.z` branch until the release is approved.
