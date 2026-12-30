@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import { DOCS_URLS } from '@/lib/constants'
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear()
+  const currentYear = Math.max(2027, new Date().getFullYear())
 
   const footerLinks = {
     product: [
