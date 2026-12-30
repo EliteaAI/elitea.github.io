@@ -1,0 +1,440 @@
+---
+title: "ADO TFVC"
+description: "Connect ELITEA to Team Foundation Version Control in Azure DevOps: read files and changesets, and create and update files from your agents."
+---
+
+The **ADO TFVC toolkit** connects ELITEA Agents to Team Foundation Version Control (TFVC), the centralized version control system of Azure DevOps. An Agent can browse folders, read files at any version, review changesets and check in changes to text files. You connect with an Azure DevOps personal access token that you store in an ELITEA credential.
+
+## Overview of TFVC
+
+TFVC keeps all files and their history on the server. Every check-in creates a **changeset** with a number, an author, a date, a comment and the changed files. The toolkit works with the following data:
+
+- **Files and folders:** the content of a TFVC project, addressed by server paths such as `$/DemoProject/Main/Program.cs`.
+- **Changesets:** the history of a file, a folder or the whole project.
+
+For Git repositories in Azure DevOps, use the [ADO Repos toolkit](./ado_repos_toolkit).
+
+<Note>
+TFVC has no pull requests. The unit of change is a changeset, so the toolkit has no pull request tools. To review a change, use **List changesets** and **Get changeset**.
+</Note>
+
+---
+
+## Account Setup & Configuration in Azure DevOps
+
+The toolkit authenticates with an Azure DevOps **personal access token** (PAT). The token acts with the permissions of the user who creates it, so use an account that can access only the projects that your Agents need.
+
+### Select the Token Scopes
+
+The scope depends on the tools that your Agents use:
+
+| **Tools** | **Scope** |
+|-----------|-----------|
+| **List items**, **Read file**, **List changesets**, **Get changeset** | **Code** > **Read** |
+| **Create file**, **Update file** | **Code** > **Read & write** |
+
+### Create a Personal Access Token
+
+1. **Log in to Azure DevOps:** Open `https://dev.azure.com/` and log in to your organization.
+2. **Open the tokens page:** Select the **User settings** icon, and then select **Personal access tokens**.
+3. **Create the token:** Select **+ New Token**.
+4. **Complete the fields:** Enter a name, select the organization and an expiration date, and then select the scope from the previous table.
+5. **Copy the token:** Select **Create** and copy the token immediately. Azure DevOps shows the token only once.
+6. **Store the token:** Save the token as a secret in ELITEA (see Step 1).
+
+    <img src="../../img/toolkits/code/ado_repos_toolkit/ado-new-token.gif" alt="Creating a personal access token in the user settings of Azure DevOps." />
+
+---
+
+## System Integration with ELITEA
+
+To integrate TFVC with ELITEA, follow a three-step process: **Create Credentials**, **Create Toolkit** and **Use in Workflows**.
+
+### Step 1: Create Azure DevOps Credentials
+
+The toolkit uses the same **Ado** credential as the other Azure DevOps toolkits. If you have an **Ado** credential whose token has the required scope, go to Step 2.
+
+1. **Go to Credentials:** In the sidebar, under **Explore**, select **[Credentials](../../credentials/credentials)**.
+2. **Create New Credential:** Select **`Add`**.
+3. **Select Ado:** On the **Choose the credentials type** page, select the **Ado** card. You can use the **Search credentials** field to find it.
+
+    <img src="../../img/toolkits/code/ado_repos_toolkit/ado-credentials-access.png" alt="The credential type selection with the Ado card." />
+
+4. **Complete the fields:** All fields are required.
+
+    | **Field** | **Description** |
+    |-----------|-----------------|
+    | **Display Name** | A descriptive name, for example `Azure DevOps - Demo`. |
+    | **ID** | The unique identifier of the credential. ELITEA fills it in from the display name. |
+    | **Organization Url** | The URL of your organization: `https://dev.azure.com/<organization>` or `https://<organization>.visualstudio.com`. Do not add a project name. |
+    | **Token** | The personal access token. Select **Secret** to use a value stored in **Secrets**, or **Password** to enter the value directly. |
+
+    <img src="../../img/toolkits/code/ado_repos_toolkit/ado-credentials-create.png" alt="The Ado credential form with the display name, organization URL and token fields." width="500" />
+
+5. **Test the Connection:** Select **Test connection**. The test checks the organization URL and the token. It does not check whether the token can read TFVC.
+6. **Save Credential:** Select **Save**.
+
+For the token, use **[Secrets](../../settings/project/secrets)** instead of entering the value directly. Create a secret first, then reference it in the credential.
+
+### Step 2: Create ADO TFVC Toolkit
+
+After you save the credential, create the toolkit.
+
+1. **Go to Toolkits & Indexes:** In the sidebar, under **Explore**, select **[Toolkits & Indexes](../../toolkits/toolkits)**.
+2. **Create New Toolkit:** Select **`Add`**.
+3. **Select ADO TFVC:** On the **Choose the toolkit type** page, select the **ADO TFVC** card.
+
+    <img src="../../img/toolkits/code/ado_tfvc_toolkit/ado-tfvc-toolkit-navigate.png" alt="The toolkit type selection with the ADO TFVC card in the Code Repositories tab." />
+
+4. **Configure Toolkit Settings:** Complete the fields:
+
+    | **Field** | **Required** | **Default** | **Description** |
+    |-----------|--------------|-------------|-----------------|
+    | **Toolkit Name** | Required | None | A descriptive name, for example `ADO TFVC - Demo`. |
+    | **Description** | Optional | None | The purpose of the toolkit. |
+    | **Ado Configuration** | Required | None | The Azure DevOps credential from Step 1. |
+    | **Project** | Optional | None | The Azure DevOps project that the tools use by default. If the field is empty, each tool call must name the project. |
+    | **Root Path** | Optional | The whole project | The server path that the tools are limited to, for example `$/DemoProject/Main`. |
+
+    <img src="../../img/toolkits/code/ado_tfvc_toolkit/ado-tfvc-toolkit-configs.png" alt="The ADO TFVC toolkit form with the name, credential, project and root path filled in." width="500" />
+
+5. **Turn On Desired Tools:** In the **Tools** section, select the tools that your Agents use. All tools are selected by default. If your Agents only read code, clear **Create & update**.
+    * **Enable MCP access for selected tools**—(optional) makes the selected tools available through the platform MCP server. The option is off by default. For more information, see [Make Tools Available by MCP](../../mcp/make-tools-available-by-mcp).
+
+    <img src="../../img/toolkits/code/ado_tfvc_toolkit/ado-tfvc-toolkit-tools.png" alt="The Tools section of the ADO TFVC toolkit with the read tools and the create and update tools selected." width="500" />
+
+6. **Save Toolkit:** Select **Save**.
+
+#### Path Format
+
+Every path argument accepts two forms:
+
+- **A full server path** starts with `$/` and the project name, for example `$/DemoProject/Main/Program.cs`.
+- **A relative path** starts at the root path of the toolkit. If the root path is `$/DemoProject/Main`, then `src/Program.cs` means `$/DemoProject/Main/src/Program.cs`. If the toolkit has no root path, a relative path starts at the project folder.
+
+The following rules apply to paths:
+
+- Enter the **Root Path** as a full server path. The root path takes precedence over the project, so a tool call that names another project still uses the root path.
+- The tools refuse a path outside the root path.
+- A path cannot contain `*`, `?` or `;`, and no part of a path can be `.` or `..`.
+- Uppercase and lowercase letters are treated as equal when the toolkit compares a path with the root path.
+
+#### Available Tools
+
+The toolkit provides six tools:
+
+| **Category** | **Tool name** | **Description** |
+|---|---|---|
+| **Read** | **List items** | List the files and folders in a folder, up to 500 items |
+| | **Read file** | Read a text file at the latest version or at a changeset |
+| | **List changesets** | List the changesets of a file or folder, with the most recent changeset first |
+| | **Get changeset** | Get the author, date, comment, linked work items and changed files of a changeset |
+| **Create & update** | **Create file** | Check in a new text file |
+| | **Update file** | Change parts of a text file and check in the result |
+
+The tools have the following parameters. Every tool also has the optional parameter `project`, which replaces the default project of the toolkit for one call if the toolkit has no root path.
+
+| **Tool** | **Required parameters** | **Optional parameters** |
+|----------|-------------------------|-------------------------|
+| `list_items` | None | `path`: the folder to list. `recursive`: set to `true` to include all subfolders. |
+| `read_file` | `path` | `version`: the changeset number to read the file at. `offset`: the first line to return. `limit`: the number of lines to return. |
+| `list_changesets` | None | `item_path`: the file or folder. `author`: a display name or account name. `from_date` and `to_date`: for example `2026-12-01`. `from_id` and `to_id`: changeset numbers. `top`: the number of results, from 1 to 100, 10 by default. |
+| `get_changeset` | `changeset_id` | None |
+| `create_file` | `path`, `content`, `comment` | `work_item_ids`: the work items to link to the changeset. |
+| `update_file` | `path`, `update_query`, `comment` | `work_item_ids`: the work items to link to the changeset. |
+
+If a folder has more than 500 items, **List items** returns the first 500 and sets `truncated` to `true`. **Get changeset** returns only the files under the root path and counts the other files in `changes_outside_root_path`.
+
+#### How Check-Ins Work
+
+**Create file** and **Update file** check in directly to the server. Consider the following behavior before you turn on these tools:
+
+- Each call creates one changeset with one file.
+- The toolkit adds ` (via Elitea)` to the end of every check-in comment.
+- The toolkit does not override check-in policies.
+- **Update file** keeps the encoding and the line endings of the file.
+- If another user changes the file between the read and the check-in, the toolkit checks in nothing and returns an error.
+
+**Update file** replaces text blocks instead of the whole file. Put each marker on its own line and copy the old text exactly as it is in the file. The following example changes one line:
+
+```
+OLD <<<<
+timeout = 30
+>>>> OLD
+NEW <<<<
+timeout = 60
+>>>> NEW
+```
+
+One call can contain several pairs of blocks.
+
+#### Testing Toolkit Tools
+
+After you create the toolkit, test its tools before you add it to workflows. **List items** is a good first test, because it needs no parameters when the toolkit has a project.
+
+1. **Open the test page:** On the toolkit page, select **Test**.
+2. **Select a Tool:** In **Test Settings**, select **List items**.
+3. **Provide Input:** Leave **Path** empty to list the root path.
+4. **Run the Test:** Select **Run Test**. The response appears in **Results**.
+
+    <img src="../../img/toolkits/code/ado_tfvc_toolkit/ado-tfvc-toolkit-test.png" alt="The test page with the List items tool and a result that lists one file of the project." />
+
+A test of **Create file** or **Update file** creates a real changeset in your project. For more information, see [How to Test Toolkit Tools](../../toolkits/how-to-test-toolkit-tools).
+
+---
+
+### Step 3: Add ADO TFVC Toolkit to Your Workflows
+
+After you create the toolkit, add it to agents or pipelines, or use it directly in chat.
+
+#### In Agents
+
+1. **Go to Agents:** In the sidebar, under **Explore**, select **[Agents](../../agents/agents)**.
+2. **Create or Edit Agent:** Create an agent and save it, or select one from the list.
+3. **Add ADO TFVC Toolkit:** In the **TOOLS** section, select **+ Toolkit**, and then select your ADO TFVC toolkit.
+
+    <img src="../../img/toolkits/code/ado_tfvc_toolkit/ado-tfvc-add-agent.png" alt="The agent TOOLS section with the toolkit search showing the ADO TFVC toolkit." width="450" />
+
+#### In Pipelines
+
+In a pipeline, you select a toolkit inside a node on the flow canvas.
+
+1. **Go to Pipelines:** In the sidebar, under **Explore**, select **[Pipelines](../../pipelines/pipelines)**.
+2. **Create or Edit Pipeline:** Create a pipeline or select one from the list.
+3. **Add a Node that Uses a Toolkit:** On the flow canvas, add or select a **Toolkit** node. To let the model choose the tools, add or select an **LLM** node instead.
+4. **Select the ADO TFVC Toolkit:**
+     * On a **Toolkit** node, select your toolkit in the **Toolkit** field, and then select a tool, for example `read_file`, in the **Tool** field. Enter the required inputs that appear.
+     * On an **LLM** node, select your toolkit in the **Toolkits & MCPs** field.
+
+    <img src="../../img/toolkits/code/ado_tfvc_toolkit/ado-tfvc-add-pipeline.png" alt="The Toolkit node panel with the ADO TFVC toolkit and the read_file tool selected." width="450" />
+
+#### In Chat
+
+1. **Go to Chat:** In the sidebar, select **+ New chat** or open a [chat](../../chat/chat) from the list.
+2. **Add the Toolkit:** Select the **`+`** icon in the chat input toolbar, select **Toolkits**, search for your ADO TFVC toolkit and turn it on.
+
+    <img src="../../img/toolkits/code/ado_tfvc_toolkit/ado-tfvc-add-chat.png" alt="The chat toolbar menu with the toolkit search showing the ADO TFVC toolkit." width="500" />
+
+You can also add the toolkit by entering `#` in the chat input box and searching for it.
+
+---
+
+## Instructions & Prompts for the ADO TFVC Toolkit
+
+In the Agent's **Instructions** field, name the tool, the exact parameters and what to do with the result. State whether the Agent can check in changes without asking the user first.
+
+<Info>
+**Example Agent Instructions: Review Changes**
+
+```markdown
+Goal: Summarize the changes of a folder in a period.
+1. Use the "list_changesets" tool with item_path, from_date and to_date from the user. Set top to 50.
+2. For each changeset, use the "get_changeset" tool with its changeset_id.
+Outcome: Return a table with the changeset number, the author, the comment and the changed files, and then a short summary.
+Conversation starters: "What changed in Main last week?", "Who changed Program.cs?"
+```
+</Info>
+
+The following example is for an Agent that changes files:
+
+```markdown
+Goal: Change a setting in a configuration file.
+1. Use the "read_file" tool to read the file.
+2. Show the user the lines to change and ask for confirmation.
+3. After the user confirms, use the "update_file" tool with path, update_query and comment.
+   In update_query, copy the OLD text exactly from the file.
+Outcome: Return the changeset number and its URL.
+```
+
+---
+
+## Conversation Starters
+
+<Accordion title="list_items - Browse a Folder">
+**Chat Example:**
+```
+User: "Which files are in the src folder?"
+
+Agent Response: I'll list the folder.
+
+[Agent uses list_items with path="src"]
+
+The folder has two files:
+1. $/DemoProject/Main/src/Program.cs
+2. $/DemoProject/Main/src/Settings.cs
+```
+</Accordion>
+
+<Accordion title="read_file - Read an Earlier Version">
+**Chat Example:**
+```
+User: "Show me Program.cs as it was in changeset 120."
+
+Agent Response: I'll read the file at that changeset.
+
+[Agent uses read_file with path="src/Program.cs", version=120]
+
+Here is the content of the file at changeset 120: ...
+```
+</Accordion>
+
+<Accordion title="list_changesets - Review the History of a File">
+**Chat Example:**
+```
+User: "What were the last three changes of Settings.cs?"
+
+Agent Response: I'll read the history of the file.
+
+[Agent uses list_changesets with item_path="src/Settings.cs", top=3]
+
+The last three changesets are 131, 127 and 120. Changeset 131 has the comment "Increase the timeout".
+```
+</Accordion>
+
+<Accordion title="update_file - Change a File">
+**Chat Example:**
+```
+User: "Set the timeout in Settings.cs to 60."
+
+Agent Response: I'll read the file and check in the change.
+
+[Agent uses read_file with path="src/Settings.cs"]
+[Agent uses update_file with path="src/Settings.cs", comment="Set the timeout to 60", update_query=...]
+
+Updated $/DemoProject/Main/src/Settings.cs in changeset 132.
+```
+</Accordion>
+
+---
+
+## Troubleshooting
+
+<Accordion title="Test Connection Refuses the Organization URL">
+**Problem:** **Test connection** returns `Organization URL format is invalid. Use 'https://dev.azure.com/<org>' (recommended) or 'https://<org>.visualstudio.com'.`
+
+**Cause:** The URL contains a project name or another path, or it is the URL of an Azure DevOps Server.
+
+**Solution:** Enter only the organization URL. Enter the project in the toolkit.
+</Accordion>
+
+<Accordion title="Test Connection Refuses the Token">
+**Problem:** **Test connection** returns `Invalid or expired token (PAT). Please generate a new token and try again.`
+
+**Cause:** The token is wrong, was revoked or has expired.
+
+**Solution:** Create a token in Azure DevOps and enter it in the credential.
+</Accordion>
+
+<Accordion title="No Azure DevOps Project Specified">
+**Problem:** A tool returns ``No Azure DevOps project specified. Pass `project` in the tool call, or set a default project in the toolkit configuration.``
+
+**Cause:** The toolkit has neither a project nor a root path, and the tool call does not name a project.
+
+**Solution:** Complete **Project** or **Root Path** in the toolkit, or tell the Agent which project to use.
+</Accordion>
+
+<Accordion title="Path Is Outside the Root Path">
+**Problem:** A tool returns `Path '…' is outside the toolkit's root path '…'.`
+
+**Cause:** The path is not under the **Root Path** of the toolkit.
+
+**Solution:** Use a path under the root path, or change **Root Path** in the toolkit.
+</Accordion>
+
+<Accordion title="Invalid Path">
+**Problem:** A tool returns `Invalid path '…': '.', '..', '*', '?' and ';' are not allowed.`
+
+**Cause:** The path contains a wildcard, a version or a relative part.
+
+**Solution:** Use the plain path. To read an earlier version, use the `version` parameter of **Read file**.
+</Accordion>
+
+<Accordion title="File or Folder Not Found">
+**Problem:** A tool returns `File not found: …` or `Folder not found: …`.
+
+**Cause:** The path is wrong, or the file did not exist at the requested changeset.
+
+**Solution:** List the parent folder with **List items** and copy the path from the result.
+</Accordion>
+
+<Accordion title="Binary File">
+**Problem:** **Read file** returns `Binary file, not shown`, or **Update file** returns `'…' is a binary file and cannot be edited.`
+
+**Cause:** The toolkit reads and changes only text files.
+
+**Solution:** Open or change the file in Azure DevOps or Visual Studio.
+</Accordion>
+
+<Accordion title="File Already Exists">
+**Problem:** **Create file** returns `File already exists: …. Use update_file.`
+
+**Cause:** **Create file** does not overwrite files.
+
+**Solution:** Use **Update file**, or choose another path.
+</Accordion>
+
+<Accordion title="No OLD/NEW Blocks Found or OLD Text Not Found">
+**Problem:** **Update file** returns a message that starts with `No OLD/NEW blocks found in update_query.`, `Normalized OLD block not found in` or `Exact OLD block appears`.
+
+**Cause:** The markers are missing, the old text is not in the file, or the old text is in the file more than once.
+
+**Solution:** Read the file again and copy the old text exactly. If the text appears more than once, include the lines around it.
+</Accordion>
+
+<Accordion title="File Was Changed by Someone Else">
+**Problem:** **Update file** returns `'…' was changed by someone else since it was read. Nothing was checked in. Read the file again and repeat the edit.`
+
+**Cause:** Another check-in changed the file during the update.
+
+**Solution:** Read the file again and repeat the update.
+</Accordion>
+
+<Accordion title="Azure DevOps Refused the Check-In">
+**Problem:** **Create file** or **Update file** returns a message that starts with `Azure DevOps refused the check-in of`.
+
+**Cause:** The token has only the **Code** > **Read** scope, the user has no check-in permission for the folder, or a check-in policy rejected the change. The rest of the message is the answer of Azure DevOps.
+
+**Solution:** Check the token scope and the permissions of the user in Azure DevOps.
+</Accordion>
+
+You can find answers to common questions or solutions to known issues in the broader ELITEA documentation.
+
+### Support Contact
+
+If you encounter issues that this guide does not cover, see **[Contact Support](../../getting-started/contact-support)** for how to reach the ELITEA Support Team.
+
+---
+
+## FAQ
+
+<Accordion title="Can I use the same credential for ADO Repos and ADO TFVC?">
+Yes. All Azure DevOps toolkits use the **Ado** credential. Make sure that the token has the scopes for all toolkits that use the credential.
+</Accordion>
+
+<Accordion title="Can the toolkit create a pull request?">
+No. TFVC has no pull requests. **Create file** and **Update file** check in directly to the server.
+</Accordion>
+
+<Accordion title="Can the toolkit delete, rename or merge files?">
+No. The toolkit can create and update files. It has no tools to delete or rename files, to branch or merge, or to work with shelvesets.
+</Accordion>
+
+<Accordion title="Can I index a TFVC project?">
+No. The toolkit has no index tools. An Agent reads files directly from the server.
+</Accordion>
+
+<Accordion title="Can one toolkit work with several projects?">
+Yes. Leave **Root Path** empty and name the project in the tool call. To prevent access outside one folder, set **Root Path**.
+</Accordion>
+
+<Accordion title="How do I make the toolkit read-only?">
+Clear **Create & update** in the **Tools** section of the toolkit, and use a token with only the **Code** > **Read** scope.
+</Accordion>
+
+---
+
+<Callout icon="book" color="#C9B896" title="See Also">
+- [ADO Boards](../pm/ado_boards_toolkit)
+- [ADO Plans](../test-mnmt/ado_plans_toolkit)
+- [ADO Wiki](../documentation/ado_wiki_toolkit)
+</Callout>
