@@ -18,11 +18,11 @@ export default function Footer() {
       { name: 'About', href: '/about' },
       { name: 'Team', href: '/team' },
       { name: 'Careers', href: 'https://www.epam.com/careers', external: true },
-      { name: 'Contact', href: 'mailto:supportAlita@epam.com' },
+      { name: 'Contact', href: 'mailto:SupportElitea@epam.com' },
     ],
     resources: [
       { name: 'Community', href: 'https://solutionshub.epam.com/solution/elitea', external: true },
-      { name: 'Support', href: 'mailto:supportAlita@epam.com' },
+      { name: 'Support', href: 'mailto:SupportElitea@epam.com' },
       { name: 'Troubleshooting', href: DOCS_URLS.troubleshooting, external: true },
       { name: 'Status', href: '/status' },
     ],
