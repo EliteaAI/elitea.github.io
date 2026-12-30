@@ -186,7 +186,7 @@ export default function PrivacyPolicyPage() {
       <footer className="border-t border-white/60 dark:border-obsidian-300/60 bg-white/40 dark:bg-obsidian-200/40 backdrop-blur-sm mt-16">
         <div className="max-w-5xl mx-auto px-6 py-8">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
-            <p>© {new Date().getFullYear()} elitea.ai. All rights reserved.</p>
+            <p>© {Math.max(2027, new Date().getFullYear())} elitea.ai. All rights reserved.</p>
             <div className="flex gap-6">
               <Link href="/privacy" className="hover:text-primary-600 dark:hover:text-blue-400 transition-colors">
                 Privacy Policy
