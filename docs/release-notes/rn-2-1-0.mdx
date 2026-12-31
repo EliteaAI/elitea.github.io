@@ -1,0 +1,352 @@
+---
+title: "Release Notes - 2.1.0"
+---
+
+ELITEA 2.1.0 makes it easier to connect your tools and to use them right from chat. This release introduces OAuth sign-in for toolkit credentials, automatic discovery of skills, agents, pipelines and toolkits in chat, agent monitoring for project admins, clickable artifact files and chat recaps. It also adds a toolkit for Azure DevOps TFVC repositories, new SharePoint and Azure DevOps tools and many more actions in the ELITEA MCP server. Besides, it redesigns **Analytics**, brings project quality checks together on one page and improves building and editing agents and pipelines with AI.
+
+* **Release version**: 2.1.0
+* **Released on**: January 17, 2027
+* **Access**: [ELITEA Platform](https://next.elitea.ai)
+
+## New Features
+
+### OAuth Sign-in for Toolkit Credentials
+
+You can now connect Jira, Confluence, Azure DevOps, GitHub, GitLab, Bitbucket and Figma by signing in to your account, without creating a personal access token.
+
+**Toolkit Credentials**
+
+* Select the sign-in option in a credential, such as **Sign in with Atlassian**, and approve access on the page of the service. Existing credentials with tokens keep working without changes.
+* Sign in to cloud services and to your own servers, such as Jira Data Center or GitHub Enterprise Server.
+* Sign in once and use the toolkit in chats, schedules, webhooks and API runs. ELITEA renews the sign-in automatically.
+* Sign in with your own account in a private credential. In a team credential, a project editor or admin signs in, and all members use that sign-in.
+
+**MCP Servers**
+
+* Select **Connect** on a toolkit of a preconfigured MCP server to save your sign-in, so that the toolkit also works in schedules, webhooks and API runs.
+* Get a sign-in link right in your MCP client when a tool requires you to sign in.
+
+<Info>
+  Platform administrators set up sign-in for each service on the **OAuth Apps** page in the Admin portal. For Azure DevOps, you can sign in only with a work or school account.
+</Info>
+
+**Benefits:** Quick and secure connection to your tools, without creating and copying tokens.
+
+Details: {/* TODO: add link to the OAuth sign-in for toolkit credentials documentation */} [OAuth Apps](../admin-portal/administration/configuration/oauth-apps), [Credentials](../credentials/credentials).
+
+<img src="../img/release-notes/rn_2.1.0_1_oauth-sign-in.png" alt="Credential form with the choice between a token and a sign-in." />
+
+### Automatic Discovery in Chat
+
+You can now describe what you need in chat, and ELITEA finds and uses the right skills, agents, pipelines, toolkits and MCPs of your project. You do not have to add them to the chat first.
+
+**In Chat**
+
+* Start a chat without adding an agent, pipeline or toolkit, and send your request.
+* See each step in the answer, such as **Load toolkit** or **Run agent**.
+* The chat uses only the items you have access to.
+* The chat asks for your permission before a toolkit that someone else set up uses your personal credential.
+
+**Control**
+
+* Project admins turn discovery on or off with **Capability discovery in chat** in **Settings** > **General**.
+* Turn off **Auto-discovery** for a single agent, pipeline or toolkit to keep it out of automatic use. You can still add it to a chat yourself.
+* ELITEA finds only items with a clear name and description. See which ones to improve in **Settings** > **Project Quality** > **Discoverability**.
+
+<Info>
+  Discovery is off until platform administrators turn it on. If your platform already uses project skills in chat, discovery is on after the upgrade and also covers agents, pipelines and toolkits.
+</Info>
+
+**Benefits:** Faster results without searching for the right tool first.
+
+Details: {/* TODO: add link to the automatic discovery in chat documentation */} [Use Skills in Chat](../skills/skills#use-skills-in-chat), [Chat](../chat/chat).
+
+<img src="../img/release-notes/rn_2.1.0_2_auto-discovery.png" alt="Chat answer with the steps that load a toolkit and run an agent." />
+
+### Agent Monitoring & Analyze with AI
+
+Project admins can now monitor the quality of selected agents and improve them with AI on the new **Monitoring** tab in **Settings** > **Project Quality**.
+
+* Select up to 25 agents and choose how to check each one: with real chats, with test runs or with both.
+* See the status, score and trend of each agent. ELITEA checks the agents every week, and you can start a check at any time with **Run now**.
+* Find out what to improve with **Analyze with AI**, for one agent or for several agents.
+* Review the suggested changes to instructions and test datasets before you apply them. By default, ELITEA saves them as a new version of the agent.
+* Project editors can see the results. Only project admins can select agents, run checks and use **Analyze with AI**.
+
+<Info>
+  Checks with real chats work only if a project admin allows the use of project chats for evaluation. Checks and analyses count toward the budget.
+</Info>
+
+**Benefits:** Better agents, based on how people really use them.
+
+Details: {/* TODO: add link to the project agent monitoring documentation */} [Agent Evaluation](../agents/agent-evaluation).
+
+<img src="../img/release-notes/rn_2.1.0_3_agent-monitoring.png" alt="Monitoring tab with the status tiles and the table of monitored agents." />
+
+### Artifact File Tiles in Chat
+
+You can now ask for your artifact files in chat and open them in Canvas from clickable tiles.
+
+* Find files from any bucket you have access to, including files created in other chats.
+* Select a tile to open the file in Canvas, or ask the chat to open the file for you.
+* Switch between **Preview** and **Source** for HTML files.
+* See the name, type, size and date of each file. If more files match, select **View all in Artifacts**.
+* See a clear message on the tile if a file is deleted or you do not have access to it.
+
+<Info>
+  You do not need a toolkit for this. By default, a chat shows up to four files at a time. Platform administrators can change this limit or turn off the feature. Files over 2 MB, except `.docx` files, can only be downloaded.
+</Info>
+
+**Benefits:** Quick access to your files without leaving the chat.
+
+Details: {/* TODO: add link to the artifact file tiles documentation */} [Artifacts](../artifacts/artifacts), [Canvas](../canvas/how-to-canvas).
+
+<img src="../img/release-notes/rn_2.1.0_4_artifact-file-tiles.png" alt="Chat answer with artifact file tiles and a file open in Canvas." />
+
+### Chat Recap
+
+You can now see a short recap of a long chat above the message input, without scrolling back through the messages.
+
+* See the goal of the chat, the main decisions and results and the open questions.
+* Select the **Recap** line to read the full text.
+* The recap is updated automatically as the chat continues and does not slow down the answers.
+* The recap is in the language of the chat, and all participants see the same text.
+
+<Info>
+  Chat Recap is off by default and is turned on by platform administrators. The recap appears only when a chat is long enough.
+</Info>
+
+**Benefits:** Quick return to long and shared chats.
+
+Details: {/* TODO: add link to the Chat Recap documentation */} [Chat](../chat/chat).
+
+<img src="../img/release-notes/rn_2.1.0_5_chat-recap.png" alt="Chat with the collapsed Recap bar above the message input." />
+
+### More Tools in the ELITEA MCP Server
+
+You can now manage much more of your ELITEA project from MCP clients such as Claude Code, VS Code and Gemini CLI.
+
+* Create, import and edit skills and their files, and attach public skills to your agents.
+* See the versions of agents, pipelines and skills, set the default version and add or remove tags.
+* Run and stop agents and pipelines, regenerate answers and read, edit or delete chat messages.
+* Load the tools of a remote MCP toolkit, and view or change the index settings of a toolkit.
+* Delete agents, pipelines, skills and toolkits that you no longer use. Items that are still in use or scheduled are not deleted.
+* Your permissions are the same as in the ELITEA interface.
+
+<Info>
+  You cannot publish or unpublish agents and skills through MCP. Use the ELITEA interface instead.
+</Info>
+
+**Benefits:** More tasks completed from your own tools, without switching to ELITEA.
+
+Details: {/* TODO: add link to the ELITEA MCP server tools documentation */} [Connect to ELITEA MCP Server](../mcp/mcp-server-sse#connect-to-elitea-mcp-server).
+
+### ADO TFVC Toolkit & More Azure DevOps Tools
+
+You can now work with code in Azure DevOps TFVC repositories with the new **ADO TFVC** toolkit, and do more with your Azure DevOps pull requests and wikis.
+
+**ADO TFVC**
+
+* List and read files, and view changesets with their changed files and linked work items.
+* Create and update files. ELITEA checks in each change as a new changeset with a comment.
+* Set a root path to limit the folders the toolkit can access.
+
+**ADO Repos & ADO Wiki**
+
+* Add tags to pull requests in ADO Repos with **Add pull request tags**.
+* Add text to the end of a file in ADO Repos with **Append file**, or replace its whole content with **Overwrite file**. Both tools work on any branch except the base branch.
+* See who changed a wiki page and when with **Get wiki page revisions** in ADO Wiki.
+* Get each linked attachment only once in the search results of an indexed wiki.
+
+<Info>
+  The ADO TFVC toolkit works only with Azure DevOps Services (cloud). To use the new tools in your existing ADO Repos and ADO Wiki toolkits, select them in the toolkit settings.
+</Info>
+
+**Benefits:** More Azure DevOps work done directly from ELITEA.
+
+Details: [ADO TFVC Toolkit](../toolkits/code/ado_tfvc_toolkit), [ADO Repos](../toolkits/code/ado_repos_toolkit), [ADO Wiki](../toolkits/documentation/ado_wiki_toolkit).
+
+<img src="../img/toolkits/code/ado_tfvc_toolkit/ado-tfvc-toolkit-configs.png" width="500" alt="The ADO TFVC toolkit form with the name, credential, project and root path filled in." />
+
+### SharePoint Pages, List Attachments & File Actions
+
+You can now read site pages, news and list attachments and move files with the SharePoint toolkit.
+
+* List the pages and news of a site with **Get site pages**, and read them with **Read site page**, including tables, links, images and collapsible sections.
+* See the files attached to list items with **Get list item attachments**, and read them with **Read list item attachment**.
+* Rename a file or move it to another folder of the same document library with **Move file**.
+* Copy, delete or share files and do other actions on the site of the toolkit with **Graph request**.
+
+<Info>
+  **Graph request** can delete and share files, so it is not selected by default. **Graph request** and **Move file** work only with a Microsoft sign-in. To read list attachments, your sign-in needs the `AllSites.Read` permission. App-only access needs a certificate.
+</Info>
+
+**Benefits:** Answers from SharePoint content that agents could not read before.
+
+Details: [SharePoint Toolkit](../toolkits/office/sharepoint_toolkit).
+
+### Sign-in Status for Microsoft Toolkits
+
+You can now see if your Outlook, MS Teams and Dataverse toolkits are connected, and log in directly from an agent, a pipeline or a chat, as you do for SharePoint.
+
+* See the connection status on the toolkit card in an agent or pipeline, and select **Log in** if the toolkit is not connected.
+* See a warning in the participants panel of a chat when a toolkit is not connected, and log in without leaving the chat.
+* Log in once. ELITEA saves the login in the credential, so scheduled runs can use it.
+* Project editors and admins log in for team credentials. Viewers see only the status.
+
+<Info>
+  The status is available for toolkits with credentials that use a Microsoft sign-in.
+</Info>
+
+**Benefits:** Fewer failed runs caused by a missing login.
+
+Details: [Outlook](../toolkits/office/outlook_toolkit), [MS Teams](../toolkits/office/teams_toolkit), [Dataverse](../toolkits/other/dataverse_toolkit).
+
+<img src="../img/release-notes/rn_2.1.0_6_toolkit-sign-in-status.png" alt="Toolkit card in the agent editor with the connection status and the Log in button." />
+
+### NPS Survey & Survey Placement
+
+Platform administrators can now run a ready-made Net Promoter Score (NPS) survey and choose where each survey appears on the page.
+
+* Turn on the **NPS Elitea** survey, or create your own with **Use NPS template**.
+* Users select a score from 0 to 10, answer optional follow-up questions in the same card and submit once.
+* Set the **Placement** of each survey to **Top**, **Center** or **Bottom-right corner**.
+* Bring back the original **NPS Elitea** survey at any time with **Restore default**.
+* See all answers in **Survey Reports**, also for surveys with many participants.
+
+<Info>
+  The **NPS Elitea** survey is off by default. A survey in the **Center** blocks the page until the user submits it or selects **Not now**. Existing surveys stay in the bottom-right corner.
+</Info>
+
+**Benefits:** Direct feedback from users, with the reason behind each score.
+
+Details: [Surveys](../admin-portal/administration/configuration/surveys).
+
+<img src="../img/release-notes/rn_2.1.0_7_nps-survey.png" alt="NPS survey card with the score buttons and the follow-up questions." />
+
+## Changed Features
+
+### Improved AI Editing & Version Comparison
+
+You can now build, edit and compare agents and pipelines with fewer steps and save more changes in one place.
+
+**Build & Edit with AI**
+
+* **Build with AI** and **Edit with AI** guide you through the same steps for agents and pipelines.
+* Get a welcome message and chat starters for a pipeline, together with its name, description, steps and tools.
+* Check the suggested pipeline as a graph or as YAML, and edit any suggestion before you apply it.
+* Use **Edit with AI** also when you edit an agent or pipeline from chat.
+
+**Version Comparison**
+
+* Edit and save the instructions, welcome message and chat starters of your version in **Compare to public version**. The public version stays read-only.
+* Add, remove and edit skills or change their versions while you compare.
+
+**Benefits:** Faster creation and updates of agents and pipelines.
+
+Details: [Build an Agent with AI](../agents/build-agent-with-ai), [Build a Pipeline with AI](../pipelines/build-pipeline-with-ai), [Compare Versions](../asp/versioning#compare-versions).
+
+<img src="../img/release-notes/rn_2.1.0_c1_build-edit-with-ai.png" alt="Build with AI window for a pipeline with the steps and the flow view." />
+
+### Smarter Skill Loading & Skill Comparison
+
+Agents now choose skills that fit your request more accurately, and version comparison shows what changed in the attached skills.
+
+**Skill Loading**
+
+* Agents answer general questions and small talk without loading skills that do not fit.
+* Agents use their own skills first and search the other skills of the project only when needed.
+
+**Skill Comparison**
+
+* **Compare to public version** now includes skills, matched by name.
+* See which version of a skill each side uses, and expand a skill marked **Changed** to see the differences.
+* Sub-agents are also marked **Changed** when only their skills are different.
+
+**Benefits:** More focused answers and easier review of skill changes.
+
+Details: [Use Skills in Agents](../skills/skills#use-skills-in-agents), [Compare Versions](../asp/versioning#compare-versions).
+
+### Redesigned Analytics
+
+The **Analytics** page is redesigned to show the most important numbers first and the details when you need them.
+
+* Find what you need in eight tabs instead of 11: **Overview**, **Costs**, **Agents & Pipelines**, **Skills**, **Tools**, **Chats**, **Users** and **Health**.
+* See how each number changed compared to the previous period.
+* Switch between money and tokens on the **Costs** tab.
+* Select an agent, skill, tool, chat or user to see and export its details.
+* Open a single run to see its costs, tools, failures and complexity.
+* Share a link to exactly what you see on the page.
+
+**Benefits:** Faster answers about usage, costs and failures.
+
+Details: [Analytics](../settings/project/analytics).
+
+<img src="../img/release-notes/rn_2.1.0_c2_analytics.png" alt="Analytics Overview tab with the summary tiles, the chart and the top lists." />
+
+### Project Quality Page
+
+The **Complexity** page is now a tab of the new **Project Quality** page in **Settings**, together with the new **Monitoring** and **Discoverability** tabs.
+
+* See the state of the whole project on the **Overview** tab, with the most important problems and a button to fix each of them.
+* Select an agent that did not pass on the **Monitoring** tab to see what happened and what to do next.
+* Export all tabs to one Excel file.
+* Existing links to the **Complexity** page keep working.
+
+<Note>
+  You see only the tabs you have access to.
+</Note>
+
+**Benefits:** One place to check and improve the quality of your project.
+
+Details: {/* TODO: add link to the Project Quality documentation */} [Complexity](../settings/project/complexity).
+
+<img src="../img/release-notes/rn_2.1.0_c3_project-quality.png" alt="Project Quality Overview tab with the Monitoring, Complexity and Discoverability tiles." />
+
+### Admin Portal: Task Health & Temporary Budgets
+
+Platform administrators can now see the health of running tasks, raise a project budget for one month and find all logs of a run by its ID.
+
+**Active Tasks**
+
+* See how much memory each indexer task uses and the health of each indexer: **Healthy**, **Degraded** or **Critical**.
+* See a warning icon next to tasks that use too much memory or run too long. ELITEA does not stop these tasks automatically.
+
+**Budgets**
+
+* Raise the budget of a project with **Temporary budget for this month**. The normal limit applies again from the next month.
+
+**Logs**
+
+* Search for the run ID to find all log lines of an agent or pipeline run in the platform logs.
+
+<Info>
+  A temporary budget must be higher than the normal limit. It does not change the limits of members or web search.
+</Info>
+
+**Benefits:** Problems found and solved sooner.
+
+Details: [Active Tasks](../admin-portal/administration/system-tasks#active-tasks), [Manage Budgets](../admin-portal/cost-usage/budgets#manage-budgets).
+
+## Fixed Issues
+
+* [#8108](https://github.com/EliteaAI/elitea_issues/issues/8108) ADO Wiki indexing works on large wikis when a path filter matches only a few pages.
+* [#8106](https://github.com/EliteaAI/elitea_issues/issues/8106) The ADO Repos toolkit shows the correct date for each commit.
+* [#8078](https://github.com/EliteaAI/elitea_issues/issues/8078) Confluence search returns all pages that can be read and names the pages that cannot be loaded.
+* [#8022](https://github.com/EliteaAI/elitea_issues/issues/8022) The Confluence toolkit reads and creates pages on new Confluence Cloud sites. Actions that are not supported there show a clear message.
+* [#7988](https://github.com/EliteaAI/elitea_issues/issues/7988) MCP toolkits with an `Authorization` header no longer ask you to log in, and they work in schedules and webhooks.
+* [#7987](https://github.com/EliteaAI/elitea_issues/issues/7987) Two toolkits of the same type with different settings work side by side in one agent.
+* [#7984](https://github.com/EliteaAI/elitea_issues/issues/7984) You can enter a welcome message when you create a pipeline from the empty **Pipelines** page.
+* [#7967](https://github.com/EliteaAI/elitea_issues/issues/7967) Users with the viewer role can open linked toolkits, agents and pipelines in a new tab.
+* [#7957](https://github.com/EliteaAI/elitea_issues/issues/7957) Two ADO Boards or ADO Wiki toolkits for different organizations work in the same agent.
+* [#7855](https://github.com/EliteaAI/elitea_issues/issues/7855) The **Version** filter in **Run History** lists every version that has runs, including deleted versions.
+* [#7734](https://github.com/EliteaAI/elitea_issues/issues/7734) You can add mentions when you edit a sent message, and the mentioned users are added to the chat.
+* [#2030](https://github.com/EliteaAI/elitea_issues/issues/2030) Test results of Jira, GitHub, Carrier, Zephyr and Xray tools are shown in a readable format instead of raw data.
+
+## Known Issues
+
+* [#8162](https://github.com/EliteaAI/elitea_issues/issues/8162) Artifact file tiles are missing in imported chats and in chats opened through an external share link.
+* [#8152](https://github.com/EliteaAI/elitea_issues/issues/8152) With some models, **Chat Recap** shows unreadable text instead of a summary, and all chat participants see it.
+* [#8138](https://github.com/EliteaAI/elitea_issues/issues/8138) The SharePoint **Read site page** tool shows FAQ answers under the wrong questions.
+* [#7515](https://github.com/EliteaAI/elitea_issues/issues/7515) With **Auto** model and a reasoning effort selected, every message fails when no model in the project supports that effort, and no warning is shown.
+* [#7153](https://github.com/EliteaAI/elitea_issues/issues/7153) Selecting the **Auto** model in a project where **Auto** is turned off leaves the run spinning, and stopping it shows an error.
